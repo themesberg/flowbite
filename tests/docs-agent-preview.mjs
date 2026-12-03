@@ -73,6 +73,7 @@ class Preview extends EventTarget {
             dataset: { agenticComponent: state.component },
             height: 100,
             querySelector: () => this.placeholder,
+            querySelectorAll: () => [],
             append: (placeholder) => {
                 this.placeholder = placeholder;
             },
@@ -269,6 +270,7 @@ for (const component of [
     'clipboard',
     'datepicker',
     'device-mockups',
+    'drawer',
 ]) {
     test(`${component}: keep the current preview visible until all assets and layout are ready`, async () => {
         const view = fixture(component);
@@ -479,6 +481,7 @@ test('static examples retain their height during dismissal; accordions can expan
         'clipboard',
         'datepicker',
         'device-mockups',
+        'drawer',
         'accordion',
     ]) {
         const view = fixture(component);

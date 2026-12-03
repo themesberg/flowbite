@@ -407,6 +407,39 @@ const tools = {
 // Listen for valuechange to receive the selection and event.detail.source.
 </script>` $setup $actions (.Label | jsonify) -}}
 {{- end -}}
+{{- if eq .Component "drawer" -}}
+  {{- $imports := "import '@ui-sdk/web/drawer';\nimport '@ui-sdk/web/button';\n" -}}
+  {{- range slice "input" "textarea" "collapsible" -}}
+    {{- if in $.Markup (printf "<ui-%s" .) -}}
+      {{- $imports = printf "%simport '@ui-sdk/web/%s';\n" $imports . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if in .Markup "<flowbite-datepicker" -}}
+    {{- $adapter := resources.Get "agentic/datepicker/adapter.js" -}}
+    {{- $imports = printf "%s\n%s\n" $imports (trim $adapter.Content "\n") -}}
+  {{- end -}}
+  {{- $script = printf `<script type="module">
+%simport { createAgent } from '@ui-sdk/web/agent';
+
+const agent = createAgent();
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+// Find this drawer and open it. Its title provides the accessible label;
+// use that label to choose between drawers when a page contains several.
+// const [drawer] = await tools.query({ kind: 'drawer' });
+// await tools.act({ steps: [{ ref: drawer.ref, action: 'setOpen', args: [true] }] });
+// Read a fresh snapshot after opening to find its links, controls, and fields.
+// Close with setOpen(false). The edge example also supports
+// setSnapPoint('60px') and setSnapPoint('content').
+// Connect button actions, form submissions, and links to your application.
+// Listen for openchange, snappointchange, action, and valuechange to
+// receive changes from people and agents through event.detail.source.
+</script>` $imports -}}
+{{- end -}}
 {{- if eq .Component "device-mockups" -}}
   {{- $adapter := resources.Get "agentic/device-mockups/device-mockups.js" -}}
   {{- $script = printf `<script type="module">

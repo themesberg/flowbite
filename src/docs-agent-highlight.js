@@ -81,6 +81,10 @@ export function createHighlighter() {
         ) {
             dimensions.style.top = 'auto';
             dimensions.style.bottom = 'calc(100% + 8px)';
+            // A full-height drawer touches both edges. Put its size badge
+            // inside the bottom edge rather than above the viewport.
+            if (dimensions.getBoundingClientRect().top < 8)
+                dimensions.style.bottom = '8px';
         }
         // Small avatars can put the labels outside a narrow preview viewport.
         const keepInView = (label, transform = '', preferredLeft) => {

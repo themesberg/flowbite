@@ -1,0 +1,355 @@
+<ui-drawer
+    id="drawer-disable-body-scrolling"
+    class="contents"
+    aria-label="Drawer with body scrolling disabled"
+    side="left"
+    ><div class="text-center">
+        <ui-drawer-trigger class="contents"
+            ><button
+                class="bg-brand hover:bg-brand-strong focus:ring-brand-medium shadow-xs rounded-base box-border inline-flex items-center justify-center border border-transparent px-4 py-2.5 text-sm font-medium leading-5 text-white focus:outline-none focus:ring-4"
+                type="button"
+                aria-label="Open drawer with body scrolling disabled"
+            >
+                Show body scrolling disabled
+            </button></ui-drawer-trigger
+        >
+    </div>
+    <ui-drawer-backdrop
+        hidden=""
+        class="bg-dark-backdrop/70"
+    ></ui-drawer-backdrop
+    ><ui-drawer-content
+        hidden=""
+        initial-focus="content"
+        keep-mounted=""
+        class="bg-neutral-primary-soft border-e border-default relative block h-screen max-h-full w-80 max-w-full overflow-y-auto p-4"
+        ><ui-drawer-description class="sr-only"
+            >Navigate the application while the page behind the drawer stays
+            locked.</ui-drawer-description
+        ><ui-drawer-title class="sr-only"
+            >Drawer with body scrolling disabled</ui-drawer-title
+        >
+        <div class="border-default flex items-center border-b pb-4">
+            <ui-button class="contents"
+                ><a
+                    href="https://flowbite.com/"
+                    class="flex items-center space-x-2 rtl:space-x-reverse"
+                    aria-label="Flowbite"
+                >
+                    <img
+                        src="/docs/images/logo.svg"
+                        class="h-6 w-6"
+                        alt="Flowbite Logo"
+                    />
+                    <span
+                        class="text-heading self-center whitespace-nowrap text-lg font-semibold"
+                        >Flowbite</span
+                    >
+                </a></ui-button
+            >
+            <ui-drawer-close class="contents"
+                ><button
+                    type="button"
+                    class="text-body hover:text-heading hover:bg-neutral-tertiary rounded-base end-2.5 absolute top-2.5 flex h-9 w-9 items-center justify-center bg-transparent"
+                    aria-label="Close drawer with body scrolling disabled"
+                >
+                    <svg
+                        class="h-5 w-5"
+                        aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M6 18 17.94 6M18 18 6.06 6"
+                        ></path>
+                    </svg>
+                    <span class="sr-only">Close menu</span>
+                </button></ui-drawer-close
+            >
+        </div>
+        <div class="overflow-y-auto py-5">
+            <ul class="space-y-2 font-medium">
+                <li>
+                    <ui-button class="contents"
+                        ><a
+                            href="#"
+                            class="text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group flex items-center px-2 py-1.5"
+                            aria-label="Dashboard"
+                        >
+                            <svg
+                                class="group-hover:text-fg-brand h-5 w-5 transition duration-75"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M10 6.025A7.5 7.5 0 1 0 17.975 14H10V6.025Z"
+                                ></path>
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M13.5 3c-.169 0-.334.014-.5.025V11h7.975c.011-.166.025-.331.025-.5A7.5 7.5 0 0 0 13.5 3Z"
+                                ></path>
+                            </svg>
+                            <span class="ms-3">Dashboard</span>
+                        </a></ui-button
+                    >
+                </li>
+                <li>
+                    <ui-collapsible class="block" aria-label="E-commerce"
+                        ><ui-collapsible-trigger class="contents"
+                            ><button
+                                type="button"
+                                class="text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group flex w-full items-center justify-between px-2 py-1.5"
+                            >
+                                <svg
+                                    class="group-hover:text-fg-brand h-5 w-5 shrink-0 transition duration-75"
+                                    aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke="currentColor"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M5 4h1.5L9 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-8.5-3h9.25L19 7H7.312"
+                                    ></path>
+                                </svg>
+                                <span
+                                    class="ms-3 flex-1 whitespace-nowrap text-left rtl:text-right"
+                                    >E-commerce</span
+                                >
+                                <svg
+                                    class="h-5 w-5"
+                                    aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke="currentColor"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="m19 9-7 7-7-7"
+                                    ></path>
+                                </svg></button></ui-collapsible-trigger
+                        ><ui-collapsible-panel class="block" hidden=""
+                            ><ul class="space-y-2 py-2">
+                                <li>
+                                    <ui-button class="contents"
+                                        ><a
+                                            href="#"
+                                            class="text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group flex items-center px-2 py-1.5 pl-10"
+                                            aria-label="Products"
+                                            >Products</a
+                                        ></ui-button
+                                    >
+                                </li>
+                                <li>
+                                    <ui-button class="contents"
+                                        ><a
+                                            href="#"
+                                            class="text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group flex items-center px-2 py-1.5 pl-10"
+                                            aria-label="Billing"
+                                            >Billing</a
+                                        ></ui-button
+                                    >
+                                </li>
+                                <li>
+                                    <ui-button class="contents"
+                                        ><a
+                                            href="#"
+                                            class="text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group flex items-center px-2 py-1.5 pl-10"
+                                            aria-label="Invoice"
+                                            >Invoice</a
+                                        ></ui-button
+                                    >
+                                </li>
+                            </ul></ui-collapsible-panel
+                        ></ui-collapsible
+                    >
+                </li>
+                <li>
+                    <ui-button class="contents"
+                        ><a
+                            href="#"
+                            class="text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group flex items-center px-2 py-1.5"
+                            aria-label="Kanban Pro"
+                        >
+                            <svg
+                                class="group-hover:text-fg-brand h-5 w-5 shrink-0 transition duration-75"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M15 5v14M9 5v14M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"
+                                ></path>
+                            </svg>
+                            <span class="ms-3 flex-1 whitespace-nowrap"
+                                >Kanban</span
+                            >
+                            <span
+                                class="bg-neutral-secondary-medium border-default-medium text-heading rounded-sm border px-1.5 py-0.5 text-xs font-medium"
+                                >Pro</span
+                            >
+                        </a></ui-button
+                    >
+                </li>
+                <li>
+                    <ui-button class="contents"
+                        ><a
+                            href="#"
+                            class="text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group flex items-center px-2 py-1.5"
+                            aria-label="Inbox 2"
+                        >
+                            <svg
+                                class="group-hover:text-fg-brand h-5 w-5 shrink-0 transition duration-75"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M4 13h3.439a.991.991 0 0 1 .908.6 3.978 3.978 0 0 0 7.306 0 .99.99 0 0 1 .908-.6H20M4 13v6a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-6M4 13l2-9h12l2 9M9 7h6m-7 3h8"
+                                ></path>
+                            </svg>
+                            <span class="ms-3 flex-1 whitespace-nowrap"
+                                >Inbox</span
+                            >
+                            <span
+                                class="w-4.5 h-4.5 ms-2 text-fg-danger-strong bg-danger-soft border-danger-subtle inline-flex items-center justify-center rounded-full border text-xs font-medium"
+                                >2</span
+                            >
+                        </a></ui-button
+                    >
+                </li>
+                <li>
+                    <ui-button class="contents"
+                        ><a
+                            href="#"
+                            class="text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group flex items-center px-2 py-1.5"
+                            aria-label="Users"
+                        >
+                            <svg
+                                class="group-hover:text-fg-brand h-5 w-5 shrink-0 transition duration-75"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-width="2"
+                                    d="M16 19h4a1 1 0 0 0 1-1v-1a3 3 0 0 0-3-3h-2m-2.236-4a3 3 0 1 0 0-4M3 18v-1a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Zm8-10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+                                ></path>
+                            </svg>
+                            <span class="ms-3 flex-1 whitespace-nowrap"
+                                >Users</span
+                            >
+                        </a></ui-button
+                    >
+                </li>
+                <li>
+                    <ui-button class="contents"
+                        ><a
+                            href="#"
+                            class="text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group flex items-center px-2 py-1.5"
+                            aria-label="Products"
+                        >
+                            <svg
+                                class="group-hover:text-fg-brand h-5 w-5 shrink-0 transition duration-75"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M9 10V6a3 3 0 0 1 3-3v0a3 3 0 0 1 3 3v4m3-2 .917 11.923A1 1 0 0 1 17.92 21H6.08a1 1 0 0 1-.997-1.077L6 8h12Z"
+                                ></path>
+                            </svg>
+                            <span class="ms-3 flex-1 whitespace-nowrap"
+                                >Products</span
+                            >
+                        </a></ui-button
+                    >
+                </li>
+                <li>
+                    <ui-button class="contents"
+                        ><a
+                            href="#"
+                            class="text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group flex items-center px-2 py-1.5"
+                            aria-label="Sign In"
+                        >
+                            <svg
+                                class="group-hover:text-fg-brand h-5 w-5 shrink-0 transition duration-75"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M16 12H4m12 0-4 4m4-4-4-4m3-4h2a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-2"
+                                ></path>
+                            </svg>
+                            <span class="ms-3 flex-1 whitespace-nowrap"
+                                >Sign In</span
+                            >
+                        </a></ui-button
+                    >
+                </li>
+            </ul>
+        </div>
+    </ui-drawer-content></ui-drawer
+>

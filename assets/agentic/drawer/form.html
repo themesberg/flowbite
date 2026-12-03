@@ -1,0 +1,215 @@
+<ui-drawer id="drawer-form" class="contents" aria-label="New event" side="left"
+    ><div class="text-center">
+        <ui-drawer-trigger class="contents"
+            ><button
+                class="bg-brand hover:bg-brand-strong focus:ring-brand-medium shadow-xs rounded-base box-border inline-flex items-center justify-center border border-transparent px-4 py-2.5 text-sm font-medium leading-5 text-white focus:outline-none focus:ring-4"
+                type="button"
+                aria-label="Open new event"
+            >
+                Show drawer form
+            </button></ui-drawer-trigger
+        >
+    </div>
+    <ui-drawer-backdrop
+        hidden=""
+        class="bg-dark-backdrop/70"
+    ></ui-drawer-backdrop
+    ><ui-drawer-content
+        hidden=""
+        initial-focus="content"
+        keep-mounted=""
+        class="bg-neutral-primary-soft border-e border-default relative block h-screen max-h-full w-80 max-w-full overflow-y-auto p-4"
+        ><ui-drawer-description class="sr-only"
+            >Enter an event title, description, date, and guest
+            email.</ui-drawer-description
+        >
+        <div class="border-default mb-5 flex items-center border-b pb-4">
+            <ui-drawer-title as-child="" class="contents"
+                ><h5 class="text-body text-lg font-medium">
+                    New event
+                </h5></ui-drawer-title
+            >
+            <ui-drawer-close class="contents"
+                ><button
+                    type="button"
+                    class="text-body hover:text-heading hover:bg-neutral-tertiary rounded-base end-2.5 absolute top-2.5 flex h-9 w-9 items-center justify-center bg-transparent"
+                    aria-label="Close new event"
+                >
+                    <svg
+                        class="h-5 w-5"
+                        aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M6 18 17.94 6M18 18 6.06 6"
+                        ></path>
+                    </svg>
+                    <span class="sr-only">Close menu</span>
+                </button></ui-drawer-close
+            >
+        </div>
+        <form class="mb-6 space-y-4">
+            <div>
+                <label
+                    for="title"
+                    class="text-heading mb-2.5 block text-sm font-medium"
+                    >Title<span class="ms-1 text-fg-danger">*</span></label
+                >
+                <ui-input class="block"
+                    ><input
+                        type="text"
+                        id="title"
+                        class="bg-neutral-secondary-medium border-default-medium text-heading rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body block w-full border px-3 py-2.5 text-sm"
+                        placeholder="Apple Keynote"
+                        required=""
+                        aria-label="Title"
+                /></ui-input>
+            </div>
+            <label
+                for="description"
+                class="text-heading mb-2.5 block text-sm font-medium"
+                >Description</label
+            >
+            <ui-textarea class="block">
+                <textarea
+                    id="description"
+                    rows="4"
+                    class="bg-neutral-secondary-medium border-default-medium text-heading rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body block w-full border p-3.5 text-sm"
+                    placeholder="Write your description here..."
+                    aria-label="Description"
+                ></textarea>
+            </ui-textarea>
+            <flowbite-datepicker class="block" aria-label="Event date"
+                ><div class="relative max-w-sm">
+                    <div
+                        class="start-0 ps-3 pointer-events-none absolute inset-y-0 flex items-center"
+                    >
+                        <svg
+                            class="text-body h-4 w-4"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M4 10h16m-8-3V4M7 7V4m10 3V4M5 20h14a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Zm3-7h.01v.01H8V13Zm4 0h.01v.01H12V13Zm4 0h.01v.01H16V13Zm-8 4h.01v.01H8V17Zm4 0h.01v.01H12V17Zm4 0h.01v.01H16V17Z"
+                            ></path>
+                        </svg>
+                    </div>
+                    <input
+                        datepicker=""
+                        id="default-datepicker"
+                        type="text"
+                        class="ps-9 pe-3 bg-neutral-secondary-medium border-default-medium text-heading rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body block w-full border py-2.5 py-2.5 px-3 text-sm"
+                        placeholder="Select date"
+                        aria-label="Event date"
+                    /></div
+            ></flowbite-datepicker>
+            <div class="mb-4">
+                <label
+                    for="guests"
+                    class="sr-only mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                    >Invite guests</label
+                >
+                <div class="relative">
+                    <ui-input class="block"
+                        ><input
+                            type="search"
+                            id="guests"
+                            class="bg-neutral-secondary-medium border-default-medium text-heading rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body block w-full border px-3 py-2.5 text-sm"
+                            placeholder="Add guest email"
+                            required=""
+                            aria-label="Invite guests"
+                    /></ui-input>
+                    <ui-button class="contents"
+                        ><button
+                            class="end-1.5 text-body bg-neutral-primary-strong border-default-strong hover:bg-neutral-secondary-strong/70 hover:text-heading focus:ring-neutral-tertiary-soft absolute top-1/2 flex -translate-y-1/2 items-center rounded border px-3 py-1.5 text-xs font-medium leading-5 focus:outline-none focus:ring-4"
+                            aria-label="Add"
+                            type="button"
+                        >
+                            <span class="flex items-center">
+                                <svg
+                                    class="me-1.5 h-4 w-4"
+                                    aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke="currentColor"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M16 12h4m-2 2v-4M4 18v-1a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Zm8-10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+                                    ></path>
+                                </svg>
+                                <span class="text-xs font-semibold">Add</span>
+                            </span>
+                        </button></ui-button
+                    >
+                </div>
+            </div>
+            <div class="mb-4 flex -space-x-4 rtl:space-x-reverse">
+                <img
+                    class="border-buffer-medium h-8 w-8 rounded-full border-2"
+                    src="/docs/images/people/profile-picture-5.jpg"
+                    alt=""
+                />
+                <img
+                    class="border-buffer-medium h-8 w-8 rounded-full border-2"
+                    src="/docs/images/people/profile-picture-2.jpg"
+                    alt=""
+                />
+                <img
+                    class="border-buffer-medium h-8 w-8 rounded-full border-2"
+                    src="/docs/images/people/profile-picture-3.jpg"
+                    alt=""
+                />
+                <img
+                    class="border-buffer-medium h-8 w-8 rounded-full border-2"
+                    src="/docs/images/people/profile-picture-4.jpg"
+                    alt=""
+                />
+            </div>
+            <ui-button class="block"
+                ><button
+                    type="submit"
+                    class="bg-brand hover:bg-brand-strong focus:ring-brand-medium shadow-xs rounded-base box-border inline-flex w-full items-center justify-center border border-transparent px-4 py-2.5 text-sm font-medium leading-5 text-white focus:outline-none focus:ring-4"
+                    aria-label="Create event"
+                >
+                    <svg
+                        class="me-1.5 -ms-0.5 h-4 w-4"
+                        aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            fill="currentColor"
+                            d="M4 9.05H3v2h1v-2Zm16 2h1v-2h-1v2ZM10 14a1 1 0 1 0 0 2v-2Zm4 2a1 1 0 1 0 0-2v2Zm-3 1a1 1 0 1 0 2 0h-2Zm2-4a1 1 0 1 0-2 0h2Zm-2-5.95a1 1 0 1 0 2 0h-2Zm2-3a1 1 0 1 0-2 0h2Zm-7 3a1 1 0 0 0 2 0H6Zm2-3a1 1 0 1 0-2 0h2Zm8 3a1 1 0 1 0 2 0h-2Zm2-3a1 1 0 1 0-2 0h2Zm-13 3h14v-2H5v2Zm14 0v12h2v-12h-2Zm0 12H5v2h14v-2Zm-14 0v-12H3v12h2Zm0 0H3a2 2 0 0 0 2 2v-2Zm14 0v2a2 2 0 0 0 2-2h-2Zm0-12h2a2 2 0 0 0-2-2v2Zm-14-2a2 2 0 0 0-2 2h2v-2Zm-1 6h16v-2H4v2ZM10 16h4v-2h-4v2Zm3 1v-4h-2v4h2Zm0-9.95v-3h-2v3h2Zm-5 0v-3H6v3h2Zm10 0v-3h-2v3h2Z"
+                        ></path>
+                    </svg>
+                    Create event
+                </button></ui-button
+            >
+        </form>
+    </ui-drawer-content></ui-drawer
+>

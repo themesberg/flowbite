@@ -12,7 +12,7 @@ export function initiateAgentPreview(element) {
     if (!button || !markup || !iframe) return;
     const keepHeight = Boolean(
         markup.content.querySelector(
-            'flowbite-alert, flowbite-dismissible-alert, ui-avatar, flowbite-badge, flowbite-dismissible-badge, ui-button, flowbite-banner, [data-bottom-navigation], flowbite-breadcrumb, flowbite-card, ui-carousel, flowbite-chat-bubble, flowbite-clipboard, flowbite-datepicker, flowbite-device-mockup, ui-input'
+            'flowbite-alert, flowbite-dismissible-alert, ui-avatar, flowbite-badge, flowbite-dismissible-badge, ui-button, flowbite-banner, [data-bottom-navigation], flowbite-breadcrumb, flowbite-card, ui-carousel, flowbite-chat-bubble, flowbite-clipboard, flowbite-datepicker, flowbite-device-mockup, ui-input, ui-drawer'
         )
     );
     iframe.dataset.agenticPreview = 'true';
@@ -38,6 +38,15 @@ export function initiateAgentPreview(element) {
     const placeholder = wrapper.querySelector('[data-preview-placeholder]');
     wrapper.innerHTML = markup.innerHTML;
     wrapper.dataset.agenticComponent = markup.dataset.agenticComponent;
+    if (markup.dataset.agenticComponent === 'drawer') {
+        // The vanilla examples open on load. Upgrade the incoming drawer in
+        // that state so switching tabs never replays its opening animation.
+        wrapper.querySelectorAll('ui-drawer').forEach((drawer) => {
+            drawer.setAttribute('default-open', '');
+            if (drawer.hasAttribute('snap-points'))
+                drawer.setAttribute('default-snap-point', 'content');
+        });
+    }
     if (placeholder) wrapper.append(placeholder);
     const layer = document.createElement('style');
     layer.textContent = '@layer ui-sdk;';
@@ -113,8 +122,9 @@ export function initiateAgentPreview(element) {
             if (event.target.closest('a')) event.preventDefault();
         };
         const preventSubmit = (event) => event.preventDefault();
-        preview.addEventListener('pointerdown', stop);
-        preview.addEventListener('keydown', stop);
+        // Restore the simulation before a person's event changes the component.
+        preview.addEventListener('pointerdown', stop, true);
+        preview.addEventListener('keydown', stop, true);
         preview.addEventListener('click', preventNavigation);
         preview.addEventListener('submit', preventSubmit);
         updateHeight = () => {
@@ -128,8 +138,8 @@ export function initiateAgentPreview(element) {
         unmount = () => {
             resize.disconnect();
             frame.removeEventListener('docs:resize', onResize);
-            preview.removeEventListener('pointerdown', stop);
-            preview.removeEventListener('keydown', stop);
+            preview.removeEventListener('pointerdown', stop, true);
+            preview.removeEventListener('keydown', stop, true);
             preview.removeEventListener('click', preventNavigation);
             preview.removeEventListener('submit', preventSubmit);
         };

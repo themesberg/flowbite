@@ -32,7 +32,7 @@ For accessibility you should also apply the `aria-controls={id}` attribute to th
 
 You can also avoid the drawer flickering and hide it by default by applying the following classes to the Drawer element: `transition-transform left-0 top-0 -translate-x-full`. This will set the component off-canvas.
 
-{{< example github="components/drawer.md" show_dark=true iframeHeight="640" iframeMaxHeight="640" skeletonPlaceholders=true >}}
+{{< example github="components/drawer.md" show_dark=true iframeHeight="640" iframeMaxHeight="640" skeletonPlaceholders=true agentic="drawer/default" agentic_label="Default drawer" >}}
 
 <!-- drawer init and toggle -->
 <div class="text-center">
@@ -69,7 +69,7 @@ You can also avoid the drawer flickering and hide it by default by applying the 
 
 Use this example to show a navigational sidebar inside the drawer component.
 
-{{< example github="components/drawer.md" show_dark=true iframeHeight="640" iframeMaxHeight="640" skeletonPlaceholders=true >}}
+{{< example github="components/drawer.md" show_dark=true iframeHeight="640" iframeMaxHeight="640" skeletonPlaceholders=true agentic="drawer/navigation" agentic_label="Drawer navigation" >}}
 
 <!-- drawer init and show -->
 <div class="text-center">
@@ -157,7 +157,7 @@ Use this example to show a navigational sidebar inside the drawer component.
 
 Use this example to show a contact form inside the drawer component.
 
-{{< example github="components/drawer.md" show_dark=true iframeHeight="840" iframeMaxHeight="840" skeletonPlaceholders=true >}}
+{{< example github="components/drawer.md" show_dark=true iframeHeight="840" iframeMaxHeight="840" skeletonPlaceholders=true agentic="drawer/contact" agentic_label="Contact form" >}}
 
 <!-- drawer init and show -->
 <div class="text-center">
@@ -210,7 +210,7 @@ Use this example to show a contact form inside the drawer component.
 
 Use this example if you want to add form elements inside the drawer component including datepickers.
 
-{{< example github="components/drawer.md" show_dark=true iframeHeight="840" iframeMaxHeight="840" skeletonPlaceholders=true >}}
+{{< example github="components/drawer.md" show_dark=true iframeHeight="840" iframeMaxHeight="840" skeletonPlaceholders=true agentic="drawer/form" agentic_label="New event" >}}
 
 <!-- drawer init and show -->
 <div class="text-center">
@@ -279,7 +279,7 @@ Use this example where you can position the drawer component on the left side of
 
 To span the full height of the page you'll have to add the `h-screen` class to the drawer component.
 
-{{< example github="components/drawer.md" show_dark=true iframeHeight="640" iframeMaxHeight="640" skeletonPlaceholders=true >}}
+{{< example github="components/drawer.md" show_dark=true iframeHeight="640" iframeMaxHeight="640" skeletonPlaceholders=true agentic="drawer/left" agentic_label="Left drawer" >}}
 
 <!-- drawer init and toggle -->
 <div class="text-center">
@@ -318,7 +318,7 @@ Use this example to show the drawer component on the right side of the page.
 
 To span the full height of the page you'll have to add the `h-screen` class to the drawer component.
 
-{{< example github="components/drawer.md" show_dark=true iframeHeight="640" iframeMaxHeight="640" skeletonPlaceholders=true >}}
+{{< example github="components/drawer.md" show_dark=true iframeHeight="640" iframeMaxHeight="640" skeletonPlaceholders=true agentic="drawer/right" agentic_label="Right drawer" >}}
 
 <!-- drawer init and toggle -->
 <div class="text-center">
@@ -355,7 +355,7 @@ To span the full height of the page you'll have to add the `h-screen` class to t
 
 Use this example to show the drawer on the top side of the page.
 
-{{< example github="components/drawer.md" show_dark=true iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true >}}
+{{< example github="components/drawer.md" show_dark=true iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true agentic="drawer/top" agentic_label="Top drawer" >}}
 
 <!-- drawer init and toggle -->
 <div class="text-center">
@@ -392,7 +392,7 @@ Use this example to show the drawer on the top side of the page.
 
 Use this example to show the drawer on the bottom side of the page.
 
-{{< example github="components/drawer.md" show_dark=true iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true >}}
+{{< example github="components/drawer.md" show_dark=true iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true agentic="drawer/bottom" agentic_label="Bottom drawer" >}}
 
 <div class="text-center">
    <button class="overflow-y-auto inline-flex items-center justify-center text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none" type="button" data-drawer-target="drawer-bottom-example" data-drawer-show="drawer-bottom-example" data-drawer-placement="bottom" aria-controls="drawer-bottom-example">
@@ -432,7 +432,7 @@ By default, body scrolling is disabled when the drawer is visible, however, you 
 
 This is an example where the body scrolling behaviour is disabled when the drawer is visible.
 
-{{< example github="components/drawer.md" show_dark=true iframeHeight="640" iframeMaxHeight="640" skeletonPlaceholders=true >}}
+{{< example github="components/drawer.md" show_dark=true iframeHeight="640" iframeMaxHeight="640" skeletonPlaceholders=true agentic="drawer/scroll-disabled" agentic_label="Drawer with body scrolling disabled" >}}
 
 <!-- drawer init and toggle -->
 <div class="text-center">
@@ -520,7 +520,7 @@ This is an example where the body scrolling behaviour is disabled when the drawe
 
 Get started with this example in order to enable body scrolling even if the drawer component is visible by using the `data-drawer-body-scrolling="false"` data attribute.
 
-{{< example github="components/drawer.md" show_dark=true iframeHeight="640" iframeMaxHeight="640" iframeMaxHeight="640" skeletonPlaceholders=true >}}
+{{< example github="components/drawer.md" show_dark=true iframeHeight="640" iframeMaxHeight="640" iframeMaxHeight="640" skeletonPlaceholders=true agentic="drawer/scroll-enabled" agentic_label="Drawer with body scrolling enabled" >}}
 
 <!-- drawer init and toggle -->
 <div class="text-center">
@@ -614,7 +614,7 @@ Use the `data-drawer-backdrop="{true|false}"` data attribute where you can disab
 
 Use this example to enable the backdrop element by default.
 
-{{< example github="components/drawer.md" show_dark=true iframeHeight="640" iframeMaxHeight="640" iframeMaxHeight="640" skeletonPlaceholders=true >}}
+{{< example github="components/drawer.md" show_dark=true iframeHeight="640" iframeMaxHeight="640" iframeMaxHeight="640" skeletonPlaceholders=true agentic="drawer/backdrop" agentic_label="Drawer with backdrop" >}}
 
 <!-- drawer init and toggle -->
 <div class="text-center">
@@ -702,7 +702,7 @@ Use this example to enable the backdrop element by default.
 
 Use the `data-drawer-backdrop="false"` data attribute to disable the backdrop element when the drawer is shown.
 
-{{< example github="components/drawer.md" show_dark=true iframeHeight="640" iframeMaxHeight="640" iframeMaxHeight="640" skeletonPlaceholders=true >}}
+{{< example github="components/drawer.md" show_dark=true iframeHeight="640" iframeMaxHeight="640" iframeMaxHeight="640" skeletonPlaceholders=true agentic="drawer/no-backdrop" agentic_label="Drawer without backdrop" >}}
 
 <!-- drawer init and toggle -->
 <div class="text-center">
@@ -794,7 +794,7 @@ In this example we also use the `data-drawer-toggle="id"` option to toggle the v
 
 Use the `data-drawer-edge-offset="bottom-[*px]"` data attribute where you can apply a class from Tailwind CSS to set the offset. Default value is `bottom-[60px]`.
 
-{{< example github="components/drawer.md" show_dark=true iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true >}}
+{{< example github="components/drawer.md" show_dark=true iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true agentic="drawer/edge" agentic_label="Widget drawer" >}}
 
 <!-- drawer init and toggle -->
 <div class="text-center">
@@ -873,6 +873,24 @@ For more drawer component examples you can check out the following resources fro
 -   [CRUD create drawers](https://flowbite.com/blocks/application/crud-create-drawers/)
 -   [CRUD update drawers](https://flowbite.com/blocks/application/crud-update-drawers/)
 -   [Application shell layouts](https://flowbite.com/blocks/application/shells/)
+
+## UI SDK integration
+
+Use UI SDK with Flowbite to make drawers available to AI agents. Agents can open and close a drawer, read its content, expand navigation sections, and fill form fields. The swipeable edge example also lets agents expand or collapse the sheet using snap points.
+
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. Import `@ui-sdk/web/drawer` and use `ui-drawer` with trigger, content, title, description, and close parts. Keep Flowbite's colors, borders, spacing, and typography on the content. UI SDK handles the sheet's positioning, transitions, focus, and dismissal. Set `side` to choose the placement and `modal="trap-focus"` to allow the page behind the drawer to scroll.
+
+Wrap links and action buttons with `ui-button`, and form fields with `ui-input` or `ui-textarea`. Navigation examples use `ui-collapsible` for the E-commerce section. The event form uses Flowbite's datepicker with the UI SDK adapter included in its code. Give each drawer a title and each control an accessible label so an agent can identify it.
+
+Connect `snapshot`, `query`, and `act` to your agent's tools. Use `setOpen` to open or close a drawer, and read a new snapshot to find the controls inside it. The edge example uses `setSnapPoint` with `60px` and `content`. Connect links, buttons, and form submissions to your application, and use the component events to respond to changes from people and agents. The documentation preview restores the drawer and its fields when the sequence finishes or is stopped.
 
 ## JavaScript behaviour
 

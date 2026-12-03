@@ -1,0 +1,316 @@
+<ui-drawer
+    id="drawer-swipe"
+    class="contents"
+    aria-label="Widget drawer"
+    side="bottom"
+    snap-points="60px,content"
+    default-snap-point="60px"
+    modal-above="60px"
+    default-open=""
+    ><div class="text-center">
+        <ui-drawer-trigger class="contents"
+            ><button
+                class="bg-brand hover:bg-brand-strong focus:ring-brand-medium shadow-xs rounded-base box-border inline-flex items-center justify-center border border-transparent px-4 py-2.5 text-sm font-medium leading-5 text-white focus:outline-none focus:ring-4"
+                type="button"
+                aria-label="Open widget drawer"
+            >
+                Show swipeable drawer
+            </button></ui-drawer-trigger
+        >
+    </div>
+    <ui-drawer-backdrop
+        hidden=""
+        class="bg-dark-backdrop/70"
+    ></ui-drawer-backdrop
+    ><ui-drawer-content
+        hidden=""
+        initial-focus="content"
+        keep-mounted=""
+        class="bg-neutral-primary-soft border-default rounded-t-base relative block max-h-full w-full max-w-full overflow-y-auto border-t"
+        ><ui-drawer-description class="sr-only"
+            >Expand the drawer from its edge and choose a
+            widget.</ui-drawer-description
+        >
+        <ui-drawer-handle class="contents"
+            ><button
+                type="button"
+                class="hover:bg-neutral-secondary-soft block w-full cursor-pointer p-4 text-start"
+                aria-label="Expand or collapse widget drawer"
+            >
+                <span
+                    class="bg-neutral-quaternary absolute top-3 left-1/2 h-1 w-8 -translate-x-1/2 rounded-lg"
+                ></span>
+                <ui-drawer-title as-child="" class="contents"
+                    ><h5
+                        class="text-body inline-flex items-center text-base font-medium"
+                    >
+                        <svg
+                            class="me-1.5 h-5 w-5"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M14 17h6m-3 3v-6M4.857 4h4.286c.473 0 .857.384.857.857v4.286a.857.857 0 0 1-.857.857H4.857A.857.857 0 0 1 4 9.143V4.857C4 4.384 4.384 4 4.857 4Zm10 0h4.286c.473 0 .857.384.857.857v4.286a.857.857 0 0 1-.857.857h-4.286A.857.857 0 0 1 14 9.143V4.857c0-.473.384-.857.857-.857Zm-10 10h4.286c.473 0 .857.384.857.857v4.286a.857.857 0 0 1-.857.857H4.857A.857.857 0 0 1 4 19.143v-4.286c0-.473.384-.857.857-.857Z"
+                            ></path>
+                        </svg>
+                        Add widget
+                    </h5></ui-drawer-title
+                >
+            </button></ui-drawer-handle
+        >
+        <div class="grid grid-cols-3 gap-4 p-4 lg:grid-cols-4">
+            <ui-button class="contents"
+                ><button
+                    type="button"
+                    class="rounded-base bg-neutral-secondary-medium border-default-medium hover:bg-neutral-tertiary-medium cursor-pointer border p-4"
+                    aria-label="Add chart widget"
+                >
+                    <div
+                        class="bg-neutral-primary-strong border-default-strong mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full border p-2"
+                    >
+                        <svg
+                            class="text-body inline h-7 w-7"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M10 6.025A7.5 7.5 0 1 0 17.975 14H10V6.025Z"
+                            ></path>
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M13.5 3c-.169 0-.334.014-.5.025V11h7.975c.011-.166.025-.331.025-.5A7.5 7.5 0 0 0 13.5 3Z"
+                            ></path>
+                        </svg>
+                    </div>
+                    <div class="text-body text-center font-medium">Chart</div>
+                </button></ui-button
+            >
+            <ui-button class="contents"
+                ><button
+                    type="button"
+                    class="rounded-base bg-neutral-secondary-medium border-default-medium hover:bg-neutral-tertiary-medium cursor-pointer border p-4"
+                    aria-label="Add table widget"
+                >
+                    <div
+                        class="bg-neutral-primary-strong border-default-strong mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full border p-2"
+                    >
+                        <svg
+                            class="text-body inline h-7 w-7"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-width="2"
+                                d="M3 11h18M3 15h18M8 10.792V19m4-8.208V19m4-8.208V19M4 19h16a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Z"
+                            ></path>
+                        </svg>
+                    </div>
+                    <div class="text-body text-center font-medium">Table</div>
+                </button></ui-button
+            >
+            <ui-button class="contents"
+                ><button
+                    type="button"
+                    class="rounded-base bg-neutral-secondary-medium border-default-medium hover:bg-neutral-tertiary-medium hidden cursor-pointer border p-4 lg:block"
+                    aria-label="Add ticket widget"
+                >
+                    <div
+                        class="bg-neutral-primary-strong border-default-strong mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full border p-2"
+                    >
+                        <svg
+                            class="text-body inline h-7 w-7"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M18.5 12A2.5 2.5 0 0 1 21 9.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v2.5a2.5 2.5 0 0 1 0 5V17a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-2.5a2.5 2.5 0 0 1-2.5-2.5Z"
+                            ></path>
+                        </svg>
+                    </div>
+                    <div class="text-body hidden text-center font-medium">
+                        Ticket
+                    </div>
+                </button></ui-button
+            >
+            <ui-button class="contents"
+                ><button
+                    type="button"
+                    class="rounded-base bg-neutral-secondary-medium border-default-medium hover:bg-neutral-tertiary-medium cursor-pointer border p-4"
+                    aria-label="Add list widget"
+                >
+                    <div
+                        class="bg-neutral-primary-strong border-default-strong mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full border p-2"
+                    >
+                        <svg
+                            class="text-body inline h-7 w-7"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M12 6h8m-8 6h8m-8 6h8M4 16a2 2 0 1 1 3.321 1.5L4 20h5M4 5l2-1v6m-2 0h4"
+                            ></path>
+                        </svg>
+                    </div>
+                    <div class="text-body text-center font-medium">List</div>
+                </button></ui-button
+            >
+            <ui-button class="contents"
+                ><button
+                    type="button"
+                    class="rounded-base bg-neutral-secondary-medium border-default-medium hover:bg-neutral-tertiary-medium cursor-pointer border p-4"
+                    aria-label="Add price widget"
+                >
+                    <div
+                        class="bg-neutral-primary-strong border-default-strong mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full border p-2"
+                    >
+                        <svg
+                            class="text-body inline h-7 w-7"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-width="2"
+                                d="M8 7V6a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-1M3 18v-7a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Zm8-3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z"
+                            ></path>
+                        </svg>
+                    </div>
+                    <div class="text-body text-center font-medium">Price</div>
+                </button></ui-button
+            >
+            <ui-button class="contents"
+                ><button
+                    type="button"
+                    class="rounded-base bg-neutral-secondary-medium border-default-medium hover:bg-neutral-tertiary-medium cursor-pointer border p-4"
+                    aria-label="Add users widget"
+                >
+                    <div
+                        class="bg-neutral-primary-strong border-default-strong mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full border p-2"
+                    >
+                        <svg
+                            class="text-body inline h-7 w-7"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-width="2"
+                                d="M4.5 17H4a1 1 0 0 1-1-1 3 3 0 0 1 3-3h1m0-3.05A2.5 2.5 0 1 1 9 5.5M19.5 17h.5a1 1 0 0 0 1-1 3 3 0 0 0-3-3h-1m0-3.05a2.5 2.5 0 1 0-2-4.45m.5 13.5h-7a1 1 0 0 1-1-1 3 3 0 0 1 3-3h3a3 3 0 0 1 3 3 1 1 0 0 1-1 1Zm-1-9.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"
+                            ></path>
+                        </svg>
+                    </div>
+                    <div class="text-body text-center font-medium">Users</div>
+                </button></ui-button
+            >
+            <ui-button class="contents"
+                ><button
+                    type="button"
+                    class="rounded-base bg-neutral-secondary-medium border-default-medium hover:bg-neutral-tertiary-medium hidden cursor-pointer border p-4 lg:block"
+                    aria-label="Add task widget"
+                >
+                    <div
+                        class="bg-neutral-primary-strong border-default-strong mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full border p-2"
+                    >
+                        <svg
+                            class="text-body inline h-7 w-7"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M15 4h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3m0 3h6m-3 5h3m-6 0h.01M12 16h3m-6 0h.01M10 3v4h4V3h-4Z"
+                            ></path>
+                        </svg>
+                    </div>
+                    <div class="text-body text-center font-medium">Task</div>
+                </button></ui-button
+            >
+            <ui-button class="contents"
+                ><button
+                    type="button"
+                    class="rounded-base bg-neutral-secondary-medium border-default-medium hover:bg-neutral-tertiary-medium cursor-pointer border p-4"
+                    aria-label="Add custom widget"
+                >
+                    <div
+                        class="bg-neutral-primary-strong border-default-strong mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full border p-2"
+                    >
+                        <svg
+                            class="text-body inline h-7 w-7"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-width="2"
+                                d="M6 4v10m0 0a2 2 0 1 0 0 4m0-4a2 2 0 1 1 0 4m0 0v2m6-16v2m0 0a2 2 0 1 0 0 4m0-4a2 2 0 1 1 0 4m0 0v10m6-16v10m0 0a2 2 0 1 0 0 4m0-4a2 2 0 1 1 0 4m0 0v2"
+                            ></path>
+                        </svg>
+                    </div>
+                    <div class="text-body text-center font-medium">Custom</div>
+                </button></ui-button
+            >
+        </div>
+    </ui-drawer-content></ui-drawer
+>

@@ -11,7 +11,7 @@ import time
 from urllib.request import urlopen
 
 
-COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups']
+COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer']
 
 
 class PageText(HTMLParser):
@@ -335,6 +335,23 @@ def check_output(project, output):
         assert any(markup in code and 'flowbiteDeviceMockup = definePrimitive' in code for code in parser.blocks), snippet.name
     assert 'initAccordions' not in markdown
 
+    drawer = (output / 'components/drawer/index.html').read_text()
+    assert drawer.count('data-agentic-markup') == 13
+    assert drawer.count('>UI SDK</button>') == 13
+    parser = CodeBlocks()
+    parser.feed(drawer)
+    source = (project / 'content/components/drawer.md').read_text()
+    for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
+        assert markup.strip() in parser.blocks, 'Incomplete vanilla drawer markup'
+    markdown = (output / 'components/drawer/index.md').read_text()
+    for example in (project / 'assets/agentic/drawer').glob('*.html'):
+        assert example.read_text().strip() in markdown, example.name
+    assert "import '@ui-sdk/web/drawer'" in markdown
+    assert "import '@ui-sdk/web/textarea'" in markdown
+    assert 'flowbiteDatepicker = definePrimitive' in markdown
+    assert 'initDrawers' in markdown and 'initCollapses' in markdown
+    assert 'initAccordions' not in markdown
+
     breadcrumb = (output / 'components/breadcrumb/index.html').read_text()
     assert breadcrumb.count('data-agentic-markup') == 6
     assert breadcrumb.count('>UI SDK</button>') == 6
@@ -412,6 +429,18 @@ def main():
                         raise AssertionError(log.read_text())
                     time.sleep(0.05)
                 raise AssertionError('Rebuild timed out:\n' + log.read_text()[-2000:])
+            def wait_for_rebuild(offset):
+                # Editing several pages can produce more than one watch batch.
+                # Wait until the last batch settles before reading its output.
+                previous = ''
+                changed = time.monotonic()
+                def settled():
+                    nonlocal previous, changed
+                    current = log.read_text()[offset:]
+                    if current != previous:
+                        previous, changed = current, time.monotonic()
+                    return re.search(r'(?:Total|Built) in \d+ ms', current) and time.monotonic() - changed > 0.75
+                wait_for(settled)
             try:
                 wait_for(lambda: 'Press Ctrl+C to stop' in log.read_text())
                 verify()
@@ -424,7 +453,7 @@ def main():
                         target = project / f'content/components/{slug}.md'
                         original = 'UI SDK tab' if 'agentic code' in replacement else 'UI SDK (agentic code) tab'
                         target.write_text(target.read_text().replace(original, replacement))
-                    wait_for(lambda: re.search(r'(?:Total|Built) in \d+ ms', log.read_text()[offset:]))
+                    wait_for_rebuild(offset)
                     verify()
                     print(f'Changed text before component shortcodes: {replacement}', flush=True)
                 for file, suffix in [
@@ -436,7 +465,7 @@ def main():
                     offset = len(log.read_text())
                     target = project / file
                     target.write_text(target.read_text() + suffix)
-                    wait_for(lambda: re.search(r'(?:Total|Built) in \d+ ms', log.read_text()[offset:]))
+                    wait_for_rebuild(offset)
                     verify()
                     print(f'Watch rebuild passed: {file}', flush=True)
             finally:

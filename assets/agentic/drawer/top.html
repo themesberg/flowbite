@@ -1,0 +1,134 @@
+<ui-drawer
+    id="drawer-top-example"
+    class="contents"
+    aria-label="Top drawer"
+    side="top"
+    ><div class="text-center">
+        <ui-drawer-trigger class="contents"
+            ><button
+                class="bg-brand hover:bg-brand-strong focus:ring-brand-medium shadow-xs rounded-base box-border inline-flex items-center justify-center overflow-y-auto border border-transparent px-4 py-2.5 text-sm font-medium leading-5 text-white focus:outline-none focus:ring-4"
+                type="button"
+                aria-label="Open top drawer"
+            >
+                Show top drawer
+            </button></ui-drawer-trigger
+        >
+    </div>
+    <ui-drawer-backdrop
+        hidden=""
+        class="bg-dark-backdrop/70"
+    ></ui-drawer-backdrop
+    ><ui-drawer-content
+        hidden=""
+        initial-focus="content"
+        keep-mounted=""
+        class="bg-neutral-primary-soft border-default relative block max-h-full w-full max-w-full border-b p-4"
+        ><ui-drawer-description class="sr-only"
+            >Read information and explore the pricing and access
+            options.</ui-drawer-description
+        >
+        <div class="border-default mb-5 flex items-center border-b pb-4">
+            <ui-drawer-title as-child="" class="contents"
+                ><h5
+                    class="text-body inline-flex items-center text-lg font-medium"
+                >
+                    <svg
+                        class="me-1.5 h-5 w-5"
+                        aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M10 11h2v5m-2 0h4m-2.592-8.5h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                        ></path>
+                    </svg>
+                    Top drawer
+                </h5></ui-drawer-title
+            >
+            <ui-drawer-close class="contents"
+                ><button
+                    type="button"
+                    class="text-body hover:text-heading hover:bg-neutral-tertiary rounded-base end-2.5 absolute top-2.5 flex h-9 w-9 items-center justify-center bg-transparent"
+                    aria-label="Close top drawer"
+                >
+                    <svg
+                        class="h-5 w-5"
+                        aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M6 18 17.94 6M18 18 6.06 6"
+                        ></path>
+                    </svg>
+                    <span class="sr-only">Close menu</span>
+                </button></ui-drawer-close
+            >
+        </div>
+        <p class="text-body mb-3 max-w-xl text-sm">
+            Upgrade your Figma toolkit with a design system built on top
+            <ui-button class="contents"
+                ><a
+                    href="#"
+                    class="text-heading font-medium underline hover:no-underline"
+                    aria-label="Flowbite CSS"
+                    >Flowbite CSS</a
+                ></ui-button
+            >
+            featuring variants, style guide and auto layout.
+        </p>
+        <p class="text-body mb-5 max-w-xl text-sm">
+            Recommended for professional developers and companies building
+            enterprise-level.
+        </p>
+        <div class="flex items-center gap-4">
+            <ui-button class="contents"
+                ><button
+                    type="button"
+                    class="text-body bg-neutral-secondary-medium border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-neutral-tertiary shadow-xs rounded-base box-border border px-4 py-2.5 text-sm font-medium leading-5 focus:outline-none focus:ring-4"
+                    aria-label="Pricing &amp; FAQ"
+                >
+                    Pricing &amp; FAQ
+                </button></ui-button
+            >
+            <ui-button class="contents"
+                ><button
+                    type="button"
+                    class="bg-brand hover:bg-brand-strong focus:ring-brand-medium shadow-xs rounded-base box-border inline-flex items-center justify-center border border-transparent px-4 py-2.5 text-sm font-medium leading-5 text-white focus:outline-none focus:ring-4"
+                    aria-label="Get access"
+                >
+                    Get access
+                    <svg
+                        class="ms-1.5 -me-0.5 h-4 w-4 rtl:rotate-180"
+                        aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 12H5m14 0-4 4m4-4-4-4"
+                        ></path>
+                    </svg></button
+            ></ui-button>
+        </div> </ui-drawer-content
+></ui-drawer>

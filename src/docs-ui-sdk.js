@@ -14,12 +14,15 @@ import { createChatBubbleSimulation } from './docs-agent-chat-bubble';
 import { createClipboardSimulation } from './docs-agent-clipboard';
 import { createDatepickerSimulation } from './docs-agent-datepicker';
 import { createDeviceMockupSimulation } from './docs-agent-device-mockups';
+import { createDrawerSimulation } from './docs-agent-drawer';
 export { createAgent } from '@ui-sdk/web/agent';
 export { createHighlighter } from './docs-agent-highlight';
 
 const wrapper = document.getElementById('exampleWrapper');
 if (wrapper) {
-    if (wrapper.dataset.agenticComponent === 'device-mockups') {
+    if (wrapper.dataset.agenticComponent === 'drawer') {
+        window.simulateAgent = createDrawerSimulation(wrapper);
+    } else if (wrapper.dataset.agenticComponent === 'device-mockups') {
         window.simulateAgent = createDeviceMockupSimulation(wrapper);
     } else if (wrapper.dataset.agenticComponent === 'datepicker') {
         window.simulateAgent = createDatepickerSimulation(wrapper);

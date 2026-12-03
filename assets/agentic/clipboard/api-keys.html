@@ -1,0 +1,447 @@
+<div
+    class="bg-neutral-primary-soft border-default shadow-xs rounded-base w-full max-w-lg border p-4 sm:p-6"
+>
+    <h2 class="text-heading mb-2 text-lg font-semibold">
+        Create a role with read only in-line policies
+    </h2>
+    <p class="text-body mb-6">
+        To give Flowbite read access, please create an IAM Role following
+        <ui-button class="contents"
+            ><a
+                href="#"
+                class="text-fg-brand font-medium underline hover:no-underline"
+                aria-label="trust relationship"
+                >trust relationship</a
+            ></ui-button
+        >
+        and
+        <ui-button class="contents"
+            ><a
+                href="#"
+                class="text-fg-brand font-medium underline hover:no-underline"
+                aria-label="inline policy"
+                >inline policy</a
+            ></ui-button
+        >.
+    </p>
+    <label
+        for="account-id"
+        class="text-heading mb-2.5 mb-2 block block text-sm font-medium"
+        >Flowbite account ID:</label
+    >
+    <div class="relative mb-4">
+        <ui-input class="contents" readonly disabled
+            ><input
+                id="account-id"
+                type="text"
+                class="bg-neutral-secondary-medium border-default-medium text-body rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body col-span-6 block w-full border px-3 py-2.5 text-sm"
+                value="756593826"
+                disabled
+                readonly
+                aria-label="Flowbite account ID"
+        /></ui-input>
+        <ui-tooltip class="contents" aria-label="Copy flowbite account id hint"
+            ><ui-tooltip-trigger class="contents"
+                ><ui-button
+                    class="contents"
+                    data-clipboard-target="account-id"
+                    data-clipboard-mode="value"
+                    ><button
+                        class="end-1.5 text-body hover:bg-neutral-quaternary hover:text-heading absolute top-1/2 inline-flex -translate-y-1/2 items-center justify-center rounded p-2"
+                        type="button"
+                        aria-label="Copy flowbite account id"
+                    >
+                        <span
+                            class="inline-grid items-center justify-items-center"
+                            ><span
+                                data-clipboard-owner="account-id"
+                                data-clipboard-state="default"
+                                class="col-start-1 row-start-1"
+                                aria-hidden="false"
+                            >
+                                <svg
+                                    class="h-4 w-4"
+                                    aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke="currentColor"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M15 4h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3m0 3h6m-6 5h6m-6 4h6M10 3v4h4V3h-4Z"
+                                    ></path>
+                                </svg> </span
+                            ><span
+                                class="invisible col-start-1 row-start-1"
+                                data-clipboard-owner="account-id"
+                                data-clipboard-state="success"
+                                aria-hidden="true"
+                            >
+                                <svg
+                                    class="text-fg-brand h-4 w-4"
+                                    aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke="currentColor"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M15 4h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3m0 3h6m-6 7 2 2 4-4m-5-9v4h4V3h-4Z"
+                                    ></path>
+                                </svg> </span
+                            ><span
+                                data-clipboard-owner="account-id"
+                                data-clipboard-state="error"
+                                class="invisible col-start-1 row-start-1"
+                                aria-hidden="true"
+                                ><svg
+                                    class="text-fg-danger h-4 w-4"
+                                    aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke="currentColor"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M12 8v4m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                                    ></path></svg></span
+                        ></span></button
+                    ><span
+                        data-clipboard-status
+                        class="sr-only"
+                        role="status"
+                        aria-live="polite"
+                    ></span></ui-button></ui-tooltip-trigger
+            ><ui-tooltip-content
+                hidden
+                side="top"
+                side-offset="8"
+                class="z-60 bg-dark rounded-base shadow-xs block px-3 py-2 text-sm font-medium text-white"
+            >
+                <span class="inline-grid items-center justify-items-center"
+                    ><span
+                        data-clipboard-state="default"
+                        class="col-start-1 row-start-1"
+                        aria-hidden="false"
+                        >Copy to clipboard</span
+                    ><span
+                        class="invisible col-start-1 row-start-1"
+                        data-clipboard-state="success"
+                        aria-hidden="true"
+                        >Copied!</span
+                    ><span
+                        data-clipboard-state="error"
+                        class="invisible col-start-1 row-start-1"
+                        aria-hidden="true"
+                        >Unable to copy</span
+                    ></span
+                >
+
+                <ui-tooltip-arrow
+                    class="bg-dark block h-2 w-2 rotate-45"
+                ></ui-tooltip-arrow></ui-tooltip-content
+        ></ui-tooltip>
+    </div>
+    <label
+        for="api-key"
+        class="text-heading mb-2.5 mb-2 block block text-sm font-medium"
+        >API key:</label
+    >
+    <div class="relative mb-4">
+        <ui-input class="contents" readonly disabled data-agent-secret
+            ><input
+                id="api-key"
+                type="text"
+                class="bg-neutral-secondary-medium border-default-medium text-body rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body col-span-6 block w-full border px-3 py-2.5 text-sm"
+                value="f4h6sd3t-jsy63ind-hsgdt7rs-jdhf76st"
+                disabled
+                readonly
+                aria-label="API key"
+        /></ui-input>
+        <ui-tooltip class="contents" aria-label="Copy api key hint"
+            ><ui-tooltip-trigger class="contents"
+                ><ui-button
+                    class="contents"
+                    data-clipboard-target="api-key"
+                    data-clipboard-mode="value"
+                    data-agent-secret
+                    ><button
+                        class="end-1.5 text-body hover:bg-neutral-quaternary hover:text-heading absolute top-1/2 inline-flex -translate-y-1/2 items-center justify-center rounded p-2"
+                        type="button"
+                        aria-label="Copy api key"
+                    >
+                        <span
+                            class="inline-grid items-center justify-items-center"
+                            ><span
+                                data-clipboard-owner="api-key"
+                                data-clipboard-state="default"
+                                class="col-start-1 row-start-1"
+                                aria-hidden="false"
+                            >
+                                <svg
+                                    class="h-4 w-4"
+                                    aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke="currentColor"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M15 4h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3m0 3h6m-6 5h6m-6 4h6M10 3v4h4V3h-4Z"
+                                    ></path>
+                                </svg> </span
+                            ><span
+                                class="invisible col-start-1 row-start-1"
+                                data-clipboard-owner="api-key"
+                                data-clipboard-state="success"
+                                aria-hidden="true"
+                            >
+                                <svg
+                                    class="text-fg-brand h-4 w-4"
+                                    aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke="currentColor"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M15 4h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3m0 3h6m-6 7 2 2 4-4m-5-9v4h4V3h-4Z"
+                                    ></path>
+                                </svg> </span
+                            ><span
+                                data-clipboard-owner="api-key"
+                                data-clipboard-state="error"
+                                class="invisible col-start-1 row-start-1"
+                                aria-hidden="true"
+                                ><svg
+                                    class="text-fg-danger h-4 w-4"
+                                    aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke="currentColor"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M12 8v4m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                                    ></path></svg></span
+                        ></span></button
+                    ><span
+                        data-clipboard-status
+                        class="sr-only"
+                        role="status"
+                        aria-live="polite"
+                    ></span></ui-button></ui-tooltip-trigger
+            ><ui-tooltip-content
+                hidden
+                side="top"
+                side-offset="8"
+                class="z-60 bg-dark rounded-base shadow-xs block px-3 py-2 text-sm font-medium text-white"
+            >
+                <span class="inline-grid items-center justify-items-center"
+                    ><span
+                        data-clipboard-state="default"
+                        class="col-start-1 row-start-1"
+                        aria-hidden="false"
+                        >Copy to clipboard</span
+                    ><span
+                        class="invisible col-start-1 row-start-1"
+                        data-clipboard-state="success"
+                        aria-hidden="true"
+                        >Copied!</span
+                    ><span
+                        data-clipboard-state="error"
+                        class="invisible col-start-1 row-start-1"
+                        aria-hidden="true"
+                        >Unable to copy</span
+                    ></span
+                >
+
+                <ui-tooltip-arrow
+                    class="bg-dark block h-2 w-2 rotate-45"
+                ></ui-tooltip-arrow></ui-tooltip-content
+        ></ui-tooltip>
+    </div>
+    <label
+        for="role-arn"
+        class="text-heading mb-2.5 mb-2 block block text-sm font-medium"
+        >Role ARN:</label
+    >
+    <div class="relative mb-6">
+        <ui-input class="contents" readonly disabled
+            ><input
+                id="role-arn"
+                type="text"
+                class="bg-neutral-secondary-medium border-default-medium text-body rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body col-span-6 block w-full border px-3 py-2.5 text-sm"
+                value="123456789012:user/Flowbite"
+                disabled
+                readonly
+                aria-label="Role ARN"
+        /></ui-input>
+        <ui-tooltip class="contents" aria-label="Copy role arn hint"
+            ><ui-tooltip-trigger class="contents"
+                ><ui-button
+                    class="contents"
+                    data-clipboard-target="role-arn"
+                    data-clipboard-mode="value"
+                    ><button
+                        class="end-1.5 text-body hover:bg-neutral-quaternary hover:text-heading absolute top-1/2 inline-flex -translate-y-1/2 items-center justify-center rounded p-2"
+                        type="button"
+                        aria-label="Copy role arn"
+                    >
+                        <span
+                            class="inline-grid items-center justify-items-center"
+                            ><span
+                                data-clipboard-owner="role-arn"
+                                data-clipboard-state="default"
+                                class="col-start-1 row-start-1"
+                                aria-hidden="false"
+                            >
+                                <svg
+                                    class="h-4 w-4"
+                                    aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke="currentColor"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M15 4h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3m0 3h6m-6 5h6m-6 4h6M10 3v4h4V3h-4Z"
+                                    ></path>
+                                </svg> </span
+                            ><span
+                                class="invisible col-start-1 row-start-1"
+                                data-clipboard-owner="role-arn"
+                                data-clipboard-state="success"
+                                aria-hidden="true"
+                            >
+                                <svg
+                                    class="text-fg-brand h-4 w-4"
+                                    aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke="currentColor"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M15 4h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3m0 3h6m-6 7 2 2 4-4m-5-9v4h4V3h-4Z"
+                                    ></path>
+                                </svg> </span
+                            ><span
+                                data-clipboard-owner="role-arn"
+                                data-clipboard-state="error"
+                                class="invisible col-start-1 row-start-1"
+                                aria-hidden="true"
+                                ><svg
+                                    class="text-fg-danger h-4 w-4"
+                                    aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke="currentColor"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M12 8v4m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                                    ></path></svg></span
+                        ></span></button
+                    ><span
+                        data-clipboard-status
+                        class="sr-only"
+                        role="status"
+                        aria-live="polite"
+                    ></span></ui-button></ui-tooltip-trigger
+            ><ui-tooltip-content
+                hidden
+                side="top"
+                side-offset="8"
+                class="z-60 bg-dark rounded-base shadow-xs block px-3 py-2 text-sm font-medium text-white"
+            >
+                <span class="inline-grid items-center justify-items-center"
+                    ><span
+                        data-clipboard-state="default"
+                        class="col-start-1 row-start-1"
+                        aria-hidden="false"
+                        >Copy to clipboard</span
+                    ><span
+                        class="invisible col-start-1 row-start-1"
+                        data-clipboard-state="success"
+                        aria-hidden="true"
+                        >Copied!</span
+                    ><span
+                        data-clipboard-state="error"
+                        class="invisible col-start-1 row-start-1"
+                        aria-hidden="true"
+                        >Unable to copy</span
+                    ></span
+                >
+
+                <ui-tooltip-arrow
+                    class="bg-dark block h-2 w-2 rotate-45"
+                ></ui-tooltip-arrow></ui-tooltip-content
+        ></ui-tooltip>
+    </div>
+    <div class="flex items-center gap-4">
+        <ui-button class="contents"
+            ><button
+                type="button"
+                class="text-body bg-neutral-secondary-medium border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-neutral-tertiary shadow-xs rounded-base box-border border px-4 py-2.5 text-sm font-medium leading-5 focus:outline-none focus:ring-4"
+                aria-label="Cancel"
+            >
+                Cancel
+            </button></ui-button
+        >
+        <ui-button class="contents"
+            ><button
+                type="button"
+                class="bg-brand hover:bg-brand-strong focus:ring-brand-medium shadow-xs rounded-base box-border border border-transparent px-4 py-2.5 text-sm font-medium leading-5 text-white focus:outline-none focus:ring-4"
+                aria-label="Next step"
+            >
+                Next step
+            </button></ui-button
+        >
+    </div>
+</div>

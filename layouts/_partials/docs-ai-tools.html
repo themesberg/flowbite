@@ -5,6 +5,7 @@
     (dict "ID" "codex" "Name" "Codex" "URL" (printf "codex://threads/new?%s" (querify "prompt" $prompt)))
     (dict "ID" "claude" "Name" "Claude" "URL" (printf "claude://claude.ai/new?%s" (querify "q" $prompt)))
     (dict "ID" "grok-build" "Name" "Grok Build" "URL" (printf "https://cursor.com/link/prompt?%s" (querify "text" $prompt)) "NewTab" true)
+    (dict "ID" "antigravity" "Name" "Antigravity" "URL" (printf "antigravity://open?%s" (querify "prompt" $prompt)))
   -}}
   <section class="mb-6 pb-6 border-b border-light-subtle" aria-labelledby="docs-ai-tools-label" data-docs-ai-tools>
     <h4 id="docs-ai-tools-label" class="pl-2.5 mb-2 text-sm font-semibold tracking-wide text-heading uppercase lg:text-xs">AI tools</h4>
@@ -20,7 +21,13 @@
       </button>
       {{ range $providers }}
         <a href="{{ .URL | safeURL }}"{{ if .NewTab }} target="_blank" rel="noopener noreferrer"{{ end }} class="docs-ai-tool flex w-full items-center gap-2.5 px-2.5 py-2 font-medium text-body hover:text-heading hover:bg-neutral-secondary rounded-base focus-visible:outline-2 focus-visible:outline-brand">
-          <span class="docs-ai-tool-logo inline-flex items-center justify-center w-4 h-4 shrink-0" aria-hidden="true">{{ (resources.Get (printf "icons/ai-tools/%s.svg" .ID)).Content | safeHTML }}</span>
+          <span class="docs-ai-tool-logo inline-flex items-center justify-center w-4 h-4 shrink-0" aria-hidden="true">
+            {{- with resources.Get (printf "icons/ai-tools/%s.svg" .ID) -}}
+              {{- .Content | safeHTML -}}
+            {{- else -}}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            {{- end -}}
+          </span>
           <span class="min-w-0">Ask {{ .Name }}</span>
         </a>
       {{ end }}

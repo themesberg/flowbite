@@ -308,10 +308,22 @@
 
 .docs-agent-highlight {
     position: fixed;
-    z-index: 50;
+    z-index: 2147483647;
+    inset: auto;
+    margin: 0;
+    padding: 0;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+    background: transparent;
     box-sizing: border-box;
     color: var(--color-brand);
     border: 2px solid currentColor;
+    pointer-events: none;
+}
+
+.docs-agent-highlight::backdrop {
+    background: transparent;
     pointer-events: none;
 }
 

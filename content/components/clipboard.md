@@ -24,7 +24,7 @@ Make sure that you add the `data-copy-to-clipboard-target="elementID"` data attr
 
 Use this example to copy the content of an input text field by clicking on a button and update the button text by applying the JavaScript code from the tab below based on the `updateOnCopyCallback()` function callback from the Flowbite JS API.
 
-{{< example class="flex justify-center items-center h-full" github="components/clipboard.md" show_dark=true iframeHeight="280" javascript=`
+{{< example id="clipboard-default" class="flex justify-center items-center h-full" github="components/clipboard.md" show_dark=true iframeHeight="280" agentic="clipboard/default" agentic_label="Default clipboard" javascript=`
 window.addEventListener('load', function() {
     const clipboard = FlowbiteInstances.getInstance('CopyClipboard', 'npm-install');
     const $defaultMessage = document.getElementById('default-message');
@@ -63,7 +63,7 @@ This example can be used to copy the content of an input field by clicking on a 
 
 If you also want to update the text inside the tooltip and the icon, then you need to apply the JavaScript code based on the `updateOnCopyCallback()` function callback from the Flowbite JS API.
 
-{{< example class="flex justify-center items-center h-full" github="components/clipboard.md" show_dark=true iframeHeight="280" javascript=`
+{{< example id="clipboard-input-button" class="flex justify-center items-center h-full" github="components/clipboard.md" show_dark=true iframeHeight="280" agentic="clipboard/input-button" agentic_label="Input button clipboard" javascript=`
 window.addEventListener('load', function () {
     const clipboard = FlowbiteInstances.getInstance('CopyClipboard', 'npm-install-copy-button');
     const tooltip = FlowbiteInstances.getInstance('Tooltip', 'tooltip-copy-npm-install-copy-button');
@@ -125,7 +125,7 @@ window.addEventListener('load', function () {
 
 Use this example to show a copy button inside the input field with a text label and icon that updates to a success state when the text has been copied. Make sure that you also apply the custom JavaScript code below to enable the success and default message states.
 
-{{< example class="flex justify-center items-center h-full" github="components/clipboard.md" show_dark=true iframeHeight="280" javascript=`
+{{< example id="clipboard-button-text" class="flex justify-center items-center h-full" github="components/clipboard.md" show_dark=true iframeHeight="280" agentic="clipboard/button-text" agentic_label="Button text clipboard" javascript=`
 window.addEventListener('load', function () {
     const clipboard = FlowbiteInstances.getInstance('CopyClipboard', 'npm-install-copy-text');
 
@@ -178,7 +178,7 @@ window.addEventListener('load', function () {
 
 This example can be used to show a copy to clipboard button inside an input group which has a label positioned inside the input field. The icon inside the button will switch to a success state if you also apply the custom JavaScript code below.
 
-{{< example class="flex justify-center items-center h-full" github="components/clipboard.md" show_dark=true iframeHeight="280" javascript=`
+{{< example id="clipboard-input-group" class="flex justify-center items-center h-full" github="components/clipboard.md" show_dark=true iframeHeight="280" agentic="clipboard/input-group" agentic_label="Input group clipboard" javascript=`
 window.addEventListener('load', function () {
     const clipboard = FlowbiteInstances.getInstance('CopyClipboard', 'website-url');
     const tooltip = FlowbiteInstances.getInstance('Tooltip', 'tooltip-website-url');
@@ -249,7 +249,7 @@ window.addEventListener('load', function () {
 
 Use this example to copy a shortened URL to the clipboard by clicking on a button with an icon positioned inside the input field and also show a tooltip with a message when the text has been copied.
 
-{{< example class="flex justify-center items-center h-full" github="components/clipboard.md" show_dark=true iframeHeight="280" javascript=`
+{{< example id="clipboard-url-shortener" class="flex justify-center items-center h-full" github="components/clipboard.md" show_dark=true iframeHeight="280" agentic="clipboard/url-shortener" agentic_label="Url shortener clipboard" javascript=`
 window.addEventListener('load', function() {
     const clipboard = FlowbiteInstances.getInstance('CopyClipboard', 'url-shortener');
     const tooltip = FlowbiteInstances.getInstance('Tooltip', 'tooltip-url-shortener');
@@ -325,7 +325,7 @@ You need to add an extra `data-copy-to-clipboard-content-type="innerHTML"` data 
 
 You also need to add the `data-copy-to-clipboard-html-entities="true"` option to the trigger element so that the copied text will be decoded from HTML entities to plain text that will work inside your code editor.
 
-{{< example class="flex justify-center items-center h-full" github="components/clipboard.md" show_dark=true iframeHeight="480" javascript=`
+{{< example id="clipboard-source-code" class="flex justify-center items-center h-full" github="components/clipboard.md" show_dark=true iframeHeight="480" agentic="clipboard/source-code" agentic_label="Source code clipboard" javascript=`
 window.addEventListener('load', function () {
     const clipboard = FlowbiteInstances.getInstance('CopyClipboard', 'code-block');
 
@@ -414,7 +414,7 @@ Use this example to show multiple input field elements that have the copy to cli
 
 Make sure that you also apply the custom JavaScript code with the function callback to enable the success and default message states for each input field and copy button.
 
-{{< example class="flex justify-center items-center h-full" github="components/clipboard.md" show_dark=true iframeHeight="580" javascript=`
+{{< example id="clipboard-api-keys" class="flex justify-center items-center h-full" github="components/clipboard.md" show_dark=true iframeHeight="580" agentic="clipboard/api-keys" agentic_label="Api keys clipboard" javascript=`
 window.addEventListener('load', function() {
     const clipboardAccountID = FlowbiteInstances.getInstance('CopyClipboard', 'account-id');
     const clipboardExternalID = FlowbiteInstances.getInstance('CopyClipboard', 'api-key');
@@ -544,7 +544,7 @@ This example can be used to copy the text content (ie. contact details) inside o
 
 Make sure that you set the `data-copy-to-clipboard-content-type="textContent"` data attribute to the trigger element (ie. the button) to specify the source of the content that is to be copied.
 
-{{< example class="flex justify-center items-center h-full" github="components/clipboard.md" show_dark=true iframeHeight="380" javascript=`
+{{< example id="clipboard-contact" class="flex justify-center items-center h-full" github="components/clipboard.md" show_dark=true iframeHeight="380" agentic="clipboard/contact" agentic_label="Contact clipboard" javascript=`
 window.addEventListener('load', function() {
     const clipboard = FlowbiteInstances.getInstance('CopyClipboard', 'contact-details');
     const tooltip = FlowbiteInstances.getInstance('Tooltip', 'tooltip-contact-details');
@@ -615,7 +615,7 @@ window.addEventListener('load', function() {
 
 Use this example to show an input field where you can copy the URL of the current page and also show a modal with the copied URL when the copy button is clicked.
 
-{{< example class="bg-neutral-primary flex justify-center items-center h-full" github="components/clipboard.md" show_dark=true iframeHeight="580" javascript=`
+{{< example id="clipboard-modal" class="bg-neutral-primary flex justify-center items-center h-full" github="components/clipboard.md" show_dark=true iframeHeight="580" agentic="clipboard/modal" agentic_label="Modal clipboard" javascript=`
 window.addEventListener('load', function() {
     const clipboard = FlowbiteInstances.getInstance('CopyClipboard', 'course-url');
     const tooltip = FlowbiteInstances.getInstance('Tooltip', 'tooltip-course-url');
@@ -697,6 +697,26 @@ window.addEventListener('load', function() {
     </div>
 </div>
 {{< /example >}}
+
+## UI SDK integration
+
+Use UI SDK with Flowbite to allow AI agents to read copyable content and use clipboard buttons for commands, URLs, source code, and contact details.
+
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. Use `ui-input` for read-only values and `ui-button` for copy controls. The source code and contact examples also include a `flowbite-clipboard` adapter that exposes their text through a description part. Give each source and copy button an accessible label so an agent can identify them.
+
+The `connectClipboards` helper connects each button to its source using `data-clipboard-target`. It reads input values, preserves line breaks in code, and normalizes whitespace in contact details. Its action handler uses `navigator.clipboard.writeText` and passes the promise to `event.detail.waitUntil` so the button stays pending until the copy finishes. Clipboard writes require a secure context and browser permission. Failed writes show an error instead of copied feedback.
+
+Use `ui-tooltip` for copy hints and `ui-dialog` for the sharing modal. The API key field uses `data-agent-secret` to keep its value redacted in agent snapshots. Connect the Generate button and the card's navigation controls to your application's handlers.
+
+Connect `snapshot`, `query`, and `act` to your agent's tools to read sources, open the sharing dialog, and press copy buttons. Agentic preview simulates copying without changing your clipboard. Clicking a copy button copies its source. The preview restores feedback, tooltips, and the dialog when the sequence finishes or is stopped.
 
 ## JavaScript behaviour
 

@@ -11,12 +11,18 @@ import { createButtonSimulation } from './docs-agent-buttons';
 import { createCardSimulation } from './docs-agent-cards';
 import { createCarouselSimulation } from './docs-agent-carousel';
 import { createChatBubbleSimulation } from './docs-agent-chat-bubble';
+import { createClipboardSimulation } from './docs-agent-clipboard';
+import { createDatepickerSimulation } from './docs-agent-datepicker';
 export { createAgent } from '@ui-sdk/web/agent';
 export { createHighlighter } from './docs-agent-highlight';
 
 const wrapper = document.getElementById('exampleWrapper');
 if (wrapper) {
-    if (wrapper.dataset.agenticComponent === 'chat-bubble') {
+    if (wrapper.dataset.agenticComponent === 'datepicker') {
+        window.simulateAgent = createDatepickerSimulation(wrapper);
+    } else if (wrapper.dataset.agenticComponent === 'clipboard') {
+        window.simulateAgent = createClipboardSimulation(wrapper);
+    } else if (wrapper.dataset.agenticComponent === 'chat-bubble') {
         window.simulateAgent = createChatBubbleSimulation(wrapper);
     } else if (wrapper.dataset.agenticComponent === 'carousel') {
         window.simulateAgent = createCarouselSimulation(wrapper);

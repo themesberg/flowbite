@@ -1,0 +1,148 @@
+<div class="w-full max-w-sm">
+    <label
+        for="url-shortener"
+        class="text-heading mb-2.5 block text-sm font-medium"
+        >Shorten URL:</label
+    >
+    <div class="shadow-xs rounded-base flex items-stretch">
+        <ui-button class="contents"
+            ><button
+                class="bg-brand hover:bg-brand-strong focus:ring-brand-medium rounded-s-base border-brand z-10 inline-flex shrink-0 items-center justify-center border px-4 py-2.5 text-sm font-medium text-white focus:outline-none focus:ring-4"
+                type="button"
+                aria-label="Generate"
+            >
+                Generate
+            </button></ui-button
+        >
+
+        <div class="relative w-full">
+            <ui-input class="contents" readonly disabled
+                ><input
+                    id="url-shortener"
+                    type="text"
+                    aria-describedby="helper-text-explanation"
+                    class="bg-neutral-secondary-medium border-default-medium border-s-0 border-e-0 text-body focus:ring-brand focus:border-brand placeholder:text-body block w-full border px-3 py-2.5 text-sm"
+                    value="https://bit.ly/3U2SXcF"
+                    readonly
+                    disabled
+                    aria-label="Shortened URL"
+            /></ui-input>
+        </div>
+
+        <ui-tooltip class="contents" aria-label="Copy shortened url hint"
+            ><ui-tooltip-trigger class="contents"
+                ><ui-button
+                    class="contents"
+                    data-clipboard-target="url-shortener"
+                    data-clipboard-mode="value"
+                    ><button
+                        class="text-body bg-neutral-secondary-medium border-default-medium border-s-0 hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-neutral-tertiary rounded-e-base z-10 box-border inline-flex shrink-0 items-center justify-center border px-4 py-2.5 text-sm font-medium leading-5 focus:outline-none focus:ring-4"
+                        type="button"
+                        aria-label="Copy shortened url"
+                    >
+                        <span
+                            class="inline-grid items-center justify-items-center"
+                            ><span
+                                data-clipboard-owner="url-shortener"
+                                data-clipboard-state="default"
+                                class="col-start-1 row-start-1"
+                                aria-hidden="false"
+                            >
+                                <svg
+                                    class="h-4 w-4"
+                                    aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke="currentColor"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M15 4h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3m0 3h6m-3 5h3m-6 0h.01M12 16h3m-6 0h.01M10 3v4h4V3h-4Z"
+                                    ></path>
+                                </svg> </span
+                            ><span
+                                class="text-fg-brands invisible col-start-1 row-start-1"
+                                data-clipboard-owner="url-shortener"
+                                data-clipboard-state="success"
+                                aria-hidden="true"
+                            >
+                                <svg
+                                    class="h-4 w-4"
+                                    aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke="currentColor"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M15 4h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3m0 3h6m-6 7 2 2 4-4m-5-9v4h4V3h-4Z"
+                                    ></path>
+                                </svg> </span
+                            ><span
+                                data-clipboard-owner="url-shortener"
+                                data-clipboard-state="error"
+                                class="invisible col-start-1 row-start-1"
+                                aria-hidden="true"
+                                ><svg
+                                    class="text-fg-danger h-4 w-4"
+                                    aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke="currentColor"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M12 8v4m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                                    ></path></svg></span
+                        ></span></button
+                    ><span
+                        data-clipboard-status
+                        class="sr-only"
+                        role="status"
+                        aria-live="polite"
+                    ></span></ui-button></ui-tooltip-trigger
+            ><ui-tooltip-content
+                hidden
+                side="top"
+                side-offset="8"
+                class="z-60 bg-dark rounded-base shadow-xs block px-3 py-2 text-sm font-medium text-white"
+            >
+                <span class="inline-grid items-center justify-items-center"
+                    ><span
+                        data-clipboard-state="default"
+                        class="col-start-1 row-start-1"
+                        aria-hidden="false"
+                        >Copy link</span
+                    ><span
+                        class="invisible col-start-1 row-start-1"
+                        data-clipboard-state="success"
+                        aria-hidden="true"
+                        >Copied!</span
+                    ><span
+                        data-clipboard-state="error"
+                        class="invisible col-start-1 row-start-1"
+                        aria-hidden="true"
+                        >Unable to copy</span
+                    ></span
+                >
+
+                <ui-tooltip-arrow
+                    class="bg-dark block h-2 w-2 rotate-45"
+                ></ui-tooltip-arrow></ui-tooltip-content
+        ></ui-tooltip>
+    </div>
+    <p id="helper-text-explanation" class="text-body mt-2.5 text-sm">
+        Make sure that your URL is valid
+    </p>
+</div>

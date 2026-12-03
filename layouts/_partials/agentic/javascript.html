@@ -32,6 +32,12 @@
     {{- else -}}
       {{- $javascriptCode = "// These chat bubble styles do not require JavaScript.\n// Connect links, media controls, and attachment buttons to your application's handlers." -}}
     {{- end -}}
+  {{- else if eq .Component "datepicker" -}}
+    {{- if in .Markup "type=\"time\"" -}}
+      {{- $javascriptCode = "// This example uses the browser's native time input.\n// Read its value from your form or listen for its change event." -}}
+    {{- else -}}
+      {{- $javascriptCode = "// Install Flowbite: npm install flowbite\nimport { initDatepickers } from 'flowbite';\n\n// Initialize after the HTML has been added to the page.\ninitDatepickers();" -}}
+    {{- end -}}
   {{- else if eq .Component "carousel" -}}
     {{- $javascriptCode = "// Install Flowbite: npm install flowbite\nimport { initCarousels } from 'flowbite';\n\n// Initialize after the HTML has been added to the page.\ninitCarousels();" -}}
   {{- else if eq .Component "card" -}}

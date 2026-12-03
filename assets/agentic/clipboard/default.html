@@ -1,0 +1,70 @@
+<div class="grid w-full max-w-[23rem] grid-cols-8 gap-2">
+    <label for="npm-install" class="sr-only">Installation command</label>
+    <ui-input class="contents" readonly disabled
+        ><input
+            id="npm-install"
+            type="text"
+            class="bg-neutral-secondary-medium border-default-medium text-body rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body col-span-6 block w-full border px-3 py-2.5 text-sm"
+            value="npm install flowbite"
+            disabled
+            readonly
+            aria-label="Installation command"
+    /></ui-input>
+    <ui-button
+        class="contents"
+        data-clipboard-target="npm-install"
+        data-clipboard-mode="value"
+        ><button
+            class="bg-brand hover:bg-brand-strong focus:ring-brand-medium shadow-xs rounded-base col-span-2 col-span-2 box-border border border-transparent py-2.5 text-sm font-medium leading-5 text-white focus:outline-none focus:ring-4 sm:w-auto"
+            type="button"
+            aria-label="Copy installation command"
+        >
+            <span class="inline-grid items-center justify-items-center"
+                ><span
+                    data-clipboard-owner="npm-install"
+                    data-clipboard-state="default"
+                    class="col-start-1 row-start-1"
+                    aria-hidden="false"
+                    >Copy</span
+                ><span
+                    class="invisible col-start-1 row-start-1"
+                    data-clipboard-owner="npm-install"
+                    data-clipboard-state="success"
+                    aria-hidden="true"
+                >
+                    <div class="inline-flex items-center">
+                        <svg
+                            class="me-1 h-3 w-3"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M5 11.917 9.724 16.5 19 7.5"
+                            ></path>
+                        </svg>
+                        Copied!
+                    </div> </span
+                ><span
+                    data-clipboard-owner="npm-install"
+                    data-clipboard-state="error"
+                    class="invisible col-start-1 row-start-1"
+                    aria-hidden="true"
+                    >Retry</span
+                ></span
+            ></button
+        ><span
+            data-clipboard-status
+            class="sr-only"
+            role="status"
+            aria-live="polite"
+        ></span
+    ></ui-button>
+</div>

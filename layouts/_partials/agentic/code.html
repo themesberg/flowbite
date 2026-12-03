@@ -340,6 +340,80 @@ const tools = {
 %s
 </script>` (trim $adapter.Content "\n") $imports (.Label | jsonify) $actions -}}
 {{- end -}}
+{{- if eq .Component "clipboard" -}}
+  {{- $adapter := "" -}}
+  {{- if in .Markup "<flowbite-clipboard" -}}
+    {{- $source := resources.Get "agentic/clipboard/source.js" -}}
+    {{- $adapter = printf "%s\n\n" (trim $source.Content "\n") -}}
+  {{- end -}}
+  {{- $imports := "import '@ui-sdk/web/button';\n" -}}
+  {{- range slice "input" "tooltip" "dialog" -}}
+    {{- if in $.Markup (printf "<ui-%s" .) -}}
+      {{- $imports = printf "%simport '@ui-sdk/web/%s';\n" $imports . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $copy := resources.Get "agentic/clipboard/copy.js" -}}
+  {{- $script = printf `<script type="module">
+%s%simport { createAgent } from '@ui-sdk/web/agent';
+
+%s
+
+// Connect manual and agent actions to the browser Clipboard API.
+connectClipboards(document);
+
+const agent = createAgent();
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+// Read the available sources and copy controls:
+// const entries = await tools.snapshot();
+// const copy = entries.find((item) => item.component === 'button' && item.label.startsWith('Copy '));
+// if (copy && !copy.disabled && !copy.pending) {
+//   await tools.act({ steps: [{ ref: copy.ref, action: 'press' }] });
+// }
+
+// For the modal example, open the dialog before accessing its copy button:
+// await tools.act({ steps: [{ ref: 'Share course', action: 'setOpen', args: [true] }] });
+// Connect Generate, Cancel, and Next step to your application's handlers.
+</script>` $adapter $imports (trim $copy.Content "\n") -}}
+{{- end -}}
+{{- if eq .Component "datepicker" -}}
+  {{- $import := "date-picker" -}}
+  {{- $actions := "setOpen, setValue, clear, setMonth, previous, and next" -}}
+  {{- if findRE "<ui-calendar[[:space:]]" .Markup -}}
+    {{- $import = "calendar" -}}
+    {{- $actions = "setValue, setMonth, previous, and next" -}}
+  {{- else if findRE "<ui-input[[:space:]]" .Markup -}}
+    {{- $import = "input" -}}
+    {{- $actions = "setValue" -}}
+  {{- end -}}
+  {{- $setup := "" -}}
+  {{- if or (in .Markup "data-today-preset") (in .Markup "data-date-format") -}}
+    {{- $helper := resources.Get "agentic/datepicker/setup.js" -}}
+    {{- $setup = printf "%s\n\nconnectDatepickerExamples(document);\n" (trim $helper.Content "\n") -}}
+  {{- end -}}
+  {{- $script = printf `<script type="module">
+import '@ui-sdk/web/%s';
+import { createAgent } from '@ui-sdk/web/agent';
+%s
+const agent = createAgent();
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+// Available actions: %s.
+// Find the component using its accessible label before acting:
+// const entries = await tools.snapshot();
+// const picker = entries.find((item) => item.label === %s);
+// Dates use YYYY-MM-DD; ranges use [start, end]; the time input uses HH:mm.
+// Listen for valuechange to receive the selection and event.detail.source.
+</script>` $import $setup $actions (.Label | jsonify) -}}
+{{- end -}}
 {{- if eq .Component "carousel" -}}
   {{- $script = printf `<script type="module">
 import '@ui-sdk/web/carousel';

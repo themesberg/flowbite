@@ -266,6 +266,8 @@ for (const component of [
     'card',
     'carousel',
     'chat-bubble',
+    'clipboard',
+    'datepicker',
 ]) {
     test(`${component}: keep the current preview visible until all assets and layout are ready`, async () => {
         const view = fixture(component);
@@ -473,6 +475,8 @@ test('static examples retain their height during dismissal; accordions can expan
         'card',
         'carousel',
         'chat-bubble',
+        'clipboard',
+        'datepicker',
         'accordion',
     ]) {
         const view = fixture(component);

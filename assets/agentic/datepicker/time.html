@@ -1,0 +1,41 @@
+<form class="mx-auto max-w-[8rem]">
+    <label
+        for="time"
+        class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"
+        >Select time:</label
+    >
+    <div class="relative">
+        <div
+            class="end-0 pe-3.5 pointer-events-none absolute inset-y-0 top-0 flex items-center"
+        >
+            <svg
+                class="text-body h-4 w-4"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                fill="none"
+                viewBox="0 0 24 24"
+            >
+                <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                />
+            </svg>
+        </div>
+        <ui-input class="contents"
+            ><input
+                type="time"
+                id="time"
+                aria-label="Select time"
+                class="bg-neutral-secondary-medium border-default-medium text-heading rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body block w-full border px-3 px-3 py-2.5 py-2.5 text-sm"
+                min="09:00"
+                max="18:00"
+                value="00:00"
+                required
+        /></ui-input>
+    </div>
+</form>

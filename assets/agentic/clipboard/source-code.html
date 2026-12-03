@@ -1,0 +1,130 @@
+<div class="w-full max-w-lg">
+    <div class="mb-2 flex items-center justify-between">
+        <p class="text-heading mb-2.5 block text-sm font-medium">
+            Card example with CTA button:
+        </p>
+    </div>
+    <div
+        class="bg-neutral-secondary-medium border-default-medium rounded-base relative h-64 border p-4"
+    >
+        <flowbite-clipboard
+            class="block max-h-full overflow-scroll"
+            aria-label="Source code"
+            ><flowbite-clipboard-description class="contents">
+                <pre><code id="code-block" class="text-sm text-body whitespace-pre">'use client';
+
+import Link from 'next/link';
+import { Navbar } from 'flowbite-react';
+
+function Component() {
+  return (
+    &lt;Navbar fluid rounded&gt;
+      &lt;Navbar.Brand as={Link} href="https://flowbite-react.com"&gt;
+        &lt;img src="/favicon.svg" className="mr-3 h-6 sm:h-9" alt="Flowbite React Logo" /&gt;
+        &lt;span className="self-center whitespace-nowrap text-xl font-semibold dark:text-white"&gt;Flowbite React&lt;/span&gt;
+      &lt;/Navbar.Brand&gt;
+      &lt;Navbar.Toggle /&gt;
+      &lt;Navbar.Collapse&gt;
+        &lt;Navbar.Link href="#" active&gt;
+          Home
+        &lt;/Navbar.Link&gt;
+        &lt;Navbar.Link as={Link} href="#"&gt;
+          About
+        &lt;/Navbar.Link&gt;
+        &lt;Navbar.Link href="#"&gt;Services&lt;/Navbar.Link&gt;
+        &lt;Navbar.Link href="#"&gt;Pricing&lt;/Navbar.Link&gt;
+        &lt;Navbar.Link href="#"&gt;Contact&lt;/Navbar.Link&gt;
+      &lt;/Navbar.Collapse&gt;
+    &lt;/Navbar&gt;
+  );
+}
+</code></pre>
+            </flowbite-clipboard-description></flowbite-clipboard
+        >
+        <div class="end-2 absolute top-2">
+            <ui-button
+                class="contents"
+                data-clipboard-target="code-block"
+                data-clipboard-mode="code"
+                ><button
+                    class="text-body bg-neutral-primary-strong border-default-strong hover:bg-neutral-secondary-strong/70 hover:text-heading focus:ring-neutral-tertiary-soft flex items-center rounded border px-3 py-1.5 text-xs font-medium leading-5 focus:outline-none focus:ring-4"
+                    type="button"
+                    aria-label="Copy source code"
+                >
+                    <span class="inline-grid items-center justify-items-center"
+                        ><span
+                            data-clipboard-owner="code-block"
+                            data-clipboard-state="default"
+                            class="col-start-1 row-start-1"
+                            aria-hidden="false"
+                        >
+                            <span class="flex items-center">
+                                <svg
+                                    class="me-1.5 h-4 w-4"
+                                    aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke="currentColor"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M15 4h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3m0 3h6m-6 5h6m-6 4h6M10 3v4h4V3h-4Z"
+                                    ></path>
+                                </svg>
+                                <span class="text-xs font-semibold">Copy</span>
+                            </span> </span
+                        ><span
+                            class="invisible col-start-1 row-start-1"
+                            data-clipboard-owner="code-block"
+                            data-clipboard-state="success"
+                            aria-hidden="true"
+                        >
+                            <span class="flex items-center">
+                                <svg
+                                    class="text-fg-brand me-1.5 h-4 w-4"
+                                    aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke="currentColor"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M15 4h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3m0 3h6m-6 7 2 2 4-4m-5-9v4h4V3h-4Z"
+                                    ></path>
+                                </svg>
+                                <span
+                                    class="text-fg-brand text-xs font-semibold"
+                                    >Copied</span
+                                >
+                            </span> </span
+                        ><span
+                            data-clipboard-owner="code-block"
+                            data-clipboard-state="error"
+                            class="invisible col-start-1 row-start-1"
+                            aria-hidden="true"
+                            >Retry</span
+                        ></span
+                    ></button
+                ><span
+                    data-clipboard-status
+                    class="sr-only"
+                    role="status"
+                    aria-live="polite"
+                ></span
+            ></ui-button>
+        </div>
+    </div>
+    <p class="text-body mt-2.5 text-sm">
+        Configure Tailwind CSS and Flowbite before copying the code
+    </p>
+</div>

@@ -11,7 +11,7 @@ import time
 from urllib.request import urlopen
 
 
-COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble']
+COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker']
 
 
 class PageText(HTMLParser):
@@ -71,6 +71,7 @@ def check_output(project, output):
         parser.feed(html)
         for code in re.findall(r'\{\{< code .*?>\}\}(.*?)\{\{< /code >\}\}', source, re.S):
             code = code.replace('{{< param homepage >}}', 'https://flowbite.com')
+            code = code.replace('{{< current_version >}}', '4.0.2')
             assert code.strip() in parser.blocks, (slug, 'Incomplete code block', code[:60])
         markdown = (output / f'getting-started/{slug}/index.md').read_text()
         assert not re.search(r'\{\{[<%]', markdown), slug
@@ -82,6 +83,7 @@ def check_output(project, output):
         parser.feed(html)
         for code in re.findall(r'\{\{< code .*?>\}\}(.*?)\{\{< /code >\}\}', source, re.S):
             code = code.replace('{{< param homepage >}}', 'https://flowbite.com')
+            code = code.replace('{{< current_version >}}', '4.0.2')
             assert code.strip() in parser.blocks, (slug, 'Incomplete code block', code[:60])
         assert 'Add <code>@layer ui-sdk;</code> before the Tailwind import' in html, slug
         visible = PageText()
@@ -251,6 +253,69 @@ def check_output(project, output):
     assert 'initDropdowns' in markdown and 'initTooltips' in markdown
     assert 'initAccordions' not in markdown
 
+    clipboard = (output / 'components/clipboard/index.html').read_text()
+    assert clipboard.count('data-agentic-component="clipboard"') == 9
+    assert clipboard.count('>UI SDK</button>') == 9
+    parser = CodeBlocks()
+    parser.feed(clipboard)
+    source = (project / 'content/components/clipboard.md').read_text()
+    examples = re.findall(r'\{\{< example.*?javascript=`(.*?)` >\}\}(.*?)\{\{< /example >\}\}', source, re.S)
+    assert len(examples) == 9
+    for javascript, markup in examples:
+        assert javascript.strip() in parser.blocks, 'Incomplete vanilla clipboard JavaScript'
+        assert markup.strip() in parser.blocks, 'Incomplete vanilla clipboard markup'
+    markdown = (output / 'components/clipboard/index.md').read_text()
+    snippets = list((project / 'assets/agentic/clipboard').glob('*.html'))
+    assert len(snippets) == 9
+    for snippet in snippets:
+        markup = snippet.read_text()
+        assert markup.strip() in markdown, snippet.name
+        assert not re.search(r'data-copy-to-clipboard-|data-tooltip-target|data-modal-', markup), snippet.name
+        controls = re.findall(r'<ui-button\b[^>]*data-clipboard-target="([^"]+)"', markup)
+        assert len(controls) == (3 if snippet.stem == 'api-keys' else 1)
+        for target in controls:
+            assert f'id="{target}"' in markup
+            assert f'data-clipboard-owner="{target}"' in markup
+        assert 'inline-grid items-center justify-items-center' in markup
+        assert 'data-clipboard-status' in markup
+    secret = (project / 'assets/agentic/clipboard/api-keys.html').read_text()
+    assert secret.count('data-agent-secret') == 2
+    modal = (project / 'assets/agentic/clipboard/modal.html').read_text()
+    for part in ['trigger', 'close', 'content', 'backdrop', 'title']:
+        assert f'<ui-dialog-{part}' in modal
+    assert 'default-open' in modal
+    assert 'connectClipboards(document)' in markdown
+    assert 'clipboard.writeText(text)' in markdown
+    assert 'flowbiteClipboard = definePrimitive' in markdown
+
+    datepicker = (output / 'components/datepicker/index.html').read_text()
+    assert datepicker.count('data-agentic-component="datepicker"') == 10
+    assert datepicker.count('>UI SDK</button>') == 10
+    parser = CodeBlocks()
+    parser.feed(datepicker)
+    source = (project / 'content/components/datepicker.md').read_text()
+    for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
+        assert markup.strip() in parser.blocks, 'Incomplete vanilla datepicker markup'
+    markdown = (output / 'components/datepicker/index.md').read_text()
+    for snippet in (project / 'assets/agentic/datepicker').glob('*.html'):
+        markup = snippet.read_text()
+        assert markup.strip() in markdown, snippet.name
+        assert not re.search(r'<(?:input|div)\b[^>]*\s(?:datepicker|inline-datepicker|date-rangepicker)(?:[\s=>]|-)', markup), snippet.name
+        if snippet.stem != 'time':
+            assert 'fixed-weeks' in markup
+            assert re.search(r'<ui-calendar-weeks\s*>', markup)
+    for module in ['date-picker', 'calendar', 'input']:
+        assert f"import '@ui-sdk/web/{module}';" in markdown
+    assert 'initDatepickers();' in markdown and 'initAccordions' not in markdown
+    assert 'connectDatepickerExamples(document)' in markdown
+    plugin = (output / 'plugins/datepicker/index.html').read_text()
+    assert '/docs/components/datepicker/' in plugin
+    assert '<meta http-equiv="refresh"' in plugin
+    assert datepicker.index('Ask Grok Build') < datepicker.index('Ask Antigravity')
+    antigravity = re.search(r'href="(antigravity://open\?[^"]+)"', datepicker)
+    assert antigravity and 'prompt=' in antigravity.group(1)
+    assert 'components%2Fdatepicker%2Findex.md' in antigravity.group(1)
+
     breadcrumb = (output / 'components/breadcrumb/index.html').read_text()
     assert breadcrumb.count('data-agentic-markup') == 6
     assert breadcrumb.count('>UI SDK</button>') == 6
@@ -277,6 +342,21 @@ def main():
         shutil.copyfile(source / 'config.yml', project / 'config.yml')
         output = project / 'output'
         log = project / 'watch.log'
+        # A provider logo may be missing while assets are being added in watch
+        # mode. It must not turn every docs page into a Hugo error page.
+        logo = project / 'assets/icons/ai-tools/antigravity.svg'
+        saved_logo = logo.read_bytes()
+        logo.unlink()
+        try:
+            subprocess.run(['hugo', '--destination', str(output)], cwd=project,
+                           check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+            html = (output / 'components/chat-bubble/index.html').read_text()
+            assert 'Ask Antigravity' in html and 'antigravity://open?' in html
+            assert 'flowbite-ai-antigravity-mask' not in html
+            assert '<svg width="16" height="16" viewBox="0 0 24 24"' in html
+            print('Missing AI-tool logo renders a fallback without failing Hugo.', flush=True)
+        finally:
+            logo.write_bytes(saved_logo)
         server = '--server' in sys.argv
         routes = []
         if server:
@@ -287,6 +367,7 @@ def main():
             routes = [path.relative_to(output) for path in output.rglob('index.md')]
             routes += [Path(f'components/{slug}/index.html') for slug in COMPONENTS]
             routes.append(Path('components/forms/index.html'))
+            routes.append(Path('plugins/datepicker/index.html'))
             routes += [Path(f'getting-started/{slug}/index.html') for slug in ['ui-sdk', 'mcp-ui', 'react', 'changelog']]
 
         def verify():

@@ -31,9 +31,27 @@ export function createHighlighter() {
 
     let target = null;
     let animationFrame = 0;
+    const topLayer = typeof overlay.showPopover === 'function';
+    if (topLayer) overlay.setAttribute('popover', 'manual');
+
+    function raise() {
+        if (!topLayer || !target || overlay.hidden) return;
+        // Popups use the browser's top layer, which no body z-index can cover.
+        // A manual popover keeps the annotation above them without taking focus.
+        if (overlay.matches(':popover-open')) overlay.hidePopover();
+        overlay.showPopover();
+    }
+
+    const onPopupOpen = (event) => {
+        if (event.target !== overlay && event.newState === 'open') {
+            queueMicrotask(raise);
+        }
+    };
+    document.addEventListener('beforetoggle', onPopupOpen, true);
 
     function clear() {
         cancelAnimationFrame(animationFrame);
+        if (topLayer && overlay.matches(':popover-open')) overlay.hidePopover();
         overlay.hidden = true;
         target = null;
     }
@@ -127,11 +145,13 @@ export function createHighlighter() {
         target = element;
         overlay.dataset.cursorPlacement = cursorPlacement;
         overlay.hidden = false;
+        raise();
         position();
     }
 
     function destroy() {
         clear();
+        document.removeEventListener('beforetoggle', onPopupOpen, true);
         overlay.remove();
         window.removeEventListener('pagehide', destroy);
     }

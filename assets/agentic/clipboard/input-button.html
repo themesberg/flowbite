@@ -1,0 +1,133 @@
+<div class="w-full max-w-[16rem]">
+    <div class="relative">
+        <label for="npm-install-copy-button" class="sr-only"
+            >Installation command</label
+        >
+        <ui-input class="contents" readonly disabled
+            ><input
+                id="npm-install-copy-button"
+                type="text"
+                class="bg-neutral-secondary-medium border-default-medium text-body rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body col-span-6 block w-full border px-3 py-2.5 text-sm"
+                value="npm install flowbite"
+                disabled
+                readonly
+                aria-label="Installation command"
+        /></ui-input>
+        <ui-tooltip class="contents" aria-label="Copy installation command hint"
+            ><ui-tooltip-trigger class="contents"
+                ><ui-button
+                    class="contents"
+                    data-clipboard-target="npm-install-copy-button"
+                    data-clipboard-mode="value"
+                    ><button
+                        class="end-2 text-body hover:bg-neutral-quaternary absolute top-1/2 inline-flex -translate-y-1/2 items-center justify-center rounded p-1.5"
+                        type="button"
+                        aria-label="Copy installation command"
+                    >
+                        <span
+                            class="inline-grid items-center justify-items-center"
+                            ><span
+                                data-clipboard-owner="npm-install-copy-button"
+                                data-clipboard-state="default"
+                                class="col-start-1 row-start-1"
+                                aria-hidden="false"
+                            >
+                                <svg
+                                    class="h-4 w-4"
+                                    aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke="currentColor"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M15 4h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3m0 3h6m-6 5h6m-6 4h6M10 3v4h4V3h-4Z"
+                                    ></path>
+                                </svg> </span
+                            ><span
+                                class="invisible col-start-1 row-start-1"
+                                data-clipboard-owner="npm-install-copy-button"
+                                data-clipboard-state="success"
+                                aria-hidden="true"
+                            >
+                                <svg
+                                    class="text-fg-brand h-4 w-4"
+                                    aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke="currentColor"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M15 4h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3m0 3h6m-6 7 2 2 4-4m-5-9v4h4V3h-4Z"
+                                    ></path>
+                                </svg> </span
+                            ><span
+                                data-clipboard-owner="npm-install-copy-button"
+                                data-clipboard-state="error"
+                                class="invisible col-start-1 row-start-1"
+                                aria-hidden="true"
+                                ><svg
+                                    class="text-fg-danger h-4 w-4"
+                                    aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke="currentColor"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M12 8v4m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                                    ></path></svg></span
+                        ></span></button
+                    ><span
+                        data-clipboard-status
+                        class="sr-only"
+                        role="status"
+                        aria-live="polite"
+                    ></span></ui-button></ui-tooltip-trigger
+            ><ui-tooltip-content
+                hidden
+                side="top"
+                side-offset="8"
+                class="z-60 bg-dark rounded-base shadow-xs block px-3 py-2 text-sm font-medium text-white"
+            >
+                <span class="inline-grid items-center justify-items-center"
+                    ><span
+                        data-clipboard-state="default"
+                        class="col-start-1 row-start-1"
+                        aria-hidden="false"
+                        >Copy to clipboard</span
+                    ><span
+                        class="invisible col-start-1 row-start-1"
+                        data-clipboard-state="success"
+                        aria-hidden="true"
+                        >Copied!</span
+                    ><span
+                        data-clipboard-state="error"
+                        class="invisible col-start-1 row-start-1"
+                        aria-hidden="true"
+                        >Unable to copy</span
+                    ></span
+                >
+
+                <ui-tooltip-arrow
+                    class="bg-dark block h-2 w-2 rotate-45"
+                ></ui-tooltip-arrow></ui-tooltip-content
+        ></ui-tooltip>
+    </div>
+</div>

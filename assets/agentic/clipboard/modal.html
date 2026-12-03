@@ -1,0 +1,219 @@
+<ui-dialog class="contents" aria-label="Share course" default-open
+    ><ui-dialog-trigger class="contents"
+        ><button
+            type="button"
+            class="text-body bg-neutral-secondary-medium border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-neutral-tertiary shadow-xs rounded-base box-border inline-flex items-center border px-4 py-2.5 text-sm font-medium leading-5 focus:outline-none focus:ring-4"
+            aria-label="Share course"
+        >
+            <svg
+                class="me-1.5 -ms-0.5 h-4 w-4"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                fill="none"
+                viewBox="0 0 24 24"
+            >
+                <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-width="2"
+                    d="M7.926 10.898 15 7.727m-7.074 5.39L15 16.29M8 12a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm12 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm0-11a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"
+                ></path>
+            </svg>
+            Share course
+        </button></ui-dialog-trigger
+    ><ui-dialog-backdrop
+        hidden
+        class="bg-dark/50 fixed inset-0 z-40"
+    ></ui-dialog-backdrop
+    ><ui-dialog-content
+        id="course-modal"
+        hidden
+        class="fixed top-1/2 left-1/2 z-50 max-h-full w-full max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto p-4"
+    >
+        <div
+            class="bg-neutral-primary-soft rounded-base shadow-xs border-default relative border"
+        >
+            <div class="flex items-center justify-between p-4 md:p-5">
+                <ui-dialog-title class="text-heading text-lg font-medium">
+                    Share course
+                </ui-dialog-title>
+                <ui-dialog-close class="contents"
+                    ><button
+                        type="button"
+                        class="text-body hover:bg-neutral-tertiary-medium hover:text-heading ms-auto inline-flex h-8 w-8 items-center justify-center rounded bg-transparent text-sm"
+                        aria-label="Close share dialog"
+                    >
+                        <svg
+                            class="h-5 w-5"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M6 18 17.94 6M18 18 6.06 6"
+                            ></path>
+                        </svg>
+                        <span class="sr-only">Close modal</span>
+                    </button></ui-dialog-close
+                >
+            </div>
+
+            <div class="px-4 pb-4 md:px-5 md:pb-5">
+                <label
+                    for="course-url"
+                    class="text-heading mb-2.5 block text-sm font-medium"
+                    >Share the course link below with your friends:</label
+                >
+                <div class="relative mb-4">
+                    <ui-input class="contents" readonly disabled
+                        ><input
+                            id="course-url"
+                            type="text"
+                            class="bg-neutral-secondary-medium border-default-medium text-body rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body col-span-6 block w-full border px-3 py-2.5 text-sm"
+                            value="https://flowbite.com/docs/components/alerts/"
+                            disabled
+                            readonly
+                            aria-label="Course URL"
+                    /></ui-input>
+                    <ui-tooltip
+                        class="contents"
+                        aria-label="Copy course url hint"
+                        ><ui-tooltip-trigger class="contents"
+                            ><ui-button
+                                class="contents"
+                                data-clipboard-target="course-url"
+                                data-clipboard-mode="value"
+                                ><button
+                                    class="end-1.5 text-body bg-neutral-secondary-medium hover:bg-neutral-quaternary hover:text-heading absolute top-1/2 inline-flex -translate-y-1/2 items-center justify-center rounded p-2"
+                                    type="button"
+                                    aria-label="Copy course url"
+                                >
+                                    <span
+                                        class="inline-grid items-center justify-items-center"
+                                        ><span
+                                            data-clipboard-owner="course-url"
+                                            data-clipboard-state="default"
+                                            class="col-start-1 row-start-1"
+                                            aria-hidden="false"
+                                        >
+                                            <svg
+                                                class="h-4 w-4"
+                                                aria-hidden="true"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                                width="24"
+                                                height="24"
+                                                fill="none"
+                                                viewBox="0 0 24 24"
+                                            >
+                                                <path
+                                                    stroke="currentColor"
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    stroke-width="2"
+                                                    d="M15 4h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3m0 3h6m-6 5h6m-6 4h6M10 3v4h4V3h-4Z"
+                                                ></path>
+                                            </svg> </span
+                                        ><span
+                                            class="invisible col-start-1 row-start-1"
+                                            data-clipboard-owner="course-url"
+                                            data-clipboard-state="success"
+                                            aria-hidden="true"
+                                        >
+                                            <svg
+                                                class="text-fg-brand h-4 w-4"
+                                                aria-hidden="true"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                                width="24"
+                                                height="24"
+                                                fill="none"
+                                                viewBox="0 0 24 24"
+                                            >
+                                                <path
+                                                    stroke="currentColor"
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    stroke-width="2"
+                                                    d="M15 4h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3m0 3h6m-6 7 2 2 4-4m-5-9v4h4V3h-4Z"
+                                                ></path>
+                                            </svg> </span
+                                        ><span
+                                            data-clipboard-owner="course-url"
+                                            data-clipboard-state="error"
+                                            class="invisible col-start-1 row-start-1"
+                                            aria-hidden="true"
+                                            ><svg
+                                                class="text-fg-danger h-4 w-4"
+                                                aria-hidden="true"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                                width="24"
+                                                height="24"
+                                                fill="none"
+                                                viewBox="0 0 24 24"
+                                            >
+                                                <path
+                                                    stroke="currentColor"
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    stroke-width="2"
+                                                    d="M12 8v4m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                                                ></path></svg></span
+                                    ></span></button
+                                ><span
+                                    data-clipboard-status
+                                    class="sr-only"
+                                    role="status"
+                                    aria-live="polite"
+                                ></span></ui-button></ui-tooltip-trigger
+                        ><ui-tooltip-content
+                            hidden
+                            side="top"
+                            side-offset="8"
+                            class="z-60 bg-dark rounded-base shadow-xs block px-3 py-2 text-sm font-medium text-white"
+                        >
+                            <span
+                                class="inline-grid items-center justify-items-center"
+                                ><span
+                                    data-clipboard-state="default"
+                                    class="col-start-1 row-start-1"
+                                    aria-hidden="false"
+                                    >Copy to clipboard</span
+                                ><span
+                                    class="invisible col-start-1 row-start-1"
+                                    data-clipboard-state="success"
+                                    aria-hidden="true"
+                                    >Copied!</span
+                                ><span
+                                    data-clipboard-state="error"
+                                    class="invisible col-start-1 row-start-1"
+                                    aria-hidden="true"
+                                    >Unable to copy</span
+                                ></span
+                            >
+
+                            <ui-tooltip-arrow
+                                class="bg-dark block h-2 w-2 rotate-45"
+                            ></ui-tooltip-arrow></ui-tooltip-content
+                    ></ui-tooltip>
+                </div>
+                <ui-dialog-close class="contents"
+                    ><button
+                        type="button"
+                        class="text-body bg-neutral-secondary-medium border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-neutral-tertiary shadow-xs rounded-base box-border inline-flex items-center border px-4 py-2.5 text-sm font-medium leading-5 focus:outline-none focus:ring-4"
+                        aria-label="Done sharing"
+                    >
+                        Close
+                    </button></ui-dialog-close
+                >
+            </div>
+        </div>
+    </ui-dialog-content></ui-dialog
+>

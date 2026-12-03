@@ -202,11 +202,23 @@ The following component pages include UI SDK integrations and an Agentic preview
                 </th>
                 <td class="px-6 py-4">Read the current slide, move between slides, and control automatic playback</td>
             </tr>
-            <tr class="bg-neutral-primary">
+            <tr class="border-b bg-neutral-primary border-default">
                 <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
                     <a href="{{< ref "components/chat-bubble" >}}" class="text-fg-brand hover:underline">Chat Bubble</a>
                 </th>
                 <td class="px-6 py-4">Read messages and attachments, use message menus, toggle voice note controls, and select shared links</td>
+            </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "components/clipboard" >}}" class="text-fg-brand hover:underline">Clipboard</a>
+                </th>
+                <td class="px-6 py-4">Read copyable sources, press copy buttons, and use the sharing dialog</td>
+            </tr>
+            <tr class="bg-neutral-primary">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "components/datepicker" >}}" class="text-fg-brand hover:underline">Datepicker</a>
+                </th>
+                <td class="px-6 py-4">Browse months, select dates and ranges, clear selections, and set a time</td>
             </tr>
         </tbody>
     </table>

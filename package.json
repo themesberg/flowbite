@@ -51,6 +51,7 @@
   ],
   "author": "Bergside Inc.",
   "scripts": {
+    "prepare:archive:v4": "node scripts/prepare-v4-archive.mjs",
     "start": "cross-env NODE_ENV=development run-p start:*",
     "start:hugo": "hugo server -D --renderToMemory --noHTTPCache --disableFastRender",
     "start:webpack": "webpack --mode=development --watch",

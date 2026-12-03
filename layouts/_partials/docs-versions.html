@@ -1,0 +1,19 @@
+{{- $current := .Site.Params.docs_version -}}
+{{- $pagePath := .RelPermalink -}}
+<button id="dropdownFlowbiteVersionButton" data-dropdown-toggle="dropdownFlowbiteVersion" aria-label="Documentation version: {{ $current }}" class="hidden sm:inline-flex items-center justify-center text-fg-brand bg-brand-softer box-border border border-transparent hover:bg-brand-soft focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-xs px-2 py-0.5 focus:outline-none" type="button">
+  {{ $current }}
+  <svg class="w-3 h-3 ms-1 -me-0.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/></svg>
+</button>
+<div id="dropdownFlowbiteVersion" class="z-10 hidden bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-24">
+  <ul class="p-2 text-xs text-body font-medium" aria-labelledby="dropdownFlowbiteVersionButton">
+    {{- range hugo.Data.docs_versions -}}
+      {{- if ne .label $current -}}
+        {{- $target := $pagePath -}}
+        {{- if and .pages (not (in .pages $pagePath)) -}}
+          {{- $target = "/docs/getting-started/introduction/" -}}
+        {{- end -}}
+        <li><a rel="noopener noreferrer nofollow" href="{{ printf "%s%s" .origin $target }}" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">{{ .label }}</a></li>
+      {{- end -}}
+    {{- end }}
+  </ul>
+</div>

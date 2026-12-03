@@ -11,7 +11,7 @@ import time
 from urllib.request import urlopen
 
 
-COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker']
+COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups']
 
 
 class PageText(HTMLParser):
@@ -317,6 +317,23 @@ def check_output(project, output):
     antigravity = re.search(r'href="(antigravity://open\?[^"]+)"', datepicker)
     assert antigravity and 'prompt=' in antigravity.group(1)
     assert 'components%2Fdatepicker%2Findex.md' in antigravity.group(1)
+
+    mockups = (output / 'components/device-mockups/index.html').read_text()
+    assert mockups.count('data-agentic-component="device-mockups"') == 8
+    assert mockups.count('>UI SDK</button>') == 8
+    parser = CodeBlocks()
+    parser.feed(mockups)
+    source = (project / 'content/components/device-mockups.md').read_text()
+    for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
+        assert markup.strip() in parser.blocks, 'Incomplete vanilla device mockup markup'
+    markdown = (output / 'components/device-mockups/index.md').read_text()
+    snippets = list((project / 'assets/agentic/device-mockups').glob('*.html'))
+    assert len(snippets) == 8
+    for snippet in snippets:
+        markup = snippet.read_text().strip()
+        assert markup in markdown, snippet.name
+        assert any(markup in code and 'flowbiteDeviceMockup = definePrimitive' in code for code in parser.blocks), snippet.name
+    assert 'initAccordions' not in markdown
 
     breadcrumb = (output / 'components/breadcrumb/index.html').read_text()
     assert breadcrumb.count('data-agentic-markup') == 6

@@ -1,0 +1,39 @@
+locale: en
+title: Flowbite
+baseURL: https://v4.flowbite.com/docs/
+
+module:
+  hugoVersion:
+    min: "0.171.0"
+
+security:
+  enableInlineShortcodes: true
+  allowContent:
+    - '^text/markdown$'
+    - '^text/html$'
+
+params:
+  homepage: https://flowbite.com
+  current_version: 4.0.2
+  docs_version: v4.0.2
+  authors: Flowbite
+  social_image_path: /docs/images/og-image.png
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false
+    style: colorful
+  tableOfContents:
+    startLevel: 2
+    endLevel: 6
+
+buildDrafts: true
+buildFuture: true
+enableRobotsTXT: true
+disableKinds: ["404", "taxonomy", "RSS"]
+
+# Keep the existing /docs/ URLs and asset paths on the standalone domain.
+publishDir: _gh_pages/docs

@@ -13,12 +13,15 @@ import { createCarouselSimulation } from './docs-agent-carousel';
 import { createChatBubbleSimulation } from './docs-agent-chat-bubble';
 import { createClipboardSimulation } from './docs-agent-clipboard';
 import { createDatepickerSimulation } from './docs-agent-datepicker';
+import { createDeviceMockupSimulation } from './docs-agent-device-mockups';
 export { createAgent } from '@ui-sdk/web/agent';
 export { createHighlighter } from './docs-agent-highlight';
 
 const wrapper = document.getElementById('exampleWrapper');
 if (wrapper) {
-    if (wrapper.dataset.agenticComponent === 'datepicker') {
+    if (wrapper.dataset.agenticComponent === 'device-mockups') {
+        window.simulateAgent = createDeviceMockupSimulation(wrapper);
+    } else if (wrapper.dataset.agenticComponent === 'datepicker') {
         window.simulateAgent = createDatepickerSimulation(wrapper);
     } else if (wrapper.dataset.agenticComponent === 'clipboard') {
         window.simulateAgent = createClipboardSimulation(wrapper);

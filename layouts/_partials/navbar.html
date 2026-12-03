@@ -15,19 +15,7 @@
             <img src="/docs/images/logo-mono.svg" class="h-7 mr-3 group-data-[theme=mono]/root:block hidden" alt="FlowBite Logo" />
             <span class="self-center text-2xl font-semibold whitespace-nowrap dark:text-white leading-none">Flowbite</span>
           </a>
-          <button id="dropdownFlowbiteVersionButton" data-dropdown-toggle="dropdownFlowbiteVersion" class="hidden sm:inline-flex items-center justify-center text-fg-brand bg-brand-softer box-border border border-transparent hover:bg-brand-soft focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-xs px-2 py-0.5 focus:outline-none" type="button">
-            v4.0
-            <svg class="w-3 h-3 ms-1 -me-0.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/></svg>
-          </button>
-
-          <!-- Dropdown menu -->
-          <div id="dropdownFlowbiteVersion" class="z-10 hidden bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-24">
-              <ul class="p-2 text-xs text-body font-medium" aria-labelledby="dropdownFlowbiteVersionButton">
-                <li>
-                  <a rel="noopener noreferrer nofollow" href="https://v3.flowbite.com/docs/" onclick="this.href='https://v3.flowbite.com' + window.location.pathname" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">v3.1.2</a>
-                </li>
-              </ul>
-          </div>
+          {{ partial "docs-versions" . }}
         </div>
       </div>
       <div id="docsearch" class="hidden min-w-0 md:flex md:w-32 ml-3 xl:ml-[18px] xl:w-40 2xl:w-64"></div>

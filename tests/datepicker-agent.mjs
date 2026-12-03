@@ -134,6 +134,12 @@ for (const name of examples.keys()) {
                 )
             );
             const snapshot = await agentic.agent.snapshot();
+            if (name !== 'time') {
+                assert.equal(
+                    agentic.root.firstElementChild.getAttribute('aria-label'),
+                    agentic.root.getAttribute('aria-label')
+                );
+            }
             assert.ok(
                 snapshot.some(
                     (item) =>

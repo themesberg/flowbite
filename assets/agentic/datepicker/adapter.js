@@ -229,8 +229,12 @@ export const flowbiteDatepicker = definePrimitive({
     slots: (slot) => ({
         root: slot({
             role: 'group',
-            bind: (el, part) =>
-                part.api.bind(el.closest('flowbite-datepicker')),
+            bind: (el, part) => {
+                const host = el.closest('flowbite-datepicker');
+                const label = host.getAttribute('aria-label');
+                if (label) el.setAttribute('aria-label', label);
+                return part.api.bind(host);
+            },
         }),
     }),
     agent: {

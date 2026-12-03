@@ -214,11 +214,17 @@ The following component pages include UI SDK integrations and an Agentic preview
                 </th>
                 <td class="px-6 py-4">Read copyable sources, press copy buttons, and use the sharing dialog</td>
             </tr>
-            <tr class="bg-neutral-primary">
+            <tr class="border-b bg-neutral-primary border-default">
                 <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
                     <a href="{{< ref "components/datepicker" >}}" class="text-fg-brand hover:underline">Datepicker</a>
                 </th>
                 <td class="px-6 py-4">Browse months, select dates and ranges, clear selections, and set a time</td>
+            </tr>
+            <tr class="bg-neutral-primary">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "components/device-mockups" >}}" class="text-fg-brand hover:underline">Device Mockups</a>
+                </th>
+                <td class="px-6 py-4">Read device names and screen descriptions</td>
             </tr>
         </tbody>
     </table>

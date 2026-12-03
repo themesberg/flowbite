@@ -15,6 +15,7 @@ security:
 params:
   homepage: "https://flowbite.com"
   current_version: 4.0.2
+  docs_version: "v5.0"
   authors: Flowbite
   social_image_path: /docs/images/og-image.png
 

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "hugo",
+  "build": {
+    "env": {
+      "HUGO_VERSION": "0.171.0"
+    }
+  },
+  "installCommand": "npm ci --no-audit --no-fund",
+  "buildCommand": "npm run build",
+  "outputDirectory": "_gh_pages",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/docs/getting-started/introduction/",
+      "permanent": true
+    }
+  ]
+}

@@ -407,6 +407,28 @@ const tools = {
 // Listen for valuechange to receive the selection and event.detail.source.
 </script>` $setup $actions (.Label | jsonify) -}}
 {{- end -}}
+{{- if eq .Component "device-mockups" -}}
+  {{- $adapter := resources.Get "agentic/device-mockups/device-mockups.js" -}}
+  {{- $script = printf `<script type="module">
+%s
+import { createAgent } from '@ui-sdk/web/agent';
+
+const agent = createAgent();
+
+// Connect these handlers to your agent's tools.
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+// Read the device label and the screen description supplied in the markup:
+// const mockup = (await tools.snapshot()).find((item) => item.label === %s);
+// console.log(mockup.label, mockup.text);
+// Static screenshots and decorative hardware expose no actions.
+// Update the description when you replace the screenshot.
+</script>` (trim $adapter.Content "\n") (.Label | jsonify) -}}
+{{- end -}}
 {{- if eq .Component "carousel" -}}
   {{- $script = printf `<script type="module">
 import '@ui-sdk/web/carousel';

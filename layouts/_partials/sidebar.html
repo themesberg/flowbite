@@ -1,5 +1,5 @@
-<div id="navWrapper" class="overflow-y-auto z-20 xl:z-10 px-2 md:px-6 mt-16 md:mt-12 h-full bg-neutral-primary sm:bg-transparent scrolling-touch max-w-2xs lg:block lg:sticky lg:mr-0">
-  <nav id="nav" class="pt-16 px-1 pl-3 lg:pl-0 lg:pt-0 font-normal text-base lg:text-sm pb-10 lg:pb-20" aria-label="Docs navigation">
+<div id="navWrapper" class="overflow-y-auto z-20 xl:z-10 px-2 md:px-6 bg-neutral-primary sm:bg-transparent scrolling-touch max-w-2xs lg:block lg:sticky lg:mr-0">
+  <nav id="nav" class="px-1 pl-3 lg:pl-0 font-normal text-base lg:text-sm pb-10 lg:pb-20" aria-label="Docs navigation">
     {{- $url := split .Permalink "/" -}}
     {{- $page_slug := index $url (sub (len $url) 2) -}}
 
@@ -16,7 +16,7 @@
             {{- $is_open = true -}}
           {{- end -}}
         {{- end -}}
-        <li class="mt-2 first:mt-8 lg:first:mt-0">
+        <li class="mt-2 first:mt-0">
           <details id="sidebar-category-{{ $group.title | urlize }}" class="group/sidebar"{{ if $is_open }} open{{ end }}>
             <summary class="-mx-2 flex cursor-pointer list-none items-center justify-between gap-2 rounded-base px-2 py-1.5 transition-colors hover:bg-neutral-secondary group-open/sidebar:mb-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand [&::-webkit-details-marker]:hidden">
               <h5 class="font-medium tracking-widest uppercase text-xs text-heading">{{ $group.title }}</h5>

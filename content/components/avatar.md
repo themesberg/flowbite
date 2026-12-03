@@ -181,7 +181,7 @@ Choose from multiple sizing options for the avatar component from this example.
 
 Use [UI SDK](https://ui-sdk.dev/docs/web-components/components/avatar) with Flowbite to allow AI agents to identify user profiles and interact with avatar tooltips and menus.
 
-Use the Agentic preview button in each example to simulate these actions. Select the UI SDK (agentic code) tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
 
 Install the following packages in a project with a JavaScript bundler:
 

@@ -144,7 +144,7 @@ This example can be used to share important information with your website visito
 
 Use [UI SDK](https://ui-sdk.dev/) with Flowbite to allow AI agents to read banner messages, use CTA links and buttons, fill the newsletter form, and dismiss banners.
 
-Use the Agentic preview button in each example to simulate these actions. Select the UI SDK (agentic code) tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
 
 Install the packages in a project with a JavaScript bundler:
 

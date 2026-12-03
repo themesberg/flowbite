@@ -1,0 +1,170 @@
+<!-- Breadcrumb -->
+<flowbite-breadcrumb
+    class="flex justify-between"
+    aria-label="Project and database breadcrumb"
+>
+    <flowbite-breadcrumb-description class="sr-only"
+        >flowbite.com / databaseName. Current database:
+        databaseName.</flowbite-breadcrumb-description
+    >
+    <ol class="mb-3 inline-flex items-center sm:mb-0">
+        <li>
+            <div class="flex items-center">
+                <ui-menu
+                    class="contents"
+                    aria-label="Project menu"
+                    modal="false"
+                    default-open
+                >
+                    <ui-menu-trigger class="contents"
+                        ><button
+                            type="button"
+                            class="text-heading bg-neutral-primary hover:bg-neutral-secondary-medium focus:ring-neutral-tertiary rounded-base box-border inline-flex items-center border border-transparent px-3 py-2 text-sm font-medium leading-5 focus:outline-none focus:ring-4"
+                        >
+                            <svg
+                                class="me-1.5 h-3.5 w-3.5"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M8 8v8m0-8a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm0 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8-8a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm0 0a4 4 0 0 1-4 4h-1a3 3 0 0 0-3 3"
+                                />
+                            </svg>
+                            flowbite.com
+                            <svg
+                                class="ms-1.5 h-3.5 w-3.5"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="m19 9-7 7-7-7"
+                                />
+                            </svg></button
+                    ></ui-menu-trigger>
+                    <ui-menu-content
+                        hidden
+                        side="bottom"
+                        align="start"
+                        side-offset="8"
+                        class="bg-neutral-primary-medium border-default-medium rounded-base z-10 block w-44 border shadow-lg"
+                    >
+                        <ui-menu-group
+                            class="text-body block p-2 text-sm font-medium"
+                        >
+                            <ui-menu-item
+                                value="themesberg-com"
+                                class="hover:bg-neutral-tertiary-medium hover:text-heading focus:bg-neutral-tertiary-medium focus:text-heading inline-flex w-full cursor-pointer items-center rounded-md p-2 focus:outline-none"
+                                >themesberg.com</ui-menu-item
+                            >
+                            <ui-menu-item
+                                value="ui-glass"
+                                class="hover:bg-neutral-tertiary-medium hover:text-heading focus:bg-neutral-tertiary-medium focus:text-heading inline-flex w-full cursor-pointer items-center rounded-md p-2 focus:outline-none"
+                                >ui.glass</ui-menu-item
+                            >
+                            <ui-menu-item
+                                value="iconscale"
+                                class="hover:bg-neutral-tertiary-medium hover:text-heading focus:bg-neutral-tertiary-medium focus:text-heading inline-flex w-full cursor-pointer items-center rounded-md p-2 focus:outline-none"
+                                >iconscale</ui-menu-item
+                            >
+                        </ui-menu-group>
+                    </ui-menu-content>
+                </ui-menu>
+            </div>
+        </li>
+        <li class="mx-2 text-gray-400" aria-hidden="true">/</li>
+        <li aria-current="page">
+            <div class="flex items-center">
+                <ui-menu
+                    class="contents"
+                    aria-label="Database menu"
+                    modal="false"
+                >
+                    <ui-menu-trigger class="contents"
+                        ><button
+                            type="button"
+                            class="text-heading bg-neutral-primary hover:bg-neutral-secondary-medium focus:ring-neutral-tertiary rounded-base box-border inline-flex items-center border border-transparent px-3 py-2 text-sm font-medium leading-5 focus:outline-none focus:ring-4"
+                        >
+                            <svg
+                                class="me-1.5 h-3.5 w-3.5"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M19 6c0 1.657-3.134 3-7 3S5 7.657 5 6m14 0c0-1.657-3.134-3-7-3S5 4.343 5 6m14 0v6M5 6v6m0 0c0 1.657 3.134 3 7 3s7-1.343 7-3M5 12v6c0 1.657 3.134 3 7 3s7-1.343 7-3v-6"
+                                />
+                            </svg>
+                            databaseName
+                            <svg
+                                class="ms-1.5 h-3.5 w-3.5"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="m19 9-7 7-7-7"
+                                />
+                            </svg></button
+                    ></ui-menu-trigger>
+                    <ui-menu-content
+                        hidden
+                        side="bottom"
+                        align="start"
+                        side-offset="8"
+                        class="bg-neutral-primary-medium border-default-medium rounded-base z-10 block w-44 border shadow-lg"
+                    >
+                        <ui-menu-group
+                            class="text-body block p-2 text-sm font-medium"
+                        >
+                            <ui-menu-item
+                                value="databaseprod"
+                                class="hover:bg-neutral-tertiary-medium hover:text-heading focus:bg-neutral-tertiary-medium focus:text-heading inline-flex w-full cursor-pointer items-center rounded-md p-2 focus:outline-none"
+                                >databaseProd</ui-menu-item
+                            >
+                            <ui-menu-item
+                                value="databasestaging"
+                                class="hover:bg-neutral-tertiary-medium hover:text-heading focus:bg-neutral-tertiary-medium focus:text-heading inline-flex w-full cursor-pointer items-center rounded-md p-2 focus:outline-none"
+                                >databaseStaging</ui-menu-item
+                            >
+                            <ui-menu-item
+                                value="flowbiteprod"
+                                class="hover:bg-neutral-tertiary-medium hover:text-heading focus:bg-neutral-tertiary-medium focus:text-heading inline-flex w-full cursor-pointer items-center rounded-md p-2 focus:outline-none"
+                                >flowbiteProd</ui-menu-item
+                            >
+                        </ui-menu-group>
+                    </ui-menu-content>
+                </ui-menu>
+            </div>
+        </li>
+    </ol>
+</flowbite-breadcrumb>

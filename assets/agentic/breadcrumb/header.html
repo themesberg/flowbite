@@ -1,0 +1,157 @@
+<!-- Breadcrumb -->
+<flowbite-breadcrumb
+    class="flex-wrap justify-between md:flex"
+    aria-label="Issue breadcrumb"
+>
+    <flowbite-breadcrumb-description class="sr-only"
+        >flowbite.com / develop / Issue #312. Current page: Issue #312. Label:
+        docs.</flowbite-breadcrumb-description
+    >
+    <ol
+        class="mb-3 inline-flex items-center space-x-2.5 rtl:space-x-reverse sm:mb-0 md:space-x-2"
+    >
+        <li>
+            <div class="flex items-center">
+                <ui-button class="contents"
+                    ><a
+                        aria-label="flowbite.com"
+                        href="#"
+                        class="text-body hover:text-fg-brand text-sm font-medium"
+                        >flowbite.com</a
+                    ></ui-button
+                >
+            </div>
+        </li>
+        <li>
+            <div class="flex items-center space-x-2.5">
+                <svg
+                    class="text-body h-3.5 w-3.5 rtl:rotate-180"
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="m9 5 7 7-7 7"
+                    />
+                </svg>
+                <ui-button class="contents"
+                    ><a
+                        aria-label="develop"
+                        href="#"
+                        class="text-body hover:text-fg-brand text-sm font-medium"
+                        >develop</a
+                    ></ui-button
+                >
+            </div>
+        </li>
+        <li aria-current="page">
+            <div class="flex items-center space-x-2.5">
+                <svg
+                    class="text-body h-3.5 w-3.5 rtl:rotate-180"
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="m9 5 7 7-7 7"
+                    />
+                </svg>
+                <span class="text-body-subtle text-sm font-medium"
+                    >Issue #312</span
+                ><span
+                    class="bg-brand-softer border-brand-subtle text-fg-brand-strong me-2.5 rounded-sm border px-1.5 py-0.5 text-xs font-medium"
+                    >docs</span
+                >
+            </div>
+        </li>
+    </ol>
+    <div>
+        <ui-menu
+            class="contents"
+            aria-label="Branch actions"
+            modal="false"
+            default-open
+        >
+            <ui-menu-trigger class="contents"
+                ><button
+                    type="button"
+                    class="text-body bg-neutral-secondary-medium border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-neutral-tertiary shadow-xs rounded-base box-border inline-flex items-center border px-3 py-2 text-sm font-medium leading-5 focus:outline-none focus:ring-4"
+                >
+                    <svg
+                        class="me-1.5 h-3.5 w-3.5"
+                        aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M8 8v8m0-8a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm0 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8-8a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm0 0a4 4 0 0 1-4 4h-1a3 3 0 0 0-3 3"
+                        />
+                    </svg>
+                    Fix #6597
+                    <svg
+                        class="ms-1.5 h-3.5 w-3.5"
+                        aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="m19 9-7 7-7-7"
+                        />
+                    </svg></button
+            ></ui-menu-trigger>
+            <ui-menu-content
+                hidden
+                side="bottom"
+                align="start"
+                side-offset="8"
+                class="bg-neutral-primary-medium border-default-medium rounded-base z-10 block w-32 border shadow-lg"
+            >
+                <ui-menu-group class="text-body block p-2 text-sm font-medium">
+                    <ui-menu-item
+                        value="new-branch"
+                        class="hover:bg-neutral-tertiary-medium hover:text-heading focus:bg-neutral-tertiary-medium focus:text-heading inline-flex w-full cursor-pointer items-center rounded-md p-2 focus:outline-none"
+                        >New branch</ui-menu-item
+                    >
+                    <ui-menu-item
+                        value="rename"
+                        class="hover:bg-neutral-tertiary-medium hover:text-heading focus:bg-neutral-tertiary-medium focus:text-heading inline-flex w-full cursor-pointer items-center rounded-md p-2 focus:outline-none"
+                        >Rename</ui-menu-item
+                    >
+                    <ui-menu-item
+                        value="delete"
+                        class="hover:bg-neutral-tertiary-medium hover:text-heading focus:bg-neutral-tertiary-medium focus:text-heading inline-flex w-full cursor-pointer items-center rounded-md p-2 focus:outline-none"
+                        >Delete</ui-menu-item
+                    >
+                </ui-menu-group>
+            </ui-menu-content>
+        </ui-menu>
+    </div>
+</flowbite-breadcrumb>

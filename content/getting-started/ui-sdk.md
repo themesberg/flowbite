@@ -166,17 +166,23 @@ The following component pages include UI SDK integrations and an Agentic preview
                 </th>
                 <td class="px-6 py-4">Read announcements, use CTA buttons, fill the newsletter form, and dismiss banners</td>
             </tr>
-            <tr class="bg-neutral-primary">
+            <tr class="border-b bg-neutral-primary border-default">
                 <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
                     <a href="{{< ref "components/bottom-navigation" >}}" class="text-fg-brand hover:underline">Bottom Navigation</a>
                 </th>
                 <td class="px-6 py-4">Select navigation items, change pages and filters, and use meeting or video controls</td>
             </tr>
+            <tr class="bg-neutral-primary">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "components/breadcrumb" >}}" class="text-fg-brand hover:underline">Breadcrumb</a>
+                </th>
+                <td class="px-6 py-4">Read the page hierarchy, select links, and use breadcrumb menus and navigation buttons</td>
+            </tr>
         </tbody>
     </table>
 </div>
 
-Use Agentic preview to simulate the interactions. Select the UI SDK (agentic code) tab to copy the integration for an example. The HTML and JavaScript tabs contain the standard Flowbite version.
+Use Agentic preview to simulate the interactions. Select the UI SDK tab to copy the integration for an example. The HTML and JavaScript tabs contain the standard Flowbite version.
 
 Some examples include a custom adapter built with `definePrimitive` and `createParts`. Copy that adapter along with the markup and imports. When converting an existing component, replace its Flowbite behavior attributes with the UI SDK markup shown in the example so a single runtime manages its state.
 

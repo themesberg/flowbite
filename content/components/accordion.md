@@ -414,7 +414,7 @@ To enable nested accordions you need to wrap the nested accordion in an element 
 
 Use [UI SDK](https://ui-sdk.dev/docs/web-components/components/accordion) with Flowbite to allow AI agents to read the accordion state and open or close its panels.
 
-Use the Agentic preview button in each example to simulate these actions. Select the UI SDK (agentic code) tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
 
 Install the following packages in a project with a JavaScript bundler:
 

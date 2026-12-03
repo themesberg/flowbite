@@ -552,13 +552,17 @@
     opacity: 1;
 }
 
+#navWrapper {
+    margin-top: var(--docs-navbar-height, 4rem);
+    height: calc(100dvh - var(--docs-navbar-height, 4rem));
+    padding-top: 1rem;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+}
+
 @media (min-width: 64rem) {
     #navWrapper {
-        margin-top: var(--docs-navbar-height, 4rem);
         top: var(--docs-navbar-height, 4rem);
-        height: calc(100dvh - var(--docs-navbar-height, 4rem));
         padding-top: calc(var(--docs-sidebar-label-gap, 2.625rem) - var(--docs-sidebar-label-inset, 0.375rem));
-        overflow-x: hidden;
-        overscroll-behavior: contain;
     }
 }

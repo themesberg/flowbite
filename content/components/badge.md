@@ -423,7 +423,7 @@ Messages
 
 Use [UI SDK](https://ui-sdk.dev/) with Flowbite to allow AI agents to read badge labels and counts, follow badge links, and remove dismissible chips.
 
-Use the Agentic preview button in each example to simulate these actions. Select the UI SDK (agentic code) tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
 
 Install the packages in a project with a JavaScript bundler:
 

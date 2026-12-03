@@ -6,12 +6,15 @@ import { createAvatarSimulation } from './docs-agent-avatar';
 import { createBadgeSimulation } from './docs-agent-badges';
 import { createBannerSimulation } from './docs-agent-banners';
 import { createBottomNavigationSimulation } from './docs-agent-bottom-navigation';
+import { createBreadcrumbSimulation } from './docs-agent-breadcrumb';
 export { createAgent } from '@ui-sdk/web/agent';
 export { createHighlighter } from './docs-agent-highlight';
 
 const wrapper = document.getElementById('exampleWrapper');
 if (wrapper) {
-    if (wrapper.querySelector('[data-bottom-navigation]')) {
+    if (wrapper.querySelector('flowbite-breadcrumb')) {
+        window.simulateAgent = createBreadcrumbSimulation(wrapper);
+    } else if (wrapper.querySelector('[data-bottom-navigation]')) {
         window.simulateAgent = createBottomNavigationSimulation(wrapper);
     } else if (wrapper.querySelector('flowbite-banner')) {
         window.simulateAgent = createBannerSimulation(wrapper);

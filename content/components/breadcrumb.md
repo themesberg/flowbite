@@ -19,7 +19,7 @@ Flowbite includes two styles of breadcrumb elements, one that has a transparent 
 
 Use the following breadcrumb example to show the hierarchical structure of pages.
 
-{{< example class="flex justify-center" github="components/breadcrumb.md" show_dark=true >}}
+{{< example class="flex justify-center" github="components/breadcrumb.md" show_dark=true id="breadcrumb-default-example" agentic="breadcrumb/default" agentic_label="Default breadcrumb" >}}
 
 <nav class="flex" aria-label="Breadcrumb">
   <ol class="inline-flex items-center space-x-1 md:space-x-2 rtl:space-x-reverse">
@@ -49,7 +49,7 @@ Use the following breadcrumb example to show the hierarchical structure of pages
 
 You can alternatively also use the breadcrumb components with a solid background.
 
-{{< example class="flex justify-center" github="components/breadcrumb.md" show_dark=true >}}
+{{< example class="flex justify-center" github="components/breadcrumb.md" show_dark=true id="breadcrumb-solid-example" agentic="breadcrumb/solid" agentic_label="Solid background breadcrumb" >}}
 
 <!-- Breadcrumb -->
 <nav class="flex p-3 bg-neutral-secondary-medium border border-default-medium rounded-base" aria-label="Breadcrumb">
@@ -80,7 +80,7 @@ You can alternatively also use the breadcrumb components with a solid background
 
 Use this example to show a list of items such as the branches from GitHub and a dropdown component.
 
-{{< example class="flex justify-center pb-48" github="components/breadcrumb.md" show_dark=true >}}
+{{< example class="flex justify-center py-24" github="components/breadcrumb.md" show_dark=true id="breadcrumb-header-example" agentic="breadcrumb/header" agentic_label="Issue breadcrumb" >}}
 
 <!-- Breadcrumb -->
 <nav class="flex-warp md:flex justify-between" aria-label="Breadcrumb">
@@ -130,7 +130,7 @@ Use this example to show a list of items such as the branches from GitHub and a 
 
 Use this example to show dropdown components inside the breadcrumbs.
 
-{{< example class="flex justify-center pb-48" github="components/breadcrumb.md" show_dark=true >}}
+{{< example class="flex justify-center py-24" github="components/breadcrumb.md" show_dark=true id="breadcrumb-dropdown-example" agentic="breadcrumb/dropdown" agentic_label="Project and database breadcrumb" >}}
 
 <!-- Breadcrumb -->
 <nav class="flex justify-between" aria-label="Breadcrumb">
@@ -188,7 +188,7 @@ Use this example to show dropdown components inside the breadcrumbs.
 
 Use a button with dropdown as the current page in a breadcrumb component.
 
-{{< example class="flex justify-center pb-48" github="components/breadcrumb.md" show_dark=true >}}
+{{< example class="flex justify-center py-24" github="components/breadcrumb.md" show_dark=true id="breadcrumb-button-example" agentic="breadcrumb/button" agentic_label="Database breadcrumb" >}}
 
 <nav class="flex" aria-label="Breadcrumb">
   <ol class="inline-flex items-center space-x-1 md:space-x-2 rtl:space-x-reverse">
@@ -237,7 +237,7 @@ Use a button with dropdown as the current page in a breadcrumb component.
 
 Use this example to navigate between pages with a button group component next to the breadcrumbs.
 
-{{< example class="flex justify-center pb-48" github="components/breadcrumb.md" show_dark=true >}}
+{{< example class="flex justify-center" github="components/breadcrumb.md" show_dark=true id="breadcrumb-navigation-example" agentic="breadcrumb/navigation" agentic_label="Navigation breadcrumb" >}}
 
 <nav class="flex" aria-label="Breadcrumb">
   <div class="inline-flex shadow-xs -space-x-px me-2.5" role="group">
@@ -271,3 +271,20 @@ Use this example to navigate between pages with a button group component next to
 </nav>
 {{< /example >}}
 
+## UI SDK integration
+
+Use [UI SDK](https://ui-sdk.dev/) with Flowbite to make breadcrumb navigation available to AI agents. Agents can read the page hierarchy and current location, select links, and use dropdown menus or navigation buttons.
+
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The example defines a `flowbite-breadcrumb` adapter using UI SDK’s `definePrimitive` and `createParts` APIs. Its description exposes the page hierarchy and current location. Keep this description and `aria-current="page"` in sync with your application’s route.
+
+Wrap links and navigation buttons with `ui-button`. For dropdown examples, use `ui-menu`, `ui-menu-trigger`, `ui-menu-content`, and `ui-menu-item`. These components keep Flowbite’s styles and expose the `press` and `setOpen` actions. Give each control an accessible label so an agent can identify it.
+
+Connect `snapshot`, `query`, and `act` to your agent’s tools. Set the link destinations to your application’s routes and listen for `action` events to connect menu items and navigation buttons to your router. The documentation preview keeps navigation inside the example and restores the menus when the sequence finishes or is stopped.

@@ -46,7 +46,7 @@ def check_output(project, output):
     sdk = (output / 'getting-started/ui-sdk/index.html').read_text()
     assert 'Introduction\n' in sdk
     assert 'to set up Tailwind CSS and Flowbite before continuing.' in sdk
-    for component in ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation']:
+    for component in ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb']:
         assert re.search(rf'href="https?://[^"/]+/docs/components/{component}/" class="text-fg-brand hover:underline"', sdk), component
     mcp = (output / 'getting-started/mcp-ui/index.html').read_text()
     for text in ['Install dependencies using NPM', 'Run a local development server',
@@ -65,11 +65,27 @@ def check_output(project, output):
 
     navigation = (output / 'components/bottom-navigation/index.html').read_text()
     assert navigation.count('data-agentic-markup') == 8
-    assert navigation.count('>UI SDK (agentic code)</button>') == 8
+    assert navigation.count('>UI SDK</button>') == 8
     markdown = (output / 'components/bottom-navigation/index.md').read_text()
     for example in (project / 'assets/agentic/bottom-navigation').glob('*.html'):
         assert example.read_text().strip() in markdown, example.name
     assert 'initBottomNavigation' in markdown
+    assert 'initAccordions' not in markdown
+
+    breadcrumb = (output / 'components/breadcrumb/index.html').read_text()
+    assert breadcrumb.count('data-agentic-markup') == 6
+    assert breadcrumb.count('>UI SDK</button>') == 6
+    assert not re.search(r'\{\{(?:<|&lt;)|(?:>|&gt;)\}\}|\ufffd', breadcrumb)
+    parser = CodeBlocks()
+    parser.feed(breadcrumb)
+    source = (project / 'content/components/breadcrumb.md').read_text()
+    for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
+        assert markup.strip() in parser.blocks, 'Incomplete vanilla breadcrumb markup'
+    markdown = (output / 'components/breadcrumb/index.md').read_text()
+    for example in (project / 'assets/agentic/breadcrumb').glob('*.html'):
+        assert example.read_text().strip() in markdown, example.name
+    assert 'flowbiteBreadcrumb = definePrimitive' in markdown
+    assert 'initDropdowns' in markdown
     assert 'initAccordions' not in markdown
 
 

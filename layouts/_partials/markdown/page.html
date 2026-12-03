@@ -34,7 +34,7 @@
         {{- $label := partial "markdown/attribute.html" (dict "Name" "agentic_label" "Markup" $opening) -}}
         {{- $value := partial "markdown/attribute.html" (dict "Name" "agentic_value" "Markup" $opening) -}}
         {{- $code := partial "agentic/code.html" (dict "Component" $component "Markup" $source.Content "Label" $label "Value" $value) -}}
-        {{- $replacement = printf "%s\nUI SDK (agentic code):\n%s" $replacement (partial "markdown/code-fence.html" (dict "Code" $code "Language" "html")) -}}
+        {{- $replacement = printf "%s\nUI SDK:\n%s" $replacement (partial "markdown/code-fence.html" (dict "Code" $code "Language" "html")) -}}
       {{- end -}}
     {{- end -}}
     {{- $content = replace $content $whole $replacement -}}

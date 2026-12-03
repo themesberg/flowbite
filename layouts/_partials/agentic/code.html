@@ -172,4 +172,51 @@ const tools = {
 // ui-menu-item 'select' events to your router, data, and media APIs.
 </script>` (trim $navigation.Content "\n") $call -}}
 {{- end -}}
+{{- if eq .Component "breadcrumb" -}}
+  {{- $adapter := resources.Get "agentic/breadcrumb/breadcrumb.js" -}}
+  {{- $imports := "" -}}
+  {{- $action := "" -}}
+  {{- if in .Markup "<ui-button" -}}
+    {{- $imports = "import '@ui-sdk/web/button';\n" -}}
+    {{- $link := "Home" -}}
+    {{- if in .Markup "aria-label=\"flowbite.com\"" -}}{{- $link = "flowbite.com" -}}{{- end -}}
+    {{- $action = printf "// Press a breadcrumb link:\n// await tools.act({ steps: [{ ref: %s, action: 'press' }] });" ($link | jsonify) -}}
+  {{- end -}}
+  {{- if in .Markup "<ui-menu" -}}
+    {{- $imports = printf "%simport '@ui-sdk/web/menu';\n" $imports -}}
+    {{- $menu := "Website menu" -}}
+    {{- $item := "Flowbite AI" -}}
+    {{- if in .Markup "aria-label=\"Branch actions\"" -}}
+      {{- $menu = "Branch actions" -}}
+      {{- $item = "Rename" -}}
+    {{- else if in .Markup "aria-label=\"Project menu\"" -}}
+      {{- $menu = "Project menu" -}}
+      {{- $item = "ui.glass" -}}
+    {{- end -}}
+    {{- $action = printf "%s\n\n// Open a breadcrumb menu and select an item:\n// await tools.act({ steps: [\n//   { ref: %s, action: 'setOpen', args: [true] },\n//   { ref: %s, action: 'press', args: [%s] },\n// ] });" $action ($menu | jsonify) ($menu | jsonify) ($item | jsonify) -}}
+  {{- end -}}
+  {{- $script = printf `<script type="module">
+%s
+
+%simport { createAgent } from '@ui-sdk/web/agent';
+
+const agent = createAgent();
+
+// Connect these handlers to your agent's tools.
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+// Read the page hierarchy and current location:
+// const breadcrumb = (await tools.snapshot()).find((item) => item.label === %s);
+// console.log(breadcrumb.text);
+
+%s
+
+// Set link hrefs to your application's routes. Listen for 'action' on
+// ui-button or ui-menu to connect buttons and menu items to your router.
+</script>` (trim $adapter.Content "\n") $imports (.Label | jsonify) (trim $action "\n") -}}
+{{- end -}}
 {{- return (printf "<!-- Install: npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17 -->\n<!-- Add @layer ui-sdk; before @import \"tailwindcss\"; in your CSS entry file. -->\n<!-- Bundle the module imports below with your JavaScript build tool. -->\n\n%s\n\n%s" (trim .Markup "\n") $script) -}}

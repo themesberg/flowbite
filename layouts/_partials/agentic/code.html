@@ -381,22 +381,14 @@ const tools = {
 </script>` $adapter $imports (trim $copy.Content "\n") -}}
 {{- end -}}
 {{- if eq .Component "datepicker" -}}
-  {{- $import := "date-picker" -}}
+  {{- $adapter := resources.Get "agentic/datepicker/adapter.js" -}}
+  {{- $setup := trim $adapter.Content "\n" -}}
   {{- $actions := "setOpen, setValue, clear, setMonth, previous, and next" -}}
-  {{- if findRE "<ui-calendar[[:space:]]" .Markup -}}
-    {{- $import = "calendar" -}}
-    {{- $actions = "setValue, setMonth, previous, and next" -}}
-  {{- else if findRE "<ui-input[[:space:]]" .Markup -}}
-    {{- $import = "input" -}}
+  {{- if findRE "<ui-input[[:space:]]" .Markup -}}
+    {{- $setup = "import '@ui-sdk/web/input';" -}}
     {{- $actions = "setValue" -}}
   {{- end -}}
-  {{- $setup := "" -}}
-  {{- if or (in .Markup "data-today-preset") (in .Markup "data-date-format") -}}
-    {{- $helper := resources.Get "agentic/datepicker/setup.js" -}}
-    {{- $setup = printf "%s\n\nconnectDatepickerExamples(document);\n" (trim $helper.Content "\n") -}}
-  {{- end -}}
   {{- $script = printf `<script type="module">
-import '@ui-sdk/web/%s';
 import { createAgent } from '@ui-sdk/web/agent';
 %s
 const agent = createAgent();
@@ -411,8 +403,9 @@ const tools = {
 // const entries = await tools.snapshot();
 // const picker = entries.find((item) => item.label === %s);
 // Dates use YYYY-MM-DD; ranges use [start, end]; the time input uses HH:mm.
+// For ranges, setOpen(true, 1) opens the end-date calendar.
 // Listen for valuechange to receive the selection and event.detail.source.
-</script>` $import $setup $actions (.Label | jsonify) -}}
+</script>` $setup $actions (.Label | jsonify) -}}
 {{- end -}}
 {{- if eq .Component "carousel" -}}
   {{- $script = printf `<script type="module">

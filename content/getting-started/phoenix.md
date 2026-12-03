@@ -594,53 +594,9 @@ Remove the default `container` class from the `app.html.heex` file to enable the
 
 You can check out the full collection of website sections by browsing the [Flowbite Blocks](https://flowbite.com/blocks/) collection which includes not only marketing sections, but also application UI layouts, CRUD pages, blog templates, and more.
 
-## Datepicker plugin
+## Datepicker
 
-Since the release of version `2.4.0` of Flowbite the Datepicker component is part of the main package so it should work out of the box without any additional setup.
-
-### Versions prior to 2.4.0
-
-To use the <a href="{{< ref "plugins/datepicker" >}}">Flowbite Datepicker</a> plugin using JavaScript you will need to include it into your project via NPM:
-
-{{< code lang="bash" >}}
-npm install flowbite-datepicker --save
-{{< /code >}}
-
-After you've installed the NPM library, you will need to import the `Datepicker` module in your `app.js` file:
-
-{{< code lang="javascript" file="app.js" icon="file" >}}
-import Datepicker from 'flowbite-datepicker/Datepicker';
-{{< /code >}}
-
-Initialize a new element using the `Datepicker` constructor in `app.js` file and optionally add custom options based on your needs:
-
-{{< code lang="javascript" file="app.js" icon="file" >}}
-Hooks = {}
-
-Hooks.Datepicker = {
-    mounted() {
-        const datepickerEl = this.el;
-        new Datepicker(datepickerEl, {
-            // options
-        });
-    },
-    updated() {
-        this.mounted();
-    }
-}
-{{< /code >}}
-
-Add hooks to your livesocket:
-
-{{< code lang="javascript" file="app.js" icon="file" >}}
-let liveSocket = new LiveSocket("/live", Socket, { params: { _csrf_token: csrfToken }, hooks: Hooks })
-{{< /code >}}
-
-Then to your input field add the `Datepicker` `phx-hook` to initialize the datepicker:
-
-{{< code lang="html" file="index.html.heex" icon="file" >}}
-  <input phx-hook="Datepicker" id="myInput" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Select date">
-{{< /code >}}
+The datepicker is included in Flowbite’s JavaScript library. Use the standard [datepicker markup]({{< ref "components/datepicker" >}}) with the Flowbite Phoenix integration configured above. The existing initialization handles datepickers alongside the other components, so you do not need a separate package or hook.
 
 ## Phoenix starter project
 

@@ -1,418 +1,387 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import test from 'node:test';
-import vm from 'node:vm';
-import { datePicker } from '@ui-sdk/core/date-picker';
-import { calendar } from '@ui-sdk/core/calendar';
-import { input as createInput } from '@ui-sdk/core/input';
-import { toISODate } from '@ui-sdk/core/date';
-import { withSource } from '@ui-sdk/web/observe';
+import { JSDOM, VirtualConsole } from 'jsdom';
 
-const source = await readFile(
-    new URL('../src/docs-agent-datepicker.js', import.meta.url),
-    'utf8'
+// Exercise the actual browser bundles and calendar DOM, not replacement
+// datepicker state machines. Build the JS bundles before running this file.
+const require = createRequire(import.meta.url);
+const read = (file) => readFile(new URL(`../${file}`, import.meta.url), 'utf8');
+const vanillaBundle = await read('static/flowbite.min.js');
+const agentBundle = await read('static/docs-ui-sdk.min.js');
+const source = await read('content/components/datepicker.md');
+const examples = new Map(
+    Array.from(
+        source.matchAll(
+            /\{\{< example\s+([^]*?)>\}\}([^]*?)\{\{< \/example >\}\}/g
+        ),
+        ([, attrs, markup]) => [
+            attrs.match(/agentic="datepicker\/([^"]+)"/)[1],
+            markup.trim(),
+        ]
+    )
 );
-const setup = await readFile(
-    new URL('../assets/agentic/datepicker/setup.js', import.meta.url),
-    'utf8'
-);
-const stripImports = (code) =>
-    code.replace(/^import .*;\n/gm, '').replace(/export function/g, 'function');
-const flush = () => new Promise((resolve) => setImmediate(resolve));
+const plain = (value) => JSON.parse(JSON.stringify(value));
+const turn = () => new Promise((resolve) => setTimeout(resolve, 10));
 
-class Element extends EventTarget {
-    constructor(attrs = {}) {
-        super();
-        this.attrs = attrs;
-        this.children = [];
-        this.isConnected = true;
-        this.value = '';
-    }
-    getAttribute(name) {
-        return this.attrs[name] ?? null;
-    }
-    setAttribute(name, value) {
-        this.attrs[name] = value;
-    }
-    hasAttribute(name) {
-        return name in this.attrs;
-    }
-    contains(node) {
-        return (
-            this === node || this.children.some((child) => child.contains(node))
-        );
-    }
-    getClientRects() {
-        return [1];
-    }
-}
-
-// The calendar/date-picker state, validation and change sources are the actual
-// installed SDK. DOM positioning, input rendering and agent transport are stubs.
-function fixture({
-    inline = false,
-    range = false,
-    time = false,
-    actions = false,
-    autohide = false,
-    interrupt,
-    failure,
-    userFocus = false,
-    min,
-    max,
-    initialOpen = false,
-} = {}) {
-    const controller = new AbortController();
-    const calls = [],
-        highlights = [],
-        changes = [];
-    const label = 'Example dates';
-    const root = new Element({
-        'aria-label': label,
-        'close-on-select': autohide ? 'true' : 'false',
-        ...(range ? { mode: 'range' } : {}),
-    });
-    root.localName = time
-        ? 'ui-input'
-        : inline
-        ? 'ui-calendar'
-        : 'ui-date-picker';
-    const fields = Array.from(
-        { length: range ? 2 : 1 },
-        () => new Element({ 'aria-label': label })
+async function fixture(name, agentic = true) {
+    const errors = [];
+    const console = new VirtualConsole();
+    console.on('jsdomError', (error) => errors.push(error.message));
+    const markup = agentic
+        ? await read(`assets/agentic/datepicker/${name}.html`)
+        : examples.get(name);
+    const dom = new JSDOM(
+        `<div id="exampleWrapper" data-agentic-component="datepicker">${markup}</div>`,
+        {
+            runScripts: 'outside-only',
+            pretendToBeVisual: true,
+            url: 'http://localhost/docs/components/datepicker/',
+            virtualConsole: console,
+        }
     );
-    root.children.push(...fields);
-    const content = new Element();
-    const originalFocus = new Element(),
-        chosenFocus = new Element(),
-        body = new Element();
-    const document = { body, activeElement: originalFocus };
-    [originalFocus, chosenFocus, ...fields].forEach((el) => {
-        el.focus = () => {
-            document.activeElement = el;
-        };
-        el.blur = () => {
-            document.activeElement = body;
-        };
+    const window = dom.window,
+        document = window.document;
+    const script = document.createElement('script');
+    script.src = 'http://localhost/docs/runtime.js';
+    Object.defineProperty(document, 'currentScript', {
+        value: script,
+        configurable: true,
     });
-    const initialValue = time
-        ? '00:00'
-        : range
-        ? ['2024-06-07', '2024-06-08']
-        : '2024-06-07';
-    const primitive = time ? createInput : inline ? calendar : datePicker;
-    const instance = primitive({
-        defaultValue: initialValue,
-        defaultMonth: '2024-06',
-        mode: range ? 'range' : 'single',
-        min,
-        max,
-        fixedWeeks: true,
-        onValueChange: (value, { source }) => {
-            changes.push({ value, source });
+    window.matchMedia = () => ({
+        matches: false,
+        addEventListener() {},
+        removeEventListener() {},
+    });
+    window.ResizeObserver = class {
+        observe() {}
+        disconnect() {}
+    };
+    // jsdom has no layout engine. Give visible controls geometry for the SDK's
+    // visibility checks; markup and native event behavior remain untouched.
+    const visible = (el) =>
+        !el.closest('[hidden], .hidden') && el.style.display !== 'none';
+    window.HTMLElement.prototype.getBoundingClientRect = function () {
+        if (this.classList.contains('contents')) return new window.DOMRect();
+        return new window.DOMRect(40, 50, 240, 40);
+    };
+    window.HTMLElement.prototype.getClientRects = function () {
+        if (this.classList.contains('contents')) return [];
+        return visible(this) ? [this.getBoundingClientRect()] : [];
+    };
+    Object.defineProperty(window.HTMLElement.prototype, 'offsetParent', {
+        configurable: true,
+        get() {
+            return visible(this) ? this.parentElement : null;
         },
     });
-    root.api = instance.api;
-    const renderFields = () => {
-        const value = instance.api.getValue();
-        fields.forEach((field, index) => {
-            field.value = (Array.isArray(value) ? value[index] : value) || '';
-        });
-    };
-    renderFields();
-    instance.subscribe(renderFields);
-    const next = new Element(),
-        previous = new Element(),
-        trigger = new Element(),
-        clear = new Element();
-    const today = new Element();
-    today.querySelector = () => new Element();
-    root.children.push(trigger);
-    content.children.push(next, previous, clear);
-    Object.defineProperty(next, 'disabled', {
-        get: () => Boolean(max && instance.api.getMonth() === max.slice(0, 7)),
-    });
-    const days = () =>
-        Array.from({ length: 28 }, (_, index) => {
-            const date = `${instance.api.getMonth()}-${String(
-                index + 1
-            ).padStart(2, '0')}`;
-            const day = new Element({
-                'data-value': date,
-                ...((min && date < min) || (max && date > max)
-                    ? { 'data-disabled': '' }
-                    : {}),
-            });
-            content.children.push(day);
-            day.blur = () => {
-                document.activeElement = body;
-            };
-            return day;
-        });
-    root.querySelector = (selector) =>
-        selector === 'input'
-            ? fields[0]
-            : selector.includes('trigger')
-            ? trigger
-            : null;
-    root.querySelectorAll = () => fields;
-    document.querySelectorAll = () => days();
-    document.querySelector = (selector) => {
-        if (selector === 'ui-date-picker-content') return content;
-        if (selector.includes('ui-calendar-next')) return next;
-        if (selector.includes('ui-calendar-previous')) return previous;
-        if (selector.includes('ui-date-picker-clear')) return clear;
-        if (selector === '[data-today-preset]') return actions ? today : null;
-        const date = selector.match(/data-value="([^"]+)"/)?.[1];
-        return date
-            ? days().find((day) => day.getAttribute('data-value') === date)
-            : null;
-    };
-    let destroyed = false;
-    const context = vm.createContext({
-        Event,
-        Date,
-        queueMicrotask,
-        toISODate,
-        setTimeout: (callback) => setTimeout(callback, 1),
-        clearTimeout,
-        connectDatepickerExamples() {},
-        createAgent: () => ({
-            snapshot: async () => [
-                {
-                    component: root.localName.slice(3),
-                    label,
-                    ref: 'dates',
-                    actions: time
-                        ? ['setValue']
-                        : [
-                              'setValue',
-                              'setMonth',
-                              'previous',
-                              'next',
-                              ...(!inline ? ['setOpen', 'clear'] : []),
-                          ],
-                },
-            ],
-            act: async ({ steps: [step] }) => {
-                assert.equal(
-                    controller.signal.aborted,
-                    false,
-                    'no actions after cancellation'
-                );
-                assert.equal(step.ref, 'dates');
-                if (interrupt === step.action) {
-                    controller.abort();
-                    if (userFocus) document.activeElement = chosenFocus;
-                }
-                await Promise.resolve();
-                withSource('agent', () => root.api[step.action](...step.args));
-                if (step.action === 'setOpen' && step.args[0] && !userFocus)
-                    document.activeElement = days()[0];
-                calls.push({
-                    action: step.action,
-                    args: structuredClone(step.args),
-                    value: structuredClone(root.api.getValue()),
-                    fields: fields.map((field) => field.value),
-                    open: root.api.isOpen?.(),
-                });
-                return failure === step.action
-                    ? { ok: false, error: { message: 'Action failed' } }
-                    : { ok: true };
-            },
-        }),
-        createHighlighter: () => ({
-            select: (target, options) => {
-                assert.ok(target);
-                highlights.push({ target, ...options });
-            },
-            clear() {},
-            destroy() {
-                destroyed = true;
-            },
-        }),
-    });
-    vm.runInContext(stripImports(source), context);
-    const run = context.createDatepickerSimulation({
-        querySelector: () => root,
-        ownerDocument: document,
-    });
-    if (!inline && !time) root.api.setOpen(initialOpen);
+    const timeout = window.setTimeout.bind(window);
+    window.setTimeout = (fn, delay, ...args) =>
+        timeout(fn, Math.min(delay || 0, 5), ...args);
+    window.eval(agentic ? agentBundle : vanillaBundle);
+    await turn();
+    window.initDatepickers();
+    const root = document.querySelector('flowbite-datepicker, ui-input');
+    const agent = agentic ? window.FlowbiteUISDK.createAgent() : null;
+    if (agent) await agent.snapshot();
+    const calendars = Array.from(
+        document.querySelectorAll(
+            '[datepicker], [inline-datepicker], [date-rangepicker]'
+        ),
+        (el) => el.rangepicker?.datepickers || [el.datepicker]
+    ).flat();
     return {
-        controller,
-        instance,
-        calls,
-        changes,
-        highlights,
+        window,
         document,
-        originalFocus,
-        chosenFocus,
-        fields,
-        run: () => run(controller.signal),
-        assertRestored() {
-            assert.deepEqual(root.api.getValue(), initialValue);
-            if (!time) assert.equal(root.api.getMonth(), '2024-06');
-            if (!time && !inline) assert.equal(root.api.isOpen(), initialOpen);
-            assert.equal(
-                document.activeElement,
-                userFocus ? chosenFocus : originalFocus
-            );
-            assert.ok(destroyed);
-            instance.destroy();
-        },
+        root,
+        agent,
+        calendars,
+        errors,
+        close: () => window.close(),
     };
 }
 
-for (const options of [
-    {},
-    { inline: true },
-    { range: true },
-    { autohide: true },
-    { actions: true },
-    { min: '2024-06-04', max: '2024-06-20' },
-    { initialOpen: true },
-]) {
-    test(`select dates and restore the picker: ${JSON.stringify(
-        options
-    )}`, async () => {
-        const view = fixture(options);
-        await view.run();
-        await flush();
-        const selections = view.calls.filter(
-            (call) => call.action === 'setValue'
-        );
-        assert.ok(selections.length > 0);
-        for (const selection of selections) {
-            assert.deepEqual(selection.value, selection.args[0]);
+for (const name of examples.keys()) {
+    test(`${name}: agent preview retains the original inputs and calendar markup`, async () => {
+        const native = await fixture(name, false),
+            agentic = await fixture(name);
+        try {
+            assert.deepEqual(agentic.errors, []);
+            const fields = (view) =>
+                Array.from(
+                    view.document.querySelectorAll('input'),
+                    (input) => ({
+                        id: input.id,
+                        type: input.type,
+                        class: input.className.split(/\s+/).sort().join(' '),
+                        placeholder: input.placeholder,
+                    })
+                );
+            assert.deepEqual(fields(agentic), fields(native));
             assert.deepEqual(
-                selection.fields,
-                Array.isArray(selection.value)
-                    ? selection.value
-                    : [selection.value]
-            );
-        }
-        if (options.range) {
-            assert.equal(selections.length, 2);
-            assert.equal(selections[0].value[0], selections[0].value[1]);
-            assert.ok(selections[1].value[1] > selections[1].value[0]);
-        }
-        if (options.autohide)
-            assert.ok(
-                view.calls.some(
-                    (call) => call.action === 'setOpen' && !call.open
+                agentic.calendars.map(
+                    (calendar) =>
+                        calendar.pickerElement.querySelector(
+                            '.datepicker-picker'
+                        ).outerHTML
+                ),
+                native.calendars.map(
+                    (calendar) =>
+                        calendar.pickerElement.querySelector(
+                            '.datepicker-picker'
+                        ).outerHTML
                 )
             );
-        if (options.actions)
+            const snapshot = await agentic.agent.snapshot();
             assert.ok(
-                view.calls.some(
-                    (call) => call.action === 'clear' && call.value === null
+                snapshot.some(
+                    (item) =>
+                        item.component ===
+                        (name === 'time' ? 'input' : 'flowbite-datepicker')
                 )
             );
-        assert.ok(
-            view.changes.some(
-                (change) => change.source === 'agent' && change.value !== null
-            )
-        );
-        assert.ok(
-            view.highlights.some(
-                (item) =>
-                    item.target.hasAttribute('data-value') &&
-                    item.cursorPlacement === 'bottom-right'
-            )
-        );
-        view.assertRestored();
+        } finally {
+            native.close();
+            agentic.close();
+        }
+    });
+    test(`${name}: simulation selects a value and restores the original calendar`, async () => {
+        const view = await fixture(name);
+        try {
+            const before = plain(view.root.api.getValue());
+            const fields = Array.from(
+                view.document.querySelectorAll('input'),
+                (input) => input.value
+            );
+            const states = view.calendars.map((calendar) => [
+                calendar.active,
+                calendar.picker.viewDate,
+                calendar.picker.currentView.id,
+            ]);
+            const changes = [];
+            view.root.addEventListener('valuechange', (event) =>
+                changes.push(plain(event.detail))
+            );
+            await view.window.simulateAgent(
+                new view.window.AbortController().signal
+            );
+            await turn();
+            assert.ok(
+                changes.some((change) => change.source === 'agent'),
+                name
+            );
+            assert.deepEqual(plain(view.root.api.getValue()), before);
+            assert.deepEqual(
+                Array.from(
+                    view.document.querySelectorAll('input'),
+                    (input) => input.value
+                ),
+                fields
+            );
+            assert.deepEqual(
+                view.calendars.map((calendar) => [
+                    calendar.active,
+                    calendar.picker.viewDate,
+                    calendar.picker.currentView.id,
+                ]),
+                states
+            );
+            assert.equal(
+                view.document.querySelector('.docs-agent-highlight'),
+                null
+            );
+            assert.deepEqual(view.errors, []);
+        } finally {
+            view.close();
+        }
     });
 }
 
-test('the time example selects a valid time and restores the original value', async () => {
-    const view = fixture({ time: true });
-    await view.run();
-    await flush();
-    assert.equal(view.calls[0].value, '10:30');
-    view.assertRestored();
-});
-
-for (const options of [
-    { interrupt: 'setValue' },
-    { failure: 'setValue' },
-    { interrupt: 'setOpen', userFocus: true },
-    { interrupt: 'next', range: true },
-]) {
-    test(`restoration survives cancellation and late actions: ${JSON.stringify(
-        options
-    )}`, async () => {
-        const view = fixture(options);
-        if (options.failure) await assert.rejects(view.run(), /Action failed/);
-        else await view.run();
-        await flush();
-        view.assertRestored();
-    });
-}
-
-test('a pre-aborted preview does not perform any actions', async () => {
-    const view = fixture();
-    view.controller.abort();
-    await view.run();
-    assert.equal(view.calls.length, 0);
-    view.instance.destroy();
-});
-
-test('real SDK rejects invalid dates and dates outside the bounds', () => {
-    for (const mode of ['single', 'range']) {
-        const instance = datePicker({
-            mode,
-            min: '2024-06-04',
-            max: '2024-06-20',
+test('range actions fill both original fields and can open the end calendar', async () => {
+    const view = await fixture('range');
+    try {
+        const [entry] = (await view.agent.snapshot()).filter(
+            (item) => item.component === 'flowbite-datepicker'
+        );
+        const result = await view.agent.act({
+            steps: [
+                {
+                    ref: entry.ref,
+                    action: 'setValue',
+                    args: [['2026-12-10', '2026-12-15']],
+                },
+                { ref: entry.ref, action: 'setOpen', args: [true, 1] },
+            ],
         });
-        for (const value of mode === 'range'
-            ? [
-                  ['2024-06-03', '2024-06-10'],
-                  ['2024-06-10', '2024-06-21'],
-              ]
-            : ['2024-02-31', '2024-06-03', '2024-06-21']) {
-            assert.equal(instance.api.setValue(value), false);
-            assert.equal(instance.api.getValue(), null);
-        }
-        instance.destroy();
+        assert.equal(result.ok, true);
+        assert.deepEqual(
+            Array.from(
+                view.document.querySelectorAll('input'),
+                (input) => input.value
+            ),
+            ['12/10/2026', '12/15/2026']
+        );
+        assert.equal(view.calendars[1].active, true);
+        assert.equal(view.calendars[0].active, false);
+        view.root.api.clear();
+        assert.deepEqual(plain(view.root.api.getValue()), [null, null]);
+    } finally {
+        view.close();
     }
 });
 
-test('custom format updates the field and its input draft without replacing invalid text', async () => {
-    const field = new Element();
-    const picker = new Element();
-    let value = '2024-06-10';
-    let drafts = 0;
-    picker.api = { getValue: () => value };
-    picker.querySelector = () => field;
-    field.addEventListener('input', () => drafts++);
-    const root = {
-        querySelectorAll: (selector) =>
-            selector.includes('date-format') ? [picker] : [],
-    };
-    const context = vm.createContext({
-        Event,
-        queueMicrotask,
-        Date,
-        toISODate,
-    });
-    vm.runInContext(stripImports(setup), context);
-    const destroy = context.connectDatepickerExamples(root);
-    await flush();
-    assert.equal(field.value, '06-10-2024');
-    assert.equal(drafts, 1);
-    field.value = 'not a date';
-    field.setAttribute('aria-invalid', 'true');
-    picker.dispatchEvent(new Event('valuechange'));
-    await flush();
-    assert.equal(field.value, 'not a date');
-    delete field.attrs['aria-invalid'];
-    value = '2024-06-12';
-    picker.dispatchEvent(new Event('valuechange'));
-    await flush();
-    assert.equal(field.value, '06-12-2024');
-    value = '2024-06-13';
-    picker.dispatchEvent(new Event('valuechange'));
-    destroy();
-    await flush();
-    assert.equal(field.value, '06-12-2024');
+test('date limits, invalid dates, and disabled inputs reject agent changes', async () => {
+    const view = await fixture('limits');
+    try {
+        view.root.api.setValue('2024-06-10');
+        for (const value of [
+            '2024-06-01',
+            '2025-05-06',
+            '2024-02-30',
+            '12/10/2024',
+        ])
+            assert.throws(() => view.root.api.setValue(value));
+        assert.equal(view.root.api.getValue(), '2024-06-10');
+        const input = view.document.querySelector('input');
+        input.readOnly = true;
+        assert.throws(
+            () => view.root.api.setValue('2024-06-15'),
+            /not editable/
+        );
+        input.readOnly = false;
+        input.disabled = true;
+        assert.throws(() => view.root.api.setOpen(true), /not editable/);
+    } finally {
+        view.close();
+    }
+});
+
+test('canceling an agent value change leaves the native calendar unchanged', async () => {
+    const view = await fixture('default');
+    try {
+        view.root.addEventListener('valuechange', (event) =>
+            event.preventDefault()
+        );
+        view.root.api.setValue('2026-12-15');
+        assert.equal(view.calendars[0].getDate(), undefined);
+        assert.equal(view.document.querySelector('input').value, '');
+    } finally {
+        view.close();
+    }
+});
+
+test('stopping a simulation restores the date, month, focus, and popup', async () => {
+    const view = await fixture('default');
+    try {
+        view.root.api.setValue('2026-12-05');
+        const input = view.document.querySelector('input');
+        input.focus();
+        const controller = new view.window.AbortController();
+        view.root.addEventListener('valuechange', (event) => {
+            if (event.detail.source === 'agent')
+                view.window.setTimeout(() => controller.abort(), 0);
+        });
+        await view.window.simulateAgent(controller.signal);
+        await turn();
+        assert.equal(controller.signal.aborted, true);
+        assert.equal(view.root.api.getValue(), '2026-12-05');
+        assert.equal(view.root.api.getMonth(), '2026-12');
+        assert.equal(view.root.api.isOpen(), true);
+        assert.equal(view.document.activeElement, input);
+        assert.equal(
+            view.document.querySelector('.docs-agent-highlight'),
+            null
+        );
+    } finally {
+        view.close();
+    }
+});
+
+test('native month/year navigation, keyboard selection, Today, and Clear still work', async () => {
+    const view = await fixture('actions', false);
+    try {
+        const calendar = view.calendars[0],
+            input = view.document.querySelector('input');
+        calendar.setDate('12/15/2026');
+        calendar.show();
+        input.dispatchEvent(
+            new view.window.KeyboardEvent('keydown', {
+                key: 'ArrowRight',
+                bubbles: true,
+            })
+        );
+        input.dispatchEvent(
+            new view.window.KeyboardEvent('keydown', {
+                key: 'Enter',
+                bubbles: true,
+            })
+        );
+        assert.equal(calendar.getDate('yyyy-mm-dd'), '2026-12-16');
+        calendar.pickerElement.querySelector('.view-switch').click();
+        assert.equal(calendar.picker.currentView.id, 1);
+        calendar.pickerElement.querySelector('.view-switch').click();
+        assert.equal(calendar.picker.currentView.id, 2);
+        calendar.pickerElement.querySelector('.today-btn').click();
+        const today = new Date();
+        assert.equal(
+            calendar.getDate('yyyy-mm-dd'),
+            `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(
+                2,
+                '0'
+            )}-${String(today.getDate()).padStart(2, '0')}`
+        );
+        calendar.pickerElement.querySelector('.clear-btn').click();
+        assert.equal(input.value, '');
+        input.dispatchEvent(
+            new view.window.KeyboardEvent('keydown', {
+                key: 'Escape',
+                bubbles: true,
+            })
+        );
+        assert.equal(calendar.active, false);
+    } finally {
+        view.close();
+    }
+});
+
+test('initializing again reuses one calendar and destroy removes it', async () => {
+    const view = await fixture('default', false);
+    try {
+        const [first] = view.window.initDatepickers();
+        const [second] = view.window.initDatepickers();
+        assert.equal(first, second);
+        assert.equal(view.document.querySelectorAll('.datepicker').length, 1);
+        first.destroyAndRemoveInstance();
+        assert.equal(view.document.querySelectorAll('.datepicker').length, 0);
+        assert.equal(
+            view.document.querySelector('input').datepicker,
+            undefined
+        );
+        assert.deepEqual(view.errors, []);
+    } finally {
+        view.close();
+    }
+});
+
+test('internal locales work and the npm package has no external datepicker dependency', async () => {
+    const view = await fixture('default', false);
+    try {
+        const { ro } = require('../lib/cjs/components/datepicker/locales.js');
+        const calendar = view.calendars[0];
+        Object.assign(calendar.constructor.locales, ro);
+        calendar.setOptions({ language: 'ro', format: 'dd/mm/yyyy' });
+        calendar.setDate('15/12/2026');
+        assert.equal(calendar.getDate('yyyy-mm-dd'), '2026-12-15');
+        assert.match(calendar.pickerElement.textContent, /Decembrie/);
+        const packageJson = JSON.parse(await read('package.json'));
+        assert.equal(
+            packageJson.dependencies['flowbite-datepicker'],
+            undefined
+        );
+        assert.ok(packageJson.files.includes('LICENSE-datepicker'));
+        assert.match(vanillaBundle, /Copyright \(c\) 2019 Hidenao Miyamoto/);
+    } finally {
+        view.close();
+    }
 });

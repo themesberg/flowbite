@@ -300,14 +300,16 @@ def check_output(project, output):
     for snippet in (project / 'assets/agentic/datepicker').glob('*.html'):
         markup = snippet.read_text()
         assert markup.strip() in markdown, snippet.name
-        assert not re.search(r'<(?:input|div)\b[^>]*\s(?:datepicker|inline-datepicker|date-rangepicker)(?:[\s=>]|-)', markup), snippet.name
         if snippet.stem != 'time':
-            assert 'fixed-weeks' in markup
-            assert re.search(r'<ui-calendar-weeks\s*>', markup)
-    for module in ['date-picker', 'calendar', 'input']:
-        assert f"import '@ui-sdk/web/{module}';" in markdown
+            assert '<flowbite-datepicker class="contents"' in markup
+            assert re.search(r'<(?:input|div)\b[^>]*\s(?:datepicker|inline-datepicker|date-rangepicker)(?:[\s=>]|-)', markup), snippet.name
+            assert '<ui-calendar' not in markup and '<ui-date-picker' not in markup
+    assert "import '@ui-sdk/web/input';" in markdown
+    assert "import { initDatepickers } from 'flowbite';" in markdown
+    assert 'flowbiteDatepicker = definePrimitive' in markdown
     assert 'initDatepickers();' in markdown and 'initAccordions' not in markdown
-    assert 'connectDatepickerExamples(document)' in markdown
+    assert 'npm install flowbite-datepicker' not in markdown
+    assert '@source "../node_modules/flowbite";' in markdown
     plugin = (output / 'plugins/datepicker/index.html').read_text()
     assert '/docs/components/datepicker/' in plugin
     assert '<meta http-equiv="refresh"' in plugin

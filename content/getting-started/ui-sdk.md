@@ -226,7 +226,7 @@ The following component pages include UI SDK integrations and an Agentic preview
 
 Use Agentic preview to simulate the interactions. Select the UI SDK tab to copy the integration for an example. The HTML and JavaScript tabs contain the standard Flowbite version.
 
-Some examples include a custom adapter built with `definePrimitive` and `createParts`. Copy that adapter along with the markup and imports. When converting an existing component, replace its Flowbite behavior attributes with the UI SDK markup shown in the example so a single runtime manages its state.
+Some examples include a custom adapter built with `definePrimitive` and `createParts`. Copy that adapter along with the markup and imports. Use the UI SDK markup shown for each example when converting an existing component. The datepicker adapter keeps Flowbite’s data attributes and connects to the built-in calendar, preserving its styles and behavior. Other examples replace the Flowbite behavior attributes with UI SDK components so one runtime manages the component’s state.
 
 ## Open-source community
 

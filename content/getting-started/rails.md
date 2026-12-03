@@ -144,24 +144,7 @@ Alternatively to all of the above you can also include the JavaScript via CDN:
 
 ### Datepicker
 
-Since the release of version `2.4.0` of Flowbite the Datepicker component is now part of the main package so you don't need to include `datepicker.turbo.js` separately. It will work out of the box.
-
-### Versions prior to 2.4.0
-
-In order to support turbo load from Ruby on Rails 7, you have to include the `datepicker.turbo.js` file either from NPM or CDN into your project.
-
-Include the following JavaScript file to support the datepicker component:
-
-{{< code lang="ruby" file="importmap.rb" icon="file" >}}
-pin "flowbite-datepicker", to: "https://cdn.jsdelivr.net/npm/flowbite@2.3.0/dist/datepicker.turbo.min.js"
-{{< /code >}}
-
-Don't forget to also import it inside your `application.js` file:
-
-{{< code lang="javascript" file="application.js" icon="file" >}}
-import 'flowbite-datepicker';
-import 'flowbite/dist/datepicker.turbo.js';
-{{< /code >}}
+The datepicker is included in Flowbite’s JavaScript library and works with the Turbo bundle configured above. Use the standard [datepicker markup]({{< ref "components/datepicker" >}}) and include Flowbite in your Tailwind source paths. You do not need a separate datepicker package or Turbo script.
 
 ## Building your project
 

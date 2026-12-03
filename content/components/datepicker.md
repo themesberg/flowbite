@@ -12,11 +12,11 @@ next: Device mockups
 nextLink: components/device-mockups/
 ---
 
-The Tailwind CSS datepicker component developed by Flowbite is built with vanilla JavaScript and using the utility-first classes from Tailwind. The datepicker features both inline and a date range picker functionality and some extra options such as autohide, custom format, positioning, and more. Check out the [timepicker component](https://flowbite.com/docs/forms/timepicker/) to select time alongside dates.
+The Tailwind CSS datepicker component is built into Flowbite’s JavaScript library and uses the utility classes from Tailwind CSS. The datepicker features both inline and a date range picker functionality and some extra options such as autohide, custom format, positioning, and more. Check out the [timepicker component](https://flowbite.com/docs/forms/timepicker/) to select time alongside dates.
 
 ## Getting started
 
-If you want to use the datepicker component from Flowbite you have to include the Flowbite JavaScript file either via NPM or CDN. For versions before `2.4.0` please continue using the dedicated CDN and component.
+The datepicker is included in Flowbite’s JavaScript bundle. Follow the quickstart guide to install Flowbite using NPM or load the bundle from a CDN. You do not need a separate datepicker package or script.
 
 Follow the [quickstart guide]({{< ref "getting-started/quickstart" >}}) and then include the following JavaScript file:
 
@@ -30,12 +30,12 @@ Alternatively you can also use CDN to include the datepicker JavaScript.
 <script src="https://cdn.jsdelivr.net/npm/flowbite@{{< current_version >}}/dist/flowbite.min.js"></script>
 {{< /code >}}
 
-Also make sure that you add the source files for Tailwind in your main CSS file:
+Include Flowbite’s source files in your main CSS file so Tailwind generates the calendar styles:
 
 {{< code lang="css" file="style.css" icon="file" >}}
 @import "tailwindcss";
 
-@source "../node_modules/flowbite-datepicker";
+@source "../node_modules/flowbite";
 {{< /code >}}
 
 If you'd like to manually be able to manipulate the datepicker component using JavaScript then you should <a href="#javascript">install the component using NPM</a> and include it into your JavaScript code.
@@ -202,21 +202,21 @@ If you would like to enable dark mode for the datepicker please follow the [dark
 
 ## UI SDK integration
 
-Use UI SDK with Flowbite to allow AI agents to open a datepicker, browse months, select dates or a date range, and clear the selection. The inline calendar and time input also expose their values and available actions.
+Use UI SDK with Flowbite to allow AI agents to open calendars, select dates and date ranges, navigate between months, and clear selections. The adapter connects to Flowbite’s built-in datepicker, keeping the same markup, styles, and behavior as the standard component.
 
 Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
 
 Install the following packages in a project with a JavaScript bundler:
 
 {{< code lang="bash" >}}
-npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+npm install flowbite @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
 {{< /code >}}
 
-Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. Import `@ui-sdk/web/date-picker` for an input with a calendar popup, or `@ui-sdk/web/calendar` for an inline calendar. The examples style the input, trigger, calendar days, and navigation controls with Flowbite classes. Give each component an accessible label so an agent can identify it.
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. Keep the existing datepicker markup inside the `flowbite-datepicker` element and copy the adapter from the UI SDK tab. The adapter uses `definePrimitive` and `createParts` to expose the Flowbite instance to agents. Flowbite continues to handle the calendar, keyboard controls, formatting, date limits, and action buttons.
 
-Use `mode="range"` for start and end dates. Selected values use `YYYY-MM-DD`, with a pair of dates for a range. Set `min` and `max` using the same format, and use `close-on-select="true"` to close the calendar after a selection. The custom format example includes a helper that displays `MM-DD-YYYY` while keeping the selected value in ISO format. The time example uses `ui-input` with the native time field and an `HH:mm` value.
+Give each datepicker an accessible label so an agent can identify it. Use `setValue` with a date in `YYYY-MM-DD` format or a range as `[start, end]`. The input keeps the format configured with `datepicker-format`. Use `setOpen`, `setMonth`, `previous`, `next`, and `clear` to control the calendar. For date ranges, pass `1` as the second argument to `setOpen` to open the end-date calendar. The time input uses `ui-input` and accepts values in `HH:mm` format.
 
-Connect `snapshot`, `query`, and `act` to your agent's tools. Datepickers expose `setOpen`, `setValue`, `clear`, `setMonth`, `previous`, and `next`. Inline calendars expose the selection and month actions. Listen for `valuechange` to read the selected value and the interaction source. The documentation preview selects dates through these actions, updates the fields, and restores the original values, month, and popup when it finishes or is stopped.
+Connect `snapshot`, `query`, and `act` to your agent’s tools. Listen for `valuechange` on the adapter to receive the selected value and interaction source. The preview restores the original values and calendar state when the sequence finishes or is stopped.
 
 ## JavaScript Behaviour
 
@@ -550,7 +550,7 @@ datepicker.show();
 // programatically hide the datepicker
 datepicker.hide();
 
-// use this method to get the parent datepicker instance from https://mymth.github.io/vanillajs-datepicker/#/
+// access the built-in calendar instance for additional options and methods
 datepicker.getDatepickerInstance();
 {{< /code >}}
 
@@ -628,46 +628,52 @@ datepicker.show();
 // programatically hide the datepicker
 datepicker.hide();
 
-// use this method to get the parent datepicker instance from https://mymth.github.io/vanillajs-datepicker/#/
+// access the built-in calendar instance for additional options and methods
 datepicker.getDatepickerInstance();
 {{< /code >}}
 
-### Parent library
+### Calendar instance
 
-If you want to directly use the main Datepicker component instance you can either install it via NPM and import it or use the `getDatepickerInstance()` method using our Instance Manager to call all of the extra options and methods from the [parent plugin library](https://github.com/themesberg/flowbite-datepicker):
-
-{{< code lang="bash" >}}
-npm install flowbite-datepicker --save
-{{< /code >}}
-
-After you've installed the NPM library, you will need to import the `Datepicker` module:
+Use `getDatepickerInstance()` to access the built-in calendar and its additional methods. You can update options, format the selected date, or refresh the calendar without installing another package:
 
 {{< code lang="javascript" file="datepicker.js" icon="file" >}}
-import Datepicker from 'flowbite-datepicker';
+const calendar = datepicker.getDatepickerInstance();
+
+calendar.setOptions({ weekStart: 1 });
+calendar.setDate('12/15/2026');
+console.log(calendar.getDate('yyyy-mm-dd'));
 {{< /code >}}
 
-Initialize a new element using the `Datepicker` constructor and optionally add your own options based on your needs:
+For direct access to the calendar constructors, import `DatepickerEngine` or `DateRangePicker` from Flowbite. Use one constructor per element; the `Datepicker` class and data attributes remain the recommended setup for the examples above.
 
 {{< code lang="javascript" file="datepicker.js" icon="file" >}}
-const datepickerEl = document.getElementById('datepickerId');
-new Datepicker(datepickerEl, {
-    // options
-}); 
+import { DatepickerEngine, DateRangePicker } from 'flowbite';
+
+const calendar = new DatepickerEngine(document.getElementById('datepickerId'), {
+    format: 'mm/dd/yyyy',
+    autohide: true,
+});
+
+const range = new DateRangePicker(document.getElementById('dateRangePickerId'), {
+    format: 'mm/dd/yyyy',
+});
+range.setDates('12/15/2026', '12/20/2026');
 {{< /code >}}
 
-If you want to use the **Tailwind Date Range Picker** you have to import the `DateRangePicker` module:
+### Languages
+
+English is included by default. Import a locale from Flowbite and register it before initializing the datepicker:
 
 {{< code lang="javascript" file="datepicker.js" icon="file" >}}
-import DateRangePicker from 'flowbite-datepicker';
-{{< /code >}}
+import { Datepicker, DatepickerEngine } from 'flowbite';
+import { ro } from 'flowbite/lib/esm/components/datepicker/locales';
 
-Then in the same fashion you can initialize a date range picker component by using the `DateRangePicker` constructor:
+Object.assign(DatepickerEngine.locales, ro);
 
-{{< code lang="javascript" file="datepicker.js" icon="file" >}}
-const dateRangePickerEl = document.getElementById('dateRangePickerId');
-new DateRangePicker(dateRangePickerEl, {
-    // options
-}); 
+const datepicker = new Datepicker(document.getElementById('datepickerId'), {
+    language: 'ro',
+    format: 'dd/mm/yyyy',
+});
 {{< /code >}}
 
 ### React support

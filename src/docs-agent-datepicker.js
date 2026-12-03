@@ -1,10 +1,9 @@
-import '@ui-sdk/web/date-picker';
-import '@ui-sdk/web/calendar';
+import '../assets/agentic/datepicker/adapter';
 import '@ui-sdk/web/input';
 import { toISODate } from '@ui-sdk/core/date';
 import { createAgent } from '@ui-sdk/web/agent';
-import { connectDatepickerExamples } from '../assets/agentic/datepicker/setup';
 import { createHighlighter } from './docs-agent-highlight';
+import { initDatepickers } from './components/datepicker';
 
 function pause(milliseconds, signal) {
     return new Promise((resolve) => {
@@ -20,28 +19,35 @@ function pause(milliseconds, signal) {
 }
 
 export function createDatepickerSimulation(wrapper) {
-    connectDatepickerExamples(wrapper);
     const document = wrapper.ownerDocument;
     const agent = createAgent();
-    const picker = wrapper.querySelector(
-        'ui-date-picker, ui-calendar, ui-input'
-    );
-    const component = picker.localName.slice(3);
+    const picker = wrapper.querySelector('flowbite-datepicker, ui-input');
+    const component =
+        picker.localName === 'ui-input' ? 'input' : 'flowbite-datepicker';
     const time = component === 'input';
-    const popup = component === 'date-picker';
+    const calendar = time
+        ? null
+        : initDatepickers(wrapper)[0].getDatepickerInstance();
+    const calendars = time ? [] : calendar.datepickers || [calendar];
+    const popup = !time && !calendars[0].inline;
+    const range = calendars.length === 2;
     const label = (time ? picker.querySelector('input') : picker).getAttribute(
         'aria-label'
     );
     // Match the vanilla documentation's initially open single-date examples.
     // This runs while the replacement iframe is still being prepared.
-    if (popup && picker.getAttribute('mode') !== 'range')
-        picker.api.setOpen(true);
+    if (popup && !range) calendars[0].show();
     return async (signal) => {
         if (signal.aborted) return;
         const selection = createHighlighter();
         const value = picker.api.getValue();
-        const month = time ? null : picker.api.getMonth();
-        const open = popup && picker.api.isOpen();
+        const calendarState = calendars.map((calendar) => ({
+            calendar,
+            dates: calendar.dates.slice(),
+            viewDate: calendar.picker.viewDate,
+            view: calendar.picker.currentView.id,
+            open: calendar.active,
+        }));
         const fields = Array.from(
             picker.querySelectorAll('input'),
             (input) => ({
@@ -51,18 +57,37 @@ export function createDatepickerSimulation(wrapper) {
             })
         );
         const originalFocus = document.activeElement;
-        const focusDate = originalFocus?.getAttribute('data-value');
+        const focusDate = originalFocus?.getAttribute('data-date');
         const owns = (target) =>
             picker.contains(target) ||
-            document.querySelector('ui-date-picker-content')?.contains(target);
+            calendars.some((calendar) =>
+                calendar.pickerElement.contains(target)
+            );
         const restore = () => {
             selection.clear();
             const restoreFocus =
                 document.activeElement === document.body ||
                 owns(document.activeElement);
-            picker.api.setValue(value);
-            if (popup) picker.api.setOpen(open);
-            if (!time) picker.api.setMonth(month);
+            if (time) picker.api.setValue(value);
+            else {
+                const restored = calendarState.map(({ dates }) =>
+                    dates.length ? dates[0] : { clear: true }
+                );
+                if (range) calendars[0].rangepicker.setDates(...restored);
+                else
+                    calendars[0].setDate(calendarState[0].dates, {
+                        clear: true,
+                        autohide: false,
+                    });
+                calendarState.forEach(({ calendar, viewDate, view, open }) => {
+                    if (open) calendar.show();
+                    else calendar.hide();
+                    calendar.picker
+                        .changeFocus(viewDate)
+                        .changeView(view)
+                        .render();
+                });
+            }
             fields.forEach(({ input, value: text, invalid }) => {
                 input.value = text;
                 input.dispatchEvent(new Event('input', { bubbles: true }));
@@ -86,7 +111,9 @@ export function createDatepickerSimulation(wrapper) {
                     ) {
                         originalFocus.focus({ preventScroll: true });
                     } else if (focusDate && !time) {
-                        picker.api.focus(focusDate);
+                        document
+                            .querySelector(`[data-date="${focusDate}"]`)
+                            ?.focus({ preventScroll: true });
                     } else if (owns(document.activeElement)) {
                         document.activeElement.blur();
                     }
@@ -121,80 +148,73 @@ export function createDatepickerSimulation(wrapper) {
             });
             await pause(650, signal);
         };
-        const find = (selector) => document.querySelector(selector);
-        const choose = async (date, nextValue) => {
-            await highlight(
-                find(`ui-calendar-day[data-value="${date}"]`),
-                true
-            );
+        const choose = async (cell, nextValue) => {
+            await highlight(cell, true);
             if (signal.aborted) return;
             await act('setValue', [nextValue]);
-            // Imperative setValue keeps the popup open; reproduce this example's
-            // user selection behavior with the separate public open action.
-            if (popup && picker.getAttribute('close-on-select') !== 'false') {
-                await act('setOpen', [false]);
-            }
             await pause(850, signal);
         };
         signal.addEventListener('abort', restore, { once: true });
         try {
-            await highlight(time ? picker.querySelector('input') : picker);
+            await highlight(
+                picker.querySelector('input') || calendars[0]?.pickerElement
+            );
             if (time) {
                 await act('setValue', ['10:30']);
                 await pause(1000, signal);
                 return;
             }
-            if (popup && !picker.api.isOpen()) {
-                await highlight(
-                    picker.querySelector('ui-date-picker-trigger button'),
-                    true
-                );
-                await act('setOpen', [true]);
-                await pause(350, signal);
-            }
-            const before = picker.api.getMonth();
-            const next = find('ui-calendar-next button');
-            if (!next?.disabled) {
+            if (popup && !picker.api.isOpen()) await act('setOpen', [true]);
+            const calendar = calendars[0];
+            const panel = calendar.pickerElement;
+            const next = panel.querySelector('.next-btn');
+            if (!next.disabled) {
                 await highlight(next, true);
+                if (signal.aborted) return;
                 await act('next');
-                await pause(350, signal);
-                if (picker.api.getMonth() !== before) {
-                    await highlight(find('ui-calendar-previous button'), true);
-                    await act('previous');
-                    await pause(350, signal);
-                }
+                await highlight(panel.querySelector('.prev-btn'), true);
+                if (signal.aborted) return;
+                await act('previous');
             }
+            const selectable = (picker) =>
+                Array.from(
+                    picker.pickerElement.querySelectorAll(
+                        '.datepicker-cell.day:not(.disabled):not(.prev):not(.next)'
+                    )
+                );
+            const cells = selectable(calendar);
+            const first = cells[Math.min(9, cells.length - 1)];
+            if (!first) return;
+            const date = toISODate(new Date(Number(first.dataset.date)));
+            await choose(first, range ? [date, date] : date);
             if (signal.aborted) return;
-            const days = Array.from(
-                document.querySelectorAll('ui-calendar-day[data-value]')
-            ).filter(
-                (day) =>
-                    !day.hasAttribute('data-disabled') &&
-                    !day.hasAttribute('data-unavailable') &&
-                    !day.hasAttribute('data-outside') &&
-                    day.getClientRects().length
-            );
-            if (!days.length)
-                throw new Error('No selectable dates are available.');
-            const start =
-                days[Math.min(9, days.length - 1)].getAttribute('data-value');
-            if (picker.getAttribute('mode') === 'range') {
+            if (range) {
+                await act('setOpen', [true, 1]);
                 const end =
-                    days[Math.min(13, days.length - 1)].getAttribute(
-                        'data-value'
+                    selectable(calendars[1]).find(
+                        (cell) =>
+                            Number(cell.dataset.date) >=
+                            Number(first.dataset.date) + 4 * 86400000
+                    ) ||
+                    selectable(calendars[1]).find(
+                        (cell) =>
+                            Number(cell.dataset.date) ===
+                            Number(first.dataset.date)
                     );
-                await choose(start, [start, start]);
-                await choose(end, [start, end]);
-            } else {
-                await choose(start, start);
+                if (end)
+                    await choose(end, [
+                        date,
+                        toISODate(new Date(Number(end.dataset.date))),
+                    ]);
             }
-            const today = find('[data-today-preset]');
-            if (today && !signal.aborted) {
-                await highlight(today.querySelector('button'), true);
+            const today = panel.querySelector('.today-btn');
+            if (today && today.offsetParent !== null && !signal.aborted) {
+                await highlight(today, true);
+                if (signal.aborted) return;
                 await act('setValue', [toISODate(new Date())]);
-                await pause(650, signal);
-                await highlight(find('ui-date-picker-clear button'), true);
-                await act('clear');
+                await pause(850, signal);
+                await highlight(panel.querySelector('.clear-btn'), true);
+                if (!signal.aborted) await act('clear');
                 await pause(650, signal);
             }
         } finally {

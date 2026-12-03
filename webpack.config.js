@@ -2,7 +2,8 @@
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const CssMinimizerPlugin = require('css-minimizer-webpack-plugin');
 const TerserPlugin = require('terser-webpack-plugin');
-const { SourceMapDevToolPlugin } = require('webpack');
+const { SourceMapDevToolPlugin, BannerPlugin } = require('webpack');
+const { readFileSync } = require('fs');
 const path = require('path');
 
 module.exports = {
@@ -90,9 +91,17 @@ module.exports = {
         ],
     },
     resolve: {
+        alias: { flowbite$: path.resolve(__dirname, 'src/index.ts') },
         extensions: ['.tsx', '.ts', '.js', '.jsx', '.css'],
     },
     plugins: [
+        new BannerPlugin({
+            banner: readFileSync(
+                path.resolve(__dirname, 'LICENSE-datepicker'),
+                'utf8'
+            ),
+            test: /^(flowbite|docs-ui-sdk).*\.js$/,
+        }),
         new MiniCssExtractPlugin(),
         new SourceMapDevToolPlugin({
             filename: '[file].map',
@@ -109,7 +118,7 @@ module.exports = {
                 extractComments: false,
                 terserOptions: {
                     format: {
-                        comments: false,
+                        comments: /^!/,
                     },
                 },
             }),

@@ -15,6 +15,7 @@ const run = (command, args, cwd = root) =>
     execFileSync(command, args, {
         cwd,
         encoding: 'utf8',
+        maxBuffer: 16 * 1024 * 1024,
         stdio: ['ignore', 'pipe', 'pipe'],
     });
 run(process.execPath, ['scripts/prepare-v4-archive.mjs', archive]);
@@ -41,10 +42,15 @@ test('v4 archive preserves the pre-UI SDK component code and README', () => {
         .trim()
         .split('\n');
     for (const file of docs) {
-        const original = run('git', ['show', `${source}:${file}`]).replaceAll(
-            'https://flowbite.com/docs/',
-            'https://v4.flowbite.com/docs/'
-        );
+        const original = run('git', ['show', `${source}:${file}`])
+            .replaceAll(
+                'https://flowbite.com/docs/',
+                'https://v4.flowbite.com/docs/'
+            )
+            .replace(
+                /https:\/\/flowbite\.s3\.amazonaws\.com\/(?:docs\/)?([a-zA-Z0-9_./-]+\.(?:png|jpg|svg))/g,
+                '/docs/images/$1'
+            );
         assert.equal(readFileSync(join(archive, file), 'utf8'), original, file);
     }
     const pkg = JSON.parse(readFileSync(join(archive, 'package.json'), 'utf8'));
@@ -56,6 +62,41 @@ test('v4 archive preserves the pre-UI SDK component code and README', () => {
         () =>
             run(process.execPath, ['scripts/prepare-v4-archive.mjs', archive]),
         /Destination already exists/
+    );
+});
+
+test('fresh v4 archives include every S3 image locally without changing the frozen examples', () => {
+    const urls = new Set();
+    const original = run('git', [
+        'grep',
+        '-h',
+        '-I',
+        '-o',
+        '-E',
+        'https://flowbite[.]s3[.]amazonaws[.]com/[a-zA-Z0-9_./-]+[.](png|jpg|svg)',
+        source,
+        '--',
+        'content',
+        'layouts',
+        'src',
+        'assets',
+        'llms-full.txt',
+    ]);
+    for (const [, path] of original.matchAll(
+        /https:\/\/flowbite\.s3\.amazonaws\.com\/(?:docs\/)?([a-zA-Z0-9_./-]+\.(?:png|jpg|svg))/g
+    ))
+        urls.add(path);
+    assert.equal(urls.size, 51);
+    for (const path of urls) {
+        assert.deepEqual(
+            readFileSync(join(archive, 'static/images', path)),
+            readFileSync(join(root, 'static/images', path)),
+            path
+        );
+    }
+    assert.doesNotMatch(
+        readFileSync(join(archive, 'llms-full.txt'), 'utf8'),
+        /amazonaws\.com/
     );
 });
 

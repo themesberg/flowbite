@@ -611,7 +611,7 @@ Use this example to split cards into multiple sections such as for testimonials 
             <p class="my-4">If you care for your time, I hands down would go with this."</p>
         </blockquote>
         <figcaption class="flex items-center justify-center">
-            <img class="rounded-full w-9 h-9" src="https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/karen-nelson.png" alt="profile picture">
+            <img class="rounded-full w-9 h-9" src="/docs/images/blocks/marketing-ui/avatars/karen-nelson.png" alt="profile picture">
             <div class="space-y-0.5 text-left rtl:text-right ms-2">
                 <div class="leading-tight text-base text-heading font-medium mb-0.5">Bonnie Green</div>
                 <div class="text-sm text-body">Developer at Open AI</div>
@@ -624,7 +624,7 @@ Use this example to split cards into multiple sections such as for testimonials 
             <p class="my-4">Designing with Figma components that can be easily translated to the utility classes of Tailwind CSS is a huge timesaver!"</p>
         </blockquote>
         <figcaption class="flex items-center justify-center ">
-            <img class="rounded-full w-9 h-9" src="https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/roberta-casas.png" alt="profile picture">
+            <img class="rounded-full w-9 h-9" src="/docs/images/blocks/marketing-ui/avatars/roberta-casas.png" alt="profile picture">
             <div class="space-y-0.5 text-left rtl:text-right ms-2">
                 <div class="leading-tight text-base text-heading font-medium mb-0.5">Roberta Casas</div>
                 <div class="text-sm text-body">Lead designer at Dropbox</div>
@@ -637,7 +637,7 @@ Use this example to split cards into multiple sections such as for testimonials 
             <p class="my-4">Aesthetically, the well designed components are beautiful and will undoubtedly level up your app."</p>
         </blockquote>
         <figcaption class="flex items-center justify-center ">
-            <img class="rounded-full w-9 h-9" src="https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/jese-leos.png" alt="profile picture">
+            <img class="rounded-full w-9 h-9" src="/docs/images/blocks/marketing-ui/avatars/jese-leos.png" alt="profile picture">
             <div class="space-y-0.5 text-left rtl:text-right ms-2">
                 <div class="leading-tight text-base text-heading font-medium mb-0.5">Jese Leos</div>
                 <div class="text-sm text-body">Software Engineer at Facebook</div>
@@ -650,7 +650,7 @@ Use this example to split cards into multiple sections such as for testimonials 
             <p class="my-4">You have many examples that can be used to create a fast prototype for your team."</p>
         </blockquote>
         <figcaption class="flex items-center justify-center ">
-            <img class="rounded-full w-9 h-9" src="https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/joseph-mcfall.png" alt="profile picture">
+            <img class="rounded-full w-9 h-9" src="/docs/images/blocks/marketing-ui/avatars/joseph-mcfall.png" alt="profile picture">
             <div class="space-y-0.5 text-left rtl:text-right ms-2">
                 <div class="leading-tight text-base text-heading font-medium mb-0.5">Joseph McFall</div>
                 <div class="text-sm text-body">CTO at Google<</div>

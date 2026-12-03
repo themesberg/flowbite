@@ -23,40 +23,40 @@ Use this component to show a collection of images inside a gallery with three pi
 
 <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
     <div>
-        <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image.jpg" alt="">
+        <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image.jpg" alt="">
     </div>
     <div>
-        <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-1.jpg" alt="">
+        <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image-1.jpg" alt="">
     </div>
     <div>
-        <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-2.jpg" alt="">
+        <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image-2.jpg" alt="">
     </div>
     <div>
-        <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-3.jpg" alt="">
+        <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image-3.jpg" alt="">
     </div>
     <div>
-        <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-4.jpg" alt="">
+        <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image-4.jpg" alt="">
     </div>
     <div>
-        <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-5.jpg" alt="">
+        <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image-5.jpg" alt="">
     </div>
     <div>
-        <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-6.jpg" alt="">
+        <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image-6.jpg" alt="">
     </div>
     <div>
-        <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-7.jpg" alt="">
+        <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image-7.jpg" alt="">
     </div>
     <div>
-        <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-8.jpg" alt="">
+        <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image-8.jpg" alt="">
     </div>
     <div>
-        <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-9.jpg" alt="">
+        <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image-9.jpg" alt="">
     </div>
     <div>
-        <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-10.jpg" alt="">
+        <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image-10.jpg" alt="">
     </div>
     <div>
-        <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-11.jpg" alt="">
+        <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image-11.jpg" alt="">
     </div>
 </div>
 {{< /example >}}
@@ -70,46 +70,46 @@ This example can be used to show the images inside a masonry grid layouts with f
 <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
     <div class="grid gap-4">
         <div>
-            <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image.jpg" alt="">
+            <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/masonry/image.jpg" alt="">
         </div>
         <div>
-            <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-1.jpg" alt="">
+            <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/masonry/image-1.jpg" alt="">
         </div>
         <div>
-            <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-2.jpg" alt="">
-        </div>
-    </div>
-    <div class="grid gap-4">
-        <div>
-            <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-3.jpg" alt="">
-        </div>
-        <div>
-            <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-4.jpg" alt="">
-        </div>
-        <div>
-            <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-5.jpg" alt="">
+            <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/masonry/image-2.jpg" alt="">
         </div>
     </div>
     <div class="grid gap-4">
         <div>
-            <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-6.jpg" alt="">
+            <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/masonry/image-3.jpg" alt="">
         </div>
         <div>
-            <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-7.jpg" alt="">
+            <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/masonry/image-4.jpg" alt="">
         </div>
         <div>
-            <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-8.jpg" alt="">
+            <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/masonry/image-5.jpg" alt="">
         </div>
     </div>
     <div class="grid gap-4">
         <div>
-            <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-9.jpg" alt="">
+            <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/masonry/image-6.jpg" alt="">
         </div>
         <div>
-            <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-10.jpg" alt="">
+            <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/masonry/image-7.jpg" alt="">
         </div>
         <div>
-            <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-11.jpg" alt="">
+            <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/masonry/image-8.jpg" alt="">
+        </div>
+    </div>
+    <div class="grid gap-4">
+        <div>
+            <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/masonry/image-9.jpg" alt="">
+        </div>
+        <div>
+            <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/masonry/image-10.jpg" alt="">
+        </div>
+        <div>
+            <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/masonry/image-11.jpg" alt="">
         </div>
     </div>
 </div>
@@ -123,23 +123,23 @@ This example can be used to feature the most important image and show a row of f
 
 <div class="grid gap-4">
     <div>
-        <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/featured/image.jpg" alt="">
+        <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/featured/image.jpg" alt="">
     </div>
     <div class="grid grid-cols-5 gap-4">
         <div>
-            <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-1.jpg" alt="">
+            <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image-1.jpg" alt="">
         </div>
         <div>
-            <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-2.jpg" alt="">
+            <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image-2.jpg" alt="">
         </div>
         <div>
-            <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-3.jpg" alt="">
+            <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image-3.jpg" alt="">
         </div>
         <div>
-            <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-4.jpg" alt="">
+            <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image-4.jpg" alt="">
         </div>
         <div>
-            <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-5.jpg" alt="">
+            <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image-5.jpg" alt="">
         </div>
     </div>
 </div>
@@ -153,16 +153,16 @@ Use this example to show four larger images with two items on a row.
 
 <div class="grid grid-cols-2 gap-2">
         <div>
-            <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-1.jpg" alt="">
+            <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image-1.jpg" alt="">
         </div>
         <div>
-            <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-2.jpg" alt="">
+            <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image-2.jpg" alt="">
         </div>
         <div>
-            <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-3.jpg" alt="">
+            <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image-3.jpg" alt="">
         </div>
         <div>
-            <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-4.jpg" alt="">
+            <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image-4.jpg" alt="">
         </div>
     </div>
 {{< /example >}}
@@ -182,23 +182,23 @@ This example uses the [carousel slider](https://flowbite.com/docs/components/car
     <div class="relative h-56 overflow-hidden rounded-lg md:h-96">
          <!-- Item 1 -->
         <div class="hidden duration-700 ease-in-out" data-carousel-item>
-            <img src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-1.jpg" class="absolute block max-w-full h-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="">
+            <img src="/docs/images/gallery/square/image-1.jpg" class="absolute block max-w-full h-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="">
         </div>
         <!-- Item 2 -->
         <div class="hidden duration-700 ease-in-out" data-carousel-item="active">
-            <img src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-2.jpg" class="absolute block max-w-full h-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="">
+            <img src="/docs/images/gallery/square/image-2.jpg" class="absolute block max-w-full h-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="">
         </div>
         <!-- Item 3 -->
         <div class="hidden duration-700 ease-in-out" data-carousel-item>
-            <img src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-3.jpg" class="absolute block max-w-full h-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="">
+            <img src="/docs/images/gallery/square/image-3.jpg" class="absolute block max-w-full h-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="">
         </div>
         <!-- Item 4 -->
         <div class="hidden duration-700 ease-in-out" data-carousel-item>
-            <img src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-4.jpg" class="absolute block max-w-full h-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="">
+            <img src="/docs/images/gallery/square/image-4.jpg" class="absolute block max-w-full h-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="">
         </div>
         <!-- Item 5 -->
         <div class="hidden duration-700 ease-in-out" data-carousel-item>
-            <img src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-5.jpg" class="absolute block max-w-full h-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="">
+            <img src="/docs/images/gallery/square/image-5.jpg" class="absolute block max-w-full h-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="">
         </div>
     </div>
     <!-- Slider controls -->
@@ -232,23 +232,23 @@ This example uses an alternative style for the control button for the carousel s
     <div class="relative h-56 overflow-hidden rounded-lg md:h-96">
          <!-- Item 1 -->
         <div class="hidden duration-700 ease-in-out" data-carousel-item>
-            <img src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-1.jpg" class="absolute block max-w-full h-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="">
+            <img src="/docs/images/gallery/square/image-1.jpg" class="absolute block max-w-full h-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="">
         </div>
         <!-- Item 2 -->
         <div class="hidden duration-700 ease-in-out" data-carousel-item="active">
-            <img src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-2.jpg" class="absolute block max-w-full h-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="">
+            <img src="/docs/images/gallery/square/image-2.jpg" class="absolute block max-w-full h-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="">
         </div>
         <!-- Item 3 -->
         <div class="hidden duration-700 ease-in-out" data-carousel-item>
-            <img src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-3.jpg" class="absolute block max-w-full h-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="">
+            <img src="/docs/images/gallery/square/image-3.jpg" class="absolute block max-w-full h-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="">
         </div>
         <!-- Item 4 -->
         <div class="hidden duration-700 ease-in-out" data-carousel-item>
-            <img src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-4.jpg" class="absolute block max-w-full h-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="">
+            <img src="/docs/images/gallery/square/image-4.jpg" class="absolute block max-w-full h-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="">
         </div>
         <!-- Item 5 -->
         <div class="hidden duration-700 ease-in-out" data-carousel-item>
-            <img src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-5.jpg" class="absolute block max-w-full h-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="">
+            <img src="/docs/images/gallery/square/image-5.jpg" class="absolute block max-w-full h-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="">
         </div>
     </div>
     <div class="flex justify-center items-center pt-4">
@@ -283,40 +283,40 @@ Use this example to show a list of tags and filter the images below based on the
 </div>
 <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
     <div>
-        <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image.jpg" alt="">
+        <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image.jpg" alt="">
     </div>
     <div>
-        <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-1.jpg" alt="">
+        <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image-1.jpg" alt="">
     </div>
     <div>
-        <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-2.jpg" alt="">
+        <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image-2.jpg" alt="">
     </div>
     <div>
-        <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-3.jpg" alt="">
+        <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image-3.jpg" alt="">
     </div>
     <div>
-        <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-4.jpg" alt="">
+        <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image-4.jpg" alt="">
     </div>
     <div>
-        <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-5.jpg" alt="">
+        <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image-5.jpg" alt="">
     </div>
     <div>
-        <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-6.jpg" alt="">
+        <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image-6.jpg" alt="">
     </div>
     <div>
-        <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-7.jpg" alt="">
+        <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image-7.jpg" alt="">
     </div>
     <div>
-        <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-8.jpg" alt="">
+        <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image-8.jpg" alt="">
     </div>
     <div>
-        <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-9.jpg" alt="">
+        <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image-9.jpg" alt="">
     </div>
     <div>
-        <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-10.jpg" alt="">
+        <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image-10.jpg" alt="">
     </div>
     <div>
-        <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-11.jpg" alt="">
+        <img class="h-auto max-w-full rounded-base" src="/docs/images/gallery/square/image-11.jpg" alt="">
     </div>
 </div>
 {{< /example >}}

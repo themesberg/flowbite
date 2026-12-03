@@ -78,7 +78,7 @@ This example can be used for user testimonials by mentioning the author and occu
         <p class="text-2xl italic font-semibold tracking-tight text-heading">"Flowbite is just awesome. It contains tons of predesigned components and pages starting from login screen to complex dashboard. Perfect choice for your next SaaS application."</p>
     </blockquote>
     <figcaption class="flex items-center justify-center mt-6 space-x-3 rtl:space-x-reverse">
-        <img class="w-6 h-6 rounded-full" src="https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/michael-gouch.png" alt="profile picture">
+        <img class="w-6 h-6 rounded-full" src="/docs/images/blocks/marketing-ui/avatars/michael-gouch.png" alt="profile picture">
         <div class="flex items-center divide-x rtl:divide-x-reverse divide-default">
             <cite class="pe-3 font-medium text-heading">Michael Gough</cite>
             <cite class="ps-3 text-sm text-body">CEO at Google</cite>
@@ -104,7 +104,7 @@ Use this example to show a user review with rating stars and the name and occupa
         <p class="text-2xl font-semibold text-heading tracking-tight">"Flowbite is just awesome. It contains tons of predesigned components and pages starting from login screen to complex dashboard. Perfect choice for your next SaaS application."</p>
     </blockquote>
     <figcaption class="flex items-center mt-6 space-x-3 rtl:space-x-reverse">
-        <img class="w-6 h-6 rounded-full" src="https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/bonnie-green.png" alt="profile picture">
+        <img class="w-6 h-6 rounded-full" src="/docs/images/blocks/marketing-ui/avatars/bonnie-green.png" alt="profile picture">
         <div class="flex items-center divide-x rtl:divide-x-reverse divide-default">
             <cite class="pe-3 font-medium text-heading">Bonnie Green</cite>
             <cite class="ps-3 text-sm text-body">CTO at Flowbite</cite>

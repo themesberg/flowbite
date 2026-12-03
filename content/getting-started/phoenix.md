@@ -435,8 +435,8 @@ Remove the default `container` class from the `app.html.heex` file to enable the
             <p>We are strategists, designers and developers. Innovators and problem solvers. Small enough to be simple and quick.</p>
         </div>
         <div class="grid grid-cols-2 gap-4 mt-8">
-            <img class="w-full rounded-lg" src="https://flowbite.s3.amazonaws.com/blocks/marketing-ui/content/office-long-2.png" alt="office content 1">
-            <img class="w-full mt-4 rounded-lg lg:mt-10" src="https://flowbite.s3.amazonaws.com/blocks/marketing-ui/content/office-long-1.png" alt="office content 2">
+            <img class="w-full rounded-lg" src="/docs/images/blocks/marketing-ui/content/office-long-2.png" alt="office content 1">
+            <img class="w-full mt-4 rounded-lg lg:mt-10" src="/docs/images/blocks/marketing-ui/content/office-long-1.png" alt="office content 2">
         </div>
     </div>
 </section>
@@ -504,8 +504,8 @@ Remove the default `container` class from the `app.html.heex` file to enable the
 {{< code lang="html" file="index.html.heex" icon="file" >}}
 <section class="bg-white dark:bg-gray-900">
     <div class="items-center max-w-screen-xl gap-8 px-4 py-8 mx-auto xl:gap-16 md:grid md:grid-cols-2 sm:py-16 lg:px-6">
-        <img class="w-full dark:hidden" src="https://flowbite.s3.amazonaws.com/blocks/marketing-ui/cta/cta-dashboard-mockup.svg" alt="dashboard image">
-        <img class="hidden w-full dark:block" src="https://flowbite.s3.amazonaws.com/blocks/marketing-ui/cta/cta-dashboard-mockup-dark.svg" alt="dashboard image">
+        <img class="w-full dark:hidden" src="/docs/images/blocks/marketing-ui/cta/cta-dashboard-mockup.svg" alt="dashboard image">
+        <img class="hidden w-full dark:block" src="/docs/images/blocks/marketing-ui/cta/cta-dashboard-mockup-dark.svg" alt="dashboard image">
         <div class="mt-4 md:mt-0">
             <h2 class="mb-4 text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white">Let's create more tools and ideas that brings us together.</h2>
             <p class="mb-6 text-gray-500 md:text-lg dark:text-gray-400">Flowbite helps you connect with friends and communities of people who share your interests. Connecting with your friends and family as well as discovering new ones is easy with features like Groups.</p>

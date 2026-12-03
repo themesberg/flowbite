@@ -75,7 +75,7 @@ Use this example to make the image a card item with a link and a short text desc
 {{< example class="flex justify-center" github="typography/images.md" show_dark=true >}}
 <figure class="relative max-w-sm transition-all duration-300 cursor-pointer filter grayscale hover:grayscale-0">
   <a href="#">
-    <img class="rounded-base" src="https://flowbite.s3.amazonaws.com/blocks/marketing-ui/content/content-gallery-3.png" alt="image description">
+    <img class="rounded-base" src="/docs/images/blocks/marketing-ui/content/content-gallery-3.png" alt="image description">
   </a>
   <figcaption class="absolute px-4 text-lg text-white bottom-6">
       <p>Do you want to get notified when a new component is added to Flowbite?</p>
@@ -92,7 +92,7 @@ Use image effects such as grayscale or blur to change the appearances of the ima
 Use the filter option and apply a grayscale to the image element using the `grayscale` class.
 
 {{< example class="flex justify-center" github="typography/images.md" show_dark=true >}}
-<img class="h-auto max-w-lg transition-all duration-300 rounded-base cursor-pointer filter grayscale hover:grayscale-0" src="https://flowbite.s3.amazonaws.com/blocks/marketing-ui/content/content-gallery-3.png" alt="image description">
+<img class="h-auto max-w-lg transition-all duration-300 rounded-base cursor-pointer filter grayscale hover:grayscale-0" src="/docs/images/blocks/marketing-ui/content/content-gallery-3.png" alt="image description">
 {{< /example >}}
 
 ### Blur
@@ -100,7 +100,7 @@ Use the filter option and apply a grayscale to the image element using the `gray
 Apply a blur by using the `blur-{size}` utility class from Tailwind CSS to an image component.
 
 {{< example class="flex justify-center" github="typography/images.md" show_dark=true >}}
-<img class="h-auto max-w-lg transition-all duration-300 rounded-base blur-xs hover:blur-none" src="https://flowbite.s3.amazonaws.com/blocks/marketing-ui/content/content-gallery-3.png" alt="image description">
+<img class="h-auto max-w-lg transition-all duration-300 rounded-base blur-xs hover:blur-none" src="/docs/images/blocks/marketing-ui/content/content-gallery-3.png" alt="image description">
 {{< /example >}}
 
 ## Alignment

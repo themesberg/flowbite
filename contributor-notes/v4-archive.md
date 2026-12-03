@@ -16,6 +16,8 @@ npm run prepare:archive:v4 -- /path/to/flowbite-v4
 
 The command refuses to overwrite an existing folder. It exports tracked files from the pinned snapshot, then applies the hosting files from `archives/v4/` and the shared version menu. It never copies the current working tree's component code. The snapshot's README is preserved unchanged; these preparation notes stay separate.
 
+Images previously served from S3 are copied from the main repository's `static/images/` directory into the archive. Preparation replaces only those image URLs with `/docs/images/` paths in the frozen documentation and Markdown export. The archive builds and serves these files itself, so it remains independent of the S3 bucket. Component styles and behavior still come from the pinned v4 snapshot.
+
 ## Build and preview
 
 Use Node.js 22 or newer and Hugo 0.171.0. In the generated archive directory:
@@ -37,7 +39,7 @@ npm start
 
 Open `http://localhost:1314/docs/getting-started/introduction/`. The v5 development server continues to use port 1313.
 
-From the main repository, run `node --test tests/docs-versions.mjs` to verify that the archive preserves the original component source, documentation, and README, and that both versions render valid navigation and fallback links.
+From the main repository, run `node --test tests/docs-versions.mjs` to verify that the archive preserves the original component source and README, changes only the documented URLs in its content, includes its local images, and renders valid navigation and fallback links.
 
 ## Host on Vercel
 

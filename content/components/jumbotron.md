@@ -44,7 +44,7 @@ Use this jumbotron to apply a background image with a darkening opacity effect t
 
 {{< example bodyClass="!p-0" github="components/jumbotron.md" show_dark=true >}}
 
-<section class="bg-center bg-no-repeat bg-[url('https://flowbite.s3.amazonaws.com/docs/jumbotron/conference.jpg')] bg-dark bg-blend-multiply">
+<section class="bg-center bg-no-repeat bg-[url('/docs/images/jumbotron/conference.jpg')] bg-dark bg-blend-multiply">
     <div class="px-4 mx-auto max-w-screen-xl text-center py-24 lg:py-56">
         <h1 class="mb-6 text-4xl font-bold tracking-tighter text-white md:text-5xl lg:text-6xl">We invest in the world’s potential</h1>
         <p class="mb-8 text-base font-normal text-white md:text-xl sm:px-16 lg:px-48">Here at Flowbite we focus on markets where technology, innovation, and capital can unlock long-term value and drive economic growth.</p>
@@ -134,7 +134,7 @@ Use this component to show a hero pattern with a linear gradient layout as an ov
 
 {{< example bodyClass="!p-0" github="components/jumbotron.md" show_dark=true >}}
 
-<section class="bg-neutral-primary bg-[url('https://flowbite.s3.amazonaws.com/docs/jumbotron/hero-pattern.svg')] dark:bg-[url('https://flowbite.s3.amazonaws.com/docs/jumbotron/hero-pattern-dark.svg')]">
+<section class="bg-neutral-primary bg-[url('/docs/images/jumbotron/hero-pattern.svg')] dark:bg-[url('/docs/images/jumbotron/hero-pattern-dark.svg')]">
     <div class="py-8 px-4 mx-auto max-w-screen-xl text-center lg:py-16 z-10 relative">
         <div class="w-auto inline-flex items-center p-1 pe-2 mb-4 text-sm text-fg-brand-strong rounded-full bg-brand-softer border border-brand-subtle" role="alert">
             <span class="bg-brand-soft text-fg-brand-strong py-0.5 px-2 rounded-full">New</span>

@@ -9,6 +9,7 @@ import {
 } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { localizeDocsImages } from './localize-docs-images.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const destination = resolve(process.argv[2] || join(root, '..', 'flowbite-v4'));
@@ -77,6 +78,10 @@ const updateDocs = (directory) => {
 };
 updateDocs('content');
 updateDocs('layouts');
+localizeDocsImages({
+    projectRoot: destination,
+    imageRoot: join(root, 'static/images'),
+});
 
 const pkg = JSON.parse(read('package.json'));
 const lock = JSON.parse(read('package-lock.json'));

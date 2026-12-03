@@ -63,6 +63,7 @@ export function initiateAgentPreview(element) {
         if (!html) return;
         html.setAttribute('data-theme', appearance.theme);
         html.classList.toggle('dark', appearance.dark);
+        html.style.colorScheme = appearance.dark ? 'dark' : 'light';
         html.setAttribute('dir', appearance.direction);
     };
 

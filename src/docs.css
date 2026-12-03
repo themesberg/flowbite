@@ -576,4 +576,3 @@ html[data-color-scheme="system"] [data-color-scheme-icon="system"],
 html:not([data-color-scheme]) [data-color-scheme-icon="system"] {
     display: block;
 }
-

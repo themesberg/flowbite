@@ -14,6 +14,10 @@ The Hugo templates include the TypeUI Insights bootstrap and both production and
 
 The Black Friday announcement is generated from `layouts/_partials/announcement-banner.html`. Its scripts in `static/scripts/` match the Next.js site's `public/scripts/` versions and are included by Hugo automatically. The banner links to `/black-friday/`, remembers dismissal, and appears only from November 21 through December 3, 2026 (Europe/Bucharest), with automatic expiry and header spacing updates. Keep the campaign dates and behavior synchronized between both repositories. Rebuilding the docs no longer requires patching the generated HTML.
 
+### Site color mode
+
+The navbar offers Light, Dark, and System. `assets/js/color-scheme.js` runs inline in the head before styles paint, defaults to System without writing a fixed preference, and listens for system and storage changes. Keep its behavior in sync with `flowbite.com-nextjs/services/color-scheme.mjs`; both sites use the `color-theme` storage key. `src/docs-color-scheme.js` handles the keyboard-accessible dropdown, while `src/docs.js` updates the preview colors without reloading them. Run `node --test tests/docs-color-scheme.mjs` for preference, keyboard, and preview checks.
+
 ### UI SDK accordion integration
 
 Run `npm install` and `npm start`, then open `http://localhost:1313/docs/components/accordion/`. All seven accordion examples include an **Agentic preview** button and a **UI SDK** tab. HTML and JavaScript show the vanilla Flowbite version; UI SDK shows the matching markup and standalone imports. Clicking Agentic preview switches to that version and runs a predefined sequence through the real agent bridge. The always open example keeps several answers open, and the nested example opens its parent before interacting with the inner accordion.

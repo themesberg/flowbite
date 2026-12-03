@@ -11,9 +11,16 @@
     - title: License
     - title: Changelog
 
-- title: Integration guides
+- title: Integrations
   slug: getting-started
+  icons: integrations
   pages:
+      - title: MCP UI
+        slug: mcp-ui
+        new: true
+      - title: UI SDK
+        slug: ui-sdk
+        new: true
       - title: React
       - title: Next.js
         slug: next-js
@@ -38,8 +45,6 @@
       - title: Flask
       - title: Blazor
       - title: Hugo
-      - title: MCP UI
-        new: true
 
 - title: Customize
   slug: customize

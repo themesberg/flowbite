@@ -1,0 +1,81 @@
+<flowbite-banner
+    role="region"
+    aria-label="Marketing sign-up banner"
+    data-focus-return="main-content"
+    id="marketing-banner"
+    tabindex="-1"
+    class="bg-neutral-primary-soft border-default rounded-base shadow-xs fixed left-1/2 top-6 z-50 flex w-[calc(100%-2rem)] -translate-x-1/2 flex-col justify-between border p-4 md:flex-row lg:max-w-7xl"
+>
+    <flowbite-banner-description class="contents">
+        <div
+            class="me-4 mb-3 flex flex-col items-start md:mb-0 md:flex-row md:items-center"
+        >
+            <ui-button class="contents"
+                ><a
+                    aria-label="Flowbite home"
+                    href="https://flowbite.com/"
+                    class="border-default md:pe-4 md:me-4 md:border-e mb-2 flex items-center md:mb-0"
+                >
+                    <img
+                        src="https://flowbite.com/docs/images/logo.svg"
+                        class="me-2 h-6"
+                        alt="Flowbite Logo"
+                    />
+                    <span
+                        class="text-heading self-center whitespace-nowrap text-lg font-semibold"
+                        >Flowbite</span
+                    >
+                </a></ui-button
+            >
+            <p class="text-body flex items-center text-sm font-normal">
+                Build websites even faster with components on top of Tailwind
+            </p>
+        </div>
+    </flowbite-banner-description>
+    <div class="flex shrink-0 items-center">
+        <ui-button class="contents"
+            ><button
+                aria-label="Sign up for Flowbite"
+                type="button"
+                class="bg-brand hover:bg-brand-strong focus:ring-brand-medium shadow-xs rounded-base me-2 box-border border border-transparent px-3 py-1.5 text-xs font-medium leading-5 text-white focus:outline-none focus:ring-4"
+            >
+                Sign Up
+            </button></ui-button
+        >
+        <flowbite-banner-dismiss class="contents"
+            ><button
+                aria-label="Close banner"
+                type="button"
+                class="text-body hover:bg-neutral-tertiary hover:text-heading hidden h-7 w-7 shrink-0 items-center justify-center rounded-sm text-sm md:inline-flex"
+            >
+                <svg
+                    class="h-4 w-4"
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M6 18 17.94 6M18 18 6.06 6"
+                    />
+                </svg>
+                <span class="sr-only">Close banner</span>
+            </button></flowbite-banner-dismiss
+        >
+        <flowbite-banner-dismiss class="contents"
+            ><button
+                aria-label="Close banner"
+                type="button"
+                class="text-body bg-neutral-primary-soft border-default hover:bg-neutral-secondary-medium hover:text-heading focus:ring-neutral-tertiary-soft shadow-xs rounded-base border px-3 py-1.5 text-xs font-medium leading-5 focus:outline-none focus:ring-4 md:hidden"
+            >
+                Close
+            </button></flowbite-banner-dismiss
+        >
+    </div>
+</flowbite-banner>

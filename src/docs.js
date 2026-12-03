@@ -4,6 +4,15 @@ import { codeToHtml } from 'shiki';
 import { createCssVariablesTheme } from 'shiki/core';
 import QRCode from 'qrcode';
 import { Octokit } from 'octokit';
+import {
+    getSelectedCode,
+    initiateCodeTabs,
+    initiateExpandCode,
+} from './docs-code-tabs';
+import { initiateAgentPreview } from './docs-agent-preview';
+import { initiateDocsAiTools } from './docs-ai-tools';
+
+initiateDocsAiTools();
 
 const codeBlockElements = document.getElementsByClassName('shiki-code-block');
 
@@ -89,19 +98,7 @@ const initiateCopyToClipboard = (element) => {
     var copyIcon = button.getElementsByClassName('copy-icon')[0];
     var copiedIcon = button.getElementsByClassName('copied-icon')[0];
     button.addEventListener('click', function () {
-        var textToCopy = '';
-        if (
-            button.getAttribute('data-clipboard-content-type') === 'javascript'
-        ) {
-            textToCopy = element
-                .querySelector('[data-clipboard-content-javascript]')
-                .getAttribute('data-clipboard-content-javascript');
-        } else {
-            textToCopy = element
-                .querySelector('[data-clipboard-content-html]')
-                .getAttribute('data-clipboard-content-html');
-        }
-        copyTextToClipboard(textToCopy);
+        copyTextToClipboard(getSelectedCode(element));
         copyText.innerHTML = 'Copied';
         copyIcon.classList.add('hidden');
         copiedIcon.classList.remove('hidden');
@@ -133,72 +130,6 @@ Array.from(document.getElementsByClassName('copy-clipboard-simple')).forEach(
         });
     }
 );
-
-const initiateToggleCodeTabs = (element) => {
-    const toggleHTMLCodeButton = element.querySelector(
-        '[data-toggle-html-code'
-    );
-    const toggleJavaScriptCodeButton = element.querySelector(
-        '[data-toggle-javascript-code'
-    );
-    const htmlCodeWrapper = element.querySelector('[data-code-wrapper-html]');
-    const javaScriptCodeWrapper = element.querySelector(
-        '[data-code-wrapper-javascript]'
-    );
-    const copyClipboardButton = element.getElementsByClassName(
-        'copy-to-clipboard-button'
-    )[0];
-
-    if (toggleJavaScriptCodeButton) {
-        toggleHTMLCodeButton.addEventListener('click', () => {
-            javaScriptCodeWrapper.classList.add('hidden');
-            htmlCodeWrapper.classList.remove('hidden');
-            copyClipboardButton.setAttribute(
-                'data-clipboard-content-type',
-                'html'
-            );
-            toggleHTMLCodeButton.classList.add('!bg-neutral-tertiary');
-            toggleJavaScriptCodeButton.classList.remove('!bg-neutral-tertiary');
-            expandCode(element);
-        });
-
-        toggleJavaScriptCodeButton.addEventListener('click', () => {
-            htmlCodeWrapper.classList.add('hidden');
-            javaScriptCodeWrapper.classList.remove('hidden');
-            copyClipboardButton.setAttribute(
-                'data-clipboard-content-type',
-                'javascript'
-            );
-            toggleHTMLCodeButton.classList.remove('!bg-neutral-tertiary');
-            toggleJavaScriptCodeButton.classList.add('!bg-neutral-tertiary');
-            expandCode(element);
-        });
-    }
-};
-
-const expandCode = (element) => {
-    var expandCodeButton = element.querySelector('[data-expand-code]');
-    var codeWrapperEl = element.querySelector('[data-code-wrapper]');
-
-    expandCodeButton.classList.remove('hidden');
-    codeWrapperEl.classList.remove('max-h-72');
-    expandCodeButton.classList.add('hidden');
-};
-
-const initiateExpandCode = (element) => {
-    var expandCodeButton = element.querySelector('[data-expand-code]');
-    var codeWrapperEl = element.querySelector('[data-code-wrapper]');
-    var codeWrapperHeight = codeWrapperEl.offsetHeight;
-
-    if (codeWrapperHeight > 250) {
-        expandCodeButton.classList.remove('hidden');
-    }
-
-    expandCodeButton.addEventListener('click', () => {
-        codeWrapperEl.classList.remove('max-h-72');
-        expandCodeButton.classList.add('hidden');
-    });
-};
 
 const updateiFrameDarkMode = (iFrame, theme) => {
     if (iFrame.contentDocument && iFrame.contentDocument.documentElement) {
@@ -272,6 +203,7 @@ const initiatePreviewState = (element) => {
     var mobileViewButton =
         element.getElementsByClassName('toggle-mobile-view')[0];
     var RTLButton = element.getElementsByClassName('toggle-rtl')[0];
+    const agentPreview = initiateAgentPreview(element);
 
     if (RTLButton) {
         RTLButton.addEventListener('click', () => {
@@ -279,7 +211,11 @@ const initiatePreviewState = (element) => {
 
             if (RTLstate === 'ltr') {
                 RTLButton.setAttribute('data-toggle-direction', 'rtl');
-                updateiFrameRTL(iframeCodeEl, 'rtl');
+                if (agentPreview) {
+                    agentPreview.setAppearance({ direction: 'rtl' });
+                } else {
+                    updateiFrameRTL(iframeCodeEl, 'rtl');
+                }
                 RTLButton.textContent = 'LTR';
                 RTLButton.nextElementSibling.querySelector(
                     '.tooltip-text'
@@ -288,7 +224,11 @@ const initiatePreviewState = (element) => {
 
             if (RTLstate === 'rtl') {
                 RTLButton.setAttribute('data-toggle-direction', 'ltr');
-                updateiFrameRTL(iframeCodeEl, 'ltr');
+                if (agentPreview) {
+                    agentPreview.setAppearance({ direction: 'ltr' });
+                } else {
+                    updateiFrameRTL(iframeCodeEl, 'ltr');
+                }
                 RTLButton.textContent = 'RTL';
                 RTLButton.nextElementSibling.querySelector(
                     '.tooltip-text'
@@ -301,6 +241,13 @@ const initiatePreviewState = (element) => {
         darkModeButton.addEventListener('click', function () {
             const theme = darkModeButton.getAttribute('data-toggle-dark');
             const inverseTheme = theme === 'dark' ? 'light' : 'dark';
+            if (agentPreview) {
+                updatePreviewThemeToggleButton(darkModeButton, inverseTheme);
+                codePreviewWrapper.classList.remove(theme);
+                codePreviewWrapper.classList.add(inverseTheme);
+                agentPreview.setAppearance({ dark: inverseTheme === 'dark' });
+                return;
+            }
             const cssTheme = localStorage.getItem('css-theme');
             const direction = RTLButton.getAttribute('data-toggle-direction');
 
@@ -326,6 +273,10 @@ const initiatePreviewState = (element) => {
 
     if (mobileViewButton) {
         mobileViewButton.addEventListener('click', () => {
+            if (agentPreview) {
+                agentPreview.setWidth('mobile');
+                return;
+            }
             const theme = darkModeButton.getAttribute('data-toggle-dark');
             const cssTheme = localStorage.getItem('css-theme');
             const direction = RTLButton.getAttribute('data-toggle-direction');
@@ -348,6 +299,10 @@ const initiatePreviewState = (element) => {
 
     if (tabletViewButton) {
         tabletViewButton.addEventListener('click', () => {
+            if (agentPreview) {
+                agentPreview.setWidth('tablet');
+                return;
+            }
             const theme = darkModeButton.getAttribute('data-toggle-dark');
             const cssTheme = localStorage.getItem('css-theme');
             const direction = RTLButton.getAttribute('data-toggle-direction');
@@ -370,6 +325,10 @@ const initiatePreviewState = (element) => {
 
     if (fullViewButton) {
         fullViewButton.addEventListener('click', () => {
+            if (agentPreview) {
+                agentPreview.setWidth('desktop');
+                return;
+            }
             const theme = darkModeButton.getAttribute('data-toggle-dark');
             const cssTheme = localStorage.getItem('css-theme');
             const direction = RTLButton.getAttribute('data-toggle-direction');
@@ -392,9 +351,17 @@ const initiatePreviewState = (element) => {
 
 const updateiFrameHeight = (iFrame) => {
     setTimeout(() => {
-        iFrame.nextElementSibling.classList.add('hidden');
-        iFrame.style.height =
-            iFrame.contentWindow.document.body.scrollHeight + 'px';
+        if (!iFrame.isConnected) return;
+        iFrame
+            .closest('.code-example')
+            .querySelector('[data-component-loader]')
+            ?.classList.add('hidden');
+        if (iFrame.dataset.agenticPreview) {
+            iFrame.dispatchEvent(new Event('docs:resize'));
+        } else {
+            iFrame.style.height =
+                iFrame.contentWindow.document.body.scrollHeight + 'px';
+        }
     }, 500);
 };
 
@@ -402,6 +369,17 @@ const updateiFrameCodeElsDarkMode = (theme) => {
     var iframeCodeEls = document.querySelectorAll('.iframe-code');
     iframeCodeEls.forEach((iframeCodeEl) => {
         const cssTheme = localStorage.getItem('css-theme');
+        if (iframeCodeEl.dataset.agenticPreview) {
+            iframeCodeEl.closest('.code-example').dispatchEvent(
+                new CustomEvent('docs:appearance', {
+                    detail: {
+                        dark: theme === 'dark',
+                        theme: cssTheme || 'modern',
+                    },
+                })
+            );
+            return;
+        }
 
         console.log(theme);
 
@@ -433,10 +411,10 @@ const updateiFrameTheme = (iframeEl, themeAttribute) => {
             iframeEl.contentDocument &&
             iframeEl.contentDocument.documentElement
         ) {
-            // Set the data-theme attribute on the iframe's html element
+            // Keep the default theme when no CSS theme has been saved yet.
             iframeEl.contentDocument.documentElement.setAttribute(
                 'data-theme',
-                themeAttribute
+                themeAttribute || 'modern'
             );
             console.log('Updated iframe theme attribute:', themeAttribute);
             return true;
@@ -457,6 +435,14 @@ const updateiFrameThemes = (themeAttribute) => {
     const theme = localStorage.getItem('color-theme');
 
     iframeCodeEls.forEach((iframeCodeEl) => {
+        if (iframeCodeEl.dataset.agenticPreview) {
+            iframeCodeEl.closest('.code-example').dispatchEvent(
+                new CustomEvent('docs:appearance', {
+                    detail: { theme: themeAttribute },
+                })
+            );
+            return;
+        }
         iframeCodeEl.contentWindow.location.reload();
         iframeCodeEl.classList.add('opacity-0');
 
@@ -481,7 +467,7 @@ const initializeCodeExamples = (theme) => {
         updateiFrameDarkMode(iframe, theme);
         initiateCopyToClipboard(c);
         initiateExpandCode(c);
-        initiateToggleCodeTabs(c);
+        initiateCodeTabs(c);
 
         if (localStorage.getItem('css-theme')) {
             const themeObj = themes.find(
@@ -513,6 +499,64 @@ const updateButtonThemeToggleEls = (theme) => {
         updatePreviewThemeToggleButton(b, theme);
     });
 };
+
+const alignDocsLayout = () => {
+    const navbar = document.getElementById('docs-navbar');
+    const sidebar = document.getElementById('sidebar');
+    const intro = document.getElementById('introContent');
+    const firstItem = intro?.firstElementChild;
+    const anchor =
+        firstItem?.tagName === 'ASIDE'
+            ? firstItem.firstElementChild
+            : firstItem;
+    const category = sidebar?.querySelector('summary');
+    const categoryLabel = category?.querySelector('h5');
+    if (!navbar) return;
+
+    const align = () => {
+        document.documentElement.style.setProperty(
+            '--docs-navbar-height',
+            `${navbar.getBoundingClientRect().height}px`
+        );
+        if (
+            !sidebar ||
+            !anchor ||
+            !category ||
+            !categoryLabel ||
+            !window.matchMedia('(min-width: 64rem)').matches
+        )
+            return;
+        const bounds = anchor.getBoundingClientRect();
+        const height =
+            anchor.tagName === 'H1'
+                ? parseFloat(getComputedStyle(anchor).lineHeight)
+                : bounds.height;
+        const labelBounds = categoryLabel.getBoundingClientRect();
+        // Measure within the intro so page scrolling cannot change the gap.
+        const gap =
+            bounds.top +
+            height / 2 -
+            intro.getBoundingClientRect().top -
+            labelBounds.height / 2;
+        document.documentElement.style.setProperty(
+            '--docs-sidebar-label-gap',
+            `${Math.max(0, gap)}px`
+        );
+        sidebar.style.setProperty(
+            '--docs-sidebar-label-inset',
+            `${labelBounds.top - category.getBoundingClientRect().top}px`
+        );
+    };
+    align();
+    // Keep both sidebar labels centered on the first badge or title line.
+    const resize = new ResizeObserver(align);
+    resize.observe(navbar);
+    if (intro) resize.observe(intro);
+    if (anchor) resize.observe(anchor);
+    window.addEventListener('resize', align);
+};
+
+alignDocsLayout();
 
 window.addEventListener('load', () => {
     // set menu item location scroll

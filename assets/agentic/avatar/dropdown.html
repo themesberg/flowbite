@@ -1,0 +1,68 @@
+<ui-menu
+    class="inline-flex"
+    default-open
+    modal="false"
+    aria-label="Bonnie Green account menu"
+>
+    <ui-menu-trigger class="contents">
+        <button
+            type="button"
+            class="focus:ring-brand block rounded-full focus:outline-none focus:ring-2"
+            aria-label="Bonnie Green account menu"
+        >
+            <ui-avatar
+                class="relative block h-10 w-10 shrink-0 rounded-full"
+                aria-label="Bonnie Green"
+            >
+                <img
+                    class="h-full w-full rounded-full"
+                    src="/docs/images/people/profile-picture-5.jpg"
+                    alt="Bonnie Green"
+                />
+                <ui-avatar-fallback
+                    class="bg-neutral-tertiary text-body absolute inset-0 flex items-center justify-center rounded-full"
+                    aria-label="Bonnie Green"
+                    ><span class="text-xs font-medium" aria-hidden="true"
+                        >BG</span
+                    ></ui-avatar-fallback
+                >
+            </ui-avatar>
+        </button>
+    </ui-menu-trigger>
+    <ui-menu-content
+        hidden
+        side="bottom"
+        align="start"
+        side-offset="8"
+        class="bg-neutral-primary-medium border-default-medium rounded-base z-10 block w-44 border shadow-lg"
+    >
+        <div
+            class="border-default-medium text-heading border-b px-4 py-3 text-sm"
+        >
+            <div class="font-medium">Bonnie Green</div>
+            <div class="truncate">name@flowbite.com</div>
+        </div>
+        <ui-menu-group class="text-body block p-2 text-sm font-medium">
+            <ui-menu-item
+                value="dashboard"
+                class="hover:bg-neutral-tertiary-medium hover:text-heading focus:bg-neutral-tertiary-medium focus:text-heading block w-full cursor-pointer rounded-md p-2 focus:outline-none"
+                >Dashboard</ui-menu-item
+            >
+            <ui-menu-item
+                value="settings"
+                class="hover:bg-neutral-tertiary-medium hover:text-heading focus:bg-neutral-tertiary-medium focus:text-heading block w-full cursor-pointer rounded-md p-2 focus:outline-none"
+                >Settings</ui-menu-item
+            >
+            <ui-menu-item
+                value="earnings"
+                class="hover:bg-neutral-tertiary-medium hover:text-heading focus:bg-neutral-tertiary-medium focus:text-heading block w-full cursor-pointer rounded-md p-2 focus:outline-none"
+                >Earnings</ui-menu-item
+            >
+            <ui-menu-item
+                value="sign-out"
+                class="hover:bg-neutral-tertiary-medium focus:bg-neutral-tertiary-medium text-fg-danger block w-full cursor-pointer rounded-md p-2 focus:outline-none"
+                >Sign out</ui-menu-item
+            >
+        </ui-menu-group>
+    </ui-menu-content>
+</ui-menu>

@@ -6,6 +6,8 @@
     class: any extra class(es) to be added to the `div` - default ""
     show_preview: if the preview should be output in the HTML - default: `true`
     show_markup: if the markup should be output in the HTML - default: `true`
+    runtime: the preview runtime, "flowbite" or "ui-sdk" - default: "flowbite"
+    agentic: optional example source under assets/agentic, e.g. "accordion/default"
 */ -}}
 
 {{- $lang := .Get "lang" | default "html" -}}
@@ -13,6 +15,17 @@
 {{- $show_markup := .Get "show_markup" | default true -}}
 {{- $show_dark := .Get "show_dark" | default false -}}
 {{- $disable_init_js := .Get "disable_init_js" | default false -}}
+{{- $runtime := .Get "runtime" | default "flowbite" -}}
+{{- $agentic := .Get "agentic" | default "" -}}
+{{- $agenticComponent := index (split $agentic "/") 0 -}}
+{{- $agenticMarkup := "" -}}
+{{- $agenticCode := "" -}}
+{{- if $agentic -}}
+  {{- $source := resources.Get (printf "agentic/%s.html" $agentic) -}}
+  {{- if not $source -}}{{- errorf "Missing agentic example: %s" $agentic -}}{{- end -}}
+  {{- $agenticMarkup = $source.Content -}}
+  {{- $agenticCode = partial "agentic/code.html" (dict "Component" $agenticComponent "Markup" $agenticMarkup "Label" (.Get "agentic_label") "Value" (.Get "agentic_value")) -}}
+{{- end -}}
 {{- $input := .Inner -}}
 {{- $iframeHeight := .Get "iframeHeight" | default false -}}
 {{- $iframeMaxHeight := .Get "iframeMaxHeight" | default false -}}
@@ -20,10 +33,11 @@
 {{- $bodyClass := .Get "bodyClass" | default false -}}
 {{- $id := .Get "id" | default (printf "code-%d" (now.UnixNano)) -}}
 
-{{- $skeletonPlaceholdersMarkup := "<div class='max-w-lg mx-auto'> <div role='status' class='my-7 animate-pulse'> <div class='h-2.5 bg-neutral-tertiary rounded-full w-48 mb-4'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[460px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[500px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[450px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[380px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[460px]'></div><span class='sr-only'>Loading...</span> </div><div role='status' class='max-w-lg mb-7 animate-pulse'> <div class='flex items-center justify-center w-full h-48 bg-neutral-tertiary rounded-sm'> <svg class='w-12 h-12 text-fg-disabled' xmlns='http://www.w3.org/2000/svg' aria-hidden='true' fill='currentColor' viewBox='0 0 640 512'><path d='M480 80C480 35.82 515.8 0 560 0C604.2 0 640 35.82 640 80C640 124.2 604.2 160 560 160C515.8 160 480 124.2 480 80zM0 456.1C0 445.6 2.964 435.3 8.551 426.4L225.3 81.01C231.9 70.42 243.5 64 256 64C268.5 64 280.1 70.42 286.8 81.01L412.7 281.7L460.9 202.7C464.1 196.1 472.2 192 480 192C487.8 192 495 196.1 499.1 202.7L631.1 419.1C636.9 428.6 640 439.7 640 450.9C640 484.6 612.6 512 578.9 512H55.91C25.03 512 .0006 486.1 .0006 456.1L0 456.1z'/></svg> </div><span class='sr-only'>Loading...</span> </div><div role='status' class='my-6 animate-pulse'> <div class='h-2 bg-neutral-tertiary rounded-full max-w-[460px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[450px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[460px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[500px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[450px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[380px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[460px]'></div><span class='sr-only'>Loading...</span> </div><div role='status' class='my-6 animate-pulse'> <div class='h-2 bg-neutral-tertiary rounded-full max-w-[460px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[450px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[460px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[500px] mb-2.5'></div><span class='sr-only'>Loading...</span> </div><div role='status' class='mb-6 mt-7 animate-pulse'> <div class='h-2.5 bg-neutral-tertiary rounded-full w-48 mb-4'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[460px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[450px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[460px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[500px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[450px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[380px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[460px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[500px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[460px]'></div><span class='sr-only'>Loading...</span> </div><div role='status' class='my-6 animate-pulse'> <div class='h-2 bg-neutral-tertiary rounded-full max-w-[460px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[450px] mb-2.5'></div><span class='sr-only'>Loading...</span> </div></div>" -}}
+{{- $skeletonPlaceholdersMarkup := "<div data-preview-placeholder id='main-content' tabindex='-1' aria-label='Example page content' class='max-w-lg mx-auto'> <div role='status' class='my-7 animate-pulse'> <div class='h-2.5 bg-neutral-tertiary rounded-full w-48 mb-4'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[460px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[500px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[450px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[380px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[460px]'></div><span class='sr-only'>Loading...</span> </div><div role='status' class='max-w-lg mb-7 animate-pulse'> <div class='flex items-center justify-center w-full h-48 bg-neutral-tertiary rounded-sm'> <svg class='w-12 h-12 text-fg-disabled' xmlns='http://www.w3.org/2000/svg' aria-hidden='true' fill='currentColor' viewBox='0 0 640 512'><path d='M480 80C480 35.82 515.8 0 560 0C604.2 0 640 35.82 640 80C640 124.2 604.2 160 560 160C515.8 160 480 124.2 480 80zM0 456.1C0 445.6 2.964 435.3 8.551 426.4L225.3 81.01C231.9 70.42 243.5 64 256 64C268.5 64 280.1 70.42 286.8 81.01L412.7 281.7L460.9 202.7C464.1 196.1 472.2 192 480 192C487.8 192 495 196.1 499.1 202.7L631.1 419.1C636.9 428.6 640 439.7 640 450.9C640 484.6 612.6 512 578.9 512H55.91C25.03 512 .0006 486.1 .0006 456.1L0 456.1z'/></svg> </div><span class='sr-only'>Loading...</span> </div><div role='status' class='my-6 animate-pulse'> <div class='h-2 bg-neutral-tertiary rounded-full max-w-[460px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[450px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[460px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[500px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[450px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[380px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[460px]'></div><span class='sr-only'>Loading...</span> </div><div role='status' class='my-6 animate-pulse'> <div class='h-2 bg-neutral-tertiary rounded-full max-w-[460px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[450px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[460px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[500px] mb-2.5'></div><span class='sr-only'>Loading...</span> </div><div role='status' class='mb-6 mt-7 animate-pulse'> <div class='h-2.5 bg-neutral-tertiary rounded-full w-48 mb-4'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[460px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[450px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[460px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[500px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[450px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[380px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[460px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[500px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[460px]'></div><span class='sr-only'>Loading...</span> </div><div role='status' class='my-6 animate-pulse'> <div class='h-2 bg-neutral-tertiary rounded-full max-w-[460px] mb-2.5'></div><div class='h-2 bg-neutral-tertiary rounded-full max-w-[450px] mb-2.5'></div><span class='sr-only'>Loading...</span> </div></div>" -}}
 {{- $skeletonPlaceholders := .Get "skeletonPlaceholders" | default false -}}
 
 {{ $javascript := .Get "javascript" | default "" | safeJS }}
+{{- $javascriptCode := partial "agentic/javascript.html" (dict "JavaScript" $javascript "Component" $agenticComponent "Markup" $input) -}}
 {{ $loadJavascriptListener := .Get "loadJavascriptListener" | default false }}
 
 {{- $script_module := .Get "script_module" | default false -}}
@@ -35,20 +49,25 @@
 {{- $datatables := .Get "datatables" | default false -}}
 
 <div class="my-8 code-example rounded-b-base">
+  {{ if $agentic }}
+  <template data-agentic-markup data-agentic-runtime="{{ "docs-ui-sdk.min.js" | relURL }}">{{ $agenticMarkup | safeHTML }}</template>
+  {{ end }}
   
   {{- if eq $show_preview true -}}
   
   <div class="w-full p-4 border border-default bg-neutral-secondary-soft rounded-t-base">
-    <div class="grid grid-cols-3">
-      {{ with .Get "github" }}
-      <div class="col-span-2 sm:col-span-1">
-        <a href="https://github.com/themesberg/flowbite/blob/main/content/{{ . }}" rel="noopener nofollow noreferrer" class="inline-flex items-center justify-center h-9 mr-3 px-3 text-xs font-medium text-body bg-neutral-primary-medium border border-default-medium focus:outline-none hover:bg-neutral-secondary-strong hover:border-default-strong hover:text-heading focus:z-10 focus:ring-2 focus:ring-neutral-tertiary rounded-base">
-          <svg class="w-3.5 h-3.5 mr-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
-            <path fill-rule="evenodd" d="M10 .333A9.911 9.911 0 0 0 6.866 19.65c.5.092.678-.215.678-.477 0-.237-.01-1.017-.014-1.845-2.757.6-3.338-1.169-3.338-1.169a2.627 2.627 0 0 0-1.1-1.451c-.9-.615.07-.6.07-.6a2.084 2.084 0 0 1 1.518 1.021 2.11 2.11 0 0 0 2.884.823c.044-.503.268-.973.63-1.325-2.2-.25-4.516-1.1-4.516-4.9A3.832 3.832 0 0 1 4.7 7.068a3.56 3.56 0 0 1 .095-2.623s.832-.266 2.726 1.016a9.409 9.409 0 0 1 4.962 0c1.89-1.282 2.717-1.016 2.717-1.016.366.83.402 1.768.1 2.623a3.827 3.827 0 0 1 1.02 2.659c0 3.807-2.319 4.644-4.525 4.889a2.366 2.366 0 0 1 .673 1.834c0 1.326-.012 2.394-.012 2.72 0 .263.18.572.681.475A9.911 9.911 0 0 0 10 .333Z" clip-rule="evenodd"/>
-          </svg> Edit on GitHub
-        </a>
+    <div class="grid grid-cols-2 items-center gap-3 sm:grid-cols-3">
+      <div>
+        {{ if $agentic }}
+        <button id="{{ $id }}-agents-toggle" type="button" aria-pressed="false" title="Simulate agent interactions" class="toggle-agents inline-flex shrink-0 items-center justify-center gap-2 h-9 px-3 text-xs font-medium text-body bg-neutral-primary-medium border border-default-medium rounded-base focus:outline-none hover:bg-neutral-secondary-strong hover:border-default-strong hover:text-heading aria-pressed:bg-neutral-secondary-strong aria-pressed:border-default-strong aria-pressed:text-heading focus:z-10 focus:ring-2 focus:ring-neutral-tertiary">
+          <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v4M9 3h6M4 11H2v5h2m16-5h2v5h-2M9 16h6M8 11v1m8-1v1"/>
+            <rect x="4" y="7" width="16" height="13" rx="3" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          Agentic preview
+        </button>
+        {{ end }}
       </div>
-      {{ end }}
       <div class="items-center justify-center hidden col-span-1 space-x-2 sm:flex">
         <button {{ if $id }} data-tooltip-target="{{ $id }}-full-screen-tooltip"{{ end }} class="toggle-full-view flex items-center justify-center w-9 h-9 text-xs font-medium text-body bg-neutral-primary-medium border border-default-medium rounded-base focus:outline-none hover:bg-neutral-secondary-strong hover:border-default-strong hover:text-heading focus:z-10 focus:ring-2 focus:ring-neutral-tertiary"><span class="sr-only">Toggle full view</span>
           <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
@@ -84,7 +103,7 @@
         </div>
       {{ end }}
       </div>
-      <div class="flex justify-end col-span-1">  
+      <div class="flex justify-end col-span-1">
         <button {{ if $id }} data-tooltip-target="{{ $id }}-toggle-rtl"{{ end }} data-toggle-direction="ltr" type="button" class="toggle-rtl mr-2 flex items-center justify-center w-9 h-9 text-xs font-medium text-body bg-neutral-primary-medium border border-default-medium rounded-base focus:outline-none hover:bg-neutral-secondary-strong hover:border-default-strong hover:text-heading focus:z-10 focus:ring-2 focus:ring-neutral-tertiary">
           RTL
         </button> 
@@ -116,7 +135,7 @@
   <div class="code-preview-wrapper">
     <div{{ with .Get "id" }} id="{{ . }}"{{ end }} class="flex p-0 bg-neutral-primary border-default code-preview border-x dark:bg-linear-to-t from-0% from-brand/8 to-[8rem] to-primary">
       <div class="w-full bg-cover bg-no-repeat bg-center dark:bg-[image:var(--squares-pattern-dark-url)] bg-[image:var(--squares-pattern-light-url)]">
-        <iframe {{ if $id }}title="{{ replace $id "-" " "}}"{{ end }} class="w-full h-0 mx-auto bg-neutral-primary iframe-code" {{ if $iframeMaxHeight }}style='max-height: {{  sub (int $iframeMaxHeight) 40 }}px'{{ end }} srcdoc="<!DOCTYPE html><html lang='en' data-theme='modern'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><link rel='stylesheet' id='theme' href='{{ .Site.BaseURL }}main.css?v=4.0.2'></head><body {{ if $iframeHeight }}style='height: {{  sub (int $iframeHeight) 40 }}px'{{ end }} class='p-5 bg-neutral-primary antialiased {{ if $bodyClass }}{{ $bodyClass }}{{ end }}'><div id='exampleWrapper' class='{{ if $class }}{{ $class }}{{ end }}'>{{- $input | safeHTMLAttr -}}{{ if $skeletonPlaceholders }}{{ $skeletonPlaceholdersMarkup }}{{ end }}</div><script src='{{ .Site.BaseURL }}flowbite.min.js'></script>{{ if $charts }}<script src='https://cdn.jsdelivr.net/npm/apexcharts@3.46.0/dist/apexcharts.min.js'></script>{{ end }}{{ if $datatables }}<script src='https://cdn.jsdelivr.net/npm/simple-datatables@9.0.4'></script>{{ end }}<script>window.onload = function () { const anchorTags = document.querySelectorAll('a'); anchorTags.forEach(function(a){a.addEventListener('click', function(ev){ev.preventDefault();})}); {{ if not $disable_init_js }} const dropdownEl = document.querySelector('[data-dropdown-toggle]'); if (dropdownEl) {dropdownEl.click();} const modalEl = document.querySelector('[data-modal-toggle]'); if(modalEl) {modalEl.click(); } {{ if $initDatepicker }} const datepickerEl = document.querySelector('[datepicker]'); if (datepickerEl) { datepickerEl.focus({preventScroll: true}); } {{ end }} const dateRangePickerEl = document.querySelector('[data-rangepicker] input'); if (dateRangePickerEl) { dateRangePickerEl.focus(); } const drawerEl = document.querySelector('[data-drawer-show]'); if (drawerEl) { drawerEl.click(); } {{ end }} }</script>{{ if $wysiwyg }}<script type='importmap'>{{ $wysiwyg_json_fix | safeHTML }}</script>{{ end }}{{ if $javascript }} <script defer {{ if $script_module }}type='module'{{ end }}>
+        <iframe {{ if $id }}title="{{ replace $id "-" " "}}"{{ end }} class="w-full h-0 mx-auto bg-neutral-primary iframe-code" {{ if $iframeMaxHeight }}style='max-height: {{  sub (int $iframeMaxHeight) 40 }}px'{{ end }} srcdoc="<!DOCTYPE html><html lang='en' data-theme='modern'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'>{{ if eq $runtime "ui-sdk" }}<style>@layer ui-sdk;</style>{{ end }}<link rel='stylesheet' id='theme' href='{{ .Site.BaseURL }}main.css?v=4.0.2'></head><body {{ if $iframeHeight }}style='height: {{  sub (int $iframeHeight) 40 }}px'{{ end }} class='{{ if $agentic }}px-5 py-10{{ else }}p-5{{ end }} bg-neutral-primary antialiased {{ if $bodyClass }}{{ $bodyClass }}{{ end }}'><div id='exampleWrapper' class='{{ if $class }}{{ $class }}{{ end }}'>{{- $input | safeHTMLAttr -}}{{ if $skeletonPlaceholders }}{{ $skeletonPlaceholdersMarkup }}{{ end }}</div>{{ if eq $runtime "ui-sdk" }}<script src='{{ "docs-ui-sdk.min.js" | relURL }}'></script>{{ else }}<script src='{{ .Site.BaseURL }}flowbite.min.js'></script>{{ end }}{{ if $charts }}<script src='https://cdn.jsdelivr.net/npm/apexcharts@3.46.0/dist/apexcharts.min.js'></script>{{ end }}{{ if $datatables }}<script src='https://cdn.jsdelivr.net/npm/simple-datatables@9.0.4'></script>{{ end }}<script>window.onload = function () { const anchorTags = document.querySelectorAll('a'); anchorTags.forEach(function(a){a.addEventListener('click', function(ev){ev.preventDefault();})}); {{ if not $disable_init_js }} const dropdownEl = document.querySelector('[data-dropdown-toggle]'); if (dropdownEl) {dropdownEl.click();} const modalEl = document.querySelector('[data-modal-toggle]'); if(modalEl) {modalEl.click(); } {{ if $initDatepicker }} const datepickerEl = document.querySelector('[datepicker]'); if (datepickerEl) { datepickerEl.focus({preventScroll: true}); } {{ end }} const dateRangePickerEl = document.querySelector('[data-rangepicker] input'); if (dateRangePickerEl) { dateRangePickerEl.focus(); } const drawerEl = document.querySelector('[data-drawer-show]'); if (drawerEl) { drawerEl.click(); } {{ end }} }</script>{{ if $wysiwyg }}<script type='importmap'>{{ $wysiwyg_json_fix | safeHTML }}</script>{{ end }}{{ if $javascript }} <script defer {{ if $script_module }}type='module'{{ end }}>
   {{ if $loadJavascriptListener }}
   window.addEventListener('load', function() {
     const checkForDataLoaded = function() {
@@ -151,18 +170,23 @@
     {{- $content = replaceRE ` (class=" *?")` "" $content -}}
       <div class="code-syntax-wrapper rounded-b-base">
         <div class="relative border-default border-y border-x code-syntax rounded-b-base">
-            <div class="grid w-full grid-cols-2 border-b border-default bg-neutral-secondary-soft rounded-t-md">
-              <ul class="flex text-sm font-medium text-center text-body">
-                <li>
-                  <button type="button" data-toggle-html-code class="inline-block w-full p-2 px-3 text-heading bg-neutral-secondary-soft hover:bg-neutral-tertiary border-r border-default">HTML</button>
+            <div class="flex flex-wrap items-stretch justify-between w-full border-b border-default bg-neutral-secondary-soft rounded-t-md">
+              <ul class="flex text-sm font-medium text-center text-body" role="tablist" aria-label="Example code">
+                <li role="presentation">
+                  <button id="{{ $id }}-html-tab" type="button" role="tab" aria-selected="true" aria-controls="{{ $id }}-html-code" data-toggle-html-code class="inline-block w-full p-2 px-3 text-heading bg-neutral-secondary-soft hover:bg-neutral-tertiary border-r border-default">HTML</button>
                 </li>
-                {{ if $javascript }}
-                  <li>
-                    <button type="button" data-toggle-javascript-code class="inline-block w-full p-2 px-3 text-heading bg-neutral-secondary-soft hover:bg-neutral-tertiary border-r border-default">JavaScript</button>
+                {{ if $javascriptCode }}
+                  <li role="presentation">
+                    <button id="{{ $id }}-javascript-tab" type="button" role="tab" aria-selected="false" aria-controls="{{ $id }}-javascript-code" tabindex="-1" data-toggle-javascript-code class="inline-block w-full p-2 px-3 text-heading bg-neutral-secondary-soft hover:bg-neutral-tertiary border-r border-default">JavaScript</button>
+                  </li>
+                {{ end }}
+                {{ if $agentic }}
+                  <li role="presentation">
+                    <button id="{{ $id }}-agentic-tab" type="button" role="tab" aria-selected="false" aria-controls="{{ $id }}-agentic-code" tabindex="-1" data-toggle-agentic-code class="inline-block w-full p-2 px-3 text-heading bg-neutral-secondary-soft hover:bg-neutral-tertiary border-r border-default whitespace-nowrap">UI SDK (agentic code)</button>
                   </li>
                 {{ end }}
               </ul>
-              <div class="flex justify-end">
+              <div class="flex justify-end ms-auto">
                 <button {{ if $id }} data-tooltip-target="{{ $id }}-copy-clipboard-tooltip" data-clipboard-content-type="html" data-tooltip-placement="top"{{ end }} type="button" data-copy-state="copy" class="flex items-center px-3 py-2 text-xs font-medium text-body bg-neutral-secondary-soft hover:bg-neutral-tertiary hover:text-heading border-l border-default copy-to-clipboard-button">
                   <svg class="w-4 h-4 me-1.5 copy-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linejoin="round" stroke-width="2" d="M9 8v3a1 1 0 0 1-1 1H5m11 4h2a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-7a1 1 0 0 0-1 1v1m4 3v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-7.13a1 1 0 0 1 .24-.65L7.7 8.35A1 1 0 0 1 8.46 8H13a1 1 0 0 1 1 1Z"/></svg>
                   <svg class="w-4 h-4 me-1.5 copied-icon hidden text-fg-success" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
@@ -176,19 +200,24 @@
                       <div class="tooltip-arrow" data-popper-arrow></div>
                   </div>
                 {{ end }}
-                <div class="hidden" data-clipboard-content-html="{{- $content -}}" data-clipboard-content-javascript="{{- $javascript -}}">
+                <div class="hidden" data-clipboard-content-html="{{- $content -}}" data-clipboard-content-javascript="{{- $javascriptCode -}}"{{ if $agentic }} data-clipboard-content-agentic="{{ $agenticCode }}"{{ end }}>
                   {{- $input -}}
                 </div>
               </div>
             </div>
           <div class="relative">
             <div data-code-wrapper class="overflow-hidden max-h-72 rounded-b-base" tabindex="-1">
-              <div data-code-wrapper-html>
+              <div id="{{ $id }}-html-code" role="tabpanel" aria-labelledby="{{ $id }}-html-tab" data-code-wrapper-html>
                 <code class="shiki-code-block dark:[&>pre]:!bg-neutral-primary [&>pre]:p-6 [&>pre]:text-sm [&>pre]:overflow-x-scroll" data-language="{{$lang}}">{{- trim $content "\n" -}}</code>
               </div>
-              {{ if $javascript }}
-                <div data-code-wrapper-javascript class="hidden">
-                  <code class="shiki-code-block dark:[&>pre]:!bg-neutral-primary [&>pre]:p-6 [&>pre]:text-sm [&>pre]:overflow-x-scroll" data-language="javascript">{{- trim $javascript "\n" -}}</code>
+              {{ if $javascriptCode }}
+                <div id="{{ $id }}-javascript-code" role="tabpanel" aria-labelledby="{{ $id }}-javascript-tab" data-code-wrapper-javascript class="hidden">
+                  <code class="shiki-code-block dark:[&>pre]:!bg-neutral-primary [&>pre]:p-6 [&>pre]:text-sm [&>pre]:overflow-x-scroll" data-language="javascript">{{- trim $javascriptCode "\n" -}}</code>
+                </div>
+              {{ end }}
+              {{ if $agentic }}
+                <div id="{{ $id }}-agentic-code" role="tabpanel" aria-labelledby="{{ $id }}-agentic-tab" data-code-wrapper-agentic class="hidden">
+                  <code class="shiki-code-block dark:[&>pre]:!bg-neutral-primary [&>pre]:p-6 [&>pre]:text-sm [&>pre]:overflow-x-scroll" data-language="html">{{- $agenticCode -}}</code>
                 </div>
               {{ end }}
             </div>

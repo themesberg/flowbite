@@ -1,0 +1,136 @@
+{{- $script := printf `<script type="module">
+  import '@ui-sdk/web/accordion';
+  import { createAgent } from '@ui-sdk/web/agent';
+
+  const agent = createAgent();
+
+  // Connect these handlers to your agent's tools.
+  const tools = {
+    snapshot: () => agent.snapshot(),
+    query: (options) => agent.query(options),
+    act: (request) => agent.act(request),
+  };
+
+  // Example tool call to open an answer:
+  // await tools.act({
+  //   steps: [{ ref: %s, action: 'open', args: [%s] }],
+  // });
+</script>` (.Label | jsonify) (.Value | jsonify) -}}
+{{- if eq .Component "alerts" -}}
+  {{- $adapter := resources.Get "agentic/alerts/alert.ts" | js.Build (dict "target" "es2020" "format" "esm" "externals" (slice "@ui-sdk/core" "@ui-sdk/web")) -}}
+  {{- $script = printf `<script type="module">
+%s
+
+import { createAgent } from '@ui-sdk/web/agent';
+
+const agent = createAgent();
+
+// Connect these handlers to your agent's tools.
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+// Read an alert's message and available actions:
+// const alerts = await tools.snapshot();
+// const alert = alerts.find((item) => item.label === %s);
+// console.log(alert.text);
+// if (alert.actions.includes('dismiss')) {
+//   await tools.act({ steps: [{ ref: alert.ref, action: 'dismiss' }] });
+// }
+</script>` (trim $adapter.Content "\n") (.Label | jsonify) -}}
+{{- end -}}
+{{- if eq .Component "avatar" -}}
+  {{- $imports := "import '@ui-sdk/web/avatar';" -}}
+  {{- $action := "" -}}
+  {{- if in .Markup "<ui-tooltip" -}}
+    {{- $imports = printf "%s\nimport '@ui-sdk/web/tooltip';" $imports -}}
+    {{- $action = printf "\n// Show an avatar's tooltip:\n// await tools.act({\n//   steps: [{ ref: %s, action: 'setOpen', args: [true] }],\n// });" (.Label | jsonify) -}}
+  {{- else if in .Markup "<ui-menu" -}}
+    {{- $imports = printf "%s\nimport '@ui-sdk/web/menu';" $imports -}}
+    {{- $action = printf "\n// Open the user menu and select Settings:\n// await tools.act({\n//   steps: [\n//     { ref: %s, action: 'setOpen', args: [true] },\n//     { ref: %s, action: 'press', args: ['Settings'] },\n//   ],\n// });" (.Label | jsonify) (.Label | jsonify) -}}
+  {{- end -}}
+  {{- $script = printf `<script type="module">
+%s
+import { createAgent } from '@ui-sdk/web/agent';
+
+const agent = createAgent();
+
+// Connect these handlers to your agent's tools.
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+// Read the available profiles and their accessible names:
+// const profiles = (await tools.snapshot()).filter((item) => item.component === 'avatar');
+// console.log(profiles);
+%s
+</script>` $imports $action -}}
+{{- end -}}
+{{- if eq .Component "badge" -}}
+  {{- $adapter := resources.Get "agentic/badge/badge.ts" | js.Build (dict "target" "es2020" "format" "esm" "externals" (slice "@ui-sdk/core" "@ui-sdk/web")) -}}
+  {{- $imports := "" -}}
+  {{- $action := "" -}}
+  {{- if in .Markup "<ui-button" -}}
+    {{- $imports = "import '@ui-sdk/web/button';\n" -}}
+    {{- $action = printf "\n// Press a badge link or button:\n// await tools.act({ steps: [{ ref: %s, action: 'press' }] });\n// Listen for 'action' on ui-button to connect your application behavior." (.Label | jsonify) -}}
+  {{- else if in .Markup "<flowbite-dismissible-badge" -}}
+    {{- $action = printf "\n// Remove a dismissible chip:\n// await tools.act({ steps: [{ ref: %s, action: 'dismiss' }] });" (.Label | jsonify) -}}
+  {{- end -}}
+  {{- $script = printf `<script type="module">
+%s
+
+%simport { createAgent } from '@ui-sdk/web/agent';
+
+const agent = createAgent();
+
+// Connect these handlers to your agent's tools.
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+// Read the available badges and their labels, counts, and actions:
+// const badges = await tools.snapshot();
+// console.log(badges);
+%s
+</script>` (trim $adapter.Content "\n") $imports $action -}}
+{{- end -}}
+{{- if eq .Component "banner" -}}
+  {{- $adapter := resources.Get "agentic/banner/banner.ts" | js.Build (dict "target" "es2020" "format" "esm" "externals" (slice "@ui-sdk/core" "@ui-sdk/web")) -}}
+  {{- $inputImport := "" -}}
+  {{- $action := "// Press a CTA using its accessible label and the 'press' action.\n// Listen for 'action' on ui-button to connect your application behavior." -}}
+  {{- if in .Markup "<ui-input" -}}
+    {{- $inputImport = "import '@ui-sdk/web/input';\n" -}}
+    {{- $action = "// Fill the newsletter field and press Subscribe:\n// await tools.act({ steps: [\n//   { ref: 'Email address', action: 'setValue', args: ['alex@example.com'] },\n//   { ref: 'Subscribe to newsletter', action: 'press' },\n// ] });\n// Handle the form's submit event to connect your newsletter service." -}}
+  {{- end -}}
+  {{- $script = printf `<script type="module">
+%s
+
+import '@ui-sdk/web/button';
+%simport { createAgent } from '@ui-sdk/web/agent';
+
+const agent = createAgent();
+
+// Connect these handlers to your agent's tools.
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+// Read the banner's message:
+// const banner = (await tools.snapshot()).find((item) => item.label === %s);
+// console.log(banner.text);
+
+%s
+
+// Dismiss the banner:
+// await tools.act({ steps: [{ ref: %s, action: 'dismiss' }] });
+</script>` (trim $adapter.Content "\n") $inputImport (.Label | jsonify) $action (.Label | jsonify) -}}
+{{- end -}}
+{{- return (printf "<!-- Install: npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17 -->\n<!-- Add @layer ui-sdk; before @import \"tailwindcss\"; in your CSS entry file. -->\n<!-- Bundle the module imports below with your JavaScript build tool. -->\n\n%s\n\n%s" (trim .Markup "\n") $script) -}}

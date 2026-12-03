@@ -5,8 +5,8 @@ description: Learn how to customize the default Flowbite and Tailwind CSS option
 group: customize
 toc: true
 
-previous: MCP UI
-previousLink: getting-started/mcp-ui/
+previous: Hugo
+previousLink: getting-started/hugo/
 next: Variables
 nextLink: customize/variables/
 ---

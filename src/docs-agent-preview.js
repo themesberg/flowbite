@@ -1,0 +1,290 @@
+import { selectCodeTab } from './docs-code-tabs';
+
+export function initiateAgentPreview(element) {
+    const button = element.querySelector('.toggle-agents');
+    const markup = element.querySelector('template[data-agentic-markup]');
+    let iframe = element.querySelector('.iframe-code');
+    if (!button || !markup || !iframe) return;
+    const keepHeight = Boolean(
+        markup.content.querySelector(
+            'flowbite-alert, flowbite-dismissible-alert, ui-avatar, flowbite-badge, flowbite-dismissible-badge, ui-button, flowbite-banner'
+        )
+    );
+    iframe.dataset.agenticPreview = 'true';
+    const stage = iframe.parentElement;
+    stage.classList.add('docs-agent-preview-stage');
+    const appearance = {
+        theme: window.document.documentElement.dataset.theme || 'modern',
+        dark:
+            element.querySelector('.toggle-dark-state-example')?.dataset
+                .toggleDark === 'dark',
+        direction:
+            element.querySelector('.toggle-rtl')?.dataset.toggleDirection ||
+            'ltr',
+    };
+
+    const vanillaSource = iframe.srcdoc;
+    const document = new DOMParser().parseFromString(
+        vanillaSource,
+        'text/html'
+    );
+    document.querySelectorAll('script').forEach((script) => script.remove());
+    const wrapper = document.getElementById('exampleWrapper');
+    const placeholder = wrapper.querySelector('[data-preview-placeholder]');
+    wrapper.innerHTML = markup.innerHTML;
+    if (placeholder) wrapper.append(placeholder);
+    const layer = document.createElement('style');
+    layer.textContent = '@layer ui-sdk;';
+    document.head.prepend(layer);
+    const runtime = document.createElement('script');
+    runtime.src = markup.dataset.agenticRuntime;
+    document.body.append(runtime);
+    const agenticSource =
+        '<!DOCTYPE html>' + document.documentElement.outerHTML;
+
+    let mode = 'vanilla';
+    let pending;
+    let ready = Promise.resolve(true);
+    let simulation;
+    let reservedHeight = 0;
+    let reservedWidth = 0;
+    let updateHeight;
+    let unmount;
+
+    const stop = () => {
+        simulation?.abort();
+        simulation = null;
+        button.setAttribute('aria-pressed', 'false');
+    };
+
+    const applyAppearance = (preview) => {
+        const html = preview?.documentElement;
+        if (!html) return;
+        html.setAttribute('data-theme', appearance.theme);
+        html.classList.toggle('dark', appearance.dark);
+        html.setAttribute('dir', appearance.direction);
+    };
+
+    const sizeFrame = (frame) => {
+        const preview = frame.contentDocument;
+        const bodyStyle = getComputedStyle(preview.body);
+        const contentHeight =
+            preview.getElementById('exampleWrapper').getBoundingClientRect()
+                .height +
+            parseFloat(bodyStyle.paddingTop) +
+            parseFloat(bodyStyle.paddingBottom);
+        // Honor examples that reserve room for absolutely positioned menus.
+        let height = Math.max(
+            contentHeight,
+            parseFloat(preview.body.style.height) || 0
+        );
+        const width = frame.getBoundingClientRect().width;
+        if (keepHeight && Math.abs(width - reservedWidth) <= 1) {
+            // Reserve space while switching runtimes and restoring the preview.
+            height = Math.max(reservedHeight, height);
+        }
+        if (frame === iframe) {
+            reservedHeight = height;
+            reservedWidth = width;
+        }
+        frame.style.height = `${Math.ceil(height)}px`;
+    };
+
+    const mount = () => {
+        unmount?.();
+        const frame = iframe;
+        const preview = frame.contentDocument;
+        applyAppearance(preview);
+        preview.documentElement.setAttribute('data-loaded', 'true');
+        element
+            .querySelector('[data-component-loader]')
+            ?.classList.add('hidden');
+        const preventNavigation = (event) => {
+            if (event.target.closest('a')) event.preventDefault();
+        };
+        const preventSubmit = (event) => event.preventDefault();
+        preview.addEventListener('pointerdown', stop);
+        preview.addEventListener('keydown', stop);
+        preview.addEventListener('click', preventNavigation);
+        preview.addEventListener('submit', preventSubmit);
+        updateHeight = () => {
+            if (frame === iframe) sizeFrame(frame);
+        };
+        const resize = new ResizeObserver(updateHeight);
+        resize.observe(preview.getElementById('exampleWrapper'));
+        frame.addEventListener('docs:resize', updateHeight);
+        updateHeight();
+        const onResize = updateHeight;
+        unmount = () => {
+            resize.disconnect();
+            frame.removeEventListener('docs:resize', onResize);
+            preview.removeEventListener('pointerdown', stop);
+            preview.removeEventListener('keydown', stop);
+            preview.removeEventListener('click', preventNavigation);
+            preview.removeEventListener('submit', preventSubmit);
+        };
+    };
+
+    const cancelPending = () => {
+        if (!pending) return;
+        clearTimeout(pending.timeout);
+        pending.frame.remove();
+        pending.resolve(false);
+        pending = null;
+    };
+
+    const nextFrame = () =>
+        new Promise((resolve) => requestAnimationFrame(resolve));
+
+    const changeMode = (next) => {
+        if (pending?.mode === next || (!pending && mode === next)) return;
+        stop();
+        cancelPending();
+        if (mode === next) {
+            ready = Promise.resolve(true);
+            return;
+        }
+
+        // Keep the current example visible until its replacement has finished
+        // loading styles, custom elements, fonts, and images at the same width.
+        const incoming = iframe.cloneNode(false);
+        incoming.classList.remove('iframe-code', 'opacity-0');
+        incoming.classList.add('docs-agent-preview-pending');
+        incoming.setAttribute('aria-hidden', 'true');
+        incoming.setAttribute('tabindex', '-1');
+        incoming.setAttribute('inert', '');
+        const request = { frame: incoming, mode: next };
+        pending = request;
+        ready = new Promise((resolve) => {
+            request.resolve = resolve;
+        });
+        // A failed asset must not leave the button waiting or blank the example.
+        request.timeout = setTimeout(() => {
+            if (pending === request) cancelPending();
+        }, 15000);
+        incoming.addEventListener(
+            'load',
+            async () => {
+                try {
+                    if (pending !== request) return;
+                    const preview = incoming.contentDocument;
+                    if (
+                        !preview.getElementById('exampleWrapper') ||
+                        !preview.querySelector('link[rel="stylesheet"]')
+                            ?.sheet ||
+                        (next === 'agentic' &&
+                            typeof incoming.contentWindow.simulateAgent !==
+                                'function')
+                    ) {
+                        throw new Error('The preview assets could not load.');
+                    }
+                    applyAppearance(preview);
+                    preview.body.getBoundingClientRect();
+                    await Promise.all([
+                        preview.fonts.ready,
+                        ...Array.from(preview.images, (image) =>
+                            image.decode().catch(() => undefined)
+                        ),
+                    ]);
+                    // Use the parent's frames; hidden iframes may throttle theirs.
+                    if (pending !== request) return;
+                    sizeFrame(incoming);
+                    await nextFrame();
+                    if (pending !== request) return;
+                    sizeFrame(incoming);
+                    await nextFrame();
+                    if (pending !== request) return;
+                    const previous = iframe;
+                    // Preserve the background skeleton's animation phase too.
+                    const animations = previous.contentDocument
+                        .querySelector('[data-preview-placeholder]')
+                        ?.getAnimations?.({ subtree: true });
+                    incoming.contentDocument
+                        .querySelector('[data-preview-placeholder]')
+                        ?.getAnimations?.({ subtree: true })
+                        .forEach((animation, index) => {
+                            const time = animations?.[index]?.currentTime;
+                            if (time != null) animation.currentTime = time;
+                        });
+                    iframe = incoming;
+                    mode = next;
+                    mount();
+                    incoming.classList.add('iframe-code');
+                    incoming.classList.remove('docs-agent-preview-pending');
+                    incoming.removeAttribute('aria-hidden');
+                    incoming.removeAttribute('tabindex');
+                    incoming.removeAttribute('inert');
+                    previous.remove();
+                    clearTimeout(request.timeout);
+                    pending = null;
+                    request.resolve(true);
+                } catch (error) {
+                    if (pending === request) {
+                        cancelPending();
+                        console.error('Agent preview failed:', error);
+                    }
+                }
+            },
+            { once: true }
+        );
+        const source = new DOMParser().parseFromString(
+            next === 'agentic' ? agenticSource : vanillaSource,
+            'text/html'
+        );
+        applyAppearance(source);
+        incoming.srcdoc = '<!DOCTYPE html>' + source.documentElement.outerHTML;
+        stage.append(incoming);
+    };
+
+    element.addEventListener('docs:code-tab', (event) => {
+        changeMode(event.detail.type === 'agentic' ? 'agentic' : 'vanilla');
+    });
+    mount();
+
+    const setAppearance = (changes) => {
+        stop();
+        Object.assign(appearance, changes);
+        applyAppearance(iframe.contentDocument);
+        applyAppearance(pending?.frame.contentDocument);
+        updateHeight();
+    };
+    const setWidth = (size) => {
+        stop();
+        [iframe, pending?.frame].filter(Boolean).forEach((frame) => {
+            frame.classList.toggle('max-w-sm', size === 'mobile');
+            frame.classList.toggle('max-w-lg', size === 'tablet');
+        });
+        updateHeight();
+    };
+    element.addEventListener('docs:appearance', (event) => {
+        setAppearance(event.detail);
+    });
+
+    button.addEventListener('click', async () => {
+        if (simulation) {
+            stop();
+            return;
+        }
+        selectCodeTab(element, 'agentic');
+        button.title = 'Simulate agent interactions';
+        const current = new AbortController();
+        simulation = current;
+        button.setAttribute('aria-pressed', 'true');
+        try {
+            const loaded = await ready;
+            if (current.signal.aborted) return;
+            if (!loaded) throw new Error('The agentic preview could not load.');
+            await iframe.contentWindow.simulateAgent(current.signal);
+        } catch (error) {
+            if (!current.signal.aborted) {
+                console.error('Agent simulation failed:', error);
+                button.title =
+                    'Unable to start the simulation. Reload the page and try again.';
+            }
+        } finally {
+            if (simulation === current) stop();
+        }
+    });
+
+    return { setAppearance, setWidth };
+}

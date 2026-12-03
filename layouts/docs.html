@@ -12,11 +12,11 @@
 
     <div class="fixed inset-0 z-10 hidden bg-dark/50 dark:bg-dark/60" id="sidebarBackdrop"></div>
 
-    <main id="content-wrapper" class="flex-auto w-full min-w-0 lg:static lg:max-h-full lg:overflow-visible mt-32 xl:mt-30">
+    <main id="content-wrapper" class="flex-auto w-full min-w-0 lg:static lg:max-h-full lg:overflow-visible">
       <div class="flex w-full">
 
         <!-- Main content -->
-        <div class="flex-auto max-w-full min-w-0">
+        <div class="flex-1 min-w-0">
 
           <!-- Intro -->
           <div id="introContent" class="border-b border-light-subtle py-8 lg:px-8 ">
@@ -460,14 +460,16 @@
         </div>
 
         <!-- Table of content -->
-        <div class="flex-none hidden w-64 px-4 xl:text-sm xl:block border-s border-light-subtle">
-          {{ if (eq .Page.Params.toc true) }}
-          <div id="toc" class="flex overflow-y-auto sticky top-28 flex-col justify-between pt-10 pb-6 h-[calc(100vh-5rem)]">
+        <aside id="docs-page-tools" class="flex-none hidden w-56 xl:w-64 px-4 text-sm lg:block border-s border-light-subtle" aria-label="Page tools and table of contents">
+          <div id="toc" class="flex sticky min-w-0 flex-col pb-6">
             <div class="mb-8">
+              {{ partial "docs-ai-tools" . }}
+              {{ if (eq .Page.Params.toc true) }}
               <h4 class="pl-2.5 mb-2 text-sm font-semibold tracking-wide text-heading uppercase lg:text-xs">On this page</h4>
               {{ .TableOfContents }}
+              {{ end }}
               <!-- Enhance UI book -->
-              <aside class="w-52 mt-6 mx-auto border-t border-light-subtle pt-8">
+              <aside class="w-full max-w-52 mt-6 mx-auto border-t border-light-subtle pt-8">
                 <a href="https://www.enhanceui.com/?ref=flowbite-sidebar" class="block rounded-lg" rel="nofollow noopener noreferrer" target="_blank"> 
                   <img src="/docs/images/book-light.svg" class="shadow-sm mb-3 w-36 dark:hidden" alt="Enhance UI book cover light mode">
                   <img src="/docs/images/book-dark.svg" class="shadow-sm mb-3 w-36 hidden dark:block" alt="Enhance UI book cover dark mode">
@@ -481,8 +483,7 @@
               </aside>
             </div>
           </div>
-          {{ end }}
-        </div>
+        </aside>
       </div>
 
     </main>

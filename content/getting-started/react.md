@@ -6,8 +6,8 @@ group: getting-started
 toc: true
 requires_react: true
 
-previous: Changelog
-previousLink: getting-started/changelog/
+previous: UI SDK
+previousLink: getting-started/ui-sdk/
 next: Next.js
 nextLink: getting-started/next-js/
 ---

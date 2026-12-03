@@ -27,4 +27,14 @@ enableRobotsTXT:        true
 metaDataFormat:         "yaml"
 disableKinds:           ["404", "taxonomy", "RSS"]
 
+outputs:
+  page: ["HTML", "Markdown"]
+
+outputFormats:
+  Markdown:
+    mediaType: text/markdown
+    baseName: index
+    isPlainText: true
+    notAlternative: true
+
 publishDir:             "_gh_pages"

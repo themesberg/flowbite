@@ -1,39 +1,47 @@
-<div id="navWrapper" class="overflow-y-auto z-20 xl:z-10 px-2 md:px-6 mt-16 md:mt-12 h-full bg-neutral-primary sm:bg-transparent scrolling-touch max-w-2xs lg:h-[calc(100vh-3rem)] lg:block lg:sticky top:24 lg:top-28 lg:mr-0">
-  <nav id="nav" class="pt-16 px-1 pl-3 lg:pl-0 lg:pt-2 font-normal text-base lg:text-sm pb-10 lg:pb-20 sticky?lg:h-(screen-18)" aria-label="Docs navigation">
+<div id="navWrapper" class="overflow-y-auto z-20 xl:z-10 px-2 md:px-6 mt-16 md:mt-12 h-full bg-neutral-primary sm:bg-transparent scrolling-touch max-w-2xs lg:block lg:sticky lg:mr-0">
+  <nav id="nav" class="pt-16 px-1 pl-3 lg:pl-0 lg:pt-0 font-normal text-base lg:text-sm pb-10 lg:pb-20" aria-label="Docs navigation">
     {{- $url := split .Permalink "/" -}}
     {{- $page_slug := index $url (sub (len $url) 2) -}}
 
     <ul class="mb-0 list-unstyled">
     {{- range $group := .Site.Data.sidebar -}}
-      {{- $link := $group.title -}}
-      {{- $link_slug := $link | urlize -}}
-  
-      {{- if $group.pages -}}
-        {{- $link = index $group.pages 0 -}}
-        {{- $link_slug = $link.title | urlize -}}
-      {{- end -}}
-  
       {{- $group_slug := $group.slug -}}
       {{- $is_active_group := eq $.Page.Params.group $group_slug -}}
   
       {{- if $group.pages }}
-        <li class="mt-8">
-          <h5 class="mb-2 font-medium tracking-widest uppercase text-xs text-heading">{{ $group.title }}</h5>
-          <ul class="py-1 list-unstyled fw-normal small">
-            {{- range $doc := $group.pages -}}
-              {{- $doc_slug := "" -}}
-              {{- if $doc.slug -}}
-                {{- $doc_slug = $doc.slug -}}
-              {{- else -}}
-                {{- $doc_slug = $doc.title | urlize -}}
-              {{- end -}}
-              {{- $is_active := and $is_active_group (eq $page_slug $doc_slug) -}}
-              {{- $href := printf "/docs/%s/%s/" $group_slug $doc_slug }}
-              <li>
-                <a href="{{ $href }}" data-sidebar-item class="py-2 transition-colors duration-200 relative flex items-center flex-wrap font-medium hover:text-heading text-body {{ if $is_active }} !text-fg-brand hover:!text-fg-brand-strong{{ end }}"{{ if $is_active }} aria-current="page"{{ end }}>{{ $doc.title }} {{ if ( eq $doc.new true) }}<span><span class="ml-2 bg-brand-softer border border-brand-subtle text-fg-brand-strong text-xs font-medium px-1 py-0.5 rounded">New</span></span>{{ end }}</a>
-              </li>
-            {{- end }}
-          </ul>
+        {{- $is_open := false -}}
+        {{- range $doc := $group.pages -}}
+          {{- $doc_slug := $doc.slug | default ($doc.title | urlize) -}}
+          {{- if and $is_active_group (eq $page_slug $doc_slug) -}}
+            {{- $is_open = true -}}
+          {{- end -}}
+        {{- end -}}
+        <li class="mt-2 first:mt-8 lg:first:mt-0">
+          <details id="sidebar-category-{{ $group.title | urlize }}" class="group/sidebar"{{ if $is_open }} open{{ end }}>
+            <summary class="-mx-2 flex cursor-pointer list-none items-center justify-between gap-2 rounded-base px-2 py-1.5 transition-colors hover:bg-neutral-secondary group-open/sidebar:mb-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand [&::-webkit-details-marker]:hidden">
+              <h5 class="font-medium tracking-widest uppercase text-xs text-heading">{{ $group.title }}</h5>
+              <svg class="w-2.5 h-2.5 shrink-0 text-body -rotate-90 transition-transform group-open/sidebar:rotate-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m5 9 7 7 7-7"/>
+              </svg>
+            </summary>
+            <ul class="py-1 list-unstyled fw-normal small">
+              {{- range $doc := $group.pages -}}
+                {{- $doc_slug := $doc.slug | default ($doc.title | urlize) -}}
+                {{- $is_active := and $is_active_group (eq $page_slug $doc_slug) -}}
+                {{- $href := printf "/docs/%s/%s/" $group_slug $doc_slug }}
+                <li>
+                  <a href="{{ $href }}" data-sidebar-item class="py-2 transition-colors duration-200 relative flex items-center flex-wrap font-medium hover:text-heading text-body {{ if $is_active }} !text-fg-brand hover:!text-fg-brand-strong{{ end }}"{{ if $is_active }} aria-current="page"{{ end }}>
+                    {{- with $group.icons -}}
+                      {{- with resources.Get (printf "icons/%s/%s.svg" . $doc_slug) -}}
+                        <span class="inline-flex items-center justify-center w-4 h-4 me-2.5 shrink-0 text-heading" aria-hidden="true">{{ .Content | safeHTML }}</span>
+                      {{- end -}}
+                    {{- end -}}
+                    {{ $doc.title }} {{ if ( eq $doc.new true) }}<span><span class="ml-2 bg-brand-softer border border-brand-subtle text-fg-brand-strong text-xs font-medium px-1 py-0.5 rounded">New</span></span>{{ end }}
+                  </a>
+                </li>
+              {{- end }}
+            </ul>
+          </details>
         </li>
       {{- else }}
         <li class="mx-4 my-3 border-top"></li>

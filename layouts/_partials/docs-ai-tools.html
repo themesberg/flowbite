@@ -1,0 +1,31 @@
+{{- with .OutputFormats.Get "Markdown" -}}
+  {{- $markdownURL := printf "https://flowbite.com%s" .RelPermalink -}}
+  {{- $prompt := printf "Read this Flowbite documentation page in Markdown so I can ask questions about its contents:\n\n%s" $markdownURL -}}
+  {{- $providers := slice
+    (dict "ID" "codex" "Name" "Codex" "URL" (printf "codex://threads/new?%s" (querify "prompt" $prompt)))
+    (dict "ID" "claude" "Name" "Claude" "URL" (printf "claude://claude.ai/new?%s" (querify "q" $prompt)))
+    (dict "ID" "grok-build" "Name" "Grok Build" "URL" (printf "https://cursor.com/link/prompt?%s" (querify "text" $prompt)) "NewTab" true)
+  -}}
+  <section class="mb-6 pb-6 border-b border-light-subtle" aria-labelledby="docs-ai-tools-label" data-docs-ai-tools>
+    <h4 id="docs-ai-tools-label" class="pl-2.5 mb-2 text-sm font-semibold tracking-wide text-heading uppercase lg:text-xs">AI tools</h4>
+    <div class="flex flex-col gap-1">
+      <button type="button" data-docs-copy-markdown="{{ .RelPermalink }}" class="flex w-full items-center gap-2.5 px-2.5 py-2 text-left rtl:text-right font-medium text-body hover:text-heading hover:bg-neutral-secondary rounded-base focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-60">
+        <svg data-docs-copy-icon class="w-4 h-4 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+          <path stroke="currentColor" stroke-linejoin="round" stroke-width="2" d="M9 8v3a1 1 0 0 1-1 1H5m11 4h2a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-7a1 1 0 0 0-1 1v1m4 3v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-7.13a1 1 0 0 1 .24-.65L7.7 8.35A1 1 0 0 1 8.46 8H13a1 1 0 0 1 1 1Z"/>
+        </svg>
+        <svg data-docs-copied-icon class="hidden w-4 h-4 shrink-0 text-fg-success" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 11.917 9.724 16.5 19 7.5"/>
+        </svg>
+        <span data-docs-copy-label>Copy as markdown</span>
+      </button>
+      {{ range $providers }}
+        <a href="{{ .URL | safeURL }}"{{ if .NewTab }} target="_blank" rel="noopener noreferrer"{{ end }} class="docs-ai-tool flex w-full items-center gap-2.5 px-2.5 py-2 font-medium text-body hover:text-heading hover:bg-neutral-secondary rounded-base focus-visible:outline-2 focus-visible:outline-brand">
+          <span class="docs-ai-tool-logo inline-flex items-center justify-center w-4 h-4 shrink-0" aria-hidden="true">{{ (resources.Get (printf "icons/ai-tools/%s.svg" .ID)).Content | safeHTML }}</span>
+          <span class="min-w-0">Ask {{ .Name }}</span>
+        </a>
+      {{ end }}
+    </div>
+    <p data-docs-copy-status role="status" class="sr-only"></p>
+    <p data-docs-copy-error class="hidden px-2.5 mt-2 text-xs text-body">Couldn't copy. <a class="underline hover:no-underline" href="{{ .RelPermalink }}" target="_blank" rel="noopener">Open Markdown</a></p>
+  </section>
+{{- end -}}

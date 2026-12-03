@@ -14,6 +14,45 @@
     --shiki-token-link: var(--color-shiki-fg-brand);               /* links and URLs #79b8ff */
 }
 
+/* Thin scrollbars for the docs, code blocks, and embedded previews. */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-default-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+    background-color: var(--color-default-strong);
+    border: 2px solid transparent;
+    border-radius: 9999px;
+    background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-body);
+}
+
+*::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+@media (forced-colors: active) {
+    * {
+        scrollbar-color: auto;
+    }
+}
+
 .yt-video {
     height: 250px;
 }
@@ -195,10 +234,97 @@
 	right: 0;
 }
 
+/* Agent action previews */
+
+.docs-agent-preview-stage {
+    position: relative;
+}
+
+.docs-agent-preview-pending {
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.docs-agent-highlight {
+    position: fixed;
+    z-index: 50;
+    box-sizing: border-box;
+    color: var(--color-brand);
+    border: 2px solid currentColor;
+    pointer-events: none;
+}
+
+.docs-agent-highlight-dimensions {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: var(--color-brand);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 14px;
+    white-space: nowrap;
+}
+
+.docs-agent-highlight-handle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border: 1px solid currentColor;
+    background: #fff;
+}
+
+.docs-agent-highlight-handle[data-corner^="top"] { top: -5px; }
+.docs-agent-highlight-handle[data-corner^="bottom"] { bottom: -5px; }
+.docs-agent-highlight-handle[data-corner$="left"] { left: -5px; }
+.docs-agent-highlight-handle[data-corner$="right"] { right: -5px; }
+
+.docs-agent-highlight-cursor {
+    position: absolute;
+    top: -12px;
+    inset-inline-start: 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 2px;
+    filter: drop-shadow(0 1px 2px rgb(0 0 0 / 20%));
+}
+
+.docs-agent-highlight-cursor svg {
+    flex-shrink: 0;
+}
+
+.docs-agent-highlight[data-cursor-placement="bottom-right"] .docs-agent-highlight-cursor {
+    top: calc(100% - 8px);
+    inset-inline-end: auto;
+    inset-inline-start: calc(100% - 8px);
+}
+
+.docs-agent-highlight-cursor:dir(rtl) svg {
+    transform: scaleX(-1);
+}
+
+.docs-agent-highlight-name {
+    margin-top: 18px;
+    padding: 3px 7px;
+    border-radius: 3px;
+    background: var(--color-brand);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    white-space: nowrap;
+}
+
 /* Search */
 
 .DocSearch.DocSearch-Button {
-	@apply p-3 m-0 md:w-32 border-buffer items-center justify-center focus:outline-none focus:ring-4 focus:ring-neutral-tertiary md:justify-between h-[36px] w-[36px] md:bg-neutral-secondary-soft bg-neutral-primary rounded-base border md:border-default md:border-solid shadow-none xl:pl-3 flex hover:bg-neutral-tertiary xl:w-64 hover:shadow-none focus:shadow-none;
+	@apply p-3 m-0 md:w-full border-buffer items-center justify-center focus:outline-none focus:ring-4 focus:ring-neutral-tertiary md:justify-between h-[36px] w-[36px] md:bg-neutral-secondary-soft bg-neutral-primary rounded-base border md:border-default md:border-solid shadow-none xl:pl-3 flex hover:bg-neutral-tertiary hover:shadow-none focus:shadow-none;
 }
 
 .DocSearch-Button-Placeholder {
@@ -342,12 +468,39 @@
   @apply scroll-smooth;
 } */
 
-#navWrapper::-webkit-scrollbar,
-#toc::-webkit-scrollbar {
-	display: none; /* Chrome, Safari and Opera */
+#content-wrapper {
+    margin-top: var(--docs-navbar-height, 4rem);
 }
 
-#navWrapper, #toc {
-	-ms-overflow-style: none; /* Internet Explorer 10+ */
-  	scrollbar-width: none; /* Firefox */
+#toc {
+    top: var(--docs-navbar-height, 4rem);
+    height: calc(100dvh - var(--docs-navbar-height, 4rem));
+    padding-top: var(--docs-sidebar-label-gap, 2.625rem);
+    overflow-y: auto;
+    overflow-x: hidden;
+    overflow-wrap: anywhere;
+    overscroll-behavior: contain;
+}
+
+.docs-ai-tool-logo {
+    filter: grayscale(1);
+    opacity: 0.65;
+    transition: filter 150ms ease, opacity 150ms ease;
+}
+
+.docs-ai-tool:hover .docs-ai-tool-logo,
+.docs-ai-tool:focus-visible .docs-ai-tool-logo {
+    filter: grayscale(0);
+    opacity: 1;
+}
+
+@media (min-width: 64rem) {
+    #navWrapper {
+        margin-top: var(--docs-navbar-height, 4rem);
+        top: var(--docs-navbar-height, 4rem);
+        height: calc(100dvh - var(--docs-navbar-height, 4rem));
+        padding-top: calc(var(--docs-sidebar-label-gap, 2.625rem) - var(--docs-sidebar-label-inset, 0.375rem));
+        overflow-x: hidden;
+        overscroll-behavior: contain;
+    }
 }

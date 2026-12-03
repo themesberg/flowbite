@@ -20,7 +20,7 @@ Explore the following examples based on various styles, sizes, and positionings 
 
 Use this free example to show a text message for announcement with a CTA link, an icon element and a close button to dismiss the banner.
 
-{{< example class="p-0" github="components/banner.md" iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true show_dark=true >}}
+{{< example class="p-0" github="components/banner.md" iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true show_dark=true id="banner-default-example" agentic="banner/default" agentic_label="Brand announcement banner" >}}
 
 <div id="sticky-banner" tabindex="-1" class="fixed top-0 start-0 z-50 flex justify-between w-full p-4 border-b border-default bg-neutral-primary-soft">
     <div class="flex items-center mx-auto">
@@ -46,7 +46,7 @@ Use this free example to show a text message for announcement with a CTA link, a
 
 This example can be used to position the sticky banner to the bottom side of the page instead of the top side.
 
-{{< example class="p-0" github="components/banner.md" iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true show_dark=true >}}
+{{< example class="p-0" github="components/banner.md" iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true show_dark=true id="banner-bottom-example" agentic="banner/bottom" agentic_label="Partner commission banner" >}}
 
 <div id="bottom-banner" tabindex="-1" class="fixed bottom-0 start-0 z-50 flex justify-between w-full p-4 border-t border-default bg-neutral-primary-soft">
     <div class="flex items-center mx-auto">
@@ -74,7 +74,7 @@ This example can be used to position the sticky banner to the bottom side of the
 
 Use this free example to show a text message for announcement with a CTA link, an icon element and a close button to dismiss the banner. Set a different width by using the `max-w-{*}` utility classes from Tailwind CSS.
 
-{{< example class="p-0" github="components/banner.md" iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true show_dark=true >}}
+{{< example class="p-0" github="components/banner.md" iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true show_dark=true id="banner-marketing-example" agentic="banner/marketing" agentic_label="Marketing sign-up banner" >}}
 
 <div id="marketing-banner" tabindex="-1" class="fixed z-50 flex flex-col md:flex-row justify-between w-[calc(100%-2rem)] p-4 -translate-x-1/2 bg-neutral-primary-soft border border-default rounded-base shadow-xs lg:max-w-7xl left-1/2 top-6">
     <div class="flex flex-col items-start mb-3 me-4 md:items-center md:flex-row md:mb-0">
@@ -90,7 +90,7 @@ Use this free example to show a text message for announcement with a CTA link, a
             <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"/></svg>
             <span class="sr-only">Close banner</span>
         </button>
-        <button type="button" class="md:hidden text-body bg-neutral-primary-soft border border-default hover:bg-neutral-secondary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary-soft shadow-xs font-medium leading-5 rounded-base text-xs px-3 py-1.5 focus:outline-none">Close</button>
+        <button data-dismiss-target="#marketing-banner" type="button" class="md:hidden text-body bg-neutral-primary-soft border border-default hover:bg-neutral-secondary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary-soft shadow-xs font-medium leading-5 rounded-base text-xs px-3 py-1.5 focus:outline-none">Close</button>
     </div>
 </div>
 
@@ -100,7 +100,7 @@ Use this free example to show a text message for announcement with a CTA link, a
 
 This example can be used to encourage your website visitors to sign up to your email newsletter by showing an inline form inside the sticky banner on the top side of your page.
 
-{{< example class="p-0" github="components/banner.md" iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true show_dark=true >}}
+{{< example class="p-0" github="components/banner.md" iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true show_dark=true id="banner-newsletter-example" agentic="banner/newsletter" agentic_label="Newsletter sign-up banner" >}}
 
 <div id="newsletter-banner" tabindex="-1" class="fixed top-0 start-0 z-50 flex justify-between w-full p-4 border-b border-default bg-neutral-primary-soft">
     <div class="flex items-center shrink-0 w-full mx-auto sm:w-auto">
@@ -123,7 +123,7 @@ This example can be used to encourage your website visitors to sign up to your e
 
 This example can be used to share important information with your website visitors by showing a heading and a paragraph inside the sticky banner and two CTA buttons with links.
 
-{{< example class="p-0" github="components/banner.md" iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true show_dark=true >}}
+{{< example class="p-0" github="components/banner.md" iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true show_dark=true id="banner-informational-example" agentic="banner/informational" agentic_label="Integration information banner" >}}
 
 <div id="informational-banner" tabindex="-1" class="fixed top-0 start-0 z-50 flex flex-col justify-between w-full p-4 border-b border-default md:flex-row bg-neutral-secondary-soft">
     <div class="mb-4 md:mb-0 md:me-4">
@@ -139,6 +139,26 @@ This example can be used to share important information with your website visito
     </div>
 </div>
 {{< /example >}}
+
+## UI SDK integration
+
+Use [UI SDK](https://ui-sdk.dev/) with Flowbite to allow AI agents to read banner messages, use CTA links and buttons, fill the newsletter form, and dismiss banners.
+
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK (agentic code) tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The examples define an inline banner component using UI SDK’s `definePrimitive` and `createParts` APIs. Use `flowbite-banner` for the container, `flowbite-banner-description` for its message, and `flowbite-banner-dismiss` around the close button. The adapter keeps Flowbite’s styles and fixed positioning.
+
+Give each banner an accessible label so an agent can identify it. CTA links and buttons use `ui-button` around the native element. The newsletter field uses `ui-input` and keeps its native email validation. Listen for the button’s `action` event or the form’s `submit` event to connect your application.
+
+Connect `snapshot`, `query`, and `act` to your agent’s tools to read messages and use their available actions. Dismissal emits a cancelable `openchange` event with the interaction source. Set `data-focus-return` to the ID of a focusable element in your main content, such as a container with `tabindex="-1"`, to move focus there when a focused banner is dismissed.
+
+The preview restores dismissed banners and the original email value when the sequence finishes or is stopped. Links stay within the example, and the newsletter demonstration does not submit a subscription.
 
 ## More examples
 

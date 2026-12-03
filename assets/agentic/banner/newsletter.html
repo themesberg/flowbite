@@ -1,0 +1,71 @@
+<flowbite-banner
+    role="region"
+    aria-label="Newsletter sign-up banner"
+    data-focus-return="main-content"
+    id="newsletter-banner"
+    tabindex="-1"
+    class="start-0 border-default bg-neutral-primary-soft fixed top-0 z-50 flex w-full justify-between border-b p-4"
+>
+    <flowbite-banner-description class="contents">
+        <div class="mx-auto flex w-full shrink-0 items-center sm:w-auto">
+            <form
+                class="flex w-full flex-col items-center space-y-4 md:flex-row md:space-x-4 md:space-y-0"
+            >
+                <label
+                    for="email"
+                    class="me-auto text-heading md:me-4 mb-4 shrink-0 text-sm font-medium md:m-0 md:mb-0"
+                    >Sign up now</label
+                >
+                <ui-input class="block w-full md:w-64"
+                    ><input
+                        aria-label="Email address"
+                        name="email"
+                        type="email"
+                        id="email"
+                        class="bg-neutral-secondary-medium border-default-medium text-heading rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body block w-full border px-3 px-3 py-2.5 py-2.5 text-sm md:w-64"
+                        placeholder="Enter your email"
+                        required
+                /></ui-input>
+                <ui-button class="block w-full md:w-auto"
+                    ><button
+                        aria-label="Subscribe to newsletter"
+                        type="submit"
+                        class="bg-brand hover:bg-brand-strong focus:ring-brand-medium shadow-xs rounded-base box-border w-full border border-transparent px-4 py-2.5 text-sm font-medium leading-5 text-white focus:outline-none focus:ring-4 md:w-auto"
+                    >
+                        Subscribe
+                    </button></ui-button
+                >
+            </form>
+        </div>
+    </flowbite-banner-description>
+    <div
+        class="end-2.5 md:end-auto absolute top-2.5 flex items-center md:relative md:top-auto"
+    >
+        <flowbite-banner-dismiss class="contents"
+            ><button
+                aria-label="Close banner"
+                type="button"
+                class="text-body hover:bg-neutral-tertiary hover:text-heading inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-sm text-sm"
+            >
+                <svg
+                    class="h-4 w-4"
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M6 18 17.94 6M18 18 6.06 6"
+                    />
+                </svg>
+                <span class="sr-only">Close banner</span>
+            </button></flowbite-banner-dismiss
+        >
+    </div>
+</flowbite-banner>

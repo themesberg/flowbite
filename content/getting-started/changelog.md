@@ -7,8 +7,8 @@ toc: true
 
 previous: License
 previousLink: getting-started/license/
-next: React
-nextLink: getting-started/react/
+next: MCP UI
+nextLink: getting-started/mcp-ui/
 ---
 
 ## Changelog

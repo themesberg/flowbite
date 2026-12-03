@@ -1,0 +1,30 @@
+// Opt-in runtime for the UI SDK documentation examples.
+import '@ui-sdk/web/accordion';
+import { createAccordionSimulation } from './docs-agent-accordion';
+import { createAlertSimulation } from './docs-agent-alerts';
+import { createAvatarSimulation } from './docs-agent-avatar';
+import { createBadgeSimulation } from './docs-agent-badges';
+import { createBannerSimulation } from './docs-agent-banners';
+export { createAgent } from '@ui-sdk/web/agent';
+export { createHighlighter } from './docs-agent-highlight';
+
+const wrapper = document.getElementById('exampleWrapper');
+if (wrapper) {
+    if (wrapper.querySelector('flowbite-banner')) {
+        window.simulateAgent = createBannerSimulation(wrapper);
+    } else if (
+        wrapper.querySelector(
+            'flowbite-badge, flowbite-dismissible-badge, ui-button'
+        )
+    ) {
+        window.simulateAgent = createBadgeSimulation(wrapper);
+    } else if (wrapper.querySelector('ui-avatar')) {
+        window.simulateAgent = createAvatarSimulation(wrapper);
+    } else if (
+        wrapper.querySelector('flowbite-alert, flowbite-dismissible-alert')
+    ) {
+        window.simulateAgent = createAlertSimulation(wrapper);
+    } else {
+        window.simulateAgent = createAccordionSimulation(wrapper);
+    }
+}

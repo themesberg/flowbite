@@ -1,14 +1,14 @@
 ---
 layout: docs
-title: MCP UI - Build MCP apps with Flowbite
-description: Learn how create and install an MCP application that can be used to build apps for ChatGPT, Claude, Gemini, and any other MCP client and leverage the UI components from Flowbite
+title: MCP UI Components - Flowbite
+description: Learn how to build MCP applications with Flowbite UI components, themes, and Skybridge, and connect them to an MCP client
 group: getting-started
 toc: true
 
-previous: HUGO
-previousLink: getting-started/hugo/
-next: Configuration
-nextLink: customize/configuration/
+previous: Changelog
+previousLink: getting-started/changelog/
+next: UI SDK
+nextLink: getting-started/ui-sdk/
 ---
 
 MCP UI is the standard SDK that you can use to deliver MCP apps which can be used as applications for ChatGPT, Gemini, Claude, and other MCP clients like Cursor or Windsurf. [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro) (MCP) is part of the Agentic AI Foundation donated by Anthropic in 2025 and it is one of the fastest growing open-source projects in the AI category with over 100 million monthly SDK downloads.

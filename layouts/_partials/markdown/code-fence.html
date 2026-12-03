@@ -1,0 +1,7 @@
+{{- $fence := "```" -}}
+{{- range findRE "`{3,}" (string .Code) -}}
+  {{- if ge (len .) (len $fence) -}}
+    {{- $fence = printf "%s`" . -}}
+  {{- end -}}
+{{- end -}}
+{{- return (printf "\n%s%s\n%s\n%s\n" $fence .Language (trim (string .Code) "\n\r") $fence) -}}

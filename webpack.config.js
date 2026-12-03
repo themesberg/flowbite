@@ -14,6 +14,10 @@ module.exports = {
         'flowbite.phoenix': path.resolve(__dirname, 'src/index.phoenix.ts'),
         'flowbite.phoenix.min': path.resolve(__dirname, 'src/index.phoenix.ts'),
         docs: path.resolve(__dirname, 'src/docs.js'),
+        'docs-ui-sdk.min': {
+            import: path.resolve(__dirname, 'src/docs-ui-sdk.js'),
+            library: { name: 'FlowbiteUISDK', type: 'umd' },
+        },
     },
     devtool: 'inline-source-map',
     output: {
@@ -60,7 +64,20 @@ module.exports = {
                 ],
             },
             {
+                test: /assets[\\/]agentic[\\/].*\.ts$/,
+                use: [
+                    {
+                        loader: 'ts-loader',
+                        options: {
+                            transpileOnly: true,
+                            compilerOptions: { module: 'esnext' },
+                        },
+                    },
+                ],
+            },
+            {
                 test: /\.ts$/,
+                exclude: path.resolve(__dirname, 'assets/agentic'),
                 use: [
                     {
                         loader: 'ts-loader',

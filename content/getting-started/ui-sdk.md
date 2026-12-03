@@ -1,0 +1,179 @@
+---
+layout: docs
+title: UI SDK Components - Flowbite
+description: Learn how to integrate UI SDK with Tailwind CSS and Flowbite to build interactive components that people and AI agents can use
+group: getting-started
+toc: true
+
+previous: MCP UI
+previousLink: getting-started/mcp-ui/
+next: React
+nextLink: getting-started/react/
+---
+
+[UI SDK](https://ui-sdk.dev/) is a library of UI behaviors and unstyled components with support for keyboard navigation, focus management, and agent interactions. AI agents can read the state of a component and use its available actions, such as opening an accordion, filling a field, or pressing a button.
+
+Use UI SDK together with Flowbite to build interfaces that keep Flowbite's design and Tailwind CSS classes while making their interactions available to agents. This guide uses the Web Components package so you can work with HTML and JavaScript in your existing project.
+
+## Getting started
+
+Make sure that you have [Node.js](https://nodejs.org/) and a JavaScript bundler such as Vite installed. Follow the [Flowbite quickstart guide]({{< ref "getting-started/quickstart" >}}) to set up Tailwind CSS and Flowbite before continuing.
+
+The examples below use the same UI SDK package versions as the agentic previews in the Flowbite documentation.
+
+## Install UI SDK
+
+Install the Web Components package and its core dependency using NPM:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+The `@ui-sdk/web` package registers custom elements such as `ui-button` and `ui-accordion`. The `@ui-sdk/core` package provides their behaviors and the APIs used to build custom components.
+
+## Configure Tailwind CSS
+
+Add the `ui-sdk` layer before the Tailwind import in your main CSS file. This allows Flowbite's utility classes to control the appearance of the components.
+
+{{< code lang="css" file="src/style.css" icon="file" >}}
+@layer ui-sdk;
+
+@import "tailwindcss";
+@import "flowbite/src/themes/default";
+
+@plugin "flowbite/plugin";
+@source "../node_modules/flowbite";
+
+@custom-variant dark (&:where(.dark, .dark *));
+{{< /code >}}
+
+You can use the same theme variables, colors, and utility classes as the other Flowbite components. Check out the [theming guide]({{< ref "customize/theming" >}}) to learn how to customize them.
+
+## Create the agent bridge
+
+Create an `agent.js` file to initialize the bridge and expose the methods that your agent can call:
+
+{{< code lang="javascript" file="src/agent.js" icon="file" >}}
+import { createAgent, agentTools } from "@ui-sdk/web/agent";
+
+const agent = createAgent();
+
+export const tools = {
+    snapshot: () => agent.snapshot(),
+    query: (options) => agent.query(options),
+    act: (request) => agent.act(request),
+};
+
+export { agentTools };
+{{< /code >}}
+
+The `snapshot` method reads the components on the page, including their labels, state, and actions. Use `query` to find a component or its choices, and `act` to perform an action. The `agentTools` export provides the tool descriptions and JSON schemas for your agent runtime.
+
+## Add a Flowbite component
+
+Wrap a native button with `ui-button` and apply the Flowbite classes to the button. The visible text gives the component an accessible name that an agent can use.
+
+Add the following markup inside your page's body:
+
+{{< code lang="html" file="index.html" icon="file" >}}
+<ui-button id="save-changes">
+    <button
+        type="button"
+        class="text-white bg-brand hover:bg-brand-strong box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none"
+    >
+        Save changes
+    </button>
+</ui-button>
+
+<p id="save-feedback" role="status" class="mt-3 text-sm text-body"></p>
+
+<script type="module" src="/src/main.js"></script>
+{{< /code >}}
+
+Import the agent bridge before the component entry in your JavaScript file. Importing `@ui-sdk/web/button` registers the button element. Listen for its `action` event to run your application logic:
+
+{{< code lang="javascript" file="src/main.js" icon="file" >}}
+import "./style.css";
+import "./agent.js";
+import "@ui-sdk/web/button";
+
+const button = document.getElementById("save-changes");
+const feedback = document.getElementById("save-feedback");
+
+button.addEventListener("action", () => {
+    feedback.textContent = "Changes saved.";
+});
+{{< /code >}}
+
+The same handler runs when a person presses the button or an agent calls its `press` action. Replace the feedback message with your application's save logic.
+
+## Connect your agent
+
+Register the definitions from `agentTools` with your agent runtime. Route each tool call to the matching method in `tools` and return its result. These handlers run in the browser where the components are mounted.
+
+For example, after the page has loaded, an agent can find the button and press it using the following calls:
+
+{{< code lang="javascript" file="Agent tool calls" icon="file" >}}
+await tools.query({ text: "Save changes", kind: "button" });
+
+await tools.act({
+    steps: [{ ref: "Save changes", action: "press" }],
+});
+{{< /code >}}
+
+Give each component a clear, unique accessible name. Use the actions returned by the snapshot to determine which interactions it supports. The [UI SDK agent documentation](https://ui-sdk.dev/docs/agents) explains how to connect tool calls to your model and handle application events.
+
+## Flowbite components
+
+The following component pages include UI SDK integrations and an Agentic preview button:
+
+<div class="relative my-10 overflow-x-auto shadow-xs rounded-base border border-default">
+    <table class="w-full text-sm text-left rtl:text-right text-body">
+        <thead class="bg-neutral-secondary-soft text-heading">
+            <tr class="text-xs font-medium uppercase">
+                <th scope="col" class="px-6 py-3">Component</th>
+                <th scope="col" class="px-6 py-3">Agent interactions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "components/accordion" >}}" class="text-fg-brand hover:underline">Accordion</a>
+                </th>
+                <td class="px-6 py-4">Read questions and open or close answers</td>
+            </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "components/alerts" >}}" class="text-fg-brand hover:underline">Alerts</a>
+                </th>
+                <td class="px-6 py-4">Read messages and dismiss supported alerts</td>
+            </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "components/avatar" >}}" class="text-fg-brand hover:underline">Avatar</a>
+                </th>
+                <td class="px-6 py-4">Read profiles and use tooltips or menus</td>
+            </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "components/badge" >}}" class="text-fg-brand hover:underline">Badge</a>
+                </th>
+                <td class="px-6 py-4">Read labels and counts, press links, and dismiss chips</td>
+            </tr>
+            <tr class="bg-neutral-primary">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "components/banner" >}}" class="text-fg-brand hover:underline">Banner</a>
+                </th>
+                <td class="px-6 py-4">Read announcements, use CTA buttons, fill the newsletter form, and dismiss banners</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+Use Agentic preview to simulate the interactions. Select the UI SDK (agentic code) tab to copy the integration for an example. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Some examples include a custom adapter built with `definePrimitive` and `createParts`. Copy that adapter along with the markup and imports. When converting an existing component, replace its Flowbite behavior attributes with the UI SDK markup shown in the example so a single runtime manages its state.
+
+## Open-source community
+
+You can learn more about UI SDK in the [Web Components documentation](https://ui-sdk.dev/docs/web-components) and explore its source code on [GitHub](https://github.com/vercel-labs/ui). The installed packages also include documentation for their version under `node_modules/@ui-sdk/web/docs/`.

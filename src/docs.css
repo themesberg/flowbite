@@ -566,3 +566,14 @@
         padding-top: calc(var(--docs-sidebar-label-gap, 2.625rem) - var(--docs-sidebar-label-inset, 0.375rem));
     }
 }
+[data-color-scheme-icon] {
+    display: none;
+}
+
+html[data-color-scheme="light"] [data-color-scheme-icon="light"],
+html[data-color-scheme="dark"] [data-color-scheme-icon="dark"],
+html[data-color-scheme="system"] [data-color-scheme-icon="system"],
+html:not([data-color-scheme]) [data-color-scheme-icon="system"] {
+    display: block;
+}
+

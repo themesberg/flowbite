@@ -11,8 +11,10 @@ import {
 } from './docs-code-tabs';
 import { initiateAgentPreview } from './docs-agent-preview';
 import { initiateDocsAiTools } from './docs-ai-tools';
+import { initiateColorSchemeMenu } from './docs-color-scheme';
 
 initiateDocsAiTools();
+initiateColorSchemeMenu();
 
 const codeBlockElements = document.getElementsByClassName('shiki-code-block');
 
@@ -140,6 +142,7 @@ const updateiFrameDarkMode = (iFrame, theme) => {
         } else {
             html.classList.remove('dark');
         }
+        html.style.colorScheme = theme;
     }
 };
 
@@ -381,20 +384,8 @@ const updateiFrameCodeElsDarkMode = (theme) => {
             return;
         }
 
-        console.log(theme);
-
-        iframeCodeEl.contentWindow.location.reload();
-        iframeCodeEl.classList.add('opacity-0');
-
-        iframeCodeEl.onload = () => {
-            updateiFrameDarkMode(iframeCodeEl, theme);
-            updateiFrameTheme(iframeCodeEl, cssTheme);
-            setiFrameDataLoaded(iframeCodeEl);
-        };
-
-        setTimeout(() => {
-            iframeCodeEl.classList.remove('opacity-0');
-        }, 500);
+        updateiFrameDarkMode(iframeCodeEl, theme);
+        updateiFrameTheme(iframeCodeEl, cssTheme);
     });
 };
 
@@ -432,7 +423,7 @@ const updateiFrameTheme = (iframeEl, themeAttribute) => {
  */
 const updateiFrameThemes = (themeAttribute) => {
     const iframeCodeEls = document.querySelectorAll('.iframe-code');
-    const theme = localStorage.getItem('color-theme');
+    const theme = window.FlowbiteColorScheme.getState().resolvedTheme;
 
     iframeCodeEls.forEach((iframeCodeEl) => {
         if (iframeCodeEl.dataset.agenticPreview) {
@@ -573,62 +564,15 @@ window.addEventListener('load', () => {
         }
     });
 
-    // toggle dark mode
-    var themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
-    var themeToggleLightIcon = document.getElementById(
-        'theme-toggle-light-icon'
-    );
-
-    // Change the icons inside the button based on previous settings
-    if (
-        localStorage.getItem('color-theme') === 'dark' ||
-        (!('color-theme' in localStorage) &&
-            window.matchMedia('(prefers-color-scheme: dark)').matches)
-    ) {
-        themeToggleLightIcon.classList.remove('hidden');
-        initializeCodeExamples('dark');
-        updateButtonThemeToggleEls('dark');
-    } else {
-        themeToggleDarkIcon.classList.remove('hidden');
-        initializeCodeExamples('light');
-        updateButtonThemeToggleEls('light');
-    }
-
-    var themeToggleBtn = document.getElementById('theme-toggle');
-
-    themeToggleBtn.addEventListener('click', function () {
-        // toggle icons
-        themeToggleDarkIcon.classList.toggle('hidden');
-        themeToggleLightIcon.classList.toggle('hidden');
-
-        // if set via local storage previously
-        if (localStorage.getItem('color-theme')) {
-            if (localStorage.getItem('color-theme') === 'light') {
-                document.documentElement.classList.add('dark');
-                localStorage.setItem('color-theme', 'dark');
-                updateiFrameCodeElsDarkMode('dark');
-                updateButtonThemeToggleEls('dark');
-            } else {
-                document.documentElement.classList.remove('dark');
-                localStorage.setItem('color-theme', 'light');
-                updateiFrameCodeElsDarkMode('light');
-                updateButtonThemeToggleEls('light');
-            }
-
-            // if NOT set via local storage previously
-        } else {
-            if (document.documentElement.classList.contains('dark')) {
-                document.documentElement.classList.remove('dark');
-                localStorage.setItem('color-theme', 'light');
-                updateiFrameCodeElsDarkMode('light');
-                updateButtonThemeToggleEls('light');
-            } else {
-                document.documentElement.classList.add('dark');
-                localStorage.setItem('color-theme', 'dark');
-                updateiFrameCodeElsDarkMode('dark');
-                updateButtonThemeToggleEls('dark');
-            }
-        }
+    let resolvedTheme = window.FlowbiteColorScheme.getState().resolvedTheme;
+    initializeCodeExamples(resolvedTheme);
+    updateButtonThemeToggleEls(resolvedTheme);
+    window.FlowbiteColorScheme.subscribe(() => {
+        const nextTheme = window.FlowbiteColorScheme.getState().resolvedTheme;
+        if (nextTheme === resolvedTheme) return;
+        resolvedTheme = nextTheme;
+        updateiFrameCodeElsDarkMode(resolvedTheme);
+        updateButtonThemeToggleEls(resolvedTheme);
     });
 
     // sidebar functionality

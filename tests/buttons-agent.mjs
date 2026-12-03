@@ -111,8 +111,14 @@ function fixture(buttons, hooks = {}) {
     );
     const simulate = createSimulation({
         ownerDocument: document,
-        querySelectorAll: () =>
-            targets.map((target) => ({ querySelector: () => target })),
+        querySelectorAll: (selector) =>
+            selector === 'ui-menu, ui-tooltip'
+                ? []
+                : targets.map((target) => ({
+                      querySelector: () => target,
+                      matches: () => false,
+                      closest: () => null,
+                  })),
     });
     return {
         ...state,
@@ -225,7 +231,7 @@ test('button examples use their own simulation and badge links keep the badge si
         new URL('../src/docs-ui-sdk.js', import.meta.url),
         'utf8'
     );
-    for (const component of ['buttons', 'badge']) {
+    for (const component of ['buttons', 'button-group', 'badge']) {
         const window = {};
         const wrapper = {
             dataset: { agenticComponent: component },
@@ -241,6 +247,9 @@ test('button examples use their own simulation and badge links keep the badge si
             runtime.replace(/^(?:import|export) .*;\n/gm, ''),
             context
         );
-        assert.equal(window.simulateAgent, component);
+        assert.equal(
+            window.simulateAgent,
+            component === 'button-group' ? 'buttons' : component
+        );
     }
 });

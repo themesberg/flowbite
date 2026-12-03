@@ -219,10 +219,26 @@ const tools = {
 // ui-button or ui-menu to connect buttons and menu items to your router.
 </script>` (trim $adapter.Content "\n") $imports (.Label | jsonify) (trim $action "\n") -}}
 {{- end -}}
-{{- if eq .Component "buttons" -}}
+{{- if or (eq .Component "buttons") (eq .Component "button-group") -}}
+  {{- $imports := "" -}}
+  {{- $actions := "" -}}
+  {{- if in .Markup "<ui-tooltip" -}}
+    {{- $imports = "import '@ui-sdk/web/tooltip';\n" -}}
+    {{- $actions = "\n// Show a control's tooltip using its accessible label:\n// const hint = (await tools.snapshot()).find((item) => item.component === 'tooltip');\n// await tools.act({ steps: [{ ref: hint.ref, action: 'setOpen', args: [true] }] });\n" -}}
+  {{- end -}}
+  {{- if in .Markup "<ui-menu" -}}
+    {{- $imports = printf "%simport '@ui-sdk/web/menu';\n" $imports -}}
+    {{- $menu := "File options" -}}
+    {{- $item := "Save as PDF" -}}
+    {{- if in .Markup "Message options" -}}
+      {{- $menu = "Message options" -}}
+      {{- $item = "Mark as read" -}}
+    {{- end -}}
+    {{- $actions = printf "%s\n// Open the menu and choose a command:\n// await tools.act({ steps: [\n//   { ref: %s, action: 'setOpen', args: [true] },\n//   { ref: %s, action: 'press', args: [%s] },\n// ] });\n// Listen for 'select' on ui-menu-item to handle the chosen command.\n" $actions ($menu | jsonify) ($menu | jsonify) ($item | jsonify) -}}
+  {{- end -}}
   {{- $script = printf `<script type="module">
 import '@ui-sdk/web/button';
-import { createAgent } from '@ui-sdk/web/agent';
+%simport { createAgent } from '@ui-sdk/web/agent';
 
 const agent = createAgent();
 
@@ -243,6 +259,6 @@ const tools = {
 // Listen for 'action' on each ui-button to connect your application behavior.
 // The event does not bubble. Its detail.source identifies agent interactions.
 // Call event.detail.waitUntil(promise) in the listener for asynchronous work.
-</script>` (.Label | jsonify) -}}
+%s</script>` $imports (.Label | jsonify) $actions -}}
 {{- end -}}
 {{- return (printf "<!-- Install: npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17 -->\n<!-- Add @layer ui-sdk; before @import \"tailwindcss\"; in your CSS entry file. -->\n<!-- Bundle the module imports below with your JavaScript build tool. -->\n\n%s\n\n%s" (trim .Markup "\n") $script) -}}

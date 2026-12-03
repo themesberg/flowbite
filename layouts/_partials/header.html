@@ -12,21 +12,16 @@
 <meta name="robots" content="{{ . }}">
 {{- end }}
 
+<script>{{ (resources.Get "js/color-scheme.js").Content | safeJS }}</script>
+
 {{ partial "stylesheet" . }}
 {{ partial "favicons" . }}
 {{ partial "social" . }}
 {{ partial "analytics" . }}
 
 <script>
-    // On page load or when changing themes, best to add inline in `head` to avoid FOUC
-    if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        document.documentElement.classList.add('dark');
-    } else {
-        document.documentElement.classList.remove('dark')
-    }
-
-    if (localStorage.getItem('css-theme') &&  ('css-theme' in localStorage)) {
-        document.documentElement.setAttribute('data-theme', localStorage.getItem('css-theme'));
-    }
-
+    try {
+        const theme = localStorage.getItem('css-theme');
+        if (theme) document.documentElement.setAttribute('data-theme', theme);
+    } catch { /* Use the default theme when storage is unavailable. */ }
 </script>

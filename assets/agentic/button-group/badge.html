@@ -1,0 +1,69 @@
+<div
+    class="rounded-base shadow-xs inline-flex"
+    role="group"
+    aria-label="Message actions"
+>
+    <ui-button class="contents" disabled
+        ><button
+            type="button"
+            class="text-body bg-neutral-primary-soft border-default hover:bg-neutral-secondary-medium hover:text-heading focus:ring-3 focus:ring-neutral-tertiary-soft rounded-s-base inline-flex items-center border px-3 py-2 text-sm font-medium leading-5 focus:outline-none"
+            aria-label="Messages, 2 unread"
+        >
+            Messages
+            <span
+                class="w-4.5 h-4.5 ms-2 text-fg-danger-strong bg-danger-soft border-danger-subtle inline-flex items-center justify-center rounded-full border text-xs font-medium"
+                >2</span
+            >
+        </button></ui-button
+    ><ui-menu
+        class="contents"
+        aria-label="Message options"
+        modal="false"
+        default-open
+        ><ui-menu-trigger class="contents"
+            ><button
+                type="button"
+                class="text-body bg-neutral-primary-soft border-default hover:bg-neutral-secondary-medium hover:text-heading focus:ring-3 focus:ring-neutral-tertiary-soft rounded-e-base -ms-px inline-flex h-full w-9 items-center justify-center border text-sm font-medium leading-5 focus:outline-none"
+                aria-label="Message options"
+            >
+                <svg
+                    class="h-4 w-4"
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    viewbox="0 0 24 24"
+                >
+                    <path
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="m19 9-7 7-7-7"
+                    />
+                </svg></button></ui-menu-trigger
+        ><ui-menu-content
+            hidden
+            side="bottom"
+            align="end"
+            side-offset="8"
+            class="bg-neutral-primary-medium border-default-medium rounded-base z-10 block w-36 border shadow-lg"
+            ><ui-menu-group class="text-body block p-2 text-sm font-medium"
+                ><ui-menu-item
+                    value="mark-as-read"
+                    class="hover:bg-neutral-tertiary-medium hover:text-heading focus:bg-neutral-tertiary-medium focus:text-heading inline-flex w-full cursor-pointer items-center rounded-md p-2 focus:outline-none"
+                    >Mark as read</ui-menu-item
+                ><ui-menu-item
+                    value="archive-all"
+                    class="hover:bg-neutral-tertiary-medium hover:text-heading focus:bg-neutral-tertiary-medium focus:text-heading inline-flex w-full cursor-pointer items-center rounded-md p-2 focus:outline-none"
+                    >Archive all</ui-menu-item
+                ><ui-menu-item
+                    value="delete-all"
+                    class="hover:bg-neutral-tertiary-medium hover:text-heading focus:bg-neutral-tertiary-medium focus:text-heading inline-flex w-full cursor-pointer items-center rounded-md p-2 focus:outline-none"
+                    >Delete all</ui-menu-item
+                ></ui-menu-group
+            ></ui-menu-content
+        ></ui-menu
+    >
+</div>

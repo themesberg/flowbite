@@ -1,0 +1,16 @@
+<div class="relative shrink-0">
+  <button id="color-scheme-toggle" type="button" aria-label="Color mode: System" aria-haspopup="menu" aria-expanded="false" aria-controls="color-scheme-menu" class="inline-flex items-center justify-center w-10 h-10 text-body hover:text-heading hover:bg-neutral-secondary-soft focus:outline-none focus:ring-2 focus:ring-neutral-tertiary rounded-xl">
+    {{ range slice "light" "dark" "system" }}
+      {{ partial "color-scheme-icon" (dict "Icon" . "Mode" .) }}
+    {{ end }}
+  </button>
+  <div id="color-scheme-menu" role="menu" aria-labelledby="color-scheme-toggle" class="absolute end-0 top-full z-50 hidden mt-2 w-44 p-1.5 bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg">
+    {{ range slice "light" "dark" "system" }}
+    <button type="button" role="menuitemradio" aria-checked="{{ if eq . "system" }}true{{ else }}false{{ end }}" tabindex="-1" data-color-scheme-option="{{ . }}" class="flex items-center w-full gap-2.5 px-3 py-2 text-sm font-medium text-body hover:text-heading hover:bg-neutral-tertiary-medium focus:bg-neutral-tertiary-medium focus:text-heading focus:outline-none rounded aria-checked:bg-brand-softer aria-checked:text-fg-brand">
+      {{ partial "color-scheme-icon" (dict "Icon" .) }}
+      {{ . | title }}
+      <svg data-color-scheme-check class="w-4 h-4 ms-auto {{ if ne . "system" }}invisible{{ end }}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m5 12 4 4L19 6"/></svg>
+    </button>
+    {{ end }}
+  </div>
+</div>

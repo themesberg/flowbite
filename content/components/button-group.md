@@ -17,7 +17,7 @@ The button group component from Flowbite can be used to stack together multiple 
 
 Use the following code to stack together buttons into a single group.
 
-{{< example class="flex justify-center" github="components/button-group.md" show_dark=true >}}
+{{< example class="flex justify-center" github="components/button-group.md" show_dark=true id="button-group-default-example" agentic="button-group/default" agentic_label="Profile" >}}
 
 <div class="inline-flex rounded-base shadow-xs -space-x-px" role="group">
   <button type="button" class="text-body bg-neutral-primary-soft border border-default hover:bg-neutral-secondary-medium hover:text-heading focus:ring-3 focus:ring-neutral-tertiary-soft font-medium leading-5 rounded-s-base text-sm px-3 py-2 focus:outline-none">
@@ -36,7 +36,7 @@ Use the following code to stack together buttons into a single group.
 
 Use this example to stack a button with an icon with another informational button.
 
-{{< example class="flex justify-center" github="components/button-group.md" show_dark=true >}}
+{{< example class="flex justify-center" github="components/button-group.md" show_dark=true id="button-group-info-example" agentic="button-group/info" agentic_label="Download" >}}
 
 <div class="inline-flex rounded-base shadow-xs -space-x-px" role="group">
   <button type="button" class="inline-flex items-center text-body bg-neutral-primary-soft border border-default hover:bg-neutral-secondary-medium hover:text-heading focus:ring-3 focus:ring-neutral-tertiary-soft font-medium leading-5 rounded-s-base text-sm px-3 py-2 focus:outline-none">
@@ -54,7 +54,7 @@ Use this example to stack a button with an icon with another informational butto
 
 Use this component to show a button with text and another button with an icon.
 
-{{< example class="flex justify-center" github="components/button-group.md" show_dark=true >}}
+{{< example class="flex justify-center" github="components/button-group.md" show_dark=true id="button-group-icon-action-example" agentic="button-group/icon-action" agentic_label="Bookmark book" >}}
 
 <div class="inline-flex rounded-base shadow-xs -space-x-px" role="group">
   <button type="button" class="inline-flex items-center text-body bg-neutral-primary-soft border border-default hover:bg-neutral-secondary-medium hover:text-heading focus:ring-3 focus:ring-neutral-tertiary-soft font-medium leading-5 rounded-s-base text-sm px-3 py-2 focus:outline-none" disabled>
@@ -70,7 +70,7 @@ Use this component to show a button with text and another button with an icon.
 
 Use this example to stack together multiple option buttons into one group.
 
-{{< example class="flex justify-center items-center h-full" iframeHeight="240" github="components/button-group.md" show_dark=true >}}
+{{< example class="flex justify-center py-10" github="components/button-group.md" show_dark=true id="button-group-icons-example" agentic="button-group/icons" agentic_label="Align left" >}}
   <div class="inline-flex rounded-base shadow-xs -space-x-px" role="group">
     <button data-tooltip-target="tooltip-option-1" type="button" class="inline-flex items-center justify-center text-body bg-neutral-primary-soft border border-default hover:bg-neutral-secondary-medium hover:text-heading focus:ring-3 focus:ring-neutral-tertiary-soft font-medium leading-5 rounded-s-base text-sm w-9 h-9 focus:outline-none">
       <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 6h8m-8 4h12M6 14h8m-8 4h12"/></svg>
@@ -107,7 +107,7 @@ Use this example to stack together multiple option buttons into one group.
 
 Use this example to show three buttons stacked together where the third one opens a dropdown menu.
 
-{{< example class="flex justify-center" iframeHeight="260" github="components/button-group.md" show_dark=true >}}
+{{< example class="flex justify-center py-32" github="components/button-group.md" show_dark=true id="button-group-dropdown-example" agentic="button-group/dropdown" agentic_label="Download" >}}
 
 <div class="inline-flex rounded-base shadow-xs -space-x-px" role="group">
   <button type="button" class="inline-flex items-center text-body bg-neutral-primary-soft border border-default hover:bg-neutral-secondary-medium hover:text-heading focus:ring-3 focus:ring-neutral-tertiary-soft font-medium leading-5 rounded-s-base text-sm px-3 py-2 focus:outline-none" disabled>
@@ -141,7 +141,7 @@ Use this example to show three buttons stacked together where the third one open
 
 Use this component to add a badge inside of the button group and a dropdown menu.
 
-{{< example class="flex justify-center" iframeHeight="260" github="components/button-group.md" show_dark=true >}}
+{{< example class="flex justify-center py-32" github="components/button-group.md" show_dark=true id="button-group-badge-example" agentic="button-group/badge" agentic_label="Messages, 2 unread" >}}
 
 <div class="inline-flex rounded-base shadow-xs -space-x-px" role="group">
   <button type="button" class="inline-flex items-center text-body bg-neutral-primary-soft border border-default hover:bg-neutral-secondary-medium hover:text-heading focus:ring-3 focus:ring-neutral-tertiary-soft font-medium leading-5 rounded-s-base text-sm px-3 py-2 focus:outline-none" disabled>
@@ -171,7 +171,7 @@ Use this component to add a badge inside of the button group and a dropdown menu
 
 Use this component to show a QR code button group for authentication or other purposes.
 
-{{< example class="flex justify-center" github="components/button-group.md" show_dark=true >}}
+{{< example class="flex justify-center" github="components/button-group.md" show_dark=true id="button-group-qr-code-example" agentic="button-group/qr-code" agentic_label="Sign In" >}}
 
 <div class="inline-flex rounded-base shadow-xs -space-x-px" role="group">
   <button type="button" class="inline-flex items-center justify-center text-body bg-neutral-primary-soft border border-default hover:bg-neutral-secondary-medium hover:text-heading focus:ring-3 focus:ring-neutral-tertiary-soft font-medium leading-5 rounded-s-base text-sm w-9 h-full focus:outline-none" disabled>
@@ -187,7 +187,7 @@ Use this component to show a QR code button group for authentication or other pu
 
 This example can be used to create pagination components using button groups.
 
-{{< example class="flex justify-center items-center h-full flex-col gap-8" iframeHeight="240" github="components/button-group.md" show_dark=true >}}
+{{< example class="flex justify-center items-center flex-col gap-8 py-10" github="components/button-group.md" show_dark=true id="button-group-pagination-example" agentic="button-group/pagination" agentic_label="Previous page" >}}
   <div class="inline-flex rounded-base shadow-xs -space-x-px" role="group">
     <button type="button" class="inline-flex items-center justify-center text-body bg-neutral-primary-soft border border-default hover:bg-neutral-secondary-medium hover:text-heading focus:ring-3 focus:ring-neutral-tertiary-soft font-medium leading-5 rounded-s-base text-sm w-9 h-9 focus:outline-none">
       <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 19-7-7 7-7"/></svg>
@@ -240,7 +240,7 @@ This example can be used to create pagination components using button groups.
 
 Use these examples to stack button groups vertically.
 
-{{< example class="flex justify-center space-x-4" github="components/button-group.md" show_dark=true >}}
+{{< example class="flex justify-center flex-wrap gap-4 py-10" github="components/button-group.md" show_dark=true id="button-group-vertical-example" agentic="button-group/vertical" agentic_label="Profile" >}}
 
 <div class="rounded-base shadow-xs w-56 -space-y-px" role="group">
   <button type="button" class="block w-full text-body bg-neutral-primary-soft border border-default hover:bg-neutral-secondary-medium hover:text-heading focus:ring-3 focus:ring-neutral-tertiary-soft rounded-t-base font-medium leading-5 text-sm px-3 py-2 focus:outline-none">
@@ -291,7 +291,7 @@ Use these examples to stack button groups vertically.
 
 Choose from any colors to style the button group components.
 
-{{< example class="flex justify-center space-x-4" github="components/button-group.md" show_dark=true >}}
+{{< example class="flex justify-center flex-wrap gap-4" github="components/button-group.md" show_dark=true id="button-group-colors-example" agentic="button-group/colors" agentic_label="Previous, neutral navigation" >}}
   <div class="inline-flex rounded-base shadow-xs -space-x-px" role="group">
     <button type="button" class="inline-flex items-center justify-center text-body bg-neutral-primary-soft rounded-s-base box-border border border-default hover:bg-neutral-secondary-medium hover:text-heading focus:ring-3 focus:ring-neutral-tertiary leading-5 w-9 h-9 focus:outline-none">
       <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 19-7-7 7-7"/></svg>
@@ -338,7 +338,7 @@ Choose from any colors to style the button group components.
 
 You can also use the button group component as links.
 
-{{< example class="flex justify-center" github="components/button-group.md" show_dark=true >}}
+{{< example class="flex justify-center" github="components/button-group.md" show_dark=true id="button-group-links-example" agentic="button-group/links" agentic_label="Profile" >}}
 
 <div class="inline-flex rounded-base shadow-xs -space-x-px">
   <a href="#" aria-current="page" class="text-body bg-neutral-primary-soft border border-default hover:bg-neutral-secondary-medium hover:text-heading focus:ring-3 focus:bg-neutral-secondary-medium focus:text-heading focus:ring-neutral-tertiary-soft font-medium leading-5 rounded-s-base text-sm px-3 py-2 focus:outline-none">
@@ -357,7 +357,7 @@ You can also use the button group component as links.
 
 You can also use [SVG icons](https://flowbite.com/icons/) inside the grouped buttons.
 
-{{< example class="flex justify-center" github="components/button-group.md" show_dark=true >}}
+{{< example class="flex justify-center" github="components/button-group.md" show_dark=true id="button-group-with-icons-example" agentic="button-group/with-icons" agentic_label="Profile" >}}
 
 <div class="inline-flex rounded-base shadow-xs -space-x-px" role="group">
   <button type="button" class="inline-flex items-center text-body bg-neutral-primary-soft border border-default hover:bg-neutral-secondary-medium hover:text-heading focus:ring-3 focus:ring-neutral-tertiary-soft font-medium leading-5 rounded-s-base text-sm px-3 py-2 focus:outline-none">
@@ -380,7 +380,7 @@ You can also use [SVG icons](https://flowbite.com/icons/) inside the grouped but
 
 Use these examples as an alternative style with an outline.
 
-{{< example class="flex justify-center items-center flex-col gap-8 h-full" iframeHeight="240" github="components/button-group.md" show_dark=true >}}
+{{< example class="flex justify-center items-center flex-col gap-8" github="components/button-group.md" show_dark=true id="button-group-outline-example" agentic="button-group/outline" agentic_label="Profile" >}}
 <div class="inline-flex rounded-base -space-x-px" role="group">
   <button type="button" class="text-heading bg-neutral-primary border border-dark-strong hover:bg-dark hover:text-white focus:ring-3 focus:ring-neutral-tertiary-soft font-medium leading-5 rounded-s-base text-sm px-3 py-2 focus:outline-none">
     Profile
@@ -408,3 +408,23 @@ Use these examples as an alternative style with an outline.
   </button>
 </div>
 {{< /example >}}
+
+## UI SDK integration
+
+Use [UI SDK](https://ui-sdk.dev/) with Flowbite to make button groups available to AI agents. Agents can read grouped controls, press buttons and links, show tooltips, and choose commands from dropdown menus.
+
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. Import `@ui-sdk/web/button` and wrap each native button or link with `ui-button`. Keep Flowbite's classes on the inner control and give the group an accessible label. The examples use negative margins on adjacent controls to preserve their shared borders through the wrappers.
+
+For tooltip examples, import `@ui-sdk/web/tooltip` and use `ui-tooltip`, `ui-tooltip-trigger`, and `ui-tooltip-content`. Dropdown examples use `@ui-sdk/web/menu` with `ui-menu-trigger`, `ui-menu-content`, and `ui-menu-item`. Give icon buttons clear accessible names and use distinct labels when the page contains similar groups.
+
+Connect `snapshot`, `query`, and `act` to your agent's tools. Listen for `action` on each `ui-button` and `select` on menu items to connect your application's commands. Set link destinations and connect pagination buttons to your routes or data. Keep `aria-current="page"` in sync with the current route.
+
+Set `disabled` on `ui-button` when a control is unavailable. The preview highlights these controls without pressing them. It keeps links inside the example and restores the original tooltip, menu, and focus state when the sequence finishes or is stopped.

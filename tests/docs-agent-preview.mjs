@@ -259,6 +259,7 @@ for (const component of [
     'badge',
     'banner',
     'buttons',
+    'button-group',
 ]) {
     test(`${component}: keep the current preview visible until all assets and layout are ready`, async () => {
         const view = fixture(component);
@@ -462,6 +463,7 @@ test('static examples retain their height during dismissal; accordions can expan
         'badge',
         'banner',
         'buttons',
+        'button-group',
         'accordion',
     ]) {
         const view = fixture(component);

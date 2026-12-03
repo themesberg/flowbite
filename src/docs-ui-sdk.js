@@ -13,7 +13,9 @@ export { createHighlighter } from './docs-agent-highlight';
 
 const wrapper = document.getElementById('exampleWrapper');
 if (wrapper) {
-    if (wrapper.dataset.agenticComponent === 'buttons') {
+    if (
+        ['buttons', 'button-group'].includes(wrapper.dataset.agenticComponent)
+    ) {
         window.simulateAgent = createButtonSimulation(wrapper);
     } else if (wrapper.querySelector('flowbite-breadcrumb')) {
         window.simulateAgent = createBreadcrumbSimulation(wrapper);

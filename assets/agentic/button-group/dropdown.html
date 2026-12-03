@@ -1,0 +1,106 @@
+<div
+    class="rounded-base shadow-xs inline-flex"
+    role="group"
+    aria-label="File actions"
+>
+    <ui-button class="contents" disabled
+        ><button
+            type="button"
+            class="text-body bg-neutral-primary-soft border-default hover:bg-neutral-secondary-medium hover:text-heading focus:ring-3 focus:ring-neutral-tertiary-soft rounded-s-base inline-flex items-center border px-3 py-2 text-sm font-medium leading-5 focus:outline-none"
+            aria-label="My files"
+        >
+            <svg
+                class="me-1.5 h-4 w-4"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                fill="none"
+                viewbox="0 0 24 24"
+            >
+                <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M10 3v4a1 1 0 0 1-1 1H5m4 8h6m-6-4h6m4-8v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7.914a1 1 0 0 1 .293-.707l3.914-3.914A1 1 0 0 1 9.914 3H18a1 1 0 0 1 1 1Z"
+                />
+            </svg>
+            My files
+        </button></ui-button
+    ><ui-button class="contents"
+        ><button
+            type="button"
+            class="text-body bg-neutral-primary-soft border-default hover:bg-neutral-secondary-medium hover:text-heading focus:ring-3 focus:ring-neutral-tertiary-soft -ms-px inline-flex items-center border px-3 py-2 text-sm font-medium leading-5 focus:outline-none"
+            aria-label="Download"
+        >
+            <svg
+                class="me-1.5 h-4 w-4"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                fill="none"
+                viewbox="0 0 24 24"
+            >
+                <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 13V4M7 14H5a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1h-2m-1-5-4 5-4-5m9 8h.01"
+                />
+            </svg>
+            Download
+        </button></ui-button
+    ><ui-menu
+        class="contents"
+        aria-label="File options"
+        modal="false"
+        default-open
+        ><ui-menu-trigger class="contents"
+            ><button
+                type="button"
+                class="text-body bg-neutral-primary-soft border-default hover:bg-neutral-secondary-medium hover:text-heading focus:ring-3 focus:ring-neutral-tertiary-soft rounded-e-base -ms-px border px-3 py-2 text-sm font-medium leading-5 focus:outline-none"
+                aria-label="File options"
+            >
+                <svg
+                    class="h-4 w-4"
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    viewbox="0 0 24 24"
+                >
+                    <path
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-width="3"
+                        d="M6 12h.01m6 0h.01m5.99 0h.01"
+                    />
+                </svg></button></ui-menu-trigger
+        ><ui-menu-content
+            hidden
+            side="bottom"
+            align="end"
+            side-offset="8"
+            class="bg-neutral-primary-medium border-default-medium rounded-base z-10 block w-40 border shadow-lg"
+            ><ui-menu-group class="text-body block p-2 text-sm font-medium"
+                ><ui-menu-item
+                    value="save-as-pdf"
+                    class="hover:bg-neutral-tertiary-medium hover:text-heading focus:bg-neutral-tertiary-medium focus:text-heading inline-flex w-full cursor-pointer items-center rounded-md p-2 focus:outline-none"
+                    >Save as PDF</ui-menu-item
+                ><ui-menu-item
+                    value="save-as-doc"
+                    class="hover:bg-neutral-tertiary-medium hover:text-heading focus:bg-neutral-tertiary-medium focus:text-heading inline-flex w-full cursor-pointer items-center rounded-md p-2 focus:outline-none"
+                    >Save as doc</ui-menu-item
+                ><ui-menu-item
+                    value="save-as-image"
+                    class="hover:bg-neutral-tertiary-medium hover:text-heading focus:bg-neutral-tertiary-medium focus:text-heading inline-flex w-full cursor-pointer items-center rounded-md p-2 focus:outline-none"
+                    >Save as image</ui-menu-item
+                ></ui-menu-group
+            ></ui-menu-content
+        ></ui-menu
+    >
+</div>

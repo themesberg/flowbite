@@ -11,7 +11,7 @@ import time
 from urllib.request import urlopen
 
 
-COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons']
+COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group']
 
 
 class PageText(HTMLParser):
@@ -45,6 +45,19 @@ class CodeBlocks(HTMLParser):
     def handle_data(self, data):
         if self.current is not None:
             self.current += data
+
+
+class ButtonGroups(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.groups = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if attrs.get('role') == 'group':
+            self.groups.append({'attrs': attrs, 'controls': []})
+        elif tag in ['button', 'a']:
+            self.groups[-1]['controls'].append(attrs)
 
 
 def check_output(project, output):
@@ -120,6 +133,40 @@ def check_output(project, output):
     for example in (project / 'assets/agentic/buttons').glob('*.html'):
         assert example.read_text().strip() in markdown, example.name
     assert "import '@ui-sdk/web/button';" in markdown
+    assert 'initAccordions' not in markdown
+    groups = (output / 'components/button-group/index.html').read_text()
+    assert groups.count('data-agentic-component="button-group"') == 13
+    assert groups.count('>UI SDK</button>') == 13
+    parser = CodeBlocks()
+    parser.feed(groups)
+    source = (project / 'content/components/button-group.md').read_text()
+    for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
+        assert markup.strip() in parser.blocks, 'Incomplete vanilla button group markup'
+    markdown = (output / 'components/button-group/index.md').read_text()
+    control_count = 0
+    for example in (project / 'assets/agentic/button-group').glob('*.html'):
+        markup = example.read_text()
+        assert markup.strip() in markdown, example.name
+        assert 'data-dropdown-toggle' not in markup and 'data-tooltip-target' not in markup
+        parser = ButtonGroups()
+        parser.feed(markup)
+        labels = []
+        for group in parser.groups:
+            assert group['attrs'].get('aria-label'), example.name
+            classes = group['attrs']['class'].split()
+            assert '-space-x-px' not in classes and '-space-y-px' not in classes
+            # Margins on display:contents hosts have no effect. Put overlap on
+            # the native controls so horizontal and vertical borders stay joined.
+            overlap = '-mt-px' if example.stem == 'vertical' else '-ms-px'
+            for index, control in enumerate(group['controls']):
+                assert (overlap in control['class'].split()) == (index > 0), (example.name, index)
+                labels.append(control.get('aria-label'))
+        assert labels and all(labels) and len(labels) == len(set(labels)), example.name
+        control_count += len(labels)
+    assert control_count == 58
+    for module in ['button', 'menu', 'tooltip']:
+        assert f"import '@ui-sdk/web/{module}';" in markdown
+    assert 'initDropdowns' in markdown and 'initTooltips' in markdown
     assert 'initAccordions' not in markdown
     for slug in ['buttons', 'forms']:
         assert 'Requires Tailwind CSS v3.0' not in (output / f'components/{slug}/index.html').read_text()

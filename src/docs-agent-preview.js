@@ -1,4 +1,5 @@
 import { selectCodeTab } from './docs-code-tabs';
+import { reserveCardPanelHeight } from './docs-card-preview-layout';
 
 export function initiateAgentPreview(element) {
     const button = element.querySelector('.toggle-agents');
@@ -7,7 +8,7 @@ export function initiateAgentPreview(element) {
     if (!button || !markup || !iframe) return;
     const keepHeight = Boolean(
         markup.content.querySelector(
-            'flowbite-alert, flowbite-dismissible-alert, ui-avatar, flowbite-badge, flowbite-dismissible-badge, ui-button, flowbite-banner, [data-bottom-navigation], flowbite-breadcrumb'
+            'flowbite-alert, flowbite-dismissible-alert, ui-avatar, flowbite-badge, flowbite-dismissible-badge, ui-button, flowbite-banner, [data-bottom-navigation], flowbite-breadcrumb, flowbite-card'
         )
     );
     iframe.dataset.agenticPreview = 'true';
@@ -69,6 +70,9 @@ export function initiateAgentPreview(element) {
 
     const sizeFrame = (frame) => {
         const preview = frame.contentDocument;
+        if (markup.dataset.agenticComponent === 'card') {
+            reserveCardPanelHeight(preview);
+        }
         const bodyStyle = getComputedStyle(preview.body);
         const contentHeight =
             preview.getElementById('exampleWrapper').getBoundingClientRect()

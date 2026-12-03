@@ -20,6 +20,16 @@
     {{- else -}}
       {{- $javascriptCode = "// This bottom navigation example does not require JavaScript.\n// Connect the buttons to your application's navigation or actions." -}}
     {{- end -}}
+  {{- else if eq .Component "card" -}}
+    {{- if in .Markup "data-accordion=" -}}
+      {{- $javascriptCode = "// Install Flowbite: npm install flowbite\nimport { initTabs, initAccordions } from 'flowbite';\n\n// Initialize after the HTML has been added to the page.\ninitTabs();\ninitAccordions();" -}}
+    {{- else if in .Markup "data-tabs-toggle" -}}
+      {{- $javascriptCode = "// Install Flowbite: npm install flowbite\nimport { initTabs } from 'flowbite';\n\n// Initialize after the HTML has been added to the page.\ninitTabs();" -}}
+    {{- else if in .Markup "data-dropdown-toggle" -}}
+      {{- $javascriptCode = "// Install Flowbite: npm install flowbite\nimport { initDropdowns } from 'flowbite';\n\n// Initialize after the HTML has been added to the page.\ninitDropdowns();" -}}
+    {{- else -}}
+      {{- $javascriptCode = "// This card's styles do not require JavaScript.\n// Connect links, buttons, and forms to your application's routes and handlers." -}}
+    {{- end -}}
   {{- else if eq .Component "buttons" -}}
     {{- $javascriptCode = "// These button styles do not require JavaScript.\n// Connect the native buttons to your application's click or form handlers." -}}
   {{- else if eq .Component "button-group" -}}

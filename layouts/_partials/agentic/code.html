@@ -219,6 +219,47 @@ const tools = {
 // ui-button or ui-menu to connect buttons and menu items to your router.
 </script>` (trim $adapter.Content "\n") $imports (.Label | jsonify) (trim $action "\n") -}}
 {{- end -}}
+{{- if eq .Component "card" -}}
+  {{- $adapter := resources.Get "agentic/card/card.js" -}}
+  {{- $imports := "" -}}
+  {{- range slice "button" "menu" "input" "password-input" "checkbox" "tabs" "accordion" -}}
+    {{- if in $.Markup (printf "<ui-%s" .) -}}
+      {{- $imports = printf "%simport '@ui-sdk/web/%s';\n" $imports . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $setup := "" -}}
+  {{- if in .Markup "data-card-tab-select" -}}
+    {{- $tabs := resources.Get "agentic/card/tabs.js" -}}
+    {{- $setup = printf "%s\n\ndocument.querySelectorAll('flowbite-card ui-tabs').forEach(connectCardTabs);\n" (trim $tabs.Content "\n") -}}
+  {{- end -}}
+  {{- $script = printf `<script type="module">
+%s
+
+%simport { createAgent } from '@ui-sdk/web/agent';
+
+%s
+const agent = createAgent();
+
+// Connect these handlers to your agent's tools.
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+// Read the card's content and discover its controls:
+// const entries = await tools.snapshot();
+// const card = entries.find((item) => item.component === 'flowbite-card');
+// console.log(card.text);
+// const button = entries.find((item) => item.component === 'button' && !item.disabled && !item.pending);
+// if (button) await tools.act({ steps: [{ ref: button.ref, action: 'press' }] });
+
+// Set link destinations to your application's routes. Listen for 'action' on
+// ui-button, 'select' on ui-menu-item, and 'submit' on forms to handle actions.
+// Inputs use setValue, checkboxes use setChecked, and tabs use setValue.
+// UI SDK redacts password values in agent snapshots.
+</script>` (trim $adapter.Content "\n") $imports $setup -}}
+{{- end -}}
 {{- if or (eq .Component "buttons") (eq .Component "button-group") -}}
   {{- $imports := "" -}}
   {{- $actions := "" -}}

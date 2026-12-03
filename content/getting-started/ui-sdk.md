@@ -184,11 +184,17 @@ The following component pages include UI SDK integrations and an Agentic preview
                 </th>
                 <td class="px-6 py-4">Read labels and availability, and press enabled buttons</td>
             </tr>
-            <tr class="bg-neutral-primary">
+            <tr class="border-b bg-neutral-primary border-default">
                 <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
                     <a href="{{< ref "components/button-group" >}}" class="text-fg-brand hover:underline">Button Group</a>
                 </th>
                 <td class="px-6 py-4">Press grouped controls and links, show tooltips, and choose dropdown commands</td>
+            </tr>
+            <tr class="bg-neutral-primary">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "components/card" >}}" class="text-fg-brand hover:underline">Card</a>
+                </th>
+                <td class="px-6 py-4">Read card content, use buttons and menus, fill forms, and switch tabs and FAQ answers</td>
             </tr>
         </tbody>
     </table>

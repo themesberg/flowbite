@@ -11,7 +11,7 @@ import time
 from urllib.request import urlopen
 
 
-COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group']
+COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card']
 
 
 class PageText(HTMLParser):
@@ -170,6 +170,27 @@ def check_output(project, output):
     assert 'initAccordions' not in markdown
     for slug in ['buttons', 'forms']:
         assert 'Requires Tailwind CSS v3.0' not in (output / f'components/{slug}/index.html').read_text()
+
+    cards = (output / 'components/card/index.html').read_text()
+    assert cards.count('data-agentic-component="card"') == 16
+    assert cards.count('>UI SDK</button>') == 16
+    parser = CodeBlocks()
+    parser.feed(cards)
+    source = (project / 'content/components/card.md').read_text()
+    for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
+        markup = markup.replace('{{< param homepage >}}', 'https://flowbite.com')
+        assert markup.strip() in parser.blocks, 'Incomplete vanilla card markup'
+    markdown = (output / 'components/card/index.md').read_text()
+    for example in (project / 'assets/agentic/card').glob('*.html'):
+        markup = example.read_text()
+        assert markup.strip() in markdown, example.name
+        assert not re.search(r'data-(?:tabs|accordion|dropdown)-|data-accordion=', markup), example.name
+        # A read-only adapter needs a visible root box for SDK snapshots.
+        for attrs in re.findall(r'<flowbite-card\s+([^>]+)>', markup):
+            assert 'contents' not in re.search(r'class="([^"]+)"', attrs)[1].split(), example.name
+    for module in ['button', 'menu', 'input', 'password-input', 'checkbox', 'tabs', 'accordion']:
+        assert f"import '@ui-sdk/web/{module}';" in markdown
+    assert 'connectCardTabs' in markdown and 'initTabs' in markdown
 
     breadcrumb = (output / 'components/breadcrumb/index.html').read_text()
     assert breadcrumb.count('data-agentic-markup') == 6

@@ -1,0 +1,108 @@
+<flowbite-card
+    class="bg-neutral-primary-soft border-default rounded-base shadow-xs w-full max-w-sm border p-6"
+    aria-label="Sign in"
+    ><flowbite-card-description class="contents">
+        <form action="#">
+            <h5 class="text-heading mb-6 text-xl font-semibold">
+                Sign in to our platform
+            </h5>
+            <div class="mb-4">
+                <label
+                    for="email"
+                    class="text-heading mb-2.5 block text-sm font-medium"
+                    >Your email</label
+                >
+                <ui-input class="contents"
+                    ><input
+                        type="email"
+                        id="email"
+                        class="bg-neutral-secondary-medium border-default-medium text-heading rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body block w-full border px-3 py-2.5 text-sm"
+                        placeholder="example@company.com"
+                        required
+                        aria-label="Your email"
+                        name="email"
+                        autocomplete="email"
+                /></ui-input>
+            </div>
+            <div>
+                <label
+                    for="password"
+                    class="text-heading mb-2.5 block text-sm font-medium"
+                    >Your password</label
+                >
+                <ui-password-input
+                    class="block"
+                    name="password"
+                    required
+                    aria-label="Your password"
+                    ><input
+                        type="password"
+                        id="password"
+                        class="bg-neutral-secondary-medium border-default-medium text-heading rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body block w-full border px-3 py-2.5 text-sm"
+                        placeholder="•••••••••"
+                        required
+                        aria-label="Your password"
+                        name="password"
+                        autocomplete="current-password"
+                /></ui-password-input>
+            </div>
+            <div class="my-6 flex items-start">
+                <div class="flex items-center">
+                    <ui-checkbox
+                        id="checkbox-remember"
+                        aria-label="Remember me"
+                        name="remember"
+                        value="yes"
+                        class="border-default-medium rounded-xs bg-neutral-secondary-medium data-checked:bg-brand data-checked:border-brand focus-visible:outline-brand inline-flex h-4 w-4 shrink-0 items-center justify-center border text-white focus-visible:outline-2 focus-visible:outline-offset-2"
+                        ><ui-checkbox-indicator aria-hidden="true"
+                            ><svg
+                                class="h-3 w-3"
+                                viewBox="0 0 16 16"
+                                fill="none"
+                            >
+                                <path
+                                    d="m3 8 3 3 7-7"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                ></path></svg></ui-checkbox-indicator
+                    ></ui-checkbox>
+                    <label
+                        for="checkbox-remember"
+                        class="ms-2 text-heading text-sm font-medium"
+                        >Remember me</label
+                    >
+                </div>
+                <ui-button class="contents"
+                    ><a
+                        href="#"
+                        class="ms-auto text-fg-brand text-sm font-medium hover:underline"
+                        aria-label="Lost Password?"
+                        >Lost Password?</a
+                    ></ui-button
+                >
+            </div>
+            <ui-button class="contents"
+                ><button
+                    type="submit"
+                    class="bg-brand hover:bg-brand-strong focus:ring-brand-medium shadow-xs rounded-base mb-3 box-border w-full border border-transparent px-4 py-2.5 text-sm font-medium leading-5 text-white focus:outline-none focus:ring-4"
+                    aria-label="Login to your account"
+                >
+                    Login to your account
+                </button></ui-button
+            >
+            <div class="text-body text-sm font-medium">
+                Not registered?
+                <ui-button class="contents"
+                    ><a
+                        href="#"
+                        class="text-fg-brand hover:underline"
+                        aria-label="Create account"
+                        >Create account</a
+                    ></ui-button
+                >
+            </div>
+        </form>
+    </flowbite-card-description></flowbite-card
+>

@@ -69,3 +69,12 @@ All 17 examples on `http://localhost:1313/docs/components/buttons/` include Agen
 All 13 examples on `http://localhost:1313/docs/components/button-group/` include Agentic preview and UI SDK. The snippets in `assets/agentic/button-group/` use the SDK button, tooltip, and menu components. Native controls retain their styles; each group and icon control has an accessible name. Since SDK hosts use `display: contents`, adjacent controls carry `-ms-px` or `-mt-px` directly to preserve shared borders. Popup examples reserve equal top and bottom padding in both preview modes.
 
 The shared simulation in `src/docs-agent-buttons.js` handles buttons and groups. It reads availability before pressing, opens tooltips, and selects the first enabled dropdown command. Initial popup and focus state is restored on completion, cancellation, and failure, including delayed actions that settle after cancellation. Vanilla HTML stays unchanged, with Flowbite tooltip or dropdown initialization in the JavaScript tab. Run `node --test tests/buttons-agent.mjs tests/button-group-agent.mjs tests/docs-agent-preview.mjs tests/docs-code-tabs.mjs` and `python3 tests/docs-rendering.py` for runtime and rendering checks.
+
+
+### UI SDK card integration
+
+All 16 examples on `http://localhost:1313/docs/components/card/` include Agentic preview and UI SDK. The read-only adapter in `assets/agentic/card/card.js` exposes card content; built-in SDK buttons, menus, fields, checkboxes, tabs, and accordions provide the actions. Card hosts retain a layout box so the SDK can discover static cards. `assets/agentic/card/tabs.js` synchronizes the full width card's mobile select with its desktop tabs.
+
+`src/docs-agent-cards.js` runs the simulations and restores field values, password visibility, checkbox state, menus, tabs, FAQ answers, and focus on completion, failure, or cancellation. Form submission and navigation stay inside the shared documentation preview. `src/docs-card-preview-layout.js` measures the largest tab panel and single FAQ answer in both runtimes before painting, preserving visibility and symmetric preview padding.
+
+Run `node --test tests/card-agent.mjs tests/card-layout.mjs tests/docs-agent-preview.mjs tests/docs-code-tabs.mjs` for simulation, restoration, mobile-select, height, and toolbar checks. `python3 tests/docs-rendering.py` checks complete card snippets and integration prose in HTML and Markdown, including Hugo watch rebuilds.

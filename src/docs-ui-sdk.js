@@ -8,12 +8,15 @@ import { createBannerSimulation } from './docs-agent-banners';
 import { createBottomNavigationSimulation } from './docs-agent-bottom-navigation';
 import { createBreadcrumbSimulation } from './docs-agent-breadcrumb';
 import { createButtonSimulation } from './docs-agent-buttons';
+import { createCardSimulation } from './docs-agent-cards';
 export { createAgent } from '@ui-sdk/web/agent';
 export { createHighlighter } from './docs-agent-highlight';
 
 const wrapper = document.getElementById('exampleWrapper');
 if (wrapper) {
-    if (
+    if (wrapper.dataset.agenticComponent === 'card') {
+        window.simulateAgent = createCardSimulation(wrapper);
+    } else if (
         ['buttons', 'button-group'].includes(wrapper.dataset.agenticComponent)
     ) {
         window.simulateAgent = createButtonSimulation(wrapper);

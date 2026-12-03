@@ -222,10 +222,11 @@ function fixture(component = 'badge', { placeholder = false } = {}) {
         },
         clearTimeout: (callback) => timers.delete(callback),
         selectCodeTab: (_, type) => select(type),
+        reserveCardPanelHeight: () => undefined,
     });
     vm.runInContext(
         source
-            .replace(/^import .*;\n/, '')
+            .replace(/^import .*;\n/gm, '')
             .replace('export function', 'function'),
         context
     );
@@ -260,6 +261,7 @@ for (const component of [
     'banner',
     'buttons',
     'button-group',
+    'card',
 ]) {
     test(`${component}: keep the current preview visible until all assets and layout are ready`, async () => {
         const view = fixture(component);
@@ -464,6 +466,7 @@ test('static examples retain their height during dismissal; accordions can expan
         'banner',
         'buttons',
         'button-group',
+        'card',
         'accordion',
     ]) {
         const view = fixture(component);

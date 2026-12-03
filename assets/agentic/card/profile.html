@@ -1,0 +1,121 @@
+<flowbite-card
+    class="bg-neutral-primary-soft border-default rounded-base shadow-xs relative w-full max-w-xs border p-6"
+    aria-label="Bonnie Green profile"
+    ><flowbite-card-description class="contents">
+        <ui-menu
+            aria-label="Bonnie Green profile actions"
+            default-open
+            class="contents"
+            ><ui-menu-trigger
+                ><button
+                    id="dropdownButton"
+                    class="end-2 text-body hover:text-heading bg-neutral-primary-soft hover:bg-neutral-tertiary focus:ring-neutral-tertiary rounded-base absolute top-2 box-border border border-transparent p-1.5 focus:outline-none focus:ring-4"
+                    type="button"
+                    aria-label="Bonnie Green profile actions"
+                >
+                    <span class="sr-only">Open dropdown</span>
+                    <svg
+                        class="h-6 w-6"
+                        aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-width="3"
+                            d="M6 12h.01m6 0h.01m5.99 0h.01"
+                        ></path>
+                    </svg></button></ui-menu-trigger
+            ><ui-menu-content
+                id="dropdown"
+                hidden
+                side="bottom"
+                align="end"
+                class="bg-neutral-primary-medium border-default-medium rounded-base z-10 block w-36 border shadow-lg"
+            >
+                <ul
+                    class="text-body p-2 text-sm font-medium"
+                    aria-labelledby="dropdownButton"
+                >
+                    <li>
+                        <ui-menu-item
+                            class="hover:bg-neutral-tertiary-medium hover:text-heading inline-flex w-full items-center rounded-md p-2"
+                            value="Edit"
+                            >Edit</ui-menu-item
+                        >
+                    </li>
+                    <li>
+                        <ui-menu-item
+                            class="hover:bg-neutral-tertiary-medium hover:text-heading inline-flex w-full items-center rounded-md p-2"
+                            value="Export Data"
+                            >Export Data</ui-menu-item
+                        >
+                    </li>
+                    <li>
+                        <ui-menu-item
+                            class="text-fg-danger hover:bg-neutral-tertiary-medium inline-flex w-full items-center rounded-md p-2"
+                            value="Delete"
+                            >Delete</ui-menu-item
+                        >
+                    </li>
+                </ul>
+            </ui-menu-content></ui-menu
+        >
+        <!-- Dropdown menu -->
+
+        <div class="flex flex-col items-center">
+            <img
+                class="mb-6 h-24 w-24 rounded-full"
+                src="/docs/images/people/profile-picture-3.jpg"
+                alt="Bonnie image"
+            />
+            <h5
+                class="text-heading mb-0.5 text-xl font-semibold tracking-tight"
+            >
+                Bonnie Green
+            </h5>
+            <span class="text-body text-sm">Visual Designer</span>
+            <div class="mt-4 flex gap-4 md:mt-6">
+                <ui-button class="contents"
+                    ><button
+                        type="button"
+                        class="bg-brand hover:bg-brand-strong focus:ring-brand-medium shadow-xs rounded-base box-border inline-flex items-center border border-transparent px-4 py-2.5 text-sm font-medium leading-5 text-white focus:outline-none focus:ring-4"
+                        aria-label="Follow me"
+                    >
+                        <svg
+                            class="me-1.5 -ms-0.5 h-4 w-4"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M16 12h4m-2 2v-4M4 18v-1a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Zm8-10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+                            ></path>
+                        </svg>
+                        Follow me
+                    </button></ui-button
+                >
+                <ui-button class="contents"
+                    ><button
+                        type="button"
+                        class="text-body bg-neutral-secondary-medium border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-neutral-tertiary shadow-xs rounded-base box-border inline-flex w-auto self-start border px-4 py-2.5 text-sm font-medium leading-5 focus:outline-none focus:ring-4"
+                        aria-label="Message"
+                    >
+                        Message
+                    </button></ui-button
+                >
+            </div>
+        </div>
+    </flowbite-card-description></flowbite-card
+>

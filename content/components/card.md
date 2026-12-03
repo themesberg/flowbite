@@ -17,7 +17,7 @@ Use these responsive card components to show data entries and information to you
 
 Use the following simple card component with a title and description.
 
-{{< example class="flex justify-center" github="components/card.md" show_dark=true >}}
+{{< example class="flex justify-center" github="components/card.md" show_dark=true id="card-default" agentic="card/default" agentic_label="Technology acquisitions" >}}
 <a href="#" class="bg-neutral-primary-soft block max-w-sm p-6 border border-default rounded-base shadow-xs hover:bg-neutral-secondary-medium">
     <h5 class="mb-3 text-2xl font-semibold tracking-tight text-heading leading-8">Noteworthy technology acquisitions 2021</h5>
     <p class="text-body">Here are the biggest technology acquisitions of 2025 so far, in reverse chronological order.</p>
@@ -28,7 +28,7 @@ Use the following simple card component with a title and description.
 
 Use the following example of a card element if you also want to have an action button.
 
-{{< example class="flex justify-center" github="components/card.md" show_dark=true >}}
+{{< example class="flex justify-center" github="components/card.md" show_dark=true id="card-button" agentic="card/button" agentic_label="Acquisitions with a read more button" >}}
 
 <div class="bg-neutral-primary-soft block max-w-sm p-6 border border-default rounded-base shadow-xs">
     <h5 class="mb-3 text-2xl font-semibold tracking-tight text-heading leading-8">Noteworthy technology acquisitions 2021</h5>
@@ -44,7 +44,7 @@ Use the following example of a card element if you also want to have an action b
 
 This example can be used to show a CTA as a link instead of a button inside the card.
 
-{{< example class="flex justify-center" github="components/card.md" show_dark=true >}}
+{{< example class="flex justify-center" github="components/card.md" show_dark=true id="card-link" agentic="card/link" agentic_label="Claim guideline" >}}
 
 <div class="bg-neutral-primary-soft block max-w-sm p-6 border border-default rounded-base shadow-xs">
     <svg class="w-7 h-7 mb-3 text-body" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 21v-9m3-4H7.5a2.5 2.5 0 1 1 0-5c1.5 0 2.875 1.25 3.875 2.5M14 21v-9m-9 0h14v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8ZM4 8h16a1 1 0 0 1 1 1v3H3V9a1 1 0 0 1 1-1Zm12.155-5c-3 0-5.5 5-5.5 5h5.5a2.5 2.5 0 0 0 0-5Z"/></svg>
@@ -63,7 +63,7 @@ This example can be used to show a CTA as a link instead of a button inside the 
 
 You can use the following example of a card element with an image for blog posts, user cards, and many more.
 
-{{< example class="flex justify-center" github="components/card.md" show_dark=true >}}
+{{< example class="flex justify-center" github="components/card.md" show_dark=true id="card-image" agentic="card/image" agentic_label="Trending design article" >}}
 
 <div class="bg-neutral-primary-soft block max-w-sm border border-default rounded-base shadow-xs">
     <a href="#">
@@ -89,7 +89,7 @@ You can use the following example of a card element with an image for blog posts
 
 Use this alternative styled card with an image for features, blog posts, and more.
 
-{{< example class="flex justify-center" github="components/card.md" show_dark=true >}}
+{{< example class="flex justify-center" github="components/card.md" show_dark=true id="card-description" agentic="card/description" agentic_label="Design article" >}}
 
 <div class="bg-neutral-primary-soft block max-w-sm p-6 border border-default rounded-base shadow-xs">
     <a href="#">
@@ -110,7 +110,7 @@ Use this alternative styled card with an image for features, blog posts, and mor
 
 If you want to spice up your cards you can use the following card which has its child elements aligned horizontally.
 
-{{< example class="flex justify-center" github="components/card.md" show_dark=true >}}
+{{< example class="flex justify-center" github="components/card.md" show_dark=true id="card-horizontal" agentic="card/horizontal" agentic_label="Horizontal design article" >}}
 <a href="#" class="flex flex-col items-center bg-neutral-primary-soft p-6 border border-default rounded-base shadow-xs md:flex-row md:max-w-xl md:flex-row md:max-w-xl">
     <img class="object-cover w-full rounded-base h-64 md:h-auto md:w-48 mb-4 md:mb-0" src="/docs/images/blog/image-4.jpg" alt="">
     <div class="flex flex-col justify-between md:p-4 leading-normal">
@@ -130,7 +130,7 @@ If you want to spice up your cards you can use the following card which has its 
 
 Use this user profile card example if you want to show a dropdown menu and buttons to enable multiple actions from your user.
 
-{{< example class="flex flex-wrap justify-center" github="components/card.md" show_dark=true >}}
+{{< example class="flex flex-wrap justify-center" github="components/card.md" show_dark=true id="card-profile" agentic="card/profile" agentic_label="Bonnie Green profile" >}}
 
 <div class="relative bg-neutral-primary-soft max-w-xs w-full p-6 border border-default rounded-base shadow-xs">
         <button id="dropdownButton" data-dropdown-toggle="dropdown" class="absolute top-2 end-2 text-body hover:text-heading bg-neutral-primary-soft box-border border border-transparent hover:bg-neutral-tertiary focus:ring-4 focus:ring-neutral-tertiary rounded-base p-1.5 focus:outline-none" type="button">
@@ -172,7 +172,7 @@ Use this user profile card example if you want to show a dropdown menu and butto
 
 Use this card example where you can add form input elements that can be used for authentication actions or any other context where you need to receive information from your users.
 
-{{< example class="flex justify-center" github="components/card.md" show_dark=true >}}
+{{< example class="flex justify-center" github="components/card.md" show_dark=true id="card-form" agentic="card/form" agentic_label="Sign in" >}}
 
 <div class="w-full max-w-sm bg-neutral-primary-soft p-6 border border-default rounded-base shadow-xs">
     <form action="#">
@@ -202,7 +202,7 @@ Use this card example where you can add form input elements that can be used for
 
 Use this card for your e-commerce websites and show information about the products and enable actions such as adding a review and adding the product to the cart.
 
-{{< example class="flex justify-center" github="components/card.md" show_dark=true >}}
+{{< example class="flex justify-center" github="components/card.md" show_dark=true id="card-ecommerce" agentic="card/ecommerce" agentic_label="Apple Watch product" >}}
 
 <div class="w-full max-w-sm bg-neutral-primary-soft p-6 border border-default rounded-base shadow-xs">
     <a href="#">
@@ -237,7 +237,7 @@ Use this card for your e-commerce websites and show information about the produc
 
 Use this CTA card example to encourage your users to visit a certain page such as downloading the iOS or Android application for your project.
 
-{{< example github="components/card.md" show_dark=true >}}
+{{< example github="components/card.md" show_dark=true id="card-cta" agentic="card/cta" agentic_label="Flowbite app download" >}}
 
 <div class="w-full text-center bg-neutral-primary-soft p-6 border border-default rounded-base shadow-xs">
     <h5 class="mb-3 text-2xl tracking-tight font-semibold text-heading">Work fast from anywhere</h5>
@@ -265,7 +265,7 @@ Use this CTA card example to encourage your users to visit a certain page such a
 
 Use this example of a card component with navigation tabs that can change the content inside the card based on which one is currently active.
 
-{{< example github="components/card.md" show_dark=true >}}
+{{< example github="components/card.md" show_dark=true id="card-tabs" agentic="card/tabs" agentic_label="Company information" >}}
 
 <div class="w-full bg-neutral-primary border border-default rounded-base shadow-xs">
     <ul class="flex flex-wrap text-sm font-medium text-center text-body bg-neutral-secondary-soft border-b border-default rounded-t-base" id="defaultTab" data-tabs-toggle="#defaultTabContent" role="tablist">
@@ -334,7 +334,7 @@ Use this example of a card component with navigation tabs that can change the co
 
 Use this example of a card component to show tabs that span the full width of the element and change the content area clicking on each one.
 
-{{< example github="components/card.md" show_dark=true >}}
+{{< example github="components/card.md" show_dark=true id="card-full-width-tabs" agentic="card/full-width-tabs" agentic_label="Company services and FAQ" >}}
 
 <div class="w-full bg-neutral-primary border border-default rounded-base shadow-xs">
     <div class="sm:hidden">
@@ -448,7 +448,7 @@ Use this example of a card component to show tabs that span the full width of th
 
 Use this card example if you want to show a list of data:
 
-{{< example class="flex justify-center" github="components/card.md" show_dark=true >}}
+{{< example class="flex justify-center" github="components/card.md" show_dark=true id="card-list" agentic="card/list" agentic_label="Latest customers" >}}
 
 <div class="w-full max-w-sm p-6 bg-neutral-primary-soft border border-default rounded-base shadow-xs">
     <div class="flex items-center justify-between mb-4">
@@ -556,7 +556,7 @@ Use this card example if you want to show a list of data:
 
 Show detailed information to potential customers about your product's pricing plan, list of features, and a purchase button.
 
-{{< example class="flex justify-center" github="components/card.md" show_dark=true >}}
+{{< example class="flex justify-center" github="components/card.md" show_dark=true id="card-pricing" agentic="card/pricing" agentic_label="Standard pricing plan" >}}
 
 <div class="w-full max-w-sm p-6 bg-neutral-primary-soft border border-default rounded-base shadow-xs">
     <h5 class="mb-4 text-xl font-medium text-body">Standard plan</h5>
@@ -602,7 +602,7 @@ Show detailed information to potential customers about your product's pricing pl
 
 Use this example to split cards into multiple sections such as for testimonials or reviews.
 
-{{< example github="components/card.md" show_dark=true >}}
+{{< example github="components/card.md" show_dark=true id="card-testimonials" agentic="card/testimonials" agentic_label="Customer testimonials" >}}
 
 <div class="grid mb-8 bg-neutral-primary-soft border border-default rounded-base shadow-xs md:mb-12 md:grid-cols-2">
     <figure class="flex flex-col items-center justify-center p-8 text-center border-b border-default rounded-t-base md:rounded-t-none md:rounded-ss-base md:border-e">
@@ -664,7 +664,7 @@ Use this example to split cards into multiple sections such as for testimonials 
 
 Use this web3 card component to show a list of applications that you can use to connect your crypto wallet for NFT related trading and authentication.
 
-{{< example class="flex justify-center" github="components/card.md" show_dark=true >}}
+{{< example class="flex justify-center" github="components/card.md" show_dark=true id="card-crypto" agentic="card/crypto" agentic_label="Wallet providers" >}}
 <div class="w-full max-w-sm p-4 sm:p-6 bg-neutral-primary-soft border border-default rounded-base shadow-xs">
     <h5 class="mb-2 text-base md:text-xl font-semibold text-heading">Connect wallet</h5>
     <p class="text-body">Connect with one of our available wallet providers or create a new one.</p>
@@ -709,3 +709,23 @@ Use this web3 card component to show a list of applications that you can use to 
     </div>
 </div>
 {{< /example >}}
+
+## UI SDK integration
+
+Use [UI SDK](https://ui-sdk.dev/) with Flowbite to make cards available to AI agents. Agents can read card content, select links and buttons, use profile menus, fill form fields, and switch between tabs or FAQ answers.
+
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The examples define a `flowbite-card` adapter using `definePrimitive` and `createParts`. Give each card an accessible label and use `flowbite-card-description` to expose its content. The adapter keeps Flowbite's styles and allows agents to read static cards without adding click actions.
+
+Wrap links and native buttons with `ui-button`. Profile menus use `ui-menu`, and form fields use `ui-input`, `ui-password-input`, and `ui-checkbox`. Tabbed cards use `ui-tabs`, with `ui-accordion` for FAQ answers. The full width tabs example also keeps its mobile select in sync with the selected tab. Copy the adapter and any helper functions along with the markup and imports.
+
+Connect `snapshot`, `query`, and `act` to your agent's tools. Use `press` for buttons, `setValue` for fields and tabs, `setChecked` for checkboxes, and `open` for accordion answers. UI SDK redacts password values in snapshots. Set link destinations and connect button, menu, and form events to your application.
+
+The preview keeps navigation and form submissions inside the example. It restores the original field values, checkbox, menus, tabs, FAQ answers, and focus when the sequence finishes or is stopped.

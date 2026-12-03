@@ -1,0 +1,430 @@
+<flowbite-card
+    class="bg-neutral-primary border-default rounded-base shadow-xs w-full border"
+    aria-label="Company services and FAQ"
+    ><flowbite-card-description class="contents"
+        ><ui-tabs
+            aria-label="Company services and FAQ tabs"
+            default-value="stats"
+            class="block"
+        >
+            <div class="sm:hidden">
+                <label for="tabs" class="sr-only">Select tab</label>
+                <select
+                    id="tabs"
+                    class="bg-neutral-secondary-soft border-default text-heading rounded-t-base focus:ring-brand block w-full border-0 border-b p-2.5 text-sm"
+                    data-card-tab-select
+                >
+                    <option value="stats">Statistics</option>
+                    <option value="about">Services</option>
+                    <option value="faq">FAQ</option>
+                </select>
+            </div>
+            <ui-tabs-list
+                class="text-body divide-default rounded-base hidden divide-x text-center text-sm font-medium rtl:divide-x-reverse sm:flex"
+                id="fullWidthTab"
+            >
+                <div class="w-full" role="none">
+                    <ui-tabs-tab value="stats"
+                        ><button
+                            id="stats-tab"
+                            type="button"
+                            class="rounded-ss-base bg-neutral-secondary-soft hover:bg-neutral-tertiary focus:bg-neutral-tertiary aria-selected:text-fg-brand inline-block w-full p-4 focus:outline-none"
+                        >
+                            Statistics
+                        </button></ui-tabs-tab
+                    >
+                </div>
+                <div class="w-full" role="none">
+                    <ui-tabs-tab value="about"
+                        ><button
+                            id="about-tab"
+                            type="button"
+                            class="bg-neutral-secondary-soft hover:bg-neutral-tertiary focus:bg-neutral-tertiary aria-selected:text-fg-brand inline-block w-full p-4 focus:outline-none"
+                        >
+                            Services
+                        </button></ui-tabs-tab
+                    >
+                </div>
+                <div class="w-full" role="none">
+                    <ui-tabs-tab value="faq"
+                        ><button
+                            id="faq-tab"
+                            type="button"
+                            class="rounded-se-base bg-neutral-secondary-soft hover:bg-neutral-tertiary focus:bg-neutral-tertiary aria-selected:text-fg-brand inline-block w-full p-4 focus:outline-none"
+                        >
+                            FAQ
+                        </button></ui-tabs-tab
+                    >
+                </div>
+            </ui-tabs-list>
+            <div id="fullWidthTabContent" class="border-default border-t">
+                <ui-tabs-panel
+                    id="stats"
+                    value="stats"
+                    keep-mounted
+                    class="rounded-base p-4 md:p-8"
+                >
+                    <dl
+                        class="text-heading mx-auto grid max-w-screen-xl grid-cols-2 gap-8 p-4 sm:grid-cols-3 sm:p-8 xl:grid-cols-6"
+                    >
+                        <div class="flex flex-col">
+                            <dt
+                                class="text-heading mb-2 text-2xl font-semibold tracking-tight"
+                            >
+                                73M+
+                            </dt>
+                            <dd class="text-body">Developers</dd>
+                        </div>
+                        <div class="flex flex-col">
+                            <dt
+                                class="text-heading mb-2 text-2xl font-semibold tracking-tight"
+                            >
+                                100M+
+                            </dt>
+                            <dd class="text-body">Public repositories</dd>
+                        </div>
+                        <div class="flex flex-col">
+                            <dt
+                                class="text-heading mb-2 text-2xl font-semibold tracking-tight"
+                            >
+                                1000s
+                            </dt>
+                            <dd class="text-body">Open source projects</dd>
+                        </div>
+                    </dl>
+                </ui-tabs-panel>
+                <ui-tabs-panel
+                    id="about"
+                    value="about"
+                    keep-mounted
+                    class="rounded-base p-4 md:p-8"
+                    hidden
+                >
+                    <h2
+                        class="text-heading mb-5 text-2xl font-semibold tracking-tight"
+                    >
+                        We invest in the world’s potential
+                    </h2>
+                    <!-- List -->
+                    <ul role="list" class="text-body space-y-4">
+                        <li
+                            class="flex items-center space-x-1.5 rtl:space-x-reverse"
+                        >
+                            <svg
+                                class="text-fg-brand h-4 w-4 shrink-0"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M8.5 11.5 11 14l4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                                ></path>
+                            </svg>
+                            <span class="leading-tight"
+                                >Dynamic reports and dashboards</span
+                            >
+                        </li>
+                        <li
+                            class="flex items-center space-x-2 rtl:space-x-reverse"
+                        >
+                            <svg
+                                class="text-fg-brand h-4 w-4 shrink-0"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M8.5 11.5 11 14l4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                                ></path>
+                            </svg>
+                            <span class="leading-tight"
+                                >Templates for everyone</span
+                            >
+                        </li>
+                        <li
+                            class="flex items-center space-x-2 rtl:space-x-reverse"
+                        >
+                            <svg
+                                class="text-fg-brand h-4 w-4 shrink-0"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M8.5 11.5 11 14l4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                                ></path>
+                            </svg>
+                            <span class="leading-tight"
+                                >Development workflow</span
+                            >
+                        </li>
+                        <li
+                            class="flex items-center space-x-2 rtl:space-x-reverse"
+                        >
+                            <svg
+                                class="text-fg-brand h-4 w-4 shrink-0"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M8.5 11.5 11 14l4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                                ></path>
+                            </svg>
+                            <span class="leading-tight"
+                                >Limitless business automation</span
+                            >
+                        </li>
+                    </ul>
+                </ui-tabs-panel>
+                <ui-tabs-panel
+                    id="faq"
+                    value="faq"
+                    keep-mounted
+                    class="rounded-base p-4"
+                    hidden
+                >
+                    <ui-accordion
+                        id="card-faq"
+                        aria-label="Card FAQ"
+                        default-value="flowbite"
+                        keep-mounted
+                        class="block"
+                    >
+                        <ui-accordion-item value="flowbite">
+                            <ui-accordion-header>
+                                <h2>
+                                    <ui-accordion-trigger>
+                                        <button
+                                            type="button"
+                                            class="border-default focus-visible:outline-brand data-open:bg-neutral-primary data-open:text-heading data-closed:text-body group flex w-full items-center justify-between gap-3 border-b py-5 text-start font-medium focus-visible:outline-2 focus-visible:-outline-offset-2 rtl:text-right"
+                                            aria-expanded="true"
+                                        >
+                                            <span>What is Flowbite?</span>
+                                            <svg
+                                                class="h-5 w-5 shrink-0 rotate-180 group-aria-expanded:rotate-0"
+                                                aria-hidden="true"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                                width="24"
+                                                height="24"
+                                                fill="none"
+                                                viewBox="0 0 24 24"
+                                            >
+                                                <path
+                                                    stroke="currentColor"
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    stroke-width="2"
+                                                    d="m5 15 7-7 7 7"
+                                                ></path>
+                                            </svg>
+                                        </button>
+                                    </ui-accordion-trigger>
+                                </h2>
+                            </ui-accordion-header>
+                            <ui-accordion-panel>
+                                <div
+                                    class="border-default text-body border-b py-5"
+                                >
+                                    <p class="mb-2">
+                                        Flowbite is an open-source library of
+                                        interactive components built on top of
+                                        Tailwind CSS including buttons,
+                                        dropdowns, modals, navbars, and more.
+                                    </p>
+                                    <p>
+                                        Check out this guide to learn how to
+                                        <ui-button class="contents"
+                                            ><a
+                                                href="/docs/getting-started/introduction/"
+                                                class="text-fg-brand hover:underline"
+                                                aria-label="get started"
+                                                >get started</a
+                                            ></ui-button
+                                        >
+                                        and start developing websites even
+                                        faster with components on top of
+                                        Tailwind CSS.
+                                    </p>
+                                </div>
+                            </ui-accordion-panel>
+                        </ui-accordion-item>
+                        <ui-accordion-item value="figma">
+                            <ui-accordion-header>
+                                <h2>
+                                    <ui-accordion-trigger>
+                                        <button
+                                            type="button"
+                                            class="border-default focus-visible:outline-brand data-open:bg-neutral-primary data-open:text-heading data-closed:text-body group flex w-full items-center justify-between gap-3 border-b py-5 text-start font-medium focus-visible:outline-2 focus-visible:-outline-offset-2 rtl:text-right"
+                                            aria-expanded="false"
+                                        >
+                                            <span
+                                                >Is there a Figma file
+                                                available?</span
+                                            >
+                                            <svg
+                                                class="h-5 w-5 shrink-0 rotate-180 group-aria-expanded:rotate-0"
+                                                aria-hidden="true"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                                width="24"
+                                                height="24"
+                                                fill="none"
+                                                viewBox="0 0 24 24"
+                                            >
+                                                <path
+                                                    stroke="currentColor"
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    stroke-width="2"
+                                                    d="m5 15 7-7 7 7"
+                                                ></path>
+                                            </svg>
+                                        </button>
+                                    </ui-accordion-trigger>
+                                </h2>
+                            </ui-accordion-header>
+                            <ui-accordion-panel hidden>
+                                <div
+                                    class="border-default text-body border-b py-5"
+                                >
+                                    <p class="mb-2">
+                                        Flowbite is first conceptualized and
+                                        designed using the Figma software so
+                                        everything you see in the library has a
+                                        design equivalent in our Figma file.
+                                    </p>
+                                    <p>
+                                        Check out the
+                                        <ui-button class="contents"
+                                            ><a
+                                                href="https://flowbite.com/figma/"
+                                                class="text-fg-brand hover:underline"
+                                                aria-label="Figma design system"
+                                                >Figma design system</a
+                                            ></ui-button
+                                        >
+                                        based on the utility classes from
+                                        Tailwind CSS and components from
+                                        Flowbite.
+                                    </p>
+                                </div>
+                            </ui-accordion-panel>
+                        </ui-accordion-item>
+                        <ui-accordion-item value="comparison">
+                            <ui-accordion-header>
+                                <h2>
+                                    <ui-accordion-trigger>
+                                        <button
+                                            type="button"
+                                            class="border-default focus-visible:outline-brand data-open:bg-neutral-primary data-open:text-heading data-closed:text-body group flex w-full items-center justify-between gap-3 border-b py-5 text-start font-medium focus-visible:outline-2 focus-visible:-outline-offset-2 rtl:text-right"
+                                            aria-expanded="false"
+                                        >
+                                            <span
+                                                >What are the differences
+                                                between Flowbite and Tailwind
+                                                UI?</span
+                                            >
+                                            <svg
+                                                class="h-5 w-5 shrink-0 rotate-180 group-aria-expanded:rotate-0"
+                                                aria-hidden="true"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                                width="24"
+                                                height="24"
+                                                fill="none"
+                                                viewBox="0 0 24 24"
+                                            >
+                                                <path
+                                                    stroke="currentColor"
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    stroke-width="2"
+                                                    d="m5 15 7-7 7 7"
+                                                ></path>
+                                            </svg>
+                                        </button>
+                                    </ui-accordion-trigger>
+                                </h2>
+                            </ui-accordion-header>
+                            <ui-accordion-panel hidden>
+                                <div
+                                    class="text-body border-default border-b py-5"
+                                >
+                                    <p class="mb-2">
+                                        The main difference is that the core
+                                        components from Flowbite are open source
+                                        under the MIT license, whereas Tailwind
+                                        UI is a paid product. Another difference
+                                        is that Flowbite relies on smaller and
+                                        standalone components, whereas Tailwind
+                                        UI offers sections of pages.
+                                    </p>
+                                    <p class="mb-2">
+                                        However, we actually recommend using
+                                        both Flowbite, Flowbite Pro, and even
+                                        Tailwind UI as there is no technical
+                                        reason stopping you from using the best
+                                        of two worlds.
+                                    </p>
+                                    <p class="mb-2">
+                                        Learn more about these technologies:
+                                    </p>
+                                    <ul class="ps-5 list-disc">
+                                        <li>
+                                            <ui-button class="contents"
+                                                ><a
+                                                    href="https://flowbite.com/pro/"
+                                                    class="text-fg-brand hover:underline"
+                                                    aria-label="Flowbite Pro"
+                                                    >Flowbite Pro</a
+                                                ></ui-button
+                                            >
+                                        </li>
+                                        <li>
+                                            <ui-button class="contents"
+                                                ><a
+                                                    href="https://tailwindui.com/"
+                                                    rel="nofollow"
+                                                    class="text-fg-brand hover:underline"
+                                                    aria-label="Tailwind UI"
+                                                    >Tailwind UI</a
+                                                ></ui-button
+                                            >
+                                        </li>
+                                    </ul>
+                                </div>
+                            </ui-accordion-panel>
+                        </ui-accordion-item>
+                    </ui-accordion>
+                </ui-tabs-panel>
+            </div>
+        </ui-tabs></flowbite-card-description
+    ></flowbite-card
+>

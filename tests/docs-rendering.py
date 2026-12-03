@@ -11,7 +11,7 @@ import time
 from urllib.request import urlopen
 
 
-COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel']
+COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble']
 
 
 class PageText(HTMLParser):
@@ -211,6 +211,45 @@ def check_output(project, output):
         assert ('default-playing' in markup) == (variant == 'default')
     assert "import '@ui-sdk/web/carousel';" in markdown
     assert 'initCarousels' in markdown and 'initAccordions' not in markdown
+
+    bubbles = (output / 'components/chat-bubble/index.html').read_text()
+    assert bubbles.count('data-agentic-component="chat-bubble"') == 18
+    assert bubbles.count('>UI SDK</button>') == 18
+    parser = CodeBlocks()
+    parser.feed(bubbles)
+    source = (project / 'content/components/chat-bubble.md').read_text()
+    for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
+        assert markup.strip() in parser.blocks, 'Incomplete vanilla chat bubble markup'
+    markdown = (output / 'components/chat-bubble/index.md').read_text()
+    examples = list((project / 'assets/agentic/chat-bubble').glob('*.html'))
+    assert len(examples) == 18
+    for example in examples:
+        markup = example.read_text()
+        assert markup.strip() in markdown, example.name
+        assert not re.search(r'data-(?:dropdown|tooltip)-', markup), example.name
+        assert '<flowbite-chat-bubble-description class="contents"' in markup
+        root = re.search(r'<flowbite-chat-bubble\s+([^>]+)>', markup)[1]
+        assert 'flex' in re.search(r'class="([^"]+)"', root)[1].split()
+        assert 'contents' not in re.search(r'class="([^"]+)"', root)[1].split()
+        assert 'space-x-' not in markup, 'Wrapped controls must retain their flex gaps'
+        labels = []
+        for attrs in re.findall(r'<(?:button|a)\s+([^>]+)>', markup):
+            label = re.search(r'aria-label="([^"]+)"', attrs)
+            assert label, (example.name, 'Unnamed control')
+            labels.append(label[1])
+        assert len(labels) == len(set(labels)), (example.name, 'Ambiguous control names')
+        if 'voice-note' in example.name:
+            assert '<ui-toggle' in markup and 'group-aria-pressed:' in markup
+        if 'image' in example.name or 'gallery' in example.name:
+            assert 'group-focus-within:opacity-100' in markup
+            assert '<ui-tooltip-content' in markup
+        if not example.name.startswith('clean'):
+            assert markup.count('<ui-menu-item') == 5
+    assert 'flowbiteChatBubble = definePrimitive' in markdown
+    for module in ['button', 'menu', 'toggle', 'tooltip']:
+        assert f"import '@ui-sdk/web/{module}';" in markdown
+    assert 'initDropdowns' in markdown and 'initTooltips' in markdown
+    assert 'initAccordions' not in markdown
 
     breadcrumb = (output / 'components/breadcrumb/index.html').read_text()
     assert breadcrumb.count('data-agentic-markup') == 6

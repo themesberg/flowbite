@@ -1,0 +1,132 @@
+<flowbite-chat-bubble
+    class="flex items-start gap-2.5"
+    aria-label="Outline link message from Bonnie Green"
+>
+    <img
+        class="h-8 w-8 rounded-full"
+        src="/docs/images/people/profile-picture-3.jpg"
+        alt="Bonnie Green"
+    />
+    <flowbite-chat-bubble-description class="contents"
+        ><div class="flex w-full max-w-[320px] flex-col gap-1">
+            <div class="flex items-center gap-1.5">
+                <span class="text-heading text-sm font-semibold"
+                    >Bonnie Green</span
+                >
+                <span class="text-body text-sm">11:46</span>
+            </div>
+            <div
+                class="leading-1.5 bg-neutral-secondary-soft rounded-e-base rounded-es-bas flex flex-col p-4"
+            >
+                <p class="text-body py-2.5 text-sm">
+                    Check out this open-source UI component library based on
+                    Tailwind CSS:
+                </p>
+                <p class="pb-2.5 text-sm">
+                    <ui-button class="contents"
+                        ><a
+                            href="https://github.com/themesberg/flowbite"
+                            class="text-fg-brand break-all font-medium underline hover:no-underline"
+                            aria-label="Open Flowbite on GitHub"
+                            >https://github.com/themesberg/flowbite</a
+                        ></ui-button
+                    >
+                </p>
+                <ui-button class="contents"
+                    ><a
+                        href="https://github.com/themesberg/flowbite"
+                        class="bg-neutral-tertiary rounded-base hover:bg-neutral-quaternary mb-2 p-4"
+                        aria-label="Open Flowbite repository preview"
+                    >
+                        <img
+                            src="https://flowbite.com/docs/images/og-image.png"
+                            class="rounded-base mb-2"
+                            alt="Flowbite repository preview"
+                        />
+                        <span class="text-heading text-sm font-medium"
+                            >GitHub - themesberg/flowbite: The most popular and
+                            open source libra ...</span
+                        >
+                        <p class="text-body mt-2 text-xs font-normal">
+                            github.com
+                        </p>
+                    </a></ui-button
+                >
+            </div>
+            <span class="text-body text-sm">Delivered</span>
+        </div></flowbite-chat-bubble-description
+    >
+    <ui-menu class="contents" aria-label="Message actions" default-open
+        ><ui-menu-trigger class="contents"
+            ><button
+                id="dropdownMenuIconButton"
+                class="text-body hover:text-heading bg-neutral-primary hover:bg-neutral-tertiary focus:ring-neutral-tertiary rounded-base box-border inline-flex items-center self-center border border-transparent p-1.5 focus:outline-none focus:ring-4"
+                type="button"
+                aria-label="Message actions"
+            >
+                <svg
+                    class="h-6 w-6"
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-width="3"
+                        d="M12 6h.01M12 12h.01M12 18h.01"
+                    ></path>
+                </svg></button></ui-menu-trigger
+        ><ui-menu-content
+            id="dropdownDots"
+            class="bg-neutral-primary-medium border-default-medium rounded-base z-10 block w-40 border shadow-lg"
+            hidden
+            side="bottom"
+            align="start"
+        >
+            <ul
+                class="text-body p-2 text-sm font-medium"
+                aria-labelledby="dropdownMenuIconButton"
+            >
+                <li>
+                    <ui-menu-item
+                        class="hover:bg-neutral-tertiary-medium hover:text-heading block w-full rounded-md p-2"
+                        value="Reply"
+                        >Reply</ui-menu-item
+                    >
+                </li>
+                <li>
+                    <ui-menu-item
+                        class="hover:bg-neutral-tertiary-medium hover:text-heading block w-full rounded-md p-2"
+                        value="Forward"
+                        >Forward</ui-menu-item
+                    >
+                </li>
+                <li>
+                    <ui-menu-item
+                        class="hover:bg-neutral-tertiary-medium hover:text-heading block w-full rounded-md p-2"
+                        value="Copy"
+                        >Copy</ui-menu-item
+                    >
+                </li>
+                <li>
+                    <ui-menu-item
+                        class="hover:bg-neutral-tertiary-medium hover:text-heading block w-full rounded-md p-2"
+                        value="Report"
+                        >Report</ui-menu-item
+                    >
+                </li>
+                <li>
+                    <ui-menu-item
+                        class="hover:bg-neutral-tertiary-medium hover:text-heading block w-full rounded-md p-2"
+                        value="Delete"
+                        >Delete</ui-menu-item
+                    >
+                </li>
+            </ul>
+        </ui-menu-content></ui-menu
+    >
+</flowbite-chat-bubble>

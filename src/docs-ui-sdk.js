@@ -10,12 +10,15 @@ import { createBreadcrumbSimulation } from './docs-agent-breadcrumb';
 import { createButtonSimulation } from './docs-agent-buttons';
 import { createCardSimulation } from './docs-agent-cards';
 import { createCarouselSimulation } from './docs-agent-carousel';
+import { createChatBubbleSimulation } from './docs-agent-chat-bubble';
 export { createAgent } from '@ui-sdk/web/agent';
 export { createHighlighter } from './docs-agent-highlight';
 
 const wrapper = document.getElementById('exampleWrapper');
 if (wrapper) {
-    if (wrapper.dataset.agenticComponent === 'carousel') {
+    if (wrapper.dataset.agenticComponent === 'chat-bubble') {
+        window.simulateAgent = createChatBubbleSimulation(wrapper);
+    } else if (wrapper.dataset.agenticComponent === 'carousel') {
         window.simulateAgent = createCarouselSimulation(wrapper);
     } else if (wrapper.dataset.agenticComponent === 'card') {
         window.simulateAgent = createCardSimulation(wrapper);

@@ -20,7 +20,7 @@ The examples below provide multiple variations of default, outline, and clean st
 
 Use this example to show a simple chat bubble with a text message, user profile and a timestamp.
 
-{{< example class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="380" >}}
+{{< example id="chat-bubble-default" class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="380" agentic="chat-bubble/default" agentic_label="Default text message from Bonnie Green" >}}
 <div class="flex items-start gap-2.5">
    <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Jese image">
    <div class="flex flex-col w-full max-w-[320px] leading-1.5 p-4 bg-neutral-secondary-soft rounded-e-base rounded-es-base">
@@ -60,7 +60,7 @@ Use this example to show a simple chat bubble with a text message, user profile 
 
 This example can be used to show a voice note message with control buttons and a dropdown menu.
 
-{{< example class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="380" >}}
+{{< example id="chat-bubble-voice-note" class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="380" agentic="chat-bubble/voice-note" agentic_label="Default voice note message from Bonnie Green" >}}
 <div class="flex items-start gap-2.5">
    <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Jese image">
    <div class="flex flex-col gap-2.5 w-full max-w-[320px] leading-1.5 p-4 bg-neutral-secondary-soft rounded-e-base rounded-es-base">
@@ -135,7 +135,7 @@ This example can be used to show a voice note message with control buttons and a
 
 Use this example to send a file attachment inside a chat bubble with the ability to download the file.
 
-{{< example class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="380" >}}
+{{< example id="chat-bubble-file" class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="380" agentic="chat-bubble/file" agentic_label="Default file message from Bonnie Green" >}}
 <div class="flex items-start gap-2.5">
    <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Bonnie Green image">
    <div class="flex flex-col gap-1">
@@ -214,7 +214,7 @@ Use this example to send a file attachment inside a chat bubble with the ability
 
 This example can be used to show an image attachment with a download button when hovering over.
 
-{{< example class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="480" >}}
+{{< example id="chat-bubble-image" class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="480" agentic="chat-bubble/image" agentic_label="Default image message from Bonnie Green" >}}
 <div class="flex items-start gap-2.5">
    <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Bonnie Green image">
    <div class="flex flex-col gap-1">
@@ -268,7 +268,7 @@ This example can be used to show an image attachment with a download button when
 
 Use this example to show an image gallery based on a grid layout with the ability to download images.
 
-{{< example class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="480" >}}
+{{< example id="chat-bubble-gallery" class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="480" agentic="chat-bubble/gallery" agentic_label="Default gallery message from Bonnie Green" >}}
 <div class="flex items-start gap-2.5">
    <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Bonnie Green image">
    <div class="flex flex-col gap-1">
@@ -364,7 +364,7 @@ Use this example to show an image gallery based on a grid layout with the abilit
 
 Use this example to show a OG preview of the URL that is being shared inside the chat bubble.
 
-{{< example class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="520" >}}
+{{< example id="chat-bubble-url" class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="520" agentic="chat-bubble/url" agentic_label="Default link message from Bonnie Green" >}}
 <div class="flex items-start gap-2.5">
    <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Jese image">
    <div class="flex flex-col w-full max-w-[320px] leading-1.5 p-4 bg-neutral-secondary-soft rounded-e-base rounded-es-base">
@@ -410,7 +410,7 @@ Use this example to show a OG preview of the URL that is being shared inside the
 
 Use this example to show a text message with the user profile and timestamp outside the chat bubble.
 
-{{< example class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="370" >}}
+{{< example id="chat-bubble-outline" class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="370" agentic="chat-bubble/outline" agentic_label="Outline text message from Bonnie Green" >}}
 <div class="flex items-start gap-2.5">
    <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Jese image">
    <div class="flex flex-col gap-1 w-full max-w-[320px]">
@@ -452,7 +452,7 @@ Use this example to show a text message with the user profile and timestamp outs
 
 This example can be used to show a voice note with the user profile and timestamp outside the chat bubble.
 
-{{< example class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="370" >}}
+{{< example id="chat-bubble-outline-voice-note" class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="370" agentic="chat-bubble/outline-voice-note" agentic_label="Outline voice note message from Bonnie Green" >}}
 <div class="flex items-start gap-2.5">
     <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Jese image">
     <div class="flex flex-col gap-1">
@@ -529,7 +529,7 @@ This example can be used to show a voice note with the user profile and timestam
 
 Use this example to show a file attachment with the user profile and timestamp outside the chat bubble.
 
-{{< example class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="380" >}}
+{{< example id="chat-bubble-outline-file" class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="380" agentic="chat-bubble/outline-file" agentic_label="Outline file message from Bonnie Green" >}}
 <div class="flex items-start gap-2.5">
    <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Jese image">
    <div class="flex flex-col gap-1">
@@ -608,7 +608,7 @@ Use this example to show a file attachment with the user profile and timestamp o
 
 This example can be used to send an image attachment with the user profile outside the chat bubble.
 
-{{< example class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="460" >}}
+{{< example id="chat-bubble-outline-image" class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="460" agentic="chat-bubble/outline-image" agentic_label="Outline image message from Bonnie Green" >}}
 <div class="flex items-start gap-2.5">
    <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Jese image">
    <div class="flex flex-col gap-1">
@@ -662,7 +662,7 @@ This example can be used to send an image attachment with the user profile outsi
 
 Use this example to show an image gallery with the user profile and timestamp outside the chat bubble.
 
-{{< example class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="480" >}}
+{{< example id="chat-bubble-outline-gallery" class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="480" agentic="chat-bubble/outline-gallery" agentic_label="Outline gallery message from Bonnie Green" >}}
 <div class="flex items-start gap-2.5">
    <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Jese image">
    <div class="flex flex-col gap-1">
@@ -758,7 +758,7 @@ Use this example to show an image gallery with the user profile and timestamp ou
 
 Use this example to show a URL preview with the user profile and timestamp outside the chat bubble.
 
-{{< example class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="520" >}}
+{{< example id="chat-bubble-outline-url" class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="520" agentic="chat-bubble/outline-url" agentic_label="Outline link message from Bonnie Green" >}}
 <div class="flex items-start gap-2.5">
    <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Jese image">
    <div class="flex flex-col gap-1 w-full max-w-[320px]">
@@ -806,7 +806,7 @@ Use this example to show a URL preview with the user profile and timestamp outsi
 
 Use this example to show a text message with the user profile and timestamp with a transparent background.
 
-{{< example class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="180" >}}
+{{< example id="chat-bubble-clean" class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="180" agentic="chat-bubble/clean" agentic_label="Clean text message from Bonnie Green" >}}
 <div class="flex items-start gap-2.5">
     <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Jese image">
     <div class="flex flex-col w-full max-w-[320px] leading-1.5">
@@ -824,7 +824,7 @@ Use this example to show a text message with the user profile and timestamp with
 
 This example can be used to show a voice note with a transparent background.
 
-{{< example class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="180" >}}
+{{< example id="chat-bubble-clean-voice-note" class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="180" agentic="chat-bubble/clean-voice-note" agentic_label="Clean voice note message from Bonnie Green" >}}
 <div class="flex items-start gap-2.5">
     <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Jese image">
     <div class="flex flex-col gap-1">
@@ -879,7 +879,7 @@ This example can be used to show a voice note with a transparent background.
 
 Use this example to show a file attachment and a download button with a transparent background.
 
-{{< example class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="200" >}}
+{{< example id="chat-bubble-clean-file" class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="200" agentic="chat-bubble/clean-file" agentic_label="Clean file message from Bonnie Green" >}}
 <div class="flex items-start gap-2.5">
    <img class="h-8 w-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Jese image" />
    <div class="flex flex-col gap-2.5">
@@ -936,7 +936,7 @@ Use this example to show a file attachment and a download button with a transpar
 
 This example can be used to show an image and a download button with a transparent background.
 
-{{< example class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="380" >}}
+{{< example id="chat-bubble-clean-image" class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="380" agentic="chat-bubble/clean-image" agentic_label="Clean image message from Bonnie Green" >}}
 <div class="flex items-start gap-2.5">
    <img class="h-8 w-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Jese image" />
    <div class="flex flex-col gap-2.5">
@@ -968,7 +968,7 @@ This example can be used to show an image and a download button with a transpare
 
 Use this example to show an image gallery with a transparent background as a chat message.
 
-{{< example class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="390" >}}
+{{< example id="chat-bubble-clean-gallery" class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="390" agentic="chat-bubble/clean-gallery" agentic_label="Clean gallery message from Bonnie Green" >}}
 <div class="flex items-start gap-2.5">
    <img class="h-8 w-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Jese image" />
    <div class="flex flex-col gap-2.5">
@@ -1042,7 +1042,7 @@ Use this example to show an image gallery with a transparent background as a cha
 
 This example can be used to show a URL preview with a transparent background.
 
-{{< example class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="450" >}}
+{{< example id="chat-bubble-clean-url" class="flex justify-center" github="components/chat-bubble.md" show_dark=true iframeHeight="450" agentic="chat-bubble/clean-url" agentic_label="Clean link message from Bonnie Green" >}}
 <div class="flex items-start gap-2.5">
     <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Jese image">
     <div class="flex flex-col w-full max-w-[320px] leading-1.5">
@@ -1061,3 +1061,23 @@ This example can be used to show a URL preview with a transparent background.
     </div>
 </div>
 {{< /example >}}
+
+## UI SDK integration
+
+Use UI SDK with Flowbite to allow AI agents to read chat messages, identify attachments, and interact with message menus, voice note controls, and shared links.
+
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The examples include a `flowbite-chat-bubble` adapter built with `definePrimitive` and `createParts`. Its description exposes the sender, timestamp, message, attachment details, and delivery status. Give each message an accessible label so an agent can identify it.
+
+Wrap links and attachment buttons with `ui-button`. Use `ui-menu` for message actions and `ui-tooltip` for attachment hints. Give each control an accessible name, including a distinct name for each image in a gallery. Listen for `action` events to connect downloads, gallery views, and menu commands to your application.
+
+The voice note examples use `ui-toggle` to expose playback as a pressed state. Listen for `pressedchange` to connect the toggle to your audio player and keep its state synchronized with playback. The example waveform and duration are illustrative; add your own audio source.
+
+Connect `snapshot`, `query`, and `act` to your agent's tools to read messages and use the available actions. The documentation preview selects Reply from the message menu and restores menus, tooltips, and playback controls when the sequence finishes or is stopped. Links and attachment controls stay inside the preview.

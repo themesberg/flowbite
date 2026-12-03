@@ -302,6 +302,44 @@ const tools = {
 // Call event.detail.waitUntil(promise) in the listener for asynchronous work.
 %s</script>` $imports (.Label | jsonify) $actions -}}
 {{- end -}}
+{{- if eq .Component "chat-bubble" -}}
+  {{- $adapter := resources.Get "agentic/chat-bubble/chat-bubble.js" -}}
+  {{- $imports := "" -}}
+  {{- range slice "button" "menu" "toggle" "tooltip" -}}
+    {{- if in $.Markup (printf "<ui-%s" .) -}}
+      {{- $imports = printf "%simport '@ui-sdk/web/%s';\n" $imports . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $actions := "" -}}
+  {{- if in .Markup "<ui-menu" -}}
+    {{- $actions = printf "%s\n// Open the message menu and choose Reply:\n// await tools.act({ steps: [\n//   { ref: 'Message actions', action: 'setOpen', args: [true] },\n//   { ref: 'Message actions', action: 'press', args: ['Reply'] },\n// ] });\n// Listen for 'action' on ui-menu to connect commands to your application.\n" $actions -}}
+  {{- end -}}
+  {{- if in .Markup "<ui-toggle" -}}
+    {{- $actions = printf "%s\n// Pause the voice note control:\n// await tools.act({ steps: [{\n//   ref: 'Play voice note from Bonnie Green', action: 'setPressed', args: [false],\n// }] });\n// Listen for 'pressedchange' on ui-toggle and use event.detail.value to\n// start or pause your audio player. Synchronize its state when audio ends.\n" $actions -}}
+  {{- end -}}
+  {{- if in .Markup "<ui-button" -}}
+    {{- $actions = printf "%s\n// Read available attachment and link controls:\n// const buttons = (await tools.snapshot()).filter((item) => item.component === 'button');\n// const button = buttons.find((item) => !item.disabled && !item.pending);\n// if (button) await tools.act({ steps: [{ ref: button.ref, action: 'press' }] });\n// Set link destinations and handle 'action' on ui-button for downloads and galleries.\n" $actions -}}
+  {{- end -}}
+  {{- $script = printf `<script type="module">
+%s
+
+%simport { createAgent } from '@ui-sdk/web/agent';
+
+const agent = createAgent();
+
+// Connect these handlers to your agent's tools.
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+// Read the sender, timestamp, message, attachments, and delivery status:
+// const message = (await tools.snapshot()).find((item) => item.label === %s);
+// console.log(message.text);
+%s
+</script>` (trim $adapter.Content "\n") $imports (.Label | jsonify) $actions -}}
+{{- end -}}
 {{- if eq .Component "carousel" -}}
   {{- $script = printf `<script type="module">
 import '@ui-sdk/web/carousel';

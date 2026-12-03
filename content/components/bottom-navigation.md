@@ -19,7 +19,7 @@ Check out multiple examples of the bottom navigation component based on various 
 
 Use the default bottom navigation bar example to show a list of menu items as buttons to allow the user to navigate through your website based on a fixed position. You can also use anchor tags instead of buttons.
 
-{{< example class="p-0" github="components/bottom-navigation.md" iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true show_dark=true >}}
+{{< example class="p-0" github="components/bottom-navigation.md" iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true show_dark=true id="bottom-navigation-default-example" agentic="bottom-navigation/default" agentic_label="Bottom navigation" >}}
 
 <div class="fixed bottom-0 left-0 z-50 w-full h-16 bg-neutral-primary-soft border-t border-default">
     <div class="grid h-full max-w-lg grid-cols-4 mx-auto font-medium">
@@ -47,7 +47,7 @@ Use the default bottom navigation bar example to show a list of menu items as bu
 
 This example can be used to show a border between the menu items inside the bottom navbar.
 
-{{< example class="p-0" github="components/bottom-navigation.md" iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true show_dark=true >}}
+{{< example class="p-0" github="components/bottom-navigation.md" iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true show_dark=true id="bottom-navigation-bordered-example" agentic="bottom-navigation/bordered" agentic_label="Bordered bottom navigation" >}}
 
 <div class="fixed bottom-0 left-0 z-50 w-full h-16 bg-neutral-primary-soft border-t border-default">
     <div class="grid h-full max-w-lg grid-cols-4 mx-auto font-medium">
@@ -75,7 +75,7 @@ This example can be used to show a border between the menu items inside the bott
 
 Use this example to show a CTA button in the center of the navigation component to create new items.
 
-{{< example class="p-0" github="components/bottom-navigation.md" iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true show_dark=true >}}
+{{< example class="p-0" github="components/bottom-navigation.md" iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true show_dark=true id="bottom-navigation-application-example" agentic="bottom-navigation/application" agentic_label="Application navigation" >}}
 
 <div class="fixed z-50 w-full h-16 max-w-lg -translate-x-1/2 bg-neutral-primary-soft border border-default rounded-full bottom-4 left-1/2">
     <div class="grid h-full max-w-lg grid-cols-5 mx-auto">
@@ -129,7 +129,7 @@ Use this example to show a CTA button in the center of the navigation component 
 
 This example be used to paginate multiple pages on a single view alongside other menu items.
 
-{{< example class="p-0" github="components/bottom-navigation.md" iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true show_dark=true >}}
+{{< example class="p-0" github="components/bottom-navigation.md" iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true show_dark=true id="bottom-navigation-pagination-example" agentic="bottom-navigation/pagination" agentic_label="Document controls" >}}
 
 <div class="fixed bottom-0 z-50 w-full h-16 -translate-x-1/2 bg-neutral-primary-soft border-t border-default left-1/2">
     <div class="grid h-full max-w-lg grid-cols-6 mx-auto">
@@ -184,7 +184,7 @@ This example be used to paginate multiple pages on a single view alongside other
 
 ## Button group bottom bar
 
-{{< example class="p-0" github="components/bottom-navigation.md" iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true show_dark=true >}}
+{{< example class="p-0" github="components/bottom-navigation.md" iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true show_dark=true id="bottom-navigation-button-group-example" agentic="bottom-navigation/button-group" agentic_label="Feed navigation" >}}
 
 <div class="fixed bottom-0 z-50 w-full -translate-x-1/2 bg-neutral-primary-soft border-t border-default left-1/2">
     <div class="w-full">
@@ -251,7 +251,7 @@ This example can be used to position a bottom navigation bar inside of a card el
 
 You can even use the other bottom navbar examples to exchange the default one presented here.
 
-{{< example class="flex items-center justify-center p-4" github="components/bottom-navigation.md" show_dark=true >}}
+{{< example class="flex items-center justify-center p-4" github="components/bottom-navigation.md" show_dark=true id="bottom-navigation-card-example" agentic="bottom-navigation/card" agentic_label="Notification navigation" >}}
  
 <div class="relative w-full max-w-sm overflow-y-scroll bg-neutral-primary-soft border border-default shadow-xs rounded-base h-96">
     <ul>
@@ -324,7 +324,7 @@ You can even use the other bottom navbar examples to exchange the default one pr
 
 Use this component to show a list of options for online video meetings by showing a list of options such as muting the microphone, hiding the camera, adjusting the volume and more.
 
-{{< example class="p-0" github="components/bottom-navigation.md" iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true disable_init_js=true show_dark=true >}}
+{{< example class="p-0" github="components/bottom-navigation.md" iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true disable_init_js=true show_dark=true id="bottom-navigation-meeting-example" agentic="bottom-navigation/meeting" agentic_label="Meeting controls" >}}
 
 <div class="fixed bottom-0 left-0 z-50 grid w-full h-16 grid-cols-1 px-8 bg-neutral-primary-soft border-t border-default md:grid-cols-3">
     <div class="items-center justify-center hidden text-body me-auto md:flex">
@@ -415,7 +415,7 @@ Use this component to show a list of options for online video meetings by showin
 
 Use this component to show control buttons for a video or audio that is playing in the browser to control the volume, navigate between videos, pause or start the video, and more.
 
-{{< example class="p-0" github="components/bottom-navigation.md" iframeHeight="480" iframeMaxHeight="480" disable_init_js=true skeletonPlaceholders=true show_dark=true >}}
+{{< example class="p-0" github="components/bottom-navigation.md" iframeHeight="480" iframeMaxHeight="480" disable_init_js=true skeletonPlaceholders=true show_dark=true id="bottom-navigation-video-example" agentic="bottom-navigation/video" agentic_label="Video controls" >}}
 
 <div class="fixed bottom-0 left-0 z-50 grid w-full h-24 grid-cols-1 px-8 bg-neutral-primary-soft border-t border-default md:grid-cols-3">
     <div class="items-center justify-center hidden me-auto md:flex">
@@ -511,3 +511,23 @@ Use this component to show control buttons for a video or audio that is playing 
     </div>
 </div>
 {{< /example >}}
+
+## UI SDK integration
+
+Use [UI SDK](https://ui-sdk.dev/) with Flowbite to allow AI agents to select navigation items, change pages, switch filters, and use meeting or video controls.
+
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK (agentic code) tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. Wrap navigation buttons with `ui-button` and use `ui-toggle` for controls that stay pressed, such as bookmarks and microphone settings. The examples also use `ui-toggle-group` for feed filters, `ui-pagination` for page controls, and `ui-menu` for additional meeting options.
+
+Give each control an accessible label so an agent can identify it. Keep the Flowbite classes on the native buttons and use the UI SDK state attributes to style the selected or pressed state. The navigation handler updates `aria-current`, and the pagination handler updates the current page label.
+
+Connect `snapshot`, `query`, and `act` to your agent’s tools. Listen for `action`, `pressedchange`, `valuechange`, `pagechange`, or menu item `select` events to connect the controls to your router, content, and media APIs. The same events are available when people use the controls with a mouse or keyboard.
+
+The preview restores the original selections, page number, and menu state when the sequence finishes or is stopped. Navigation and media actions are demonstrated within the example.

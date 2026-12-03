@@ -6,8 +6,8 @@ group: getting-started
 toc: true
 requires_react: true
 
-previous: UI SDK
-previousLink: getting-started/ui-sdk/
+previous: MCP UI
+previousLink: getting-started/mcp-ui/
 next: Next.js
 nextLink: getting-started/next-js/
 ---

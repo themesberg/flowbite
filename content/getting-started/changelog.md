@@ -3,17 +3,18 @@ layout: docs
 title: Flowbite - Changelog
 description: Read more about the releases made for Flowbite from the official changelog
 group: getting-started
-toc: true
+toc: false
+release_timeline: true
 
 previous: License
 previousLink: getting-started/license/
-next: MCP UI
-nextLink: getting-started/mcp-ui/
+next: UI SDK
+nextLink: getting-started/ui-sdk/
 ---
 
 ## Changelog
 
-We strive to keep a good accountability of all of the version changes that we make for the Flowbite library.
+Follow the latest releases, improvements, and fixes for the Flowbite library.
 
 ### v4.0.2
 

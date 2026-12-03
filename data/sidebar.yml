@@ -15,11 +15,11 @@
   slug: getting-started
   icons: integrations
   pages:
-      - title: MCP UI
-        slug: mcp-ui
-        new: true
       - title: UI SDK
         slug: ui-sdk
+        new: true
+      - title: MCP UI
+        slug: mcp-ui
         new: true
       - title: React
       - title: Next.js

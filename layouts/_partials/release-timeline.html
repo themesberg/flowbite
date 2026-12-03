@@ -1,0 +1,26 @@
+{{- $page := . -}}
+{{- $sections := split .RawContent "\n### " -}}
+{{- .RenderString (dict "display" "block") (index $sections 0) -}}
+<ol class="docs-release-timeline" aria-label="Release history">
+  {{- range $index, $release := after 1 $sections -}}
+    {{- $lines := split $release "\n" -}}
+    {{- $version := index $lines 0 | strings.TrimSpace -}}
+    {{- $notes := delimit (after 1 $lines) "\n" -}}
+    <li class="docs-release-entry">
+      <span class="docs-release-dot{{ if eq $index 0 }} docs-release-dot-latest{{ end }}" aria-hidden="true"></span>
+      <article aria-labelledby="{{ $version | anchorize }}">
+        <header class="flex flex-wrap items-center gap-3 mb-4">
+          <h3 id="{{ $version | anchorize }}" class="text-xl font-semibold text-heading scroll-mt-24">
+            <a href="#{{ $version | anchorize }}" class="hover:text-fg-brand">{{ $version }}</a>
+          </h3>
+          {{- if eq $index 0 -}}
+            <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-brand-softer text-fg-brand-strong border border-brand-subtle">Latest</span>
+          {{- end -}}
+        </header>
+        <div class="docs-release-notes">
+          {{ $page.RenderString (dict "display" "block") $notes }}
+        </div>
+      </article>
+    </li>
+  {{- end -}}
+</ol>

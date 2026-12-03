@@ -4,4 +4,4 @@
 
 Source: {{ printf "https://flowbite.com%s" .RelPermalink }}
 
-{{ .RenderShortcodes }}
+{{ partial "markdown/page.html" . }}

@@ -1,0 +1,126 @@
+"""Check HTML/Markdown output and watch rebuilds in an isolated Hugo project."""
+
+from html.parser import HTMLParser
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+
+class CodeBlocks(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.blocks = []
+        self.current = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'code' and 'data-language' in dict(attrs):
+            self.current = ''
+
+    def handle_endtag(self, tag):
+        if tag == 'code' and self.current is not None:
+            self.blocks.append(self.current.strip())
+            self.current = None
+
+    def handle_data(self, data):
+        if self.current is not None:
+            self.current += data
+
+
+def check_output(project, output):
+    for path in output.rglob('index.md'):
+        assert not re.search(r'\{\{[<%]', path.read_text()), path
+    for slug in ['ui-sdk', 'mcp-ui', 'react']:
+        html = (output / f'getting-started/{slug}/index.html').read_text()
+        assert not re.search(r'\{\{(?:<|&lt;)|(?:>|&gt;)\}\}|\ufffd', html), slug
+        source = (project / f'content/getting-started/{slug}.md').read_text()
+        parser = CodeBlocks()
+        parser.feed(html)
+        for code in re.findall(r'\{\{< code .*?>\}\}(.*?)\{\{< /code >\}\}', source, re.S):
+            assert code.strip() in parser.blocks, (slug, 'Incomplete code block', code[:60])
+        markdown = (output / f'getting-started/{slug}/index.md').read_text()
+        assert not re.search(r'\{\{[<%]', markdown), slug
+    sdk = (output / 'getting-started/ui-sdk/index.html').read_text()
+    assert 'Introduction\n' in sdk
+    assert 'to set up Tailwind CSS and Flowbite before continuing.' in sdk
+    for component in ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation']:
+        assert re.search(rf'href="https?://[^"/]+/docs/components/{component}/" class="text-fg-brand hover:underline"', sdk), component
+    mcp = (output / 'getting-started/mcp-ui/index.html').read_text()
+    for text in ['Install dependencies using NPM', 'Run a local development server',
+                 'This command will run', 'Web component', 'Finally, register the widget',
+                 'Customize theming']:
+        assert text in mcp, text
+    assert 'Host your MCP app' not in mcp
+
+    changelog = (output / 'getting-started/changelog/index.html').read_text()
+    versions = re.findall(r'^### (v[^\n]+)', (project / 'content/getting-started/changelog.md').read_text(), re.M)
+    assert changelog.count('class="docs-release-entry"') == len(versions)
+    assert 'id="TableOfContents"' not in changelog
+    assert '>Latest</span>' in changelog
+    for version in versions:
+        assert f'>{version}</a>' in changelog, version
+
+    navigation = (output / 'components/bottom-navigation/index.html').read_text()
+    assert navigation.count('data-agentic-markup') == 8
+    assert navigation.count('>UI SDK (agentic code)</button>') == 8
+    markdown = (output / 'components/bottom-navigation/index.md').read_text()
+    for example in (project / 'assets/agentic/bottom-navigation').glob('*.html'):
+        assert example.read_text().strip() in markdown, example.name
+    assert 'initBottomNavigation' in markdown
+    assert 'initAccordions' not in markdown
+
+
+def main():
+    source = Path(__file__).resolve().parents[1]
+    with tempfile.TemporaryDirectory(prefix='flowbite-docs-rendering-') as directory:
+        project = Path(directory)
+        for name in ['content', 'layouts', 'data', 'assets']:
+            shutil.copytree(source / name, project / name)
+        shutil.copyfile(source / 'config.yml', project / 'config.yml')
+        output = project / 'output'
+        log = project / 'watch.log'
+        with log.open('w') as stream:
+            command = ['hugo', '--watch', '--destination', str(output)]
+            if '--server' in sys.argv:
+                command = ['hugo', 'server', '--disableFastRender',
+                           '--port', '1416', '--destination', str(output)]
+            process = subprocess.Popen(command,
+                                       cwd=project, stdout=stream, stderr=subprocess.STDOUT)
+            def wait_for(predicate):
+                for _ in range(300):
+                    if predicate():
+                        return
+                    if process.poll() is not None:
+                        raise AssertionError(log.read_text())
+                    time.sleep(0.05)
+                raise AssertionError('Rebuild timed out:\n' + log.read_text()[-2000:])
+            try:
+                wait_for(lambda: 'Press Ctrl+C to stop' in log.read_text())
+                check_output(project, output)
+                print('Initial HTML and Markdown render passed.', flush=True)
+                for file, suffix in [
+                    ('content/getting-started/ui-sdk.md', '\nRender check: ✓.\n'),
+                    ('content/getting-started/mcp-ui.md', '\nRender check: ✓.\n'),
+                    ('data/sidebar.yml', '\n# Render check\n'),
+                    ('layouts/_partials/markdown/page.html', '\n{{- /* Render check */ -}}\n'),
+                ]:
+                    offset = len(log.read_text())
+                    target = project / file
+                    target.write_text(target.read_text() + suffix)
+                    wait_for(lambda: 'Total in' in log.read_text()[offset:])
+                    check_output(project, output)
+                    print(f'Watch rebuild passed: {file}', flush=True)
+            finally:
+                process.terminate()
+                try:
+                    process.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait()
+
+
+if __name__ == '__main__':
+    main()

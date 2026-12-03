@@ -5,17 +5,17 @@ description: Learn how to integrate UI SDK with Tailwind CSS and Flowbite to bui
 group: getting-started
 toc: true
 
-previous: MCP UI
-previousLink: getting-started/mcp-ui/
-next: React
-nextLink: getting-started/react/
+previous: Changelog
+previousLink: getting-started/changelog/
+next: MCP UI
+nextLink: getting-started/mcp-ui/
 ---
 
 [UI SDK](https://ui-sdk.dev/) is a library of UI behaviors and unstyled components with support for keyboard navigation, focus management, and agent interactions. AI agents can read the state of a component and use its available actions, such as opening an accordion, filling a field, or pressing a button.
 
 Use UI SDK together with Flowbite to build interfaces that keep Flowbite's design and Tailwind CSS classes while making their interactions available to agents. This guide uses the Web Components package so you can work with HTML and JavaScript in your existing project.
 
-## Getting started
+## Introduction
 
 Make sure that you have [Node.js](https://nodejs.org/) and a JavaScript bundler such as Vite installed. Follow the [Flowbite quickstart guide]({{< ref "getting-started/quickstart" >}}) to set up Tailwind CSS and Flowbite before continuing.
 
@@ -160,11 +160,17 @@ The following component pages include UI SDK integrations and an Agentic preview
                 </th>
                 <td class="px-6 py-4">Read labels and counts, press links, and dismiss chips</td>
             </tr>
-            <tr class="bg-neutral-primary">
+            <tr class="border-b bg-neutral-primary border-default">
                 <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
                     <a href="{{< ref "components/banner" >}}" class="text-fg-brand hover:underline">Banner</a>
                 </th>
                 <td class="px-6 py-4">Read announcements, use CTA buttons, fill the newsletter form, and dismiss banners</td>
+            </tr>
+            <tr class="bg-neutral-primary">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "components/bottom-navigation" >}}" class="text-fg-brand hover:underline">Bottom Navigation</a>
+                </th>
+                <td class="px-6 py-4">Select navigation items, change pages and filters, and use meeting or video controls</td>
             </tr>
         </tbody>
     </table>

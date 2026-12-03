@@ -387,7 +387,11 @@
 
           <div id="mainContent" class="lg:px-8 xl:pb-24 py-8 lg:pb-16">
 
-            {{ .Content }}
+            {{ if .Params.release_timeline }}
+              {{ partial "release-timeline.html" . }}
+            {{ else }}
+              {{ .Content }}
+            {{ end }}
 
             <aside class="flex mt-8 mb-8 font-medium leading-6" aria-label="Previous and next page navigation">
               {{ if isset .Page.Params "previous" }}

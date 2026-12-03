@@ -1,0 +1,15 @@
+{{- /* Read only the requested shortcode attribute, without rendering the page. */ -}}
+{{- $pattern := printf "(?s)(?:^|\\s)%s\\s*=\\s*(\"(?:\\\\.|[^\"\\\\])*\"|'[^']*'|`[^`]*`|[^\\s]+)" .Name -}}
+{{- $value := "" -}}
+{{- with findRESubmatch $pattern .Markup 1 -}}
+  {{- $value = index (index . 0) 1 -}}
+  {{- $quote := substr $value 0 1 -}}
+  {{- if in (slice "\"" "'" "`") $quote -}}
+    {{- $value = substr $value 1 (sub (len $value) 2) -}}
+    {{- if eq $quote "\"" -}}
+      {{- $value = replace $value `\"` `"` -}}
+      {{- $value = replace $value `\\` `\` -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $value -}}

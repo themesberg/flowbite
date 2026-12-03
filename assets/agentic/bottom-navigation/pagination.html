@@ -1,0 +1,226 @@
+<div
+    class="bg-neutral-primary-soft border-default fixed bottom-0 left-1/2 z-50 h-16 w-full -translate-x-1/2 border-t"
+    data-bottom-navigation="pagination"
+    role="group"
+    aria-label="Document controls"
+>
+    <div class="mx-auto grid h-full max-w-lg grid-cols-6">
+        <ui-tooltip class="contents" aria-label="New document hint"
+            ><ui-tooltip-trigger class="contents"
+                ><ui-button class="contents"
+                    ><button
+                        type="button"
+                        class="hover:bg-neutral-secondary-medium group inline-flex flex-col items-center justify-center px-5"
+                        aria-label="New document"
+                    >
+                        <svg
+                            class="text-body group-hover:text-fg-brand mb-1 h-6 w-6"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M18 9V4a1 1 0 0 0-1-1H8.914a1 1 0 0 0-.707.293L4.293 7.207A1 1 0 0 0 4 7.914V20a1 1 0 0 0 1 1h4M9 3v4a1 1 0 0 1-1 1H4m11 6v4m-2-2h4m3 0a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"
+                            />
+                        </svg>
+                        <span class="sr-only">New document</span>
+                    </button></ui-button
+                ></ui-tooltip-trigger
+            ><ui-tooltip-content
+                hidden
+                side="top"
+                side-offset="8"
+                class="bg-dark rounded-base shadow-xs z-50 block px-3 py-2 text-sm font-medium text-white"
+                >New document<ui-tooltip-arrow
+                    class="bg-dark block h-2 w-2 rotate-45"
+                ></ui-tooltip-arrow></ui-tooltip-content
+        ></ui-tooltip>
+
+        <ui-toggle class="contents"
+            ><button
+                type="button"
+                class="hover:bg-neutral-secondary-medium data-pressed:ring-2 data-pressed:ring-brand data-pressed:ring-offset-2 data-pressed:ring-offset-neutral-primary-soft data-pressed:bg-brand-softer data-pressed:text-fg-brand group inline-flex flex-col items-center justify-center px-5"
+                aria-label="Bookmark"
+                title="Bookmark"
+            >
+                <svg
+                    class="text-body group-hover:text-fg-brand mb-1 h-6 w-6"
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="m17 21-5-4-5 4V3.889a.92.92 0 0 1 .244-.629.808.808 0 0 1 .59-.26h8.333a.81.81 0 0 1 .589.26.92.92 0 0 1 .244.63V21Z"
+                    />
+                </svg>
+                <span class="sr-only">Bookmark</span>
+            </button></ui-toggle
+        >
+
+        <div class="col-span-2 flex items-center justify-center">
+            <ui-pagination
+                class="contents"
+                page-count="34"
+                aria-label="Document pages"
+                ><ui-pagination-list
+                    class="text-body bg-neutral-secondary-medium rounded-base border-default-medium mx-2 flex w-full max-w-[128px] items-center justify-between border"
+                >
+                    <ui-pagination-item class="contents"
+                        ><ui-pagination-previous class="contents"
+                            ><button
+                                type="button"
+                                class="rounded-s-base hover:bg-neutral-tertiary-medium focus:ring-neutral-quaternary data-disabled:opacity-50 inline-flex h-8 w-6 items-center justify-center px-1 focus:outline-none focus:ring-2"
+                                aria-label="Previous page"
+                            >
+                                <svg
+                                    class="h-3.5 w-3.5 rtl:rotate-180"
+                                    aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke="currentColor"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="m15 19-7-7 7-7"
+                                    />
+                                </svg>
+                                <span class="sr-only">Previous page</span>
+                            </button></ui-pagination-previous
+                        ></ui-pagination-item
+                    >
+                    <ui-pagination-item class="contents"
+                        ><span
+                            class="mx-1 shrink-0 space-x-0.5 text-sm font-medium rtl:space-x-reverse"
+                            data-page-label
+                            aria-live="polite"
+                            >1 of 34</span
+                        ></ui-pagination-item
+                    >
+                    <ui-pagination-item class="contents"
+                        ><ui-pagination-next class="contents"
+                            ><button
+                                type="button"
+                                class="rounded-e-base hover:bg-neutral-tertiary-medium focus:ring-neutral-quaternary data-disabled:opacity-50 inline-flex h-8 w-6 items-center justify-center px-1 focus:outline-none focus:ring-2"
+                                aria-label="Next page"
+                            >
+                                <svg
+                                    class="h-3.5 w-3.5 rtl:rotate-180"
+                                    aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke="currentColor"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="m9 5 7 7-7 7"
+                                    />
+                                </svg>
+                                <span class="sr-only">Next page</span>
+                            </button></ui-pagination-next
+                        ></ui-pagination-item
+                    >
+                </ui-pagination-list></ui-pagination
+            >
+        </div>
+        <ui-tooltip class="contents" aria-label="Settings hint"
+            ><ui-tooltip-trigger class="contents"
+                ><ui-button class="contents"
+                    ><button
+                        type="button"
+                        class="hover:bg-neutral-secondary-medium aria-[current=page]:bg-brand-softer aria-[current=page]:text-fg-brand [&[aria-current=page]_svg]:text-fg-brand [&[aria-current=page]_span]:text-fg-brand group inline-flex flex-col items-center justify-center px-5"
+                        aria-label="Settings"
+                        data-navigation-target="settings"
+                    >
+                        <svg
+                            class="text-body group-hover:text-fg-brand mb-1 h-6 w-6"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-width="2"
+                                d="M6 4v10m0 0a2 2 0 1 0 0 4m0-4a2 2 0 1 1 0 4m0 0v2m6-16v2m0 0a2 2 0 1 0 0 4m0-4a2 2 0 1 1 0 4m0 0v10m6-16v10m0 0a2 2 0 1 0 0 4m0-4a2 2 0 1 1 0 4m0 0v2"
+                            />
+                        </svg>
+                        <span class="sr-only">Settings</span>
+                    </button></ui-button
+                ></ui-tooltip-trigger
+            ><ui-tooltip-content
+                hidden
+                side="top"
+                side-offset="8"
+                class="bg-dark rounded-base shadow-xs z-50 block px-3 py-2 text-sm font-medium text-white"
+                >Settings<ui-tooltip-arrow
+                    class="bg-dark block h-2 w-2 rotate-45"
+                ></ui-tooltip-arrow></ui-tooltip-content
+        ></ui-tooltip>
+
+        <ui-tooltip class="contents" aria-label="Profile hint"
+            ><ui-tooltip-trigger class="contents"
+                ><ui-button class="contents"
+                    ><button
+                        type="button"
+                        class="hover:bg-neutral-secondary-medium aria-[current=page]:bg-brand-softer aria-[current=page]:text-fg-brand [&[aria-current=page]_svg]:text-fg-brand [&[aria-current=page]_span]:text-fg-brand group inline-flex flex-col items-center justify-center px-5"
+                        aria-label="Profile"
+                        data-navigation-target="profile"
+                    >
+                        <svg
+                            class="text-body group-hover:text-fg-brand mb-1 h-6 w-6"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0a8.949 8.949 0 0 0 4.951-1.488A3.987 3.987 0 0 0 13 16h-2a3.987 3.987 0 0 0-3.951 3.512A8.948 8.948 0 0 0 12 21Zm3-11a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+                            />
+                        </svg>
+                        <span class="sr-only">Profile</span>
+                    </button></ui-button
+                ></ui-tooltip-trigger
+            ><ui-tooltip-content
+                hidden
+                side="top"
+                side-offset="8"
+                class="bg-dark rounded-base shadow-xs z-50 block px-3 py-2 text-sm font-medium text-white"
+                >Profile<ui-tooltip-arrow
+                    class="bg-dark block h-2 w-2 rotate-45"
+                ></ui-tooltip-arrow></ui-tooltip-content
+        ></ui-tooltip>
+    </div>
+</div>

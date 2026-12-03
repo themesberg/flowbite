@@ -5,12 +5,15 @@ import { createAlertSimulation } from './docs-agent-alerts';
 import { createAvatarSimulation } from './docs-agent-avatar';
 import { createBadgeSimulation } from './docs-agent-badges';
 import { createBannerSimulation } from './docs-agent-banners';
+import { createBottomNavigationSimulation } from './docs-agent-bottom-navigation';
 export { createAgent } from '@ui-sdk/web/agent';
 export { createHighlighter } from './docs-agent-highlight';
 
 const wrapper = document.getElementById('exampleWrapper');
 if (wrapper) {
-    if (wrapper.querySelector('flowbite-banner')) {
+    if (wrapper.querySelector('[data-bottom-navigation]')) {
+        window.simulateAgent = createBottomNavigationSimulation(wrapper);
+    } else if (wrapper.querySelector('flowbite-banner')) {
         window.simulateAgent = createBannerSimulation(wrapper);
     } else if (
         wrapper.querySelector(

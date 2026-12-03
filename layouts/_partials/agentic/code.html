@@ -133,4 +133,43 @@ const tools = {
 // await tools.act({ steps: [{ ref: %s, action: 'dismiss' }] });
 </script>` (trim $adapter.Content "\n") $inputImport (.Label | jsonify) $action (.Label | jsonify) -}}
 {{- end -}}
+{{- if eq .Component "bottom-navigation" -}}
+  {{- $call := "{ ref: 'Home', action: 'press' }" -}}
+  {{- if in .Markup "<ui-pagination" -}}
+    {{- $call = "{ ref: 'Document pages', action: 'next' }" -}}
+  {{- else if in .Markup "<ui-menu" -}}
+    {{- $call = "{ ref: 'Mute microphone', action: 'setPressed', args: [true] }" -}}
+  {{- else if in .Markup "<ui-toggle-group" -}}
+    {{- $call = "{ ref: 'Feed filter', action: 'setValue', args: [['following']] }" -}}
+  {{- else if in .Markup "data-bottom-navigation=\"card\"" -}}
+    {{- $call = "{ ref: 'Favorites', action: 'press' }" -}}
+  {{- else if in .Markup "data-bottom-navigation=\"video\"" -}}
+    {{- $call = "{ ref: 'Pause video', action: 'setPressed', args: [true] }" -}}
+  {{- end -}}
+
+  {{- $navigation := resources.Get "agentic/bottom-navigation/navigation.js" -}}
+  {{- $script = printf `<script type="module">
+%s
+
+import { createAgent } from '@ui-sdk/web/agent';
+
+const agent = createAgent();
+document.querySelectorAll('[data-bottom-navigation]').forEach(initBottomNavigation);
+
+// Connect these handlers to your agent's tools.
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+// Read the available controls and use their labels in tool calls:
+// console.log(await tools.snapshot());
+// await tools.act({ steps: [%s] });
+
+// Connect ui-button 'action', ui-toggle 'pressedchange',
+// ui-toggle-group 'valuechange', ui-pagination 'pagechange', and
+// ui-menu-item 'select' events to your router, data, and media APIs.
+</script>` (trim $navigation.Content "\n") $call -}}
+{{- end -}}
 {{- return (printf "<!-- Install: npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17 -->\n<!-- Add @layer ui-sdk; before @import \"tailwindcss\"; in your CSS entry file. -->\n<!-- Bundle the module imports below with your JavaScript build tool. -->\n\n%s\n\n%s" (trim .Markup "\n") $script) -}}

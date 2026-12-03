@@ -1,0 +1,54 @@
+{{- /* Read source independently of Hugo's page-content cache. The HTML renderer
+     owns shortcode offsets; exports must not invoke its content methods. */ -}}
+{{- $page := . -}}
+{{- $content := os.ReadFile .File.Filename -}}
+{{- $content = replaceRE `(?s)^---\r?\n.*?\r?\n---\r?\n` "" $content -}}
+{{- range slice "code" "example" -}}
+  {{- $name := . -}}
+  {{- $pattern := printf `(?s)\{\{<\s*%s\s.*?>\}\}(.*?)\{\{<\s*/%s\s*>\}\}` $name $name -}}
+  {{- range findRESubmatch $pattern $content -}}
+    {{- $whole := index . 0 -}}
+    {{- $inner := index . 1 -}}
+    {{- $opening := index (findRE `(?s)^\{\{<.*?>\}\}` $whole 1) 0 -}}
+    {{- $language := partial "markdown/attribute.html" (dict "Name" "lang" "Markup" $opening) -}}
+    {{- $replacement := "" -}}
+    {{- if eq $name "code" -}}
+      {{- with partial "markdown/attribute.html" (dict "Name" "file" "Markup" $opening) -}}
+        {{- $replacement = printf "\n%s\n" . -}}
+      {{- end -}}
+      {{- $language = $language | default "bash" -}}
+    {{- else -}}
+      {{- $language = $language | default "html" -}}
+    {{- end -}}
+    {{- $replacement = printf "%s%s" $replacement (partial "markdown/code-fence.html" (dict "Code" $inner "Language" $language)) -}}
+    {{- if eq $name "example" -}}
+      {{- $agentic := partial "markdown/attribute.html" (dict "Name" "agentic" "Markup" $opening) -}}
+      {{- $component := index (split $agentic "/") 0 -}}
+      {{- $javascript := partial "markdown/attribute.html" (dict "Name" "javascript" "Markup" $opening) -}}
+      {{- with partial "agentic/javascript.html" (dict "JavaScript" $javascript "Component" $component "Markup" $inner) -}}
+        {{- $replacement = printf "%s%s" $replacement (partial "markdown/code-fence.html" (dict "Code" . "Language" "javascript")) -}}
+      {{- end -}}
+      {{- with $agentic -}}
+        {{- $source := resources.Get (printf "agentic/%s.html" .) -}}
+        {{- if not $source -}}{{- errorf "Missing agentic example: %s" . -}}{{- end -}}
+        {{- $label := partial "markdown/attribute.html" (dict "Name" "agentic_label" "Markup" $opening) -}}
+        {{- $value := partial "markdown/attribute.html" (dict "Name" "agentic_value" "Markup" $opening) -}}
+        {{- $code := partial "agentic/code.html" (dict "Component" $component "Markup" $source.Content "Label" $label "Value" $value) -}}
+        {{- $replacement = printf "%s\nUI SDK (agentic code):\n%s" $replacement (partial "markdown/code-fence.html" (dict "Code" $code "Language" "html")) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $content = replace $content $whole $replacement -}}
+  {{- end -}}
+{{- end -}}
+{{- range findRESubmatch `\{\{[<%]\s*ref\s+"([^"]+)"\s*[>%]\}\}` $content -}}
+  {{- $whole := index . 0 -}}
+  {{- with $page.Site.GetPage (index . 1) -}}
+    {{- $content = replace $content $whole (printf "https://flowbite.com%s" .RelPermalink) -}}
+  {{- end -}}
+{{- end -}}
+{{- range findRESubmatch `\{\{[<%]\s*param\s+["']?([a-zA-Z0-9._-]+)["']?\s*[>%]\}\}` $content -}}
+  {{- $content = replace $content (index . 0) (string ($page.Param (index . 1))) -}}
+{{- end -}}
+{{- $content = replaceRE `\{\{[<%]\s*current_version\s*[>%]\}\}` (string .Site.Params.current_version) $content -}}
+{{- $content = replaceRE `\{\{[<%]\s*requires_[a-z0-9_]+\s*[>%]\}\}` "" $content -}}
+{{- return $content -}}

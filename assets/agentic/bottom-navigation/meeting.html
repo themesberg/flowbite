@@ -1,0 +1,325 @@
+<div
+    class="bg-neutral-primary-soft border-default fixed bottom-0 left-0 z-50 grid h-16 w-full grid-cols-1 border-t px-8 md:grid-cols-3"
+    data-bottom-navigation="meeting"
+    role="group"
+    aria-label="Meeting controls"
+>
+    <div class="text-body me-auto hidden items-center justify-center md:flex">
+        <svg
+            class="me-1.5 h-4 w-4"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            fill="none"
+            viewBox="0 0 24 24"
+        >
+            <path
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+            />
+        </svg>
+        <span class="text-sm">12:43 PM</span>
+    </div>
+    <div class="mx-auto flex items-center justify-center space-x-3">
+        <ui-toggle class="contents"
+            ><button
+                type="button"
+                class="text-body bg-neutral-primary-soft border-default hover:bg-neutral-secondary-medium hover:text-heading focus:ring-neutral-tertiary-soft shadow-xs data-pressed:ring-2 data-pressed:ring-brand data-pressed:ring-offset-2 data-pressed:ring-offset-neutral-primary-soft data-pressed:bg-brand-softer data-pressed:text-fg-brand rounded-full border p-2.5 text-sm font-medium leading-5 focus:outline-none focus:ring-4"
+                aria-label="Mute microphone"
+                title="Mute microphone"
+            >
+                <svg
+                    class="h-4 w-4"
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M19 9v3a5.006 5.006 0 0 1-5 5h-4a5.006 5.006 0 0 1-5-5V9m7 9v3m-3 0h6M11 3h2a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3h-2a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z"
+                    />
+                </svg>
+                <span class="sr-only">Mute microphone</span>
+            </button></ui-toggle
+        >
+
+        <ui-toggle class="contents"
+            ><button
+                type="button"
+                class="text-body bg-neutral-primary-soft border-default hover:bg-neutral-secondary-medium hover:text-heading focus:ring-neutral-tertiary-soft shadow-xs data-pressed:ring-2 data-pressed:ring-brand data-pressed:ring-offset-2 data-pressed:ring-offset-neutral-primary-soft data-pressed:bg-brand-softer data-pressed:text-fg-brand rounded-full border p-2.5 text-sm font-medium leading-5 focus:outline-none focus:ring-4"
+                aria-label="Hide camera"
+                title="Hide camera"
+            >
+                <svg
+                    class="h-4 w-4"
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M14 6H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1Zm7 11-6-2V9l6-2v10Z"
+                    />
+                </svg>
+                <span class="sr-only">Hide camera</span>
+            </button></ui-toggle
+        >
+
+        <ui-tooltip class="contents" aria-label="Share feedback hint"
+            ><ui-tooltip-trigger class="contents"
+                ><ui-button class="contents"
+                    ><button
+                        type="button"
+                        class="text-body bg-neutral-primary-soft border-default hover:bg-neutral-secondary-medium hover:text-heading focus:ring-neutral-tertiary-soft shadow-xs rounded-full border p-2.5 text-sm font-medium leading-5 focus:outline-none focus:ring-4"
+                        aria-label="Share feedback"
+                    >
+                        <svg
+                            class="h-4 w-4"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M14.99 9H15M8.99 9H9m12 3a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM7 13c0 1 .507 2.397 1.494 3.216a5.5 5.5 0 0 0 7.022 0C16.503 15.397 17 14 17 13c0 0-1.99 1-4.995 1S7 13 7 13Z"
+                            />
+                        </svg>
+                        <span class="sr-only">Share feedback</span>
+                    </button></ui-button
+                ></ui-tooltip-trigger
+            ><ui-tooltip-content
+                hidden
+                side="top"
+                side-offset="8"
+                class="bg-dark rounded-base shadow-xs z-50 block px-3 py-2 text-sm font-medium text-white"
+                >Share feedback<ui-tooltip-arrow
+                    class="bg-dark block h-2 w-2 rotate-45"
+                ></ui-tooltip-arrow></ui-tooltip-content
+        ></ui-tooltip>
+
+        <ui-tooltip class="contents" aria-label="Video settings hint"
+            ><ui-tooltip-trigger class="contents"
+                ><ui-button class="contents"
+                    ><button
+                        type="button"
+                        class="text-body bg-neutral-primary-soft border-default hover:bg-neutral-secondary-medium hover:text-heading focus:ring-neutral-tertiary-soft shadow-xs rounded-full border p-2.5 text-sm font-medium leading-5 focus:outline-none focus:ring-4"
+                        aria-label="Video settings"
+                    >
+                        <svg
+                            class="h-4 w-4"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-width="2"
+                                d="M6 4v10m0 0a2 2 0 1 0 0 4m0-4a2 2 0 1 1 0 4m0 0v2m6-16v2m0 0a2 2 0 1 0 0 4m0-4a2 2 0 1 1 0 4m0 0v10m6-16v10m0 0a2 2 0 1 0 0 4m0-4a2 2 0 1 1 0 4m0 0v2"
+                            />
+                        </svg>
+                        <span class="sr-only">Video settings</span>
+                    </button></ui-button
+                ></ui-tooltip-trigger
+            ><ui-tooltip-content
+                hidden
+                side="top"
+                side-offset="8"
+                class="bg-dark rounded-base shadow-xs z-50 block px-3 py-2 text-sm font-medium text-white"
+                >Video settings<ui-tooltip-arrow
+                    class="bg-dark block h-2 w-2 rotate-45"
+                ></ui-tooltip-arrow></ui-tooltip-content
+        ></ui-tooltip>
+
+        <ui-menu class="contents" aria-label="Meeting options" modal="false"
+            ><ui-menu-trigger class="contents"
+                ><button
+                    id="moreOptionsDropdownButton"
+                    type="button"
+                    class="text-body bg-neutral-primary-soft border-default hover:bg-neutral-secondary-medium hover:text-heading focus:ring-neutral-tertiary-soft shadow-xs rounded-full border p-2.5 text-sm font-medium leading-5 focus:outline-none focus:ring-4"
+                    aria-label="Show options"
+                >
+                    <svg
+                        class="h-4 w-4"
+                        aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-width="3"
+                            d="M12 6h.01M12 12h.01M12 18h.01"
+                        />
+                    </svg>
+                    <span class="sr-only">Show options</span>
+                </button></ui-menu-trigger
+            ><ui-menu-content
+                class="bg-neutral-primary-medium border-default-medium rounded-base z-50 block w-48 border shadow-lg"
+                hidden
+                side="top"
+                side-offset="8"
+            >
+                <ui-menu-group class="text-body block p-2 text-sm font-medium">
+                    <ui-menu-item
+                        class="hover:bg-neutral-tertiary-medium hover:text-heading focus:bg-neutral-tertiary-medium focus:text-heading inline-flex w-full cursor-pointer items-center rounded-md p-2 focus:outline-none"
+                        value="show-participants"
+                        >Show participants</ui-menu-item
+                    >
+                    <ui-menu-item
+                        class="hover:bg-neutral-tertiary-medium hover:text-heading focus:bg-neutral-tertiary-medium focus:text-heading inline-flex w-full cursor-pointer items-center rounded-md p-2 focus:outline-none"
+                        value="adjust-volume"
+                        >Adjust volume</ui-menu-item
+                    >
+                    <ui-menu-item
+                        class="hover:bg-neutral-tertiary-medium hover:text-heading focus:bg-neutral-tertiary-medium focus:text-heading inline-flex w-full cursor-pointer items-center rounded-md p-2 focus:outline-none"
+                        value="show-information"
+                        >Show information</ui-menu-item
+                    >
+                </ui-menu-group>
+            </ui-menu-content></ui-menu
+        >
+    </div>
+    <div class="ms-auto hidden items-center justify-center md:flex">
+        <ui-tooltip class="contents" aria-label="Show participants hint"
+            ><ui-tooltip-trigger class="contents"
+                ><ui-button class="contents"
+                    ><button
+                        type="button"
+                        class="text-body hover:bg-neutral-tertiary-medium hover:text-heading me-1 focus:ring-neutral-tertiary group rounded-full p-2 focus:outline-none focus:ring-4"
+                        aria-label="Show participants"
+                    >
+                        <svg
+                            class="h-5 w-5"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-width="2"
+                                d="M16 19h4a1 1 0 0 0 1-1v-1a3 3 0 0 0-3-3h-2m-2.236-4a3 3 0 1 0 0-4M3 18v-1a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Zm8-10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+                            />
+                        </svg>
+                        <span class="sr-only">Show participants</span>
+                    </button></ui-button
+                ></ui-tooltip-trigger
+            ><ui-tooltip-content
+                hidden
+                side="top"
+                side-offset="8"
+                class="bg-dark rounded-base shadow-xs z-50 block px-3 py-2 text-sm font-medium text-white"
+                >Show participants<ui-tooltip-arrow
+                    class="bg-dark block h-2 w-2 rotate-45"
+                ></ui-tooltip-arrow></ui-tooltip-content
+        ></ui-tooltip>
+
+        <ui-tooltip class="contents" aria-label="Adjust volume hint"
+            ><ui-tooltip-trigger class="contents"
+                ><ui-button class="contents"
+                    ><button
+                        type="button"
+                        class="text-body hover:bg-neutral-tertiary-medium hover:text-heading me-1 focus:ring-neutral-tertiary group rounded-full p-2 focus:outline-none focus:ring-4"
+                        aria-label="Adjust volume"
+                    >
+                        <svg
+                            class="h-5 w-5"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M15.5 8.43A4.985 4.985 0 0 1 17 12a4.984 4.984 0 0 1-1.43 3.5m2.794 2.864A8.972 8.972 0 0 0 21 12a8.972 8.972 0 0 0-2.636-6.364M12 6.135v11.73a1 1 0 0 1-1.64.768L6 15H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h2l4.36-3.633a1 1 0 0 1 1.64.768Z"
+                            />
+                        </svg>
+                        <span class="sr-only">Adjust volume</span>
+                    </button></ui-button
+                ></ui-tooltip-trigger
+            ><ui-tooltip-content
+                hidden
+                side="top"
+                side-offset="8"
+                class="bg-dark rounded-base shadow-xs z-50 block px-3 py-2 text-sm font-medium text-white"
+                >Adjust volume<ui-tooltip-arrow
+                    class="bg-dark block h-2 w-2 rotate-45"
+                ></ui-tooltip-arrow></ui-tooltip-content
+        ></ui-tooltip>
+
+        <ui-tooltip class="contents" aria-label="Show information hint"
+            ><ui-tooltip-trigger class="contents"
+                ><ui-button class="contents"
+                    ><button
+                        type="button"
+                        class="text-body hover:bg-neutral-tertiary-medium hover:text-heading me-1 focus:ring-neutral-tertiary group rounded-full p-2 focus:outline-none focus:ring-4"
+                        aria-label="Show information"
+                    >
+                        <svg
+                            class="h-5 w-5"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M10 11h2v5m-2 0h4m-2.592-8.5h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                            />
+                        </svg>
+                        <span class="sr-only">Show information</span>
+                    </button></ui-button
+                ></ui-tooltip-trigger
+            ><ui-tooltip-content
+                hidden
+                side="top"
+                side-offset="8"
+                class="bg-dark rounded-base shadow-xs z-50 block px-3 py-2 text-sm font-medium text-white"
+                >Show information<ui-tooltip-arrow
+                    class="bg-dark block h-2 w-2 rotate-45"
+                ></ui-tooltip-arrow></ui-tooltip-content
+        ></ui-tooltip>
+    </div>
+</div>

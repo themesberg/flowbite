@@ -23,7 +23,9 @@ export function createDeviceMockupSimulation(wrapper) {
         const clear = () => selection.clear();
         signal.addEventListener('abort', clear, { once: true });
         try {
-            for (const mockup of wrapper.querySelectorAll('flowbite-device-mockup')) {
+            for (const mockup of wrapper.querySelectorAll(
+                'flowbite-device-mockup'
+            )) {
                 if (signal.aborted) break;
                 const entry = (await agent.snapshot()).find(
                     (item) =>

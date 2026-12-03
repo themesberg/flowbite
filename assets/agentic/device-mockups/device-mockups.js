@@ -14,5 +14,8 @@ export const flowbiteDeviceMockup = definePrimitive({
 
 createParts(flowbiteDeviceMockup, {
     root: { tag: 'flowbite-device-mockup', display: 'block' },
-    description: { tag: 'flowbite-device-mockup-description', display: 'block' },
+    description: {
+        tag: 'flowbite-device-mockup-description',
+        display: 'block',
+    },
 });

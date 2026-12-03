@@ -38,6 +38,8 @@
     {{- else -}}
       {{- $javascriptCode = "// Install Flowbite: npm install flowbite\nimport { initDatepickers } from 'flowbite';\n\n// Initialize after the HTML has been added to the page.\ninitDatepickers();" -}}
     {{- end -}}
+  {{- else if eq .Component "device-mockups" -}}
+    {{- $javascriptCode = "// These device mockups use HTML and Tailwind CSS.\n// The frames and screenshots do not require JavaScript." -}}
   {{- else if eq .Component "carousel" -}}
     {{- $javascriptCode = "// Install Flowbite: npm install flowbite\nimport { initCarousels } from 'flowbite';\n\n// Initialize after the HTML has been added to the page.\ninitCarousels();" -}}
   {{- else if eq .Component "card" -}}

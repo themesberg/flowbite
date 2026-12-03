@@ -32,6 +32,7 @@ export function initiateAgentPreview(element) {
     const wrapper = document.getElementById('exampleWrapper');
     const placeholder = wrapper.querySelector('[data-preview-placeholder]');
     wrapper.innerHTML = markup.innerHTML;
+    wrapper.dataset.agenticComponent = markup.dataset.agenticComponent;
     if (placeholder) wrapper.append(placeholder);
     const layer = document.createElement('style');
     layer.textContent = '@layer ui-sdk;';

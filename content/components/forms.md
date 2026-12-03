@@ -36,10 +36,6 @@ This is an example of a form component including an email, password, checkbox, a
 </form>
 {{< /example >}}
 
-<div class="mt-8 -mb-5">
-  {{< requires_tw3 >}}
-</div>
-
 ## Floating labels
 
 Use these form elements inspired by material design from Google to adjust the `label` tag as the visual placeholder for the input elements using the `peer-placeholder-shown` and `peer-focus` utility classes. These components require Tailwind CSS v3.x and above.

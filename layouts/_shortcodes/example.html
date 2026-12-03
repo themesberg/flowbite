@@ -50,7 +50,7 @@
 
 <div class="my-8 code-example rounded-b-base">
   {{ if $agentic }}
-  <template data-agentic-markup data-agentic-runtime="{{ "docs-ui-sdk.min.js" | relURL }}">{{ $agenticMarkup | safeHTML }}</template>
+  <template data-agentic-markup data-agentic-component="{{ $agenticComponent }}" data-agentic-runtime="{{ "docs-ui-sdk.min.js" | relURL }}">{{ $agenticMarkup | safeHTML }}</template>
   {{ end }}
   
   {{- if eq $show_preview true -}}

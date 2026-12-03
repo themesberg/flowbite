@@ -2,7 +2,11 @@
 
 ### Building the documentation
 
-Run `npm run build` with Hugo installed to generate the documentation and assets. Before importing into Next.js, run `npm run build:hugo -- --destination build/docs --cleanDestinationDir` and merge that fresh output, including its `scripts/` directory, into `flowbite.com-nextjs/public/docs/`. This avoids copying stale files from an existing `_gh_pages/` directory.
+Use Hugo 0.171.0 or newer. Run `npm run build` to generate the documentation and assets. Before importing into Next.js, run `npm run build:hugo -- --destination build/docs --cleanDestinationDir` and merge that fresh output, including its `scripts/` directory, into `flowbite.com-nextjs/public/docs/`. This avoids copying stale files from an existing `_gh_pages/` directory.
+
+Hugo 0.148.2 can reuse stale shortcode offsets after text before a shortcode changes during a live rebuild. This leaks shortcode syntax and cuts off adjacent prose even when a clean build succeeds. The minimum version in `config.yml` is 0.171.0, which passes this regression. Restart an already running dev server after upgrading Hugo.
+
+Run `python3 tests/docs-rendering.py` for cold builds and watch rebuilds. Run `python3 tests/docs-rendering.py --server` to check actual HTTP responses from an isolated Hugo memory server on port 1416. Both checks add and remove text before shortcodes on all integrated component pages, validate the full UI SDK integration paragraphs and code blocks, and check Markdown exports. The server check stops its temporary server when it finishes.
 
 This checkout has no Hugo source for five existing docs paths: `customize/generate-theme/`, `customize/theme-generator/`, `getting-started/mcp-apps/`, `getting-started/mcp-server/`, and `getting-started/typeui/`. Preserve those existing Next.js pages when importing until their sources are restored.
 
@@ -49,3 +53,9 @@ Run `node --test tests/badge-adapter.mjs` to check badge state, cancelable dismi
 All six examples on `http://localhost:1313/docs/components/breadcrumb/` include Agentic preview and UI SDK. The adapter in `assets/agentic/breadcrumb/breadcrumb.js` exposes the page hierarchy as a read-only description. Links and navigation buttons use the SDK button component; dropdowns use the SDK menu component. The matching HTML snippets supply both the previews and copyable code.
 
 `src/docs-agent-breadcrumb.js` reads the path, presses links, and opens and selects menu items through the agent bridge. It restores the initial menu state on completion, cancellation, or error. The preview retains the shared theme-colored selection overlay, reserved height, and equal top and bottom padding. Run `node --test tests/breadcrumb-agent.mjs` and `python3 tests/docs-rendering.py` for runtime and Hugo rendering checks.
+
+### UI SDK buttons integration
+
+All 17 examples on `http://localhost:1313/docs/components/buttons/` include Agentic preview and UI SDK. The snippets in `assets/agentic/buttons/` wrap the existing native buttons with UI SDK's built-in `ui-button`. Native classes, icons, and visible labels are preserved; accessible names identify each control. Loading and disabled examples set `disabled` on the host. Preview wrappers use flex gaps so `display: contents` hosts keep the same spacing as native buttons.
+
+`src/docs-agent-buttons.js` reads each button, highlights it, refreshes its availability, and presses enabled controls through the agent bridge. It leaves disabled and pending buttons untouched and restores focus on completion, cancellation, or failure. Social and payment buttons have no external action handlers in the documentation. The template passes the component type to the preview runtime so button examples use this simulation without changing badge-link behavior. Run `node --test tests/buttons-agent.mjs tests/docs-agent-preview.mjs tests/docs-code-tabs.mjs` and `python3 tests/docs-rendering.py` to check the interactions and rendered examples.

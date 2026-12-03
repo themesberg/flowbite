@@ -58,6 +58,7 @@ class Preview extends EventTarget {
                     attributes: this.documentElement.attributes,
                     classes: this.documentElement.classList.values(),
                     markup: this.wrapper.innerHTML,
+                    component: this.wrapper.dataset.agenticComponent,
                     placeholder: Boolean(this.placeholder),
                 }),
         });
@@ -69,6 +70,7 @@ class Preview extends EventTarget {
         }
         let markup = state.markup || 'vanilla';
         this.wrapper = {
+            dataset: { agenticComponent: state.component },
             height: 100,
             querySelector: () => this.placeholder,
             append: (placeholder) => {
@@ -183,7 +185,10 @@ function fixture(component = 'badge', { placeholder = false } = {}) {
     const markup = {
         innerHTML: component,
         content: { querySelector: () => component !== 'accordion' },
-        dataset: { agenticRuntime: '/docs-ui-sdk.min.js' },
+        dataset: {
+            agenticRuntime: '/docs-ui-sdk.min.js',
+            agenticComponent: component,
+        },
     };
     card.querySelector = (selector) =>
         ({
@@ -247,7 +252,14 @@ function fixture(component = 'badge', { placeholder = false } = {}) {
     };
 }
 
-for (const component of ['accordion', 'alerts', 'avatar', 'badge', 'banner']) {
+for (const component of [
+    'accordion',
+    'alerts',
+    'avatar',
+    'badge',
+    'banner',
+    'buttons',
+]) {
     test(`${component}: keep the current preview visible until all assets and layout are ready`, async () => {
         const view = fixture(component);
         const fonts = deferred();
@@ -279,6 +291,10 @@ for (const component of ['accordion', 'alerts', 'avatar', 'badge', 'banner']) {
         assert.equal(view.original.isConnected, false);
         assert.equal(view.frames[0], incoming);
         assert.equal(incoming.style.height, height);
+        assert.equal(
+            incoming.contentDocument.wrapper.dataset.agenticComponent,
+            component
+        );
         assert.equal(view.simulations.length, 1);
         assert.equal(view.timers.size, 0);
         assert.deepEqual(view.errors, []);
@@ -445,6 +461,7 @@ test('static examples retain their height during dismissal; accordions can expan
         'avatar',
         'badge',
         'banner',
+        'buttons',
         'accordion',
     ]) {
         const view = fixture(component);

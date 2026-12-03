@@ -219,4 +219,30 @@ const tools = {
 // ui-button or ui-menu to connect buttons and menu items to your router.
 </script>` (trim $adapter.Content "\n") $imports (.Label | jsonify) (trim $action "\n") -}}
 {{- end -}}
+{{- if eq .Component "buttons" -}}
+  {{- $script = printf `<script type="module">
+import '@ui-sdk/web/button';
+import { createAgent } from '@ui-sdk/web/agent';
+
+const agent = createAgent();
+
+// Connect these handlers to your agent's tools.
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+// Read the buttons and press one when it is available:
+// const buttons = (await tools.snapshot()).filter((item) => item.component === 'button');
+// const button = buttons.find((item) => item.label === %s);
+// if (button && !button.disabled && !button.pending && button.actions.includes('press')) {
+//   await tools.act({ steps: [{ ref: button.ref, action: 'press' }] });
+// }
+
+// Listen for 'action' on each ui-button to connect your application behavior.
+// The event does not bubble. Its detail.source identifies agent interactions.
+// Call event.detail.waitUntil(promise) in the listener for asynchronous work.
+</script>` (.Label | jsonify) -}}
+{{- end -}}
 {{- return (printf "<!-- Install: npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17 -->\n<!-- Add @layer ui-sdk; before @import \"tailwindcss\"; in your CSS entry file. -->\n<!-- Bundle the module imports below with your JavaScript build tool. -->\n\n%s\n\n%s" (trim .Markup "\n") $script) -}}

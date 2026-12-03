@@ -8,6 +8,23 @@ import subprocess
 import sys
 import tempfile
 import time
+from urllib.request import urlopen
+
+
+COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons']
+
+
+class PageText(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.text = []
+
+    def handle_data(self, data):
+        self.text.append(data)
+
+
+def normalize_text(text):
+    return ' '.join(text.translate(str.maketrans({'’': "'", '‘': "'", '“': '"', '”': '"'})).split())
 
 
 class CodeBlocks(HTMLParser):
@@ -40,13 +57,32 @@ def check_output(project, output):
         parser = CodeBlocks()
         parser.feed(html)
         for code in re.findall(r'\{\{< code .*?>\}\}(.*?)\{\{< /code >\}\}', source, re.S):
+            code = code.replace('{{< param homepage >}}', 'https://flowbite.com')
             assert code.strip() in parser.blocks, (slug, 'Incomplete code block', code[:60])
         markdown = (output / f'getting-started/{slug}/index.md').read_text()
         assert not re.search(r'\{\{[<%]', markdown), slug
+    for slug in COMPONENTS:
+        html = (output / f'components/{slug}/index.html').read_text()
+        assert not re.search(r'\{\{(?:<|&lt;)|(?:>|&gt;)\}\}|\ufffd', html), slug
+        source = (project / f'content/components/{slug}.md').read_text()
+        parser = CodeBlocks()
+        parser.feed(html)
+        for code in re.findall(r'\{\{< code .*?>\}\}(.*?)\{\{< /code >\}\}', source, re.S):
+            code = code.replace('{{< param homepage >}}', 'https://flowbite.com')
+            assert code.strip() in parser.blocks, (slug, 'Incomplete code block', code[:60])
+        assert 'Add <code>@layer ui-sdk;</code> before the Tailwind import' in html, slug
+        visible = PageText()
+        visible.feed(html)
+        text = normalize_text(''.join(visible.text))
+        integration = source.split('## UI SDK integration', 1)[1].split('\n## ', 1)[0]
+        integration = re.sub(r'\{\{< code .*?\{\{< /code >\}\}', '', integration, flags=re.S)
+        for paragraph in integration.strip().split('\n\n'):
+            expected = re.sub(r'\[([^]]+)\]\([^)]*\)', r'\1', paragraph).replace('`', '')
+            assert normalize_text(expected) in text, (slug, 'Damaged integration paragraph', expected[:80])
     sdk = (output / 'getting-started/ui-sdk/index.html').read_text()
     assert 'Introduction\n' in sdk
     assert 'to set up Tailwind CSS and Flowbite before continuing.' in sdk
-    for component in ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb']:
+    for component in COMPONENTS:
         assert re.search(rf'href="https?://[^"/]+/docs/components/{component}/" class="text-fg-brand hover:underline"', sdk), component
     mcp = (output / 'getting-started/mcp-ui/index.html').read_text()
     for text in ['Install dependencies using NPM', 'Run a local development server',
@@ -71,6 +107,22 @@ def check_output(project, output):
         assert example.read_text().strip() in markdown, example.name
     assert 'initBottomNavigation' in markdown
     assert 'initAccordions' not in markdown
+
+    buttons = (output / 'components/buttons/index.html').read_text()
+    assert buttons.count('data-agentic-component="buttons"') == 17
+    assert buttons.count('>UI SDK</button>') == 17
+    parser = CodeBlocks()
+    parser.feed(buttons)
+    source = (project / 'content/components/buttons.md').read_text()
+    for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
+        assert markup.strip() in parser.blocks, 'Incomplete vanilla button markup'
+    markdown = (output / 'components/buttons/index.md').read_text()
+    for example in (project / 'assets/agentic/buttons').glob('*.html'):
+        assert example.read_text().strip() in markdown, example.name
+    assert "import '@ui-sdk/web/button';" in markdown
+    assert 'initAccordions' not in markdown
+    for slug in ['buttons', 'forms']:
+        assert 'Requires Tailwind CSS v3.0' not in (output / f'components/{slug}/index.html').read_text()
 
     breadcrumb = (output / 'components/breadcrumb/index.html').read_text()
     assert breadcrumb.count('data-agentic-markup') == 6
@@ -98,11 +150,31 @@ def main():
         shutil.copyfile(source / 'config.yml', project / 'config.yml')
         output = project / 'output'
         log = project / 'watch.log'
+        server = '--server' in sys.argv
+        routes = []
+        if server:
+            # Use a clean build only to discover output paths. Every checked file
+            # is replaced below with the actual response from the memory server.
+            subprocess.run(['hugo', '--destination', str(output)], cwd=project,
+                           check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+            routes = [path.relative_to(output) for path in output.rglob('index.md')]
+            routes += [Path(f'components/{slug}/index.html') for slug in COMPONENTS]
+            routes.append(Path('components/forms/index.html'))
+            routes += [Path(f'getting-started/{slug}/index.html') for slug in ['ui-sdk', 'mcp-ui', 'react', 'changelog']]
+
+        def verify():
+            if server:
+                for route in routes:
+                    with urlopen(f'http://127.0.0.1:1416/docs/{route.as_posix()}', timeout=10) as response:
+                        assert response.status == 200, route
+                        (output / route).write_bytes(response.read())
+            check_output(project, output)
+
         with log.open('w') as stream:
             command = ['hugo', '--watch', '--destination', str(output)]
-            if '--server' in sys.argv:
-                command = ['hugo', 'server', '--disableFastRender',
-                           '--port', '1416', '--destination', str(output)]
+            if server:
+                command = ['hugo', 'server', '--disableFastRender', '--renderToMemory', '--noHTTPCache',
+                           '--port', '1416']
             process = subprocess.Popen(command,
                                        cwd=project, stdout=stream, stderr=subprocess.STDOUT)
             def wait_for(predicate):
@@ -115,8 +187,19 @@ def main():
                 raise AssertionError('Rebuild timed out:\n' + log.read_text()[-2000:])
             try:
                 wait_for(lambda: 'Press Ctrl+C to stop' in log.read_text())
-                check_output(project, output)
+                verify()
                 print('Initial HTML and Markdown render passed.', flush=True)
+                # Change text before shortcodes, shifting the byte offsets used
+                # by Hugo. Appending text cannot detect stale shortcode offsets.
+                for replacement in ['UI SDK (agentic code) tab', 'UI SDK tab']:
+                    offset = len(log.read_text())
+                    for slug in COMPONENTS:
+                        target = project / f'content/components/{slug}.md'
+                        original = 'UI SDK tab' if 'agentic code' in replacement else 'UI SDK (agentic code) tab'
+                        target.write_text(target.read_text().replace(original, replacement))
+                    wait_for(lambda: re.search(r'(?:Total|Built) in \d+ ms', log.read_text()[offset:]))
+                    verify()
+                    print(f'Changed text before component shortcodes: {replacement}', flush=True)
                 for file, suffix in [
                     ('content/getting-started/ui-sdk.md', '\nRender check: ✓.\n'),
                     ('content/getting-started/mcp-ui.md', '\nRender check: ✓.\n'),
@@ -126,8 +209,8 @@ def main():
                     offset = len(log.read_text())
                     target = project / file
                     target.write_text(target.read_text() + suffix)
-                    wait_for(lambda: 'Total in' in log.read_text()[offset:])
-                    check_output(project, output)
+                    wait_for(lambda: re.search(r'(?:Total|Built) in \d+ ms', log.read_text()[offset:]))
+                    verify()
                     print(f'Watch rebuild passed: {file}', flush=True)
             finally:
                 process.terminate()

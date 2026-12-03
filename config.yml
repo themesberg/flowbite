@@ -1,7 +1,16 @@
-languageCode:           "en"
+locale:                 "en"
 title:                  "Flowbite"
 baseURL:                "https://flowbite.com/docs/"
-enableInlineShortcodes: true
+
+module:
+  hugoVersion:
+    min: "0.171.0"
+
+security:
+  enableInlineShortcodes: true
+  allowContent:
+    - '^text/markdown$'
+    - '^text/html$'
 
 params:
   homepage: "https://flowbite.com"

@@ -11,7 +11,7 @@
     height: default: 180px
 */ -}}
 
-{{- $grays := $.Site.Data.grays -}}
+{{- $grays := hugo.Data.grays -}}
 {{- $title := .Get "title" | default "Placeholder" -}}
 {{- $class := .Get "class" -}}
 {{- $color := .Get "color" | default (index $grays 2).hex -}}

@@ -80,7 +80,7 @@ You can alternatively also use the breadcrumb components with a solid background
 
 Use this example to show a list of items such as the branches from GitHub and a dropdown component.
 
-{{< example class="flex justify-center py-24" github="components/breadcrumb.md" show_dark=true id="breadcrumb-header-example" agentic="breadcrumb/header" agentic_label="Issue breadcrumb" >}}
+{{< example class="flex justify-center py-40" github="components/breadcrumb.md" show_dark=true id="breadcrumb-header-example" agentic="breadcrumb/header" agentic_label="Issue breadcrumb" >}}
 
 <!-- Breadcrumb -->
 <nav class="flex-warp md:flex justify-between" aria-label="Breadcrumb">
@@ -130,7 +130,7 @@ Use this example to show a list of items such as the branches from GitHub and a 
 
 Use this example to show dropdown components inside the breadcrumbs.
 
-{{< example class="flex justify-center py-24" github="components/breadcrumb.md" show_dark=true id="breadcrumb-dropdown-example" agentic="breadcrumb/dropdown" agentic_label="Project and database breadcrumb" >}}
+{{< example class="flex justify-center py-40" github="components/breadcrumb.md" show_dark=true id="breadcrumb-dropdown-example" agentic="breadcrumb/dropdown" agentic_label="Project and database breadcrumb" >}}
 
 <!-- Breadcrumb -->
 <nav class="flex justify-between" aria-label="Breadcrumb">
@@ -188,7 +188,7 @@ Use this example to show dropdown components inside the breadcrumbs.
 
 Use a button with dropdown as the current page in a breadcrumb component.
 
-{{< example class="flex justify-center py-24" github="components/breadcrumb.md" show_dark=true id="breadcrumb-button-example" agentic="breadcrumb/button" agentic_label="Database breadcrumb" >}}
+{{< example class="flex justify-center py-40" github="components/breadcrumb.md" show_dark=true id="breadcrumb-button-example" agentic="breadcrumb/button" agentic_label="Database breadcrumb" >}}
 
 <nav class="flex" aria-label="Breadcrumb">
   <ol class="inline-flex items-center space-x-1 md:space-x-2 rtl:space-x-reverse">

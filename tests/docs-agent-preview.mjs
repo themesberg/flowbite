@@ -223,10 +223,12 @@ function fixture(component = 'badge', { placeholder = false } = {}) {
         clearTimeout: (callback) => timers.delete(callback),
         selectCodeTab: (_, type) => select(type),
         reserveCardPanelHeight: () => undefined,
+        captureCarouselPreview: () => ({ page: 3, playing: true, resume() {} }),
+        prepareCarouselPreview: () => undefined,
     });
     vm.runInContext(
         source
-            .replace(/^import .*;\n/gm, '')
+            .replace(/^import[\s\S]*?;\n/gm, '')
             .replace('export function', 'function'),
         context
     );
@@ -262,6 +264,7 @@ for (const component of [
     'buttons',
     'button-group',
     'card',
+    'carousel',
 ]) {
     test(`${component}: keep the current preview visible until all assets and layout are ready`, async () => {
         const view = fixture(component);
@@ -467,6 +470,7 @@ test('static examples retain their height during dismissal; accordions can expan
         'buttons',
         'button-group',
         'card',
+        'carousel',
         'accordion',
     ]) {
         const view = fixture(component);

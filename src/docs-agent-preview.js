@@ -1,5 +1,9 @@
 import { selectCodeTab } from './docs-code-tabs';
 import { reserveCardPanelHeight } from './docs-card-preview-layout';
+import {
+    captureCarouselPreview,
+    prepareCarouselPreview,
+} from './docs-carousel-preview-state';
 
 export function initiateAgentPreview(element) {
     const button = element.querySelector('.toggle-agents');
@@ -8,7 +12,7 @@ export function initiateAgentPreview(element) {
     if (!button || !markup || !iframe) return;
     const keepHeight = Boolean(
         markup.content.querySelector(
-            'flowbite-alert, flowbite-dismissible-alert, ui-avatar, flowbite-badge, flowbite-dismissible-badge, ui-button, flowbite-banner, [data-bottom-navigation], flowbite-breadcrumb, flowbite-card'
+            'flowbite-alert, flowbite-dismissible-alert, ui-avatar, flowbite-badge, flowbite-dismissible-badge, ui-button, flowbite-banner, [data-bottom-navigation], flowbite-breadcrumb, flowbite-card, ui-carousel'
         )
     );
     iframe.dataset.agenticPreview = 'true';
@@ -134,6 +138,7 @@ export function initiateAgentPreview(element) {
     const cancelPending = () => {
         if (!pending) return;
         clearTimeout(pending.timeout);
+        pending.carousel?.resume();
         pending.frame.remove();
         pending.resolve(false);
         pending = null;
@@ -160,6 +165,9 @@ export function initiateAgentPreview(element) {
         incoming.setAttribute('tabindex', '-1');
         incoming.setAttribute('inert', '');
         const request = { frame: incoming, mode: next };
+        if (markup.dataset.agenticComponent === 'carousel') {
+            request.carousel = captureCarouselPreview(iframe);
+        }
         pending = request;
         ready = new Promise((resolve) => {
             request.resolve = resolve;
@@ -238,6 +246,7 @@ export function initiateAgentPreview(element) {
             'text/html'
         );
         applyAppearance(source);
+        prepareCarouselPreview(source, request.carousel);
         incoming.srcdoc = '<!DOCTYPE html>' + source.documentElement.outerHTML;
         stage.append(incoming);
     };

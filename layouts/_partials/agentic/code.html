@@ -302,4 +302,35 @@ const tools = {
 // Call event.detail.waitUntil(promise) in the listener for asynchronous work.
 %s</script>` $imports (.Label | jsonify) $actions -}}
 {{- end -}}
+{{- if eq .Component "carousel" -}}
+  {{- $script = printf `<script type="module">
+import '@ui-sdk/web/carousel';
+import { createAgent } from '@ui-sdk/web/agent';
+
+const agent = createAgent();
+
+// Connect these handlers to your agent's tools.
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+// Read the current page and available carousel actions:
+// const carousel = (await tools.snapshot()).find((item) => item.label === %s);
+// console.log(carousel.state);
+
+// Pause automatic playback and move to the next slide:
+// await tools.act({ steps: [
+//   { ref: carousel.ref, action: 'pause' },
+//   { ref: carousel.ref, action: 'next' },
+// ] });
+
+// Select a slide by its page number, starting at 1:
+// await tools.act({ steps: [{ ref: carousel.ref, action: 'setPage', args: [3] }] });
+// Use 'previous', 'play', and 'pause' to navigate and control rotation.
+// Listen for 'pagechange' or 'playingchange' on ui-carousel to synchronize
+// your application. Call event.preventDefault() to cancel a change.
+</script>` (.Label | jsonify) -}}
+{{- end -}}
 {{- return (printf "<!-- Install: npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17 -->\n<!-- Add @layer ui-sdk; before @import \"tailwindcss\"; in your CSS entry file. -->\n<!-- Bundle the module imports below with your JavaScript build tool. -->\n\n%s\n\n%s" (trim .Markup "\n") $script) -}}

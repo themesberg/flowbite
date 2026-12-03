@@ -11,7 +11,7 @@ import time
 from urllib.request import urlopen
 
 
-COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card']
+COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel']
 
 
 class PageText(HTMLParser):
@@ -191,6 +191,26 @@ def check_output(project, output):
     for module in ['button', 'menu', 'input', 'password-input', 'checkbox', 'tabs', 'accordion']:
         assert f"import '@ui-sdk/web/{module}';" in markdown
     assert 'connectCardTabs' in markdown and 'initTabs' in markdown
+
+    carousel = (output / 'components/carousel/index.html').read_text()
+    assert carousel.count('data-agentic-component="carousel"') == 4
+    assert carousel.count('>UI SDK</button>') == 4
+    parser = CodeBlocks()
+    parser.feed(carousel)
+    source = (project / 'content/components/carousel.md').read_text()
+    for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
+        assert markup.strip() in parser.blocks, 'Incomplete vanilla carousel markup'
+    markdown = (output / 'components/carousel/index.md').read_text()
+    for variant, page in [('default', 1), ('controls', 2), ('indicators', 1), ('animation', 3)]:
+        markup = (project / f'assets/agentic/carousel/{variant}.html').read_text()
+        assert markup.strip() in markdown, variant
+        assert 'data-carousel' not in markup, variant
+        assert f'default-page="{page}"' in markup, variant
+        assert markup.count('<ui-carousel-item') == 5, variant
+        assert ('<ui-carousel-indicator-group' in markup) == (variant in ['default', 'indicators'])
+        assert ('default-playing' in markup) == (variant == 'default')
+    assert "import '@ui-sdk/web/carousel';" in markdown
+    assert 'initCarousels' in markdown and 'initAccordions' not in markdown
 
     breadcrumb = (output / 'components/breadcrumb/index.html').read_text()
     assert breadcrumb.count('data-agentic-markup') == 6

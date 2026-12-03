@@ -25,7 +25,7 @@ You can add as many carousel items as you want, but make sure that you add the `
 
 Use the `duration-*` and the animation classes from Tailwind CSS to apply custom effects to the carousel items and don't forget to set the `hidden` class by default to prevent flickering.
 
-{{< example github="components/carousel.md" show_dark=true >}}
+{{< example id="carousel-default" github="components/carousel.md" show_dark=true agentic="carousel/default" agentic_label="Default carousel" >}}
 
 <div id="default-carousel" class="relative w-full" data-carousel="slide">
     <!-- Carousel wrapper -->
@@ -81,7 +81,7 @@ Use the `data-carousel-prev` and `data-carousel-next` data attribute to listen t
 
 You can customize the control elements with the classes from Tailwind CSS anyhow you want.
 
-{{< example github="components/carousel.md" show_dark=true >}}
+{{< example id="carousel-controls" github="components/carousel.md" show_dark=true agentic="carousel/controls" agentic_label="Carousel with controls" >}}
 
 <div id="controls-carousel" class="relative w-full" data-carousel="static">
     <!-- Carousel wrapper -->
@@ -127,7 +127,7 @@ You can customize the control elements with the classes from Tailwind CSS anyhow
 
 Show the carousel indicators by adding the `data-carousel-slide-to={position}` to any number or style of indicator elements where the value equals the position of the slider element.
 
-{{< example github="components/carousel.md" show_dark=true >}}
+{{< example id="carousel-indicators" github="components/carousel.md" show_dark=true agentic="carousel/indicators" agentic_label="Carousel with indicators" >}}
 
 <div id="indicators-carousel" class="relative w-full" data-carousel="static">
     <!-- Carousel wrapper -->
@@ -181,7 +181,7 @@ Show the carousel indicators by adding the `data-carousel-slide-to={position}` t
 
 You can easily customize the duration and animation style of the carousel component by using the `duration-*` and `ease-*` utility classes from Tailwind CSS.
 
-{{< example github="components/carousel.md" show_dark=true >}}
+{{< example id="carousel-animation" github="components/carousel.md" show_dark=true agentic="carousel/animation" agentic_label="Animated carousel" >}}
 
 <div id="animation-carousel" class="relative w-full" data-carousel="static">
     <!-- Carousel wrapper -->
@@ -222,6 +222,26 @@ You can easily customize the duration and animation style of the carousel compon
     </button>
 </div>
 {{< /example >}}
+
+## UI SDK integration
+
+Use UI SDK with Flowbite to allow AI agents to read the current slide, move through a carousel, select a slide, and control automatic playback.
+
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. Import `@ui-sdk/web/carousel` and use `ui-carousel` with a viewport, content, and item elements. Give the carousel an accessible label and each image descriptive alternative text so agents and screen readers can identify the content.
+
+Use `ui-carousel-previous`, `ui-carousel-next`, and `ui-carousel-indicator` with native buttons for navigation. Page numbers start at 1. Set `default-page` to choose the initial slide and add `loop` to move between the last and first slides. The UI SDK version uses its own scrolling animation and respects reduced motion preferences; the Tailwind duration and easing classes apply to the standard Flowbite version.
+
+Add `default-playing` and an `interval` in milliseconds to enable automatic playback. Include a `ui-carousel-play-toggle` button so users can pause and resume the slideshow. UI SDK pauses rotation while the carousel is hovered or out of view, and stops it when users navigate or move keyboard focus inside.
+
+Connect `snapshot`, `query`, and `act` to your agent's tools to read the current page and use the `next`, `previous`, `setPage`, `play`, and `pause` actions. The documentation preview restores the selected slide and playback state when the sequence finishes or is stopped.
 
 ## JavaScript behaviour
 

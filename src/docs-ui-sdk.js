@@ -9,12 +9,15 @@ import { createBottomNavigationSimulation } from './docs-agent-bottom-navigation
 import { createBreadcrumbSimulation } from './docs-agent-breadcrumb';
 import { createButtonSimulation } from './docs-agent-buttons';
 import { createCardSimulation } from './docs-agent-cards';
+import { createCarouselSimulation } from './docs-agent-carousel';
 export { createAgent } from '@ui-sdk/web/agent';
 export { createHighlighter } from './docs-agent-highlight';
 
 const wrapper = document.getElementById('exampleWrapper');
 if (wrapper) {
-    if (wrapper.dataset.agenticComponent === 'card') {
+    if (wrapper.dataset.agenticComponent === 'carousel') {
+        window.simulateAgent = createCarouselSimulation(wrapper);
+    } else if (wrapper.dataset.agenticComponent === 'card') {
         window.simulateAgent = createCardSimulation(wrapper);
     } else if (
         ['buttons', 'button-group'].includes(wrapper.dataset.agenticComponent)

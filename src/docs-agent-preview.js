@@ -3,6 +3,7 @@ import { reserveCardPanelHeight } from './docs-card-preview-layout';
 import { reserveDropdownPreviewSpace } from './docs-dropdown-preview-layout';
 import { reserveGalleryPreviewSpace } from './docs-gallery-preview-layout';
 import { reserveMegaMenuPreviewSpace } from './docs-mega-menu-preview-layout';
+import { reserveNavbarPreviewSpace } from './docs-navbar-preview-layout';
 import {
     captureCarouselPreview,
     prepareCarouselPreview,
@@ -15,7 +16,7 @@ export function initiateAgentPreview(element) {
     if (!button || !markup || !iframe) return;
     const keepHeight = Boolean(
         markup.content.querySelector(
-            'flowbite-alert, flowbite-dismissible-alert, ui-avatar, flowbite-badge, flowbite-dismissible-badge, ui-button, flowbite-banner, [data-bottom-navigation], flowbite-breadcrumb, flowbite-card, ui-carousel, flowbite-chat-bubble, flowbite-clipboard, flowbite-datepicker, flowbite-device-mockup, ui-input, ui-drawer, flowbite-dropdown, flowbite-footer, flowbite-form, flowbite-gallery-image, flowbite-indicator, flowbite-jumbotron, flowbite-kbd, flowbite-list-group, flowbite-mega-menu, flowbite-modal'
+            'flowbite-alert, flowbite-dismissible-alert, ui-avatar, flowbite-badge, flowbite-dismissible-badge, ui-button, flowbite-banner, [data-bottom-navigation], flowbite-breadcrumb, flowbite-card, ui-carousel, flowbite-chat-bubble, flowbite-clipboard, flowbite-datepicker, flowbite-device-mockup, ui-input, ui-drawer, flowbite-dropdown, flowbite-footer, flowbite-form, flowbite-gallery-image, flowbite-indicator, flowbite-jumbotron, flowbite-kbd, flowbite-list-group, flowbite-mega-menu, flowbite-modal, flowbite-navbar'
         )
     );
     iframe.dataset.agenticPreview = 'true';
@@ -90,6 +91,8 @@ export function initiateAgentPreview(element) {
                 ? reserveDropdownPreviewSpace(preview)
                 : markup.dataset.agenticComponent === 'mega-menu'
                 ? reserveMegaMenuPreviewSpace(preview)
+                : markup.dataset.agenticComponent === 'navbar'
+                ? reserveNavbarPreviewSpace(preview)
                 : undefined;
         if (markup.dataset.agenticComponent === 'card') {
             reserveCardPanelHeight(preview);

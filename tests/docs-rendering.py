@@ -11,7 +11,7 @@ import time
 from urllib.request import urlopen
 
 
-COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns', 'footer', 'forms', 'gallery', 'indicators', 'jumbotron', 'kbd', 'list-group', 'mega-menu', 'modal']
+COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns', 'footer', 'forms', 'gallery', 'indicators', 'jumbotron', 'kbd', 'list-group', 'mega-menu', 'modal', 'navbar']
 
 
 class PageText(HTMLParser):
@@ -241,6 +241,22 @@ def check_output(project, output):
     source = (project / 'content/components/mega-menu.md').read_text()
     for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
         assert markup.strip() in parser.blocks, 'Incomplete vanilla mega menu markup'
+
+    navbar = (output / 'components/navbar/index.html').read_text()
+    assert navbar.count('data-agentic-component="navbar"') == 12
+    assert navbar.count('>UI SDK</button>') == 12
+    markdown = (output / 'components/navbar/index.md').read_text()
+    for example in (project / 'assets/agentic/navbar').glob('*.html'):
+        assert example.read_text().strip() in markdown, example.name
+    for integration in ['flowbiteNavbar', 'initCollapses', 'initDropdowns', 'data-navbar-search']:
+        assert integration in markdown, integration
+    assert 'initAccordions' not in markdown
+    parser = CodeBlocks()
+    parser.feed(navbar)
+    source = (project / 'content/components/navbar.md').read_text()
+    for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
+        markup = markup.replace('{{< param homepage >}}', 'https://flowbite.com')
+        assert markup.strip() in parser.blocks, 'Incomplete vanilla navbar markup'
 
     modals = (output / 'components/modal/index.html').read_text()
     assert modals.count('data-agentic-component="modal"') == 11

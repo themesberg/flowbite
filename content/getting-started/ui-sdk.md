@@ -286,11 +286,17 @@ The following component pages include UI SDK integrations:
                 </th>
                 <td class="px-6 py-4">Open mobile navigation and mega menus, read destinations, and select links or calls to action</td>
             </tr>
-            <tr class="bg-neutral-primary">
+            <tr class="border-b bg-neutral-primary border-default">
                 <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
                     <a href="{{< ref "components/modal" >}}" class="text-fg-brand hover:underline">Modal</a>
                 </th>
                 <td class="px-6 py-4">Open dialogs, read content, fill forms, select choices, and use modal actions</td>
+            </tr>
+            <tr class="bg-neutral-primary">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "components/navbar" >}}" class="text-fg-brand hover:underline">Navbar</a>
+                </th>
+                <td class="px-6 py-4">Read navigation links, open mobile and nested menus, select destinations, and enter search queries</td>
             </tr>
         </tbody>
     </table>

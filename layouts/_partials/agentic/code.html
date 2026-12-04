@@ -478,6 +478,37 @@ const tools = {
 // receive changes from people and agents through event.detail.source.
 </script>` $imports -}}
 {{- end -}}
+{{- if eq .Component "navbar" -}}
+  {{- $adapter := resources.Get "agentic/navbar/navbar.js" -}}
+  {{- $script = printf `<script type="module">
+// Requires Flowbite: npm install flowbite
+%s
+import { createAgent } from '@ui-sdk/web/agent';
+
+const agent = createAgent();
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+// const [navbar] = await tools.query({ kind: 'flowbite-navbar' });
+// navbar.value.menus contains menu IDs, open states, and availability.
+// Open the available parent navigation before opening its nested dropdowns:
+// await tools.act({ steps: [{ ref: navbar.ref, action: 'setOpen', args: [menuId, true] }] });
+// Read a fresh snapshot after opening. navbar.value.items describes links,
+// current pages, disabled states, visibility, and unique item values.
+// await tools.act({ steps: [{ ref: navbar.ref, action: 'activate', args: [itemValue] }] });
+// Search examples expose fields in navbar.value.fields. Use a visible field ID:
+// await tools.act({ steps: [{ ref: navbar.ref, action: 'setValue', args: [fieldId, 'Flowbite'] }] });
+// Listen for action, openchange, and valuechange on flowbite-navbar.
+// event.detail.value contains the item, { id, open }, or { id, value }.
+// event.detail.source identifies people and agents. preventDefault() cancels.
+// Connect these events to routing and search in your application, and keep
+// href and aria-current in sync with its routes. Call api.sync() after
+// updating search values programmatically.
+</script>` (trim $adapter.Content "\n") -}}
+{{- end -}}
 {{- if eq .Component "modal" -}}
   {{- $adapter := (resources.Get "agentic/modal/modal.js").Content -}}
   {{- $formUsage := "" -}}

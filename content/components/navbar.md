@@ -18,7 +18,7 @@ Get started with the responsive navbar component from Flowbite to quickly set up
 
 Use this example of a navigation bar built with the utility classes from Tailwind CSS to enable users to navigate across the pages of your website.
 
-{{< example github="components/navbar.md" show_dark=true iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true >}}
+{{< example github="components/navbar.md" show_dark=true iframeHeight="400" iframeMaxHeight="400" skeletonPlaceholders=true agentic="navbar/default" agentic_label="Default navbar" >}}
 <nav class="bg-neutral-primary fixed w-full z-20 top-0 start-0 border-b border-default">
   <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
     <a href="{{< param homepage >}}/" class="flex items-center space-x-3 rtl:space-x-reverse">
@@ -56,7 +56,7 @@ Use this example of a navigation bar built with the utility classes from Tailwin
 
 This example can be used to show a secondary dropdown menu when clicking on one of the navigation links.
 
-{{< example github="components/navbar.md" show_dark=true iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true >}}
+{{< example github="components/navbar.md" show_dark=true iframeHeight="400" iframeMaxHeight="400" skeletonPlaceholders=true agentic="navbar/dropdown" agentic_label="Navbar with dropdown" >}}
 <nav class="bg-neutral-primary fixed w-full z-20 top-0 start-0 border-default">
   <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
     <a href="#" class="flex items-center space-x-3 rtl:space-x-reverse">
@@ -114,7 +114,7 @@ This example can be used to show a secondary dropdown menu when clicking on one 
 
 Use this example to show multiple layers of dropdown menu by stacking them inside of each other.
 
-{{< example github="components/navbar.md" show_dark=true iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true >}}
+{{< example github="components/navbar.md" show_dark=true iframeHeight="400" iframeMaxHeight="400" skeletonPlaceholders=true agentic="navbar/multi-level" agentic_label="Multi-level navbar" >}}
 <nav class="bg-neutral-primary fixed w-full z-20 top-0 start-0 border-b border-default">
   <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
     <a href="#" class="flex items-center space-x-3 rtl:space-x-reverse">
@@ -191,7 +191,7 @@ Use this example to show multiple layers of dropdown menu by stacking them insid
 
 Use this example to keep the navbar positioned fixed to the top side as you scroll down the document page.
 
-{{< example github="components/navbar.md" show_dark=true iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true >}}
+{{< example github="components/navbar.md" show_dark=true iframeHeight="400" iframeMaxHeight="400" skeletonPlaceholders=true agentic="navbar/sticky" agentic_label="Sticky navbar" >}}
 
 <nav class="bg-neutral-primary fixed w-full z-20 top-0 start-0 border-b border-default">
   <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
@@ -230,7 +230,7 @@ Use this example to keep the navbar positioned fixed to the top side as you scro
 
 Use this example to show another subnav below the main navbar element.
 
-{{< example github="components/navbar.md" show_dark=true iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true >}}
+{{< example github="components/navbar.md" show_dark=true iframeHeight="400" iframeMaxHeight="400" skeletonPlaceholders=true agentic="navbar/submenu" agentic_label="Navbar with submenu" >}}
 <header class="fixed w-full z-20 top-0 start-0">
   <nav class="bg-neutral-primary">
       <div class="flex flex-wrap justify-between items-center mx-auto max-w-screen-xl p-4">
@@ -271,7 +271,7 @@ Use this example to show another subnav below the main navbar element.
 
 Use this example of a navbar element to also show a search input element that you can integrate for a site-wide search.
 
-{{< example github="components/navbar.md" show_dark=true iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true >}}
+{{< example github="components/navbar.md" show_dark=true iframeHeight="400" iframeMaxHeight="400" skeletonPlaceholders=true agentic="navbar/search" agentic_label="Navbar with search" >}}
 
 <nav class="bg-neutral-primary fixed w-full z-20 top-0 start-0 border-b border-default">
   <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
@@ -323,7 +323,7 @@ Use this example of a navbar element to also show a search input element that yo
 
 Use the following navbar element to show a call to action button alongside the logo and page links.
 
-{{< example github="components/navbar.md" show_dark=true iframeHeight="300" skeletonPlaceholders=true >}}
+{{< example github="components/navbar.md" show_dark=true iframeHeight="280" skeletonPlaceholders=true agentic="navbar/cta" agentic_label="Navbar with CTA" >}}
 
 <nav class="bg-neutral-primary fixed w-full z-20 top-0 start-0 border-b border-default">
   <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
@@ -362,7 +362,7 @@ Use the following navbar element to show a call to action button alongside the l
 
 Get started with this example to show a language dropdown selector in the navbar component.
 
-{{< example github="components/navbar.md" show_dark=true iframeHeight="320" skeletonPlaceholders=true >}}
+{{< example github="components/navbar.md" show_dark=true iframeHeight="300" skeletonPlaceholders=true agentic="navbar/language" agentic_label="Language navbar" >}}
 
 <nav class="bg-neutral-primary fixed w-full z-20 top-0 start-0 border-b border-default">
   <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
@@ -444,7 +444,7 @@ Get started with this example to show a language dropdown selector in the navbar
 
 Use this example to create a navigation bar with a user profile or button to toggle a dropdown menu.
 
-{{< example github="components/navbar.md" show_dark=true skeletonPlaceholders=true iframeHeight="380" >}}
+{{< example github="components/navbar.md" show_dark=true skeletonPlaceholders=true iframeHeight="340" agentic="navbar/user-menu" agentic_label="User menu navbar" >}}
 
 <nav class="bg-neutral-primary fixed w-full z-20 top-0 start-0 border-b border-default">
   <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
@@ -510,7 +510,7 @@ Use this example to create a navigation bar with a user profile or button to tog
 
 You can also use the dropdown element inside a navigation bar and add a second level of navigation hierarchy, but make sure to use a `button` element.
 
-{{< example github="components/navbar.md" show_dark=true skeletonPlaceholders=true iframeHeight="340" >}}
+{{< example github="components/navbar.md" show_dark=true skeletonPlaceholders=true iframeHeight="340" agentic="navbar/mega-menu" agentic_label="Mega menu navbar" >}}
 <nav class="bg-neutral-primary fixed w-full z-20 top-0 start-0 border-b border-default">
     <div class="flex flex-wrap justify-between items-center mx-auto max-w-screen-xl p-4">
         <a href="https://flowbite.com" class="flex items-center space-x-3 rtl:space-x-reverse">
@@ -615,7 +615,7 @@ You can also use the dropdown element inside a navigation bar and add a second l
 
 Use this example to show a solid background for the navbar component instead of being transparent.
 
-{{< example github="components/navbar.md" show_dark=true iframeHeight="320" skeletonPlaceholders=true >}}
+{{< example github="components/navbar.md" show_dark=true iframeHeight="300" skeletonPlaceholders=true agentic="navbar/solid" agentic_label="Solid navbar" >}}
 <nav class="bg-neutral-secondary-soft fixed w-full z-20 top-0 start-0 border-b border-default">
   <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
     <a href="{{< param homepage >}}/" class="flex items-center space-x-3 rtl:space-x-reverse">
@@ -655,7 +655,7 @@ All of the navbar components from this page have a responsive hamburger menu inc
 
 Here's an example where you can show the hamburger icon and the menu on all screen sizes.
 
-{{< example github="components/navbar.md" show_dark=true iframeHeight="320" skeletonPlaceholders=true >}}
+{{< example github="components/navbar.md" show_dark=true iframeHeight="300" skeletonPlaceholders=true agentic="navbar/hamburger" agentic_label="Hamburger navbar" >}}
 
 <nav class="bg-neutral-secondary-soft fixed w-full z-20 top-0 start-0 border-b border-default">
   <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
@@ -694,6 +694,26 @@ You can check out more navbar component examples from the following resources fr
 -   [Headers for marketing](https://flowbite.com/blocks/marketing/header/)
 -   [Navbars for dashboard](https://flowbite.com/blocks/application/navbar/)
 -   [Application shell layouts](https://flowbite.com/blocks/application/shells/)
+
+## UI SDK integration
+
+Use UI SDK with Flowbite to make navigation available to AI agents. Agents can read links and the current page, open mobile navigation and dropdown menus, select destinations, and enter a search query.
+
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The examples include a `flowbite-navbar` adapter built with `definePrimitive` and `createParts`. It keeps the native navigation elements and responsive styles, and uses Flowbite's `Dropdown` class for floating menus. Use the UI SDK attributes so one instance manages each menu.
+
+Give each navigation landmark an accessible label. Keep panel IDs and `data-navbar-toggle` values in sync, and use unique `data-navbar-item` values for links and buttons. Set link destinations to your application's routes and update `aria-current="page"` when the current page changes.
+
+Connect `snapshot`, `query`, and `act` to your agent's tools. The snapshot describes menu availability, destinations, and search fields. Use `setOpen(menuId, true)` to open an available menu before selecting a destination with `activate(itemValue)`. Nested menus require their parent navigation to be open. The search example supports `setValue(fieldId, query)` for the visible search field.
+
+Listen for `action`, `openchange`, and `valuechange` on `flowbite-navbar` to connect routing, menu state, and search to your application. These events are cancelable and include the interaction source. Native links, input controls, and keyboard navigation remain available.
 
 ## JavaScript behaviour
 

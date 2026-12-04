@@ -508,6 +508,34 @@ const tools = {
 // Keep the SDK attributes so native Flowbite initializers do not bind twice.
 </script>` (trim $adapter "\n") -}}
 {{- end -}}
+{{- if eq .Component "speed-dial" -}}
+  {{- $adapter := (resources.Get "agentic/speed-dial/speed-dial.js").Content -}}
+  {{- $script = printf `<script type="module">
+// Requires Flowbite: npm install flowbite
+%s
+
+import { createAgent } from '@ui-sdk/web/agent';
+
+const agent = createAgent();
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+// Find a speed dial by its accessible name and open it:
+// const [dial] = await tools.query({ kind: 'flowbite-speed-dial' });
+// await tools.act({ steps: [{ ref: dial.ref, action: 'setOpen', args: [true] }] });
+// Read a fresh snapshot to find available action values in dial.value.items.
+// await tools.act({ steps: [{ ref: dial.ref, action: 'activate', args: ['share'] }] });
+// await tools.act({ steps: [{ ref: dial.ref, action: 'setOpen', args: [false] }] });
+// Listen for 'action' on flowbite-speed-dial to connect commands to your app.
+// event.detail.value contains the item value and label; event.detail.source
+// distinguishes agent interactions. Call preventDefault() to cancel.
+// The openchange event is also cancelable. Keep the data-speed-dial-*
+// attributes so Flowbite's automatic initializers do not bind twice.
+</script>` (trim $adapter "\n") -}}
+{{- end -}}
 {{- if eq .Component "skeleton" -}}
   {{- $adapter := (resources.Get "agentic/skeleton/skeleton.js").Content -}}
   {{- $script = printf `<script type="module">

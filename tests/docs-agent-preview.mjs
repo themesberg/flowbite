@@ -232,6 +232,7 @@ function fixture(component = 'badge', { placeholder = false } = {}) {
         reserveDropdownPreviewSpace: () => undefined,
         reserveNavbarPreviewSpace: () => undefined,
         reservePopoverPreviewSpace: () => undefined,
+        reserveSpeedDialPreviewSpace: () => undefined,
         reserveMegaMenuPreviewSpace: () => undefined,
         reserveGalleryPreviewSpace: () => undefined,
         captureCarouselPreview: () => ({ page: 3, playing: true, resume() {} }),
@@ -298,6 +299,7 @@ for (const component of [
     'rating',
     'sidebar',
     'skeleton',
+    'speed-dial',
 ]) {
     test(`${component}: keep the current preview visible until all assets and layout are ready`, async () => {
         const view = fixture(component);
@@ -564,6 +566,7 @@ test('static examples retain their height during dismissal; accordions can expan
         'rating',
         'sidebar',
         'skeleton',
+        'speed-dial',
         'accordion',
     ]) {
         const view = fixture(component);

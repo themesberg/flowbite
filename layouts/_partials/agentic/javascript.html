@@ -56,6 +56,12 @@
       {{- $calls = printf "%s\ninitDismisses();" $calls -}}
     {{- end -}}
     {{- $javascriptCode = printf "// Install Flowbite: npm install flowbite\nimport { %s } from 'flowbite';\n\n// Initialize after the HTML has been added to the page.\n%s" $initializers $calls -}}
+  {{- else if eq .Component "speed-dial" -}}
+    {{- if in .Markup "data-tooltip-target" -}}
+      {{- $javascriptCode = "// Install Flowbite: npm install flowbite\nimport { initDials, initTooltips } from 'flowbite';\n\ninitDials();\ninitTooltips();\n\n// Connect the action buttons and links to your application." -}}
+    {{- else -}}
+      {{- $javascriptCode = "// Install Flowbite: npm install flowbite\nimport { initDials } from 'flowbite';\n\ninitDials();\n\n// Connect the action buttons and links to your application." -}}
+    {{- end -}}
   {{- else if eq .Component "skeleton" -}}
     {{- $javascriptCode = "// These skeletons use HTML and Tailwind CSS.\n// No JavaScript initialization is required.\n// Replace the placeholder with your content when loading finishes." -}}
   {{- else if eq .Component "rating" -}}

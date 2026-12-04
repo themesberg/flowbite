@@ -19,6 +19,7 @@ import { createDropdownSimulation } from './docs-agent-dropdowns';
 import { createFooterSimulation } from './docs-agent-footer';
 import { createFormSimulation } from './docs-agent-forms';
 import { createInputFieldSimulation } from './docs-agent-input-field';
+import { createFormControlsSimulation } from './docs-agent-form-controls';
 import { createGallerySimulation } from './docs-agent-gallery';
 import { createIndicatorSimulation } from './docs-agent-indicators';
 import { createJumbotronSimulation } from './docs-agent-jumbotron';
@@ -49,7 +50,9 @@ export { createHighlighter } from './docs-agent-highlight';
 
 const wrapper = document.getElementById('exampleWrapper');
 if (wrapper) {
-    if (wrapper.dataset.agenticComponent === 'video') {
+    if (wrapper.querySelector('[data-form-controls-layout]')) {
+        window.simulateAgent = createFormControlsSimulation(wrapper);
+    } else if (wrapper.dataset.agenticComponent === 'video') {
         window.simulateAgent = createVideoSimulation(wrapper);
     } else if (wrapper.dataset.agenticComponent === 'qr-code') {
         window.simulateAgent = createQRCodeSimulation(wrapper);

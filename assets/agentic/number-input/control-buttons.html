@@ -1,0 +1,86 @@
+<flowbite-form class="contents" aria-label="number input: Control buttons"
+    ><div
+        role="group"
+        aria-label="number input: Control buttons"
+        data-form-controls-layout=""
+        data-form-enhanced=""
+    >
+        <form class="max-w-xs mx-auto">
+            <label
+                for="number-input-control-buttons-quantity-input"
+                class="block mb-2.5 text-sm font-medium text-heading"
+                >Choose quantity:</label
+            >
+            <div
+                class="relative flex items-center max-w-[9rem] shadow-xs rounded-base"
+            >
+                <button
+                    type="button"
+                    id="number-input-control-buttons-decrement-button"
+                    class="text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-s-base text-sm px-3 focus:outline-none h-10"
+                    aria-label="Decrease Choose quantity:"
+                    data-form-input-counter-decrement="number-input-control-buttons-quantity-input"
+                >
+                    <svg
+                        class="w-4 h-4 text-heading"
+                        aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M5 12h14"
+                        ></path>
+                    </svg>
+                </button>
+                <input
+                    type="text"
+                    id="number-input-control-buttons-quantity-input"
+                    aria-describedby="number-input-control-buttons-helper-text-explanation"
+                    class="border-x-0 h-10 placeholder:text-heading text-center w-full bg-neutral-secondary-medium border-default-medium py-2.5 placeholder:text-body"
+                    placeholder="999"
+                    required=""
+                    name="quantity-input"
+                    data-form-input-counter=""
+                />
+                <button
+                    type="button"
+                    id="number-input-control-buttons-increment-button"
+                    class="text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-e-base text-sm px-3 focus:outline-none h-10"
+                    aria-label="Increase Choose quantity:"
+                    data-form-input-counter-increment="number-input-control-buttons-quantity-input"
+                >
+                    <svg
+                        class="w-4 h-4 text-heading"
+                        aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M5 12h14m-7 7V5"
+                        ></path>
+                    </svg>
+                </button>
+            </div>
+            <p
+                id="number-input-control-buttons-helper-text-explanation"
+                class="mt-2.5 text-sm text-body shrink-0"
+            >
+                Please select a 5 digit number from 0 to 9.
+            </p>
+        </form>
+    </div></flowbite-form
+>

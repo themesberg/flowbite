@@ -19,7 +19,7 @@ On this page you will find a three different input field styles including a stan
 
 Get started with the following three styles for the floating label component and use the `label` tag as a visual placeholder using the `peer-placeholder-shown` and `peer-focus` utility classes from Tailwind CSS.
 
-{{< example class="grid items-end w-full gap-6 md:grid-cols-3" github="forms/floating-label.md" show_dark=true >}}
+{{< example class="grid items-end w-full gap-6 md:grid-cols-3" github="forms/floating-label.md" show_dark=true agentic="floating-label/floating-label-example" agentic_label="floating label: Floating label example" >}}
 <div class="relative">
     <input type="text" id="floating_filled" class="block rounded-t-base px-2.5 pb-2.5 pt-5 w-full text-sm text-heading bg-neutral-secondary-medium border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer" placeholder=" " />
     <label for="floating_filled" class="absolute text-sm text-body duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Floating filled</label>
@@ -38,7 +38,7 @@ Get started with the following three styles for the floating label component and
 
 Use these examples of floating label input fields with a descriptive [SVG icon](https://flowbite.com/icons/).
 
-{{< example class="grid items-end w-full gap-6 md:grid-cols-3" github="forms/floating-label.md" show_dark=true >}}
+{{< example class="grid items-end w-full gap-6 md:grid-cols-3" github="forms/floating-label.md" show_dark=true agentic="floating-label/floating-label-with-icons" agentic_label="floating label: Floating label with icons" >}}
 <div class="relative">
     <input type="text" id="floating_filled" class="block rounded-t-base px-2.5 pb-2.5 pt-5 w-full text-sm text-heading bg-neutral-secondary-medium border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer" placeholder=" " />
     <label for="floating_filled" class="inline-flex items-center absolute text-sm text-body duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">
@@ -66,7 +66,7 @@ Use these examples of floating label input fields with a descriptive [SVG icon](
 
 Apply the `disabled` attribute to the input fields to disallow the user from changing the content.
 
-{{< example class="grid items-end gap-6 md:grid-cols-3" github="forms/floating-label.md" show_dark=true >}}
+{{< example class="grid items-end gap-6 md:grid-cols-3" github="forms/floating-label.md" show_dark=true agentic="floating-label/disabled-state" agentic_label="floating label: Disabled state" >}}
 <div class="relative">
     <input type="text" id="disabled_filled" class="block rounded-t-base px-2.5 pb-2.5 pt-5 w-full text-sm text-heading bg-neutral-secondary-medium border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer" placeholder=" " disabled />
     <label for="disabled_filled" class="absolute text-sm text-fg-disabled duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Disabled filled</label>
@@ -85,7 +85,7 @@ Apply the `disabled` attribute to the input fields to disallow the user from cha
 
 Use the following examples of input validation for the success and error messages by applying the validation text below the input field and using the green or red color classes from Tailwind CSS.
 
-{{< example github="forms/floating-label.md" show_dark=true >}}
+{{< example github="forms/floating-label.md" show_dark=true agentic="floating-label/validation" agentic_label="floating label: Validation" >}}
 <!-- Success messages -->
 <div class="grid items-end gap-6 mb-6 md:grid-cols-3">
     <div>
@@ -141,7 +141,7 @@ Use the following examples of input validation for the success and error message
 
 Use the small and default sizes of the floating label input fields from the following example.
 
-{{< example github="forms/floating-label.md" show_dark=true >}}
+{{< example github="forms/floating-label.md" show_dark=true agentic="floating-label/sizes" agentic_label="floating label: Sizes" >}}
 <div class="grid items-end gap-6 mb-6 md:grid-cols-3">
     <div class="relative">
         <input type="text" id="small_filled" class="block rounded-t-base px-2.5 pb-1.5 pt-4 w-full text-sm text-heading bg-neutral-secondary-medium border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer" placeholder=" " />
@@ -176,10 +176,28 @@ Use the small and default sizes of the floating label input fields from the foll
 
 Add a helper text in addition to the label if you want to show more information below the input field.
 
-{{< example github="forms/floating-label.md" show_dark=true >}}
+{{< example github="forms/floating-label.md" show_dark=true agentic="floating-label/helper-text" agentic_label="floating label: Helper text" >}}
 <div class="relative">
     <input type="text" id="floating_helper" aria-describedby="floating_helper_text" class="block rounded-t-base px-2.5 pb-2.5 pt-5 w-full text-sm text-heading bg-neutral-secondary-medium border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer" placeholder=" " />
     <label for="floating_helper" class="absolute text-sm text-body duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Floating helper</label>
 </div>
 <p id="floating_helper_text" class="mt-2.5 text-xs text-body">Remember, contributions to this topic should follow our <a href="#" class="text-fg-brand hover:underline">Community Guidelines</a>.</p>
 {{< /example >}}
+
+## UI SDK integration
+
+Use [UI SDK](https://ui-sdk.dev/) with Flowbite to allow AI agents to enter values while keeping the floating labels, validation styles, and native input behavior.
+
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The examples include a `flowbite-form` adapter built with `definePrimitive` and `createParts`. Keep the wrapper and its field group labeled, and give every control a unique `id` and a `name` for form submission.
+
+Use `setValue(id, value)` to enter a value and `activate(id)` to activate a button by its snapshot ID, or `press` with its accessible label. Each control exposes its label, type, value, constraints, and validation state. Use `focus(id)` to move focus to a field. Disabled and read-only controls cannot be changed. Keep the input and label as siblings so Tailwind’s peer selectors continue to work.
+
+Connect `snapshot`, `query`, and `act` to your agent’s tools. Listen for the cancelable `valuechange` and `action` events to connect your application. The interaction source is available through `event.detail.source`. Native input events, validation, and form submission continue to work.

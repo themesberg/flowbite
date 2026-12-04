@@ -1189,6 +1189,48 @@ const tools = {
 %s
 </script>` $imports $setup $usage -}}
 {{- end -}}
+{{- if in .Markup "data-form-controls-layout" -}}
+  {{- $adapter := (resources.Get "agentic/forms/adapter.js").Content -}}
+  {{- $setup := "" -}}
+  {{- if in .Markup "data-form-enhanced" -}}
+    {{- $adapter = printf "// Requires Flowbite: npm install flowbite\n%s\n%s" $adapter (resources.Get "agentic/form-controls/connect.js").Content -}}
+    {{- $setup = "const controls = connectFormControls(document);\n// Call controls.destroy() when removing this view.\n\n" -}}
+  {{- end -}}
+  {{- if in .Markup "<flowbite-datepicker" -}}
+    {{- $datepicker := (resources.Get "agentic/datepicker/adapter.js").Content -}}
+    {{- $datepicker = replace $datepicker "import { createChange, definePrimitive } from '@ui-sdk/core';" "import { createChange } from '@ui-sdk/core';" -}}
+    {{- $datepicker = replace $datepicker "import { createParts } from '@ui-sdk/web';" "" -}}
+    {{- $adapter = printf "%s\n%s" $adapter $datepicker -}}
+  {{- end -}}
+  {{- $script = printf `<script type="module">
+%s
+
+import { createAgent } from '@ui-sdk/web/agent';
+
+%sconst agent = createAgent();
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+// Read the labeled fields, their values, options, constraints, and validation:
+// const form = (await tools.snapshot()).find((item) => item.label === %s);
+// console.log(form.value);
+// Use a control ID from form.value with setValue(id, text),
+// setChecked(id, checked), or focus(id). Multiple selects take an array.
+// activate(id) activates a native button or menu link by its snapshot ID.
+// The SDK press action accepts an accessible button label.
+// Open a menu or dialog using its trigger before editing the fields inside.
+// File fields expose names, sizes, and types. clearFiles(id) clears a selection;
+// choosing files uses the browser's native picker. Passwords are not exposed.
+// Listen for valuechange and action on flowbite-form. event.detail.source
+// identifies agent interactions; preventDefault() cancels the change or action.
+// Handle the native form's submit event and use FormData to save its values.
+// Call sync() after changing native fields directly from your application.
+// For calendars, query kind: 'flowbite-datepicker' and use setValue('YYYY-MM-DD').
+</script>` (trim $adapter "\n") $setup (.Label | jsonify) -}}
+{{- end -}}
 {{- if in (slice "forms" "input-field") .Component -}}
   {{- $adapter := (resources.Get "agentic/forms/adapter.js").Content -}}
   {{- $dropdownUsage := "" -}}

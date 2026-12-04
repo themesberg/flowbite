@@ -20,7 +20,7 @@ The examples are built with the utility classes from Tailwind CSS and they are f
 
 Use this component to set a phone number inside an input field by setting the `type="tel"` attribute.
 
-{{< example github="components/phone-input.md" show_dark=true >}}
+{{< example github="components/phone-input.md" show_dark=true agentic="phone-input/default-phone-input" agentic_label="phone input: Default phone input" >}}
 <form class="max-w-sm mx-auto">
     <label for="phone-input" class="block mb-2.5 text-sm font-medium text-heading">Phone number:</label>
     <div class="relative">
@@ -37,7 +37,7 @@ Use this component to set a phone number inside an input field by setting the `t
 
 This example can be used to select the country code from a dropdown menu and set the phone number inside an input field and use the `pattern` attribute to validate the phone number.
 
-{{< example github="components/phone-input.md" show_dark=true iframeHeight="360" >}}
+{{< example github="components/phone-input.md" show_dark=true iframeHeight="360" agentic="phone-input/phone-input-country-code" agentic_label="phone input: Phone input country code" >}}
 
 <form class="max-w-sm mx-auto">
     <div class="flex items-center -space-x-px shadow-xs rounded-base">
@@ -145,7 +145,7 @@ This example can be used to select the country code from a dropdown menu and set
 
 Set a phone number inside an input field with a floating label inspired by Material UI from Google.
 
-{{< example github="forms/phone-input.md" show_dark=true >}}
+{{< example github="forms/phone-input.md" show_dark=true agentic="phone-input/floating-label-input" agentic_label="phone input: Floating label input" >}}
 <form class="max-w-xs mx-auto">
     <div class="relative">
         <span class="absolute start-0 bottom-3 text-body">
@@ -161,7 +161,7 @@ Set a phone number inside an input field with a floating label inspired by Mater
 
 Use this example to send a verification code to the user's phone number for authentication.
 
-{{< example github="components/phone-input.md" show_dark=true iframeHeight="360" disable_init_js="true" >}}
+{{< example github="components/phone-input.md" show_dark=true iframeHeight="360" disable_init_js="true" agentic="phone-input/verification-code-input" agentic_label="phone input: Verification code input" >}}
 <form class="max-w-sm mx-auto">
     <div class="flex items-center -space-x-px shadow-xs rounded-base">
         <button id="dropdown-phone-button-2" data-dropdown-toggle="dropdown-phone-2" type="button" class="inline-flex items-center shrink-0 z-10 text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-s-base text-sm px-4 py-2.5 focus:outline-none">
@@ -307,7 +307,7 @@ window.addEventListener('load', function() {
         tooltip.hide();
     }
 });
-` >}}
+` agentic="phone-input/phone-number-select" agentic_label="phone input: Phone number select" >}}
 <form class="max-w-sm mx-auto">
     <div class="mb-2.5 flex justify-between items-center">
         <label for="phone-numbers" class="text-sm font-medium text-heading">Primary phone number:</label>
@@ -339,7 +339,7 @@ window.addEventListener('load', function() {
 
 Use this example to authenticate users with a login form using a phone number instead of an email address.
 
-{{< example github="components/phone-input.md" show_dark=true iframeHeight="390" disable_init_js="true" >}}
+{{< example github="components/phone-input.md" show_dark=true iframeHeight="390" disable_init_js="true" agentic="phone-input/authentication-form" agentic_label="phone input: Authentication form" >}}
 <form class="max-w-sm mx-auto">
     <label for="dropdown-phone-3" class="block mb-2.5 text-sm font-medium text-heading">Phone number</label>
     <div class="flex items-center -space-x-px shadow-xs rounded-base">
@@ -455,7 +455,7 @@ Use this example to authenticate users with a login form using a phone number in
 
 Use this example to verify a phone number via SMS or phone call using a dropdown component.
 
-{{< example github="components/phone-input.md" show_dark=true iframeHeight="360" disable_init_js="true" >}}
+{{< example github="components/phone-input.md" show_dark=true iframeHeight="360" disable_init_js="true" agentic="phone-input/advanced-phone-verification" agentic_label="phone input: Advanced phone verification" >}}
 <form class="max-w-sm mx-auto">
     <div class="flex items-center mt-2 shadow-xs rounded-base">
         <button id="dropdown-phone-button-4" data-dropdown-toggle="dropdown-phone-4" class="inline-flex items-center shrink-0 z-10 text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-s-base text-sm px-4 py-2.5 focus:outline-none" type="button">
@@ -575,3 +575,23 @@ Use this example to verify a phone number via SMS or phone call using a dropdown
     <button type="submit" class="mt-4 w-full text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Activate account</button>
 </form>
 {{< /example >}}
+
+## UI SDK integration
+
+Use [UI SDK](https://ui-sdk.dev/) with Flowbite to allow AI agents to enter phone numbers, select country codes, and use verification forms.
+
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The examples include a `flowbite-form` adapter built with `definePrimitive` and `createParts`. Keep the wrapper and its field group labeled, and give every control a unique `id` and a `name` for form submission.
+
+Use `setValue(id, value)` to enter a value and `activate(id)` to activate a button by its snapshot ID, or `press` with its accessible label. Each control exposes its label, type, value, constraints, and validation state. Use `focus(id)` to move focus to a field. Disabled and read-only controls cannot be changed.
+
+Connect `snapshot`, `query`, and `act` to your agent’s tools. Listen for the cancelable `valuechange` and `action` events to connect your application. The interaction source is available through `event.detail.source`. Native input events, validation, and form submission continue to work.
+
+Examples with additional Flowbite controls include `connectFormControls` and require the Flowbite JavaScript package. Call this helper after adding the markup. Keep the `data-form-*` attributes from the UI SDK example so each control is initialized once. Use the trigger’s `activate` action to open a menu or dialog before interacting with its fields.

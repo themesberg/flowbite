@@ -20,7 +20,7 @@ The examples on this page have basic functionality coded with JavaScript and the
 
 Use this component to set a number value inside a form field by applying the `type="number"` attribute.
 
-{{< example github="components/number-input.md" show_dark=true >}}
+{{< example github="components/number-input.md" show_dark=true agentic="number-input/default-number-input" agentic_label="number input: Default number input" >}}
 <form class="max-w-sm mx-auto">
     <label for="number-input" class="block mb-2.5 text-sm font-medium text-heading">Select a number:</label>
     <input type="number" id="number-input" aria-describedby="helper-text-explanation" class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body" placeholder="90210" required />
@@ -31,7 +31,7 @@ Use this component to set a number value inside a form field by applying the `ty
 
 Use this example with an icon and helper text to set a ZIP code value inside a form field by also applying the `pattern` attribute to validate the input using a regular expression for a 5 digit number.
 
-{{< example github="components/number-input.md" show_dark=true >}}
+{{< example github="components/number-input.md" show_dark=true agentic="number-input/zip-code-input" agentic_label="number input: ZIP code input" >}}
 <form class="max-w-sm mx-auto">
     <label for="zip-input" class="block mb-2.5 text-sm font-medium text-heading">ZIP code:</label>
     <div class="relative">
@@ -48,7 +48,7 @@ Use this example with an icon and helper text to set a ZIP code value inside a f
 
 Use this example to set a phone number inside a form field based on the `type="phone"` attribute and a dropdown menu to select the country code.
 
-{{< example github="components/number-input.md" show_dark=true iframeHeight="360" >}}
+{{< example github="components/number-input.md" show_dark=true iframeHeight="360" agentic="number-input/phone-number" agentic_label="number input: Phone number" >}}
 <form class="max-w-sm mx-auto">
     <div class="flex items-center -space-x-px shadow-xs rounded-base">
         <button id="dropdown-phone-button" data-dropdown-toggle="dropdown-phone" type="button" class="inline-flex items-center shrink-0 z-10 text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-fg-brand focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-s-base text-sm px-4 py-2.5 focus:outline-none">
@@ -160,7 +160,7 @@ If you have the [Flowbite JS](https://flowbite.com/docs/getting-started/quicksta
 - `data-input-counter-increment` - increment the value of the input field
 - `data-input-counter-decrement` - decrement the value of the input field
 
-{{< example github="components/number-input.md" show_dark=true >}}
+{{< example github="components/number-input.md" show_dark=true agentic="number-input/control-buttons" agentic_label="number input: Control buttons" >}}
 <form class="max-w-xs mx-auto">
     <label for="quantity-input" class="block mb-2.5 text-sm font-medium text-heading">Choose quantity:</label>
     <div class="relative flex items-center max-w-[9rem] shadow-xs rounded-base">
@@ -180,7 +180,7 @@ If you have the [Flowbite JS](https://flowbite.com/docs/getting-started/quicksta
 
 Use this example to also add an icon inside the input field to improve the user experience.
 
-{{< example github="components/number-input.md" show_dark=true >}}
+{{< example github="components/number-input.md" show_dark=true agentic="number-input/control-buttons-with-icon" agentic_label="number input: Control buttons with icon" >}}
 <form class="max-w-xs mx-auto">
     <label for="bedrooms-input" class="block mb-2.5 text-sm font-medium text-heading">Choose quantity:</label>
     <div class="relative flex items-center max-w-[11rem] shadow-xs rounded-base">
@@ -204,7 +204,7 @@ Use this example to also add an icon inside the input field to improve the user 
 
 Use this example as an alternative style to the control buttons example above.
 
-{{< example github="components/number-input.md" show_dark=true >}}
+{{< example github="components/number-input.md" show_dark=true agentic="number-input/counter-input" agentic_label="number input: Counter input" >}}
 <form class="max-w-xs mx-auto">
     <label for="counter-input" class="block mb-1.5 text-sm font-medium text-heading">Choose quantity:</label>
     <div class="relative flex items-center">
@@ -223,7 +223,7 @@ Use this example as an alternative style to the control buttons example above.
 
 This component can be used to set a currency value inside a form field when you need to set a price.
 
-{{< example github="components/number-input.md" show_dark=true iframeHeight="290" >}}
+{{< example github="components/number-input.md" show_dark=true iframeHeight="290" agentic="number-input/currency-input" agentic_label="number input: Currency input" >}}
 <form class="max-w-[18rem] mx-auto flex shadow-xs rounded-base -space-x-px">
     <label for="currency-input" class="mb-2.5 text-sm font-medium text-heading sr-only">Your Email</label>
     <div class="relative w-full">
@@ -302,7 +302,7 @@ This component can be used to set a currency value inside a form field when you 
 
 Use this component to set the information needed when making an online transaction with a credit card by adding the card number, expiration date, and security code. The component uses the [Flowbite Datepicker](https://flowbite.com/docs/components/datepicker/).
 
-{{< example github="components/number-input.md" show_dark=true iframeHeight="340" >}}
+{{< example github="components/number-input.md" show_dark=true iframeHeight="340" agentic="number-input/credit-card-input" agentic_label="number input: Credit card input" >}}
 <form class="max-w-sm mx-auto">
     <label for="card-number-input" class="sr-only">Card number:</label>
     <div class="relative">
@@ -375,7 +375,7 @@ document.querySelectorAll('[data-focus-input-init]').forEach(function(element) {
         });
     });
 });
-` >}}
+` agentic="number-input/pin-code-input" agentic_label="number input: Pin code input" >}}
 <form class="max-w-sm mx-auto">
     <div class="flex mb-2 space-x-2 rtl:space-x-reverse">
         <div>
@@ -423,7 +423,7 @@ currencyInput.value = rangeInput.value;
 
 // Add event listener to the range input
 rangeInput.addEventListener('input', updateCurrencyInput);
-` >}}
+` agentic="number-input/number-input-with-slider" agentic_label="number input: Number input with slider" >}}
 <form class="max-w-[24rem] mx-auto">
     <div class="flex shadow-xs rounded-base -space-x-px mb-4">
         <label for="currency-input-2" class="mb-2.5 text-sm font-medium text-heading sr-only">Your Email</label>
@@ -512,7 +512,7 @@ rangeInput.addEventListener('input', updateCurrencyInput);
 
 Use this example of two number input fields and dropdowns to convert currency and even from fiat to crypto.
 
-{{< example github="components/number-input.md" show_dark=true iframeHeight="290" disable_init_js="true" >}}
+{{< example github="components/number-input.md" show_dark=true iframeHeight="290" disable_init_js="true" agentic="number-input/convert-currency" agentic_label="number input: Convert currency" >}}
 <form class="max-w-xl mx-auto">
     <div class="space-x-0 space-y-4 sm:space-y-0 sm:space-x-4 rtl:space-x-reverse flex items-center flex-col sm:flex-row mb-4">
         <div class="flex -space-x-px">
@@ -648,7 +648,7 @@ Use this example of two number input fields and dropdowns to convert currency an
 
 This example can be used to add multiple number input fields with quantity selectors and control buttons to use for E-commerce UI similar to projects like AirBnb or Booking.
 
-{{< example github="components/number-input.md" show_dark=true >}}
+{{< example github="components/number-input.md" show_dark=true agentic="number-input/advanced-control-buttons" agentic_label="number input: Advanced control buttons" >}}
 <form class="max-w-xs mx-auto">
     <label for="bedrooms-input" class="sr-only">Choose bedrooms number:</label>
     <div class="relative flex items-center mb-2">
@@ -710,7 +710,7 @@ By using the InputCounter object from the Flowbite JS API, you ca set the min an
 
 These values will be enforced and validated whenever the user clicks on one of the buttons or tries to introduce the value manually.
 
-{{< example github="components/number-input.md" show_dark=true >}}
+{{< example github="components/number-input.md" show_dark=true agentic="number-input/min-and-max-values" agentic_label="number input: Min and max values" >}}
 <form class="max-w-xs mx-auto">
     <label for="quantity-input" class="block mb-2.5 text-sm font-medium text-heading">Choose quantity:</label>
     <div class="relative flex items-center max-w-[8rem]">
@@ -1097,3 +1097,23 @@ counterInput.increment();
 // decrement the value of the input field
 counterInput.decrement();
 {{< /code >}}
+
+## UI SDK integration
+
+Use [UI SDK](https://ui-sdk.dev/) with Flowbite to allow AI agents to enter numeric values, use increment and decrement buttons, and select currencies.
+
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The examples include a `flowbite-form` adapter built with `definePrimitive` and `createParts`. Keep the wrapper and its field group labeled, and give every control a unique `id` and a `name` for form submission.
+
+Use `setValue(id, value)` to enter a value and `activate(id)` to activate a button by its snapshot ID, or `press` with its accessible label. Each control exposes its label, type, value, constraints, and validation state. Use `focus(id)` to move focus to a field. Disabled and read-only controls cannot be changed. Counter buttons keep Flowbite’s minimum and maximum limits. Calendar examples also include the `flowbite-datepicker` adapter.
+
+Connect `snapshot`, `query`, and `act` to your agent’s tools. Listen for the cancelable `valuechange` and `action` events to connect your application. The interaction source is available through `event.detail.source`. Native input events, validation, and form submission continue to work.
+
+Examples with additional Flowbite controls include `connectFormControls` and require the Flowbite JavaScript package. Call this helper after adding the markup. Keep the `data-form-*` attributes from the UI SDK example so each control is initialized once. Use the trigger’s `activate` action to open a menu or dialog before interacting with its fields.

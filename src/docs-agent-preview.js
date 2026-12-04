@@ -1,6 +1,7 @@
 import { selectCodeTab } from './docs-code-tabs';
 import { reserveCardPanelHeight } from './docs-card-preview-layout';
 import { reserveDropdownPreviewSpace } from './docs-dropdown-preview-layout';
+import { reserveFormControlsSpace } from './docs-form-controls-layout';
 import { reserveGalleryPreviewSpace } from './docs-gallery-preview-layout';
 import { reserveMegaMenuPreviewSpace } from './docs-mega-menu-preview-layout';
 import { reserveNavbarPreviewSpace } from './docs-navbar-preview-layout';
@@ -55,6 +56,10 @@ export function initiateAgentPreview(element) {
     const placeholder = wrapper.querySelector('[data-preview-placeholder]');
     wrapper.innerHTML = markup.innerHTML;
     wrapper.dataset.agenticComponent = markup.dataset.agenticComponent;
+    // These examples carry the original flex/grid/spacing classes in their
+    // copied field group so they also work outside the documentation frame.
+    if (wrapper.querySelector('[data-form-controls-layout]'))
+        wrapper.removeAttribute('class');
     // The standard examples open popups for browsing. Prepare the isolated
     // agentic preview closed so its first interaction demonstrates opening,
     // without showing a close/reset animation or changing the copied markup.
@@ -99,9 +104,13 @@ export function initiateAgentPreview(element) {
 
     const sizeFrame = (frame) => {
         const preview = frame.contentDocument;
-        const dropdownHeight = ['dropdowns', 'input-field'].includes(
-            markup.dataset.agenticComponent
+        const dropdownHeight = markup.content.querySelector(
+            '[data-form-controls-layout]'
         )
+            ? reserveFormControlsSpace(preview)
+            : ['dropdowns', 'input-field'].includes(
+                  markup.dataset.agenticComponent
+              )
             ? reserveDropdownPreviewSpace(preview)
             : markup.dataset.agenticComponent === 'mega-menu'
             ? reserveMegaMenuPreviewSpace(preview)
@@ -120,7 +129,11 @@ export function initiateAgentPreview(element) {
         if (markup.dataset.agenticComponent === 'gallery') {
             reserveGalleryPreviewSpace(preview);
         }
-        if (markup.dataset.agenticComponent === 'tables') {
+        if (
+            markup.dataset.agenticComponent === 'tables' ||
+            (markup.content.querySelector('[data-form-controls-layout]') &&
+                dropdownHeight === undefined)
+        ) {
             // The modal example reserves a minimum frame height. Distribute
             // that extra room equally around the table in either runtime.
             preview.body.style.paddingTop = '';

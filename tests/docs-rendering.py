@@ -13,6 +13,7 @@ from urllib.request import urlopen
 
 COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns', 'footer', 'forms', 'gallery', 'indicators', 'jumbotron', 'kbd', 'list-group', 'mega-menu', 'modal', 'navbar', 'pagination', 'popover', 'progress', 'rating', 'sidebar', 'skeleton', 'speed-dial', 'spinner', 'stepper', 'tables', 'tabs', 'timeline', 'toast', 'tooltips', 'typography', 'qr-code', 'video']
 
+FORMS = ['input-field', 'file-input', 'search-input', 'number-input', 'phone-input', 'select', 'textarea', 'timepicker', 'checkbox', 'radio', 'toggle', 'range', 'floating-label']
 
 class PageText(HTMLParser):
     def __init__(self):
@@ -75,7 +76,7 @@ def check_output(project, output):
             assert code.strip() in parser.blocks, (slug, 'Incomplete code block', code[:60])
         markdown = (output / f'getting-started/{slug}/index.md').read_text()
         assert not re.search(r'\{\{[<%]', markdown), slug
-    for route in [f'components/{slug}' for slug in COMPONENTS] + ['forms/input-field']:
+    for route in [f'components/{slug}' for slug in COMPONENTS] + [f'forms/{slug}' for slug in FORMS]:
         slug = route.rsplit('/', 1)[-1]
         html = (output / f'{route}/index.html').read_text()
         assert not re.search(r'\{\{(?:<|&lt;)|(?:>|&gt;)\}\}|\ufffd', html), slug
@@ -100,7 +101,8 @@ def check_output(project, output):
     assert 'to set up Tailwind CSS and Flowbite before continuing.' in sdk
     for component in COMPONENTS:
         assert re.search(rf'href="https?://[^"/]+/docs/components/{component}/" class="text-fg-brand hover:underline"', sdk), component
-    assert re.search(r'href="https?://[^"/]+/docs/forms/input-field/" class="text-fg-brand hover:underline"', sdk)
+    for slug in FORMS:
+        assert re.search(rf'href="https?://[^"/]+/docs/forms/{slug}/" class="text-fg-brand hover:underline"', sdk), slug
     mcp = (output / 'getting-started/mcp-ui/index.html').read_text()
     for text in ['Install dependencies using NPM', 'Run a local development server',
                  'This command will run', 'Web component', 'Finally, register the widget',
@@ -168,6 +170,21 @@ def check_output(project, output):
     source = (project / 'content/forms/input-field.md').read_text()
     for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
         assert markup.strip() in parser.blocks, 'Incomplete vanilla input field markup'
+
+    for slug in FORMS[1:]:
+        page = (output / f'forms/{slug}/index.html').read_text()
+        source = (project / f'content/forms/{slug}.md').read_text()
+        markup = re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S)
+        assert page.count(f'data-agentic-component="{slug}"') == len(markup), slug
+        assert page.count('>UI SDK</button>') == len(markup), slug
+        parser = CodeBlocks()
+        parser.feed(page)
+        for example in markup:
+            assert example.strip() in parser.blocks, (slug, 'Incomplete vanilla markup')
+        markdown = (output / f'forms/{slug}/index.md').read_text()
+        for asset in (project / f'assets/agentic/{slug}').glob('*.html'):
+            assert asset.read_text().strip() in markdown, (slug, asset.name)
+        assert 'flowbiteForm' in markdown and 'initAccordions' not in markdown, slug
 
     gallery = (output / 'components/gallery/index.html').read_text()
     assert gallery.count('data-agentic-component="gallery"') == 7
@@ -809,7 +826,7 @@ def main():
             routes = [path.relative_to(output) for path in output.rglob('index.md')]
             routes += [Path(f'components/{slug}/index.html') for slug in COMPONENTS]
             routes.append(Path('components/forms/index.html'))
-            routes.append(Path('forms/input-field/index.html'))
+            routes += [Path(f'forms/{slug}/index.html') for slug in FORMS]
             routes.append(Path('plugins/datepicker/index.html'))
             routes += [Path(f'getting-started/{slug}/index.html') for slug in ['ui-sdk', 'mcp-ui', 'react', 'changelog']]
 
@@ -846,7 +863,7 @@ def main():
                     current = log.read_text()[offset:]
                     if current != previous:
                         previous, changed = current, time.monotonic()
-                    return re.search(r'(?:Total|Built) in \d+ ms', current) and time.monotonic() - changed > 0.75
+                    return re.search(r'(?:Total|Built|Rebuilt) in \d+ ms', current) and time.monotonic() - changed > 0.75
                 wait_for(settled)
             try:
                 wait_for(lambda: 'Press Ctrl+C to stop' in log.read_text())
@@ -856,7 +873,7 @@ def main():
                 # by Hugo. Appending text cannot detect stale shortcode offsets.
                 for replacement in ['UI SDK (agentic code) tab', 'UI SDK tab']:
                     offset = len(log.read_text())
-                    for route in [f'components/{slug}' for slug in COMPONENTS] + ['forms/input-field']:
+                    for route in [f'components/{slug}' for slug in COMPONENTS] + [f'forms/{slug}' for slug in FORMS]:
                         target = project / f'content/{route}.md'
                         original = 'UI SDK tab' if 'agentic code' in replacement else 'UI SDK (agentic code) tab'
                         target.write_text(target.read_text().replace(original, replacement))

@@ -3,6 +3,21 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import vm from 'node:vm';
 
+const formPages = [
+    'file-input',
+    'search-input',
+    'number-input',
+    'phone-input',
+    'select',
+    'textarea',
+    'timepicker',
+    'checkbox',
+    'radio',
+    'toggle',
+    'range',
+    'floating-label',
+];
+
 const source = await readFile(
     new URL('../src/docs-agent-preview.js', import.meta.url),
     'utf8'
@@ -76,7 +91,11 @@ class Preview extends EventTarget {
             },
             dataset: { agenticComponent: state.component },
             height: 100,
-            querySelector: () => this.placeholder,
+            querySelector: (selector) =>
+                selector === '[data-form-controls-layout]'
+                    ? formPages.includes(state.component)
+                    : this.placeholder,
+            removeAttribute() {},
             querySelectorAll: () => [],
             append: (placeholder) => {
                 this.placeholder = placeholder;
@@ -191,7 +210,12 @@ function fixture(component = 'badge', { placeholder = false } = {}) {
     };
     const markup = {
         innerHTML: component,
-        content: { querySelector: () => component !== 'accordion' },
+        content: {
+            querySelector: (selector) =>
+                selector === '[data-form-controls-layout]'
+                    ? formPages.includes(component)
+                    : component !== 'accordion',
+        },
         dataset: {
             agenticRuntime: '/docs-ui-sdk.min.js',
             agenticComponent: component,
@@ -236,6 +260,7 @@ function fixture(component = 'badge', { placeholder = false } = {}) {
         selectCodeTab: (_, type) => select(type),
         reserveCardPanelHeight: () => undefined,
         reserveDropdownPreviewSpace: () => undefined,
+        reserveFormControlsSpace: () => undefined,
         reserveNavbarPreviewSpace: () => undefined,
         reservePopoverPreviewSpace: () => undefined,
         reserveTooltipPreviewSpace: () => undefined,
@@ -297,6 +322,7 @@ for (const component of [
     'footer',
     'forms',
     'input-field',
+    ...formPages,
     'gallery',
     'indicators',
     'jumbotron',
@@ -575,6 +601,7 @@ test('static examples retain their height during dismissal; accordions can expan
         'footer',
         'forms',
         'input-field',
+        ...formPages,
         'gallery',
         'indicators',
         'jumbotron',

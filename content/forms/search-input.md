@@ -19,7 +19,7 @@ You will also find more advanced search components on this page including dropdo
 
 Get started with the default example of a search input component including and icon and submit button.
 
-{{< example github="forms/search-input.md" show_dark=true >}}
+{{< example github="forms/search-input.md" show_dark=true agentic="search-input/search-bar-example" agentic_label="search input: Search bar example" >}}
 <form class="max-w-md mx-auto">   
     <label for="search" class="block mb-2.5 text-sm font-medium text-heading sr-only ">Search</label>
     <div class="relative">
@@ -40,7 +40,7 @@ Get started with the default example of a search input component including and i
 
 Use this search component with a dropdown to let your users select a category in which they would like the search query to be targeted in.
 
-{{< example github="forms/search-input.md" show_dark=true iframeHeight="290" >}}
+{{< example github="forms/search-input.md" show_dark=true iframeHeight="290" agentic="search-input/search-with-dropdown" agentic_label="search input: Search with dropdown" >}}
 <form class="max-w-2xl mx-auto">
     <div class="flex shadow-xs rounded-base -space-x-0.5">
         <label for="search-dropdown" class="block mb-2.5 text-sm font-medium text-heading sr-only ">Your Email</label>
@@ -78,7 +78,7 @@ Use this search component with a dropdown to let your users select a category in
 
 Use the simplest form of a search input component with an icon and a search button next to the text field.
 
-{{< example github="forms/search-input.md" show_dark=true >}}
+{{< example github="forms/search-input.md" show_dark=true agentic="search-input/simple-search-input" agentic_label="search input: Simple search input" >}}
 <form class="flex items-center max-w-sm mx-auto space-x-2">   
     <label for="simple-search" class="sr-only">Search</label>
     <div class="relative w-full">
@@ -102,7 +102,7 @@ Use the simplest form of a search input component with an icon and a search butt
 
 Use this example where you can select a country in which you want to search for an address or city.
 
-{{< example github="forms/search-input.md" show_dark=true iframeHeight="290" >}}
+{{< example github="forms/search-input.md" show_dark=true iframeHeight="290" agentic="search-input/location-search" agentic_label="search input: Location search" >}}
 <form class="max-w-lg mx-auto">
     <div class="flex shadow-xs rounded-base -space-x-0.5">
         <label for="search-dropdown-location" class="block mb-2.5 text-sm font-medium text-heading sr-only ">Choose city</label>
@@ -204,7 +204,7 @@ Use this example where you can select a country in which you want to search for 
 
 Get started with this example if you would like to enable voice search for your website and users.
 
-{{< example github="forms/search-input.md" show_dark=true >}}
+{{< example github="forms/search-input.md" show_dark=true agentic="search-input/voice-search" agentic_label="search input: Voice search" >}}
 <form class="flex items-center max-w-lg mx-auto space-x-2">   
     <label for="voice-search" class="sr-only">Search</label>
     <div class="relative w-full">
@@ -227,7 +227,7 @@ Get started with this example if you would like to enable voice search for your 
 
 Use this example to show multiple dropdown selection elements next to the search field.
 
-{{< example github="forms/search-input.md" show_dark=true iframeHeight="290" >}}
+{{< example github="forms/search-input.md" show_dark=true iframeHeight="290" agentic="search-input/advanced-search-input" agentic_label="search input: Advanced search input" >}}
 
 <form class="max-w-2xl mx-auto">
     <div class="flex shadow-xs rounded-base -space-x-0.5">
@@ -278,3 +278,23 @@ Use this example to show multiple dropdown selection elements next to the search
 </form>
 
 {{< /example >}}
+
+## UI SDK integration
+
+Use [UI SDK](https://ui-sdk.dev/) with Flowbite to allow AI agents to enter search queries, select categories and locations, and use search controls.
+
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The examples include a `flowbite-form` adapter built with `definePrimitive` and `createParts`. Keep the wrapper and its field group labeled, and give every control a unique `id` and a `name` for form submission.
+
+Use `setValue(id, value)` to enter a value and `activate(id)` to activate a button by its snapshot ID, or `press` with its accessible label. Each control exposes its label, type, value, constraints, and validation state. Use `focus(id)` to move focus to a field. Disabled and read-only controls cannot be changed.
+
+Connect `snapshot`, `query`, and `act` to your agent’s tools. Listen for the cancelable `valuechange` and `action` events to connect your application. The interaction source is available through `event.detail.source`. Native input events, validation, and form submission continue to work.
+
+Examples with additional Flowbite controls include `connectFormControls` and require the Flowbite JavaScript package. Call this helper after adding the markup. Keep the `data-form-*` attributes from the UI SDK example so each control is initialized once. Use the trigger’s `activate` action to open a menu or dialog before interacting with its fields.

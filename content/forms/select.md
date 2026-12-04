@@ -17,7 +17,7 @@ The select input component can be used to gather information from users based on
 
 Get started with the default example of a select input component to get a single option selection.
 
-{{< example github="forms/select.md" show_dark=true >}}
+{{< example github="forms/select.md" show_dark=true agentic="select/select-input-example" agentic_label="select: Select input example" >}}
 <form class="max-w-sm mx-auto">
   <label for="countries" class="block mb-2.5 text-sm font-medium text-heading">Select an option</label>
   <select id="countries" class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body">
@@ -34,7 +34,7 @@ Get started with the default example of a select input component to get a single
 
 Apply the `multiple` attribute to the select component to allow users to select one or more options.
 
-{{< example github="forms/select.md" show_dark=true >}}
+{{< example github="forms/select.md" show_dark=true agentic="select/multiple-options" agentic_label="select: Multiple options" >}}
 <form class="max-w-sm mx-auto">
   <label for="countries_multiple" class="block mb-2.5 text-sm font-medium text-heading">Select an option</label>
   <select multiple id="countries_multiple" class="block w-full bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand px-3 py-2.5 shadow-xs placeholder:text-body">
@@ -51,7 +51,7 @@ Apply the `multiple` attribute to the select component to allow users to select 
 
 Use the size attribute for the select component to specify the number of visible options in the list.
 
-{{< example github="forms/select.md" show_dark=true >}}
+{{< example github="forms/select.md" show_dark=true agentic="select/size-attribute" agentic_label="select: Size attribute" >}}
 <form class="max-w-sm mx-auto">
   <label for="years" class="block mb-2.5 text-sm font-medium text-heading">Select an option</label>
   <select id="years" size="5" class="block w-full bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand px-3 py-2.5 shadow-xs placeholder:text-body">
@@ -70,7 +70,7 @@ Use the size attribute for the select component to specify the number of visible
 
 Apply the `disable` state to the select component to disallow the selection of new options.
 
-{{< example github="forms/select.md" show_dark=true >}}
+{{< example github="forms/select.md" show_dark=true agentic="select/disabled-state" agentic_label="select: Disabled state" >}}
 <form class="max-w-sm mx-auto">
   <label for="countries_disabled" class="block mb-2.5 text-sm font-medium text-heading">Select an option</label>
   <select disabled id="countries_disabled" class="block w-full bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand px-3 py-2.5 shadow-xs text-fg-disabled">
@@ -87,7 +87,7 @@ Apply the `disable` state to the select component to disallow the selection of n
 
 Use the underline style for the select component as an alternative appearance.
 
-{{< example github="forms/select.md" show_dark=true >}}
+{{< example github="forms/select.md" show_dark=true agentic="select/underline-select" agentic_label="select: Underline select" >}}
 <form class="max-w-sm mx-auto">
   <label for="underline_select" class="sr-only">Underline select</label>
   <select id="underline_select" class="block py-2.5 ps-0 w-full text-sm text-body bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer">
@@ -108,7 +108,7 @@ Use the underline style for the select component as an alternative appearance.
 
 Use this example if you want to create a multi-level dropdown and select component combination.
 
-{{< example github="forms/select.md" show_dark=true iframeHeight="340" >}}
+{{< example github="forms/select.md" show_dark=true iframeHeight="340" agentic="select/select-with-dropdown" agentic_label="select: Select with dropdown" >}}
 <form class="max-w-sm mx-auto">
   <div class="flex">
       <button id="dropdown-states-button" data-dropdown-toggle="dropdown-states" type="button" class="inline-flex items-center shrink-0 z-10 text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-fg-brand focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-s-base text-sm px-4 py-2.5 focus:outline-none">
@@ -221,7 +221,7 @@ Use this example if you want to create a multi-level dropdown and select compone
 
 Get started with the small, default, and large sizes for the select component from the example below.
 
-{{< example github="forms/select.md" show_dark=true >}}
+{{< example github="forms/select.md" show_dark=true agentic="select/sizes" agentic_label="select: Sizes" >}}
 <form class="max-w-sm mx-auto">
   <label for="small" class="block mb-2.5 text-sm font-medium text-heading">Small select</label>
   <select id="small" class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body mb-4">
@@ -257,3 +257,23 @@ Get started with the small, default, and large sizes for the select component fr
   </select>
 </form>
 {{< /example >}}
+
+## UI SDK integration
+
+Use [UI SDK](https://ui-sdk.dev/) with Flowbite to allow AI agents to read available options and choose one or more values.
+
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The examples include a `flowbite-form` adapter built with `definePrimitive` and `createParts`. Keep the wrapper and its field group labeled, and give every control a unique `id` and a `name` for form submission.
+
+Use `setValue(id, value)` to select an option by its value. For a multiple select, pass an array of option values. Disabled options and option groups remain unavailable. Read the available options and selection from the form snapshot.
+
+Connect `snapshot`, `query`, and `act` to your agent’s tools. Listen for the cancelable `valuechange` and `action` events to connect your application. The interaction source is available through `event.detail.source`. Native input events, validation, and form submission continue to work.
+
+Examples with additional Flowbite controls include `connectFormControls` and require the Flowbite JavaScript package. Call this helper after adding the markup. Keep the `data-form-*` attributes from the UI SDK example so each control is initialized once. Use the trigger’s `activate` action to open a menu or dialog before interacting with its fields.

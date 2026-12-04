@@ -1,0 +1,106 @@
+<flowbite-form class="contents" aria-label="number input: Credit card input"
+    ><div
+        role="group"
+        aria-label="number input: Credit card input"
+        data-form-controls-layout=""
+    >
+        <form class="max-w-sm mx-auto">
+            <label
+                for="number-input-credit-card-input-card-number-input"
+                class="sr-only"
+                >Card number:</label
+            >
+            <div class="relative">
+                <input
+                    type="text"
+                    id="number-input-credit-card-input-card-number-input"
+                    class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body pe-9"
+                    placeholder="4242 4242 4242 4242"
+                    pattern="^4[0-9]{12}(?:[0-9]{3})?$"
+                    required=""
+                    name="card-number-input"
+                />
+                <div
+                    class="absolute inset-y-0 end-0 top-0 flex items-center pe-3.5 pointer-events-none"
+                >
+                    <svg
+                        fill="none"
+                        class="h-6 text-[#1434CB] dark:text-white"
+                        viewBox="0 0 36 21"
+                    >
+                        <path
+                            fill="currentColor"
+                            d="M23.315 4.773c-2.542 0-4.813 1.3-4.813 3.705 0 2.756 4.028 2.947 4.028 4.332 0 .583-.676 1.105-1.832 1.105-1.64 0-2.866-.73-2.866-.73l-.524 2.426s1.412.616 3.286.616c2.78 0 4.966-1.365 4.966-3.81 0-2.913-4.045-3.097-4.045-4.383 0-.457.555-.957 1.708-.957 1.3 0 2.36.53 2.36.53l.514-2.343s-1.154-.491-2.782-.491zM.062 4.95L0 5.303s1.07.193 2.032.579c1.24.442 1.329.7 1.537 1.499l2.276 8.664h3.05l4.7-11.095h-3.043l-3.02 7.543L6.3 6.1c-.113-.732-.686-1.15-1.386-1.15H.062zm14.757 0l-2.387 11.095h2.902l2.38-11.096h-2.895zm16.187 0c-.7 0-1.07.37-1.342 1.016L25.41 16.045h3.044l.589-1.68h3.708l.358 1.68h2.685L33.453 4.95h-2.447zm.396 2.997l.902 4.164h-2.417l1.515-4.164z"
+                        ></path>
+                    </svg>
+                </div>
+            </div>
+            <div class="grid grid-cols-3 gap-4 my-4">
+                <div class="relative max-w-sm col-span-2">
+                    <div
+                        class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none"
+                    >
+                        <svg
+                            class="w-4 h-4 text-body"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M4 10h16m-8-3V4M7 7V4m10 3V4M5 20h14a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Zm3-7h.01v.01H8V13Zm4 0h.01v.01H12V13Zm4 0h.01v.01H16V13Zm-8 4h.01v.01H8V17Zm4 0h.01v.01H12V17Zm4 0h.01v.01H16V17Z"
+                            ></path>
+                        </svg>
+                    </div>
+                    <label
+                        for="number-input-credit-card-input-card-expiration-input"
+                        class="sr-only"
+                        >Card expiration date:</label
+                    >
+                    <flowbite-datepicker
+                        class="contents"
+                        aria-label="Card expiration date:"
+                        ><input
+                            datepicker=""
+                            datepicker-format="mm/yy"
+                            id="number-input-credit-card-input-card-expiration-input"
+                            type="text"
+                            class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full ps-9 pe-3 py-2.5 shadow-xs placeholder:text-body"
+                            placeholder="12/23"
+                            required=""
+                            name="card-expiration-input"
+                    /></flowbite-datepicker>
+                </div>
+                <div class="col-span-1">
+                    <label
+                        for="number-input-credit-card-input-cvv-input"
+                        class="sr-only"
+                        >Card CVV code:</label
+                    >
+                    <input
+                        type="number"
+                        id="number-input-credit-card-input-cvv-input"
+                        aria-describedby="helper-text-explanation"
+                        class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                        placeholder="CVV"
+                        required=""
+                        name="cvv-input"
+                    />
+                </div>
+            </div>
+            <button
+                type="submit"
+                class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none"
+                id="number-input-credit-card-input-control-4"
+            >
+                Pay now
+            </button>
+        </form>
+    </div></flowbite-form
+>

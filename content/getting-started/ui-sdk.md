@@ -258,6 +258,78 @@ The following component pages include UI SDK integrations:
             </tr>
             <tr class="border-b bg-neutral-primary border-default">
                 <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "forms/file-input" >}}" class="text-fg-brand hover:underline">File Input</a>
+                </th>
+                <td class="px-6 py-4">Read selected file metadata and clear file selections</td>
+            </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "forms/search-input" >}}" class="text-fg-brand hover:underline">Search Input</a>
+                </th>
+                <td class="px-6 py-4">Enter queries and use category and location menus</td>
+            </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "forms/number-input" >}}" class="text-fg-brand hover:underline">Number Input</a>
+                </th>
+                <td class="px-6 py-4">Edit values, use counters, and select currencies</td>
+            </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "forms/phone-input" >}}" class="text-fg-brand hover:underline">Phone Input</a>
+                </th>
+                <td class="px-6 py-4">Enter phone numbers and select country codes</td>
+            </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "forms/select" >}}" class="text-fg-brand hover:underline">Select</a>
+                </th>
+                <td class="px-6 py-4">Choose single or multiple options</td>
+            </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "forms/textarea" >}}" class="text-fg-brand hover:underline">Textarea</a>
+                </th>
+                <td class="px-6 py-4">Write messages, comments, and longer text</td>
+            </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "forms/timepicker" >}}" class="text-fg-brand hover:underline">Timepicker</a>
+                </th>
+                <td class="px-6 py-4">Choose times, appointment slots, and scheduling options</td>
+            </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "forms/checkbox" >}}" class="text-fg-brand hover:underline">Checkbox</a>
+                </th>
+                <td class="px-6 py-4">Select and clear checkbox choices</td>
+            </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "forms/radio" >}}" class="text-fg-brand hover:underline">Radio</a>
+                </th>
+                <td class="px-6 py-4">Choose an option from a radio group</td>
+            </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "forms/toggle" >}}" class="text-fg-brand hover:underline">Toggle</a>
+                </th>
+                <td class="px-6 py-4">Read settings and switch them on or off</td>
+            </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "forms/range" >}}" class="text-fg-brand hover:underline">Range</a>
+                </th>
+                <td class="px-6 py-4">Read limits and adjust slider values</td>
+            </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "forms/floating-label" >}}" class="text-fg-brand hover:underline">Floating Label</a>
+                </th>
+                <td class="px-6 py-4">Fill fields while keeping floating labels and validation styles</td>
+            </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
                     <a href="{{< ref "components/gallery" >}}" class="text-fg-brand hover:underline">Gallery</a>
                 </th>
                 <td class="px-6 py-4">Read image descriptions, navigate sliders, and filter images by category</td>

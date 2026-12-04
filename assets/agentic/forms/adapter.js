@@ -12,10 +12,14 @@ export const flowbiteForm = definePrimitive({
         let previous = new Map();
         const controls = () =>
             [
-                ...host.querySelectorAll('input, textarea, select, button'),
+                ...host.querySelectorAll(
+                    'input, textarea, select, button, a[data-form-action]'
+                ),
             ].filter(
                 (el) =>
-                    el.closest('flowbite-form') === host && el.type !== 'hidden'
+                    el.closest('flowbite-form') === host &&
+                    !el.closest('flowbite-datepicker') &&
+                    el.type !== 'hidden'
             );
         const isCheckable = (el) =>
             el.matches('input[type="checkbox"], input[type="radio"]');
@@ -34,10 +38,12 @@ export const flowbiteForm = definePrimitive({
             text(
                 referencedText(el, 'aria-labelledby') ||
                     el.getAttribute('aria-label') ||
-                    [...(el.labels || [])]
-                        .map((item) => item.textContent)
-                        .join(' ') ||
-                    el.textContent ||
+                    text(
+                        [...(el.labels || [])]
+                            .map((item) => item.textContent)
+                            .join(' ')
+                    ) ||
+                    text(el.textContent || '') ||
                     el.name ||
                     el.id
             );
@@ -59,7 +65,10 @@ export const flowbiteForm = definePrimitive({
                 id: el.id,
                 value: el.id,
                 label: label(el),
-                type: el.getAttribute('role') === 'switch' ? 'switch' : el.type,
+                type:
+                    el.getAttribute('role') === 'switch'
+                        ? 'switch'
+                        : el.type || el.localName,
                 name: el.name,
                 disabled: disabled(el),
                 readOnly: Boolean(el.readOnly),
@@ -69,9 +78,30 @@ export const flowbiteForm = definePrimitive({
                         .filter((name) => el.hasAttribute(name))
                         .map((name) => [name, el.getAttribute(name)])
                 ),
+                ...(el.hasAttribute('data-form-input-counter')
+                    ? {
+                          counter: {
+                              min: el.getAttribute(
+                                  'data-form-input-counter-min'
+                              ),
+                              max: el.getAttribute(
+                                  'data-form-input-counter-max'
+                              ),
+                          },
+                      }
+                    : {}),
                 invalid:
                     el.getAttribute('aria-invalid') === 'true' ||
-                    !el.validity.valid,
+                    Boolean(el.validity && !el.validity.valid),
+                ...(el.hasAttribute('aria-expanded')
+                    ? {
+                          expanded: el.getAttribute('aria-expanded') === 'true',
+                          controls: el.getAttribute('aria-controls'),
+                      }
+                    : {}),
+                ...(el.type === 'file'
+                    ? { accept: el.accept, multiple: el.multiple }
+                    : {}),
                 description: referencedText(el, 'aria-describedby'),
                 ...(el.type === 'password'
                     ? { sensitive: true, filled: Boolean(el.value) }
@@ -92,7 +122,14 @@ export const flowbiteForm = definePrimitive({
             previous = new Map(
                 controls()
                     .filter((el) => el.type !== 'file')
-                    .map((el) => [el, isCheckable(el) ? el.checked : el.value])
+                    .map((el) => [
+                        el,
+                        el.matches('select[multiple]')
+                            ? value(el)
+                            : isCheckable(el)
+                            ? el.checked
+                            : el.value,
+                    ])
             );
         };
         const sync = () => {
@@ -131,6 +168,10 @@ export const flowbiteForm = definePrimitive({
             writing = true;
             try {
                 if (isCheckable(el)) el.checked = next;
+                else if (el.matches('select[multiple]'))
+                    [...el.options].forEach((option) => {
+                        option.selected = next.includes(option.value);
+                    });
                 else el.value = next;
                 const Event = el.ownerDocument.defaultView.Event;
                 el.dispatchEvent(new Event('input', { bubbles: true }));
@@ -140,6 +181,19 @@ export const flowbiteForm = definePrimitive({
                 sync();
             }
         };
+        const activate = (idOrLabel) => {
+            const buttons = controls().filter(
+                (el) =>
+                    el.matches('button, a[data-form-action]') &&
+                    (el.id === idOrLabel || label(el) === idOrLabel)
+            );
+            if (buttons.length !== 1)
+                throw new Error(
+                    'Use an unambiguous control ID or button label.'
+                );
+            control(buttons[0].id).click();
+            sync();
+        };
         return {
             getItems,
             sync,
@@ -147,20 +201,25 @@ export const flowbiteForm = definePrimitive({
                 const el = control(id);
                 if (
                     !el.matches(
-                        'textarea, select:not([multiple]), input:not([type="file"]):not([type="checkbox"]):not([type="radio"])'
+                        'textarea, select, input:not([type="file"]):not([type="checkbox"]):not([type="radio"])'
                     ) ||
-                    typeof next !== 'string'
+                    (el.matches('select[multiple]')
+                        ? !Array.isArray(next) ||
+                          !next.every((value) => typeof value === 'string')
+                        : typeof next !== 'string')
                 )
                     throw new Error(
-                        'Choose a text field or single select and a string value.'
+                        'Use a string value, or an array of option values for a multiple select.'
                     );
                 if (
                     el.localName === 'select' &&
-                    ![...el.options].some(
-                        (option) =>
-                            option.value === next &&
-                            !option.disabled &&
-                            !option.closest('optgroup[disabled]')
+                    !(Array.isArray(next) ? next : [next]).every((value) =>
+                        [...el.options].some(
+                            (option) =>
+                                option.value === value &&
+                                !option.disabled &&
+                                !option.closest('optgroup[disabled]')
+                        )
                     )
                 )
                     throw new Error(
@@ -176,15 +235,42 @@ export const flowbiteForm = definePrimitive({
                     );
                 update(el, checked);
             },
-            press: (buttonLabel) => {
-                const buttons = controls().filter(
-                    (el) =>
-                        el.localName === 'button' && label(el) === buttonLabel
-                );
-                if (buttons.length !== 1)
-                    throw new Error('Use an unambiguous button label.');
-                control(buttons[0].id).click();
+            focus: (id) => {
+                const el = control(id);
+                const target = el.getClientRects().length
+                    ? el
+                    : [
+                          ...host.querySelectorAll('[data-form-file-trigger]'),
+                      ].find(
+                          (trigger) => trigger.dataset.formFileTrigger === id
+                      ) || el.labels?.[0];
+                target?.focus({ preventScroll: true });
             },
+            clearFiles: (id) => {
+                const el = control(id);
+                if (el.type !== 'file') throw new Error('Choose a file input.');
+                if (
+                    dispatch(
+                        context,
+                        'onValueChange',
+                        { id, value: [] },
+                        { reason: 'clear' }
+                    )
+                )
+                    return;
+                writing = true;
+                try {
+                    el.value = '';
+                    const Event = el.ownerDocument.defaultView.Event;
+                    el.dispatchEvent(new Event('input', { bubbles: true }));
+                    el.dispatchEvent(new Event('change', { bubbles: true }));
+                } finally {
+                    writing = false;
+                    sync();
+                }
+            },
+            press: activate,
+            activate,
             bind: (root) => {
                 host = root;
                 const onInput = (event) => {
@@ -192,7 +278,11 @@ export const flowbiteForm = definePrimitive({
                     if (writing || !controls().includes(el)) return;
                     // File selection stays a native browser operation.
                     if (el.type !== 'file') {
-                        const next = isCheckable(el) ? el.checked : el.value;
+                        const next = el.matches('select[multiple]')
+                            ? value(el)
+                            : isCheckable(el)
+                            ? el.checked
+                            : el.value;
                         if (
                             next !== previous.get(el) &&
                             dispatch(
@@ -204,13 +294,21 @@ export const flowbiteForm = definePrimitive({
                         )
                             previous.forEach((value, field) => {
                                 if (isCheckable(field)) field.checked = value;
+                                else if (field.matches('select[multiple]'))
+                                    [...field.options].forEach((option) => {
+                                        option.selected = value.includes(
+                                            option.value
+                                        );
+                                    });
                                 else field.value = value;
                             });
                     }
                     sync();
                 };
                 const onClick = (event) => {
-                    const button = event.target.closest('button');
+                    const button = event.target.closest(
+                        'button, a[data-form-action]'
+                    );
                     if (!button || !controls().includes(button)) return;
                     if (
                         dispatch(
@@ -219,14 +317,17 @@ export const flowbiteForm = definePrimitive({
                             { id: button.id, label: label(button) },
                             { reason: 'press', event }
                         )
-                    )
+                    ) {
                         event.preventDefault();
+                        event.stopImmediatePropagation();
+                    }
+                    queueMicrotask(() => host.isConnected && sync());
                 };
                 const onReset = () =>
                     queueMicrotask(() => host.isConnected && sync());
                 host.addEventListener('input', onInput);
                 host.addEventListener('change', onInput);
-                host.addEventListener('click', onClick);
+                host.addEventListener('click', onClick, true);
                 host.addEventListener('reset', onReset);
                 const observer = new MutationObserver(sync);
                 observer.observe(host, {
@@ -243,6 +344,10 @@ export const flowbiteForm = definePrimitive({
                         'minlength',
                         'maxlength',
                         'pattern',
+                        'accept',
+                        'multiple',
+                        'aria-expanded',
+                        'aria-controls',
                         'aria-invalid',
                         'aria-label',
                         'aria-describedby',
@@ -253,7 +358,7 @@ export const flowbiteForm = definePrimitive({
                     observer.disconnect();
                     host.removeEventListener('input', onInput);
                     host.removeEventListener('change', onInput);
-                    host.removeEventListener('click', onClick);
+                    host.removeEventListener('click', onClick, true);
                     host.removeEventListener('reset', onReset);
                 };
             },
@@ -265,7 +370,14 @@ export const flowbiteForm = definePrimitive({
         }),
     }),
     agent: {
-        actions: ['setValue', 'setChecked', 'press'],
+        actions: [
+            'setValue',
+            'setChecked',
+            'press',
+            'activate',
+            'focus',
+            'clearFiles',
+        ],
         items: (api) => api.getItems(),
     },
 });
@@ -275,6 +387,15 @@ createParts(flowbiteForm, {
         tag: 'flowbite-form',
         display: 'contents',
         target: (el) => el.firstElementChild,
-        api: ['getItems', 'sync', 'setValue', 'setChecked', 'press'],
+        api: [
+            'getItems',
+            'sync',
+            'setValue',
+            'setChecked',
+            'press',
+            'activate',
+            'focus',
+            'clearFiles',
+        ],
     },
 });

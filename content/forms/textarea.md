@@ -19,7 +19,7 @@ From the examples on this page you will find multiple styles and variants of the
 
 Get started with the default example of a textarea component below.
 
-{{< example github="forms/textarea.md" show_dark=true >}}
+{{< example github="forms/textarea.md" show_dark=true agentic="textarea/textarea-example" agentic_label="textarea: Textarea example" >}}
 <label for="message" class="block mb-2.5 text-sm font-medium text-heading">Your message</label>
 <textarea id="message" rows="4" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full p-3.5 shadow-xs placeholder:text-body" placeholder="Write your thoughts here..."></textarea>
 {{< /example >}}
@@ -28,7 +28,7 @@ Get started with the default example of a textarea component below.
 
 If you want to add other actions as buttons alongside your textarea component, such as with a WYSIWYG editor, then you can use the example below.
 
-{{< example github="forms/textarea.md" show_dark=true >}}
+{{< example github="forms/textarea.md" show_dark=true agentic="textarea/wysiwyg-editor" agentic_label="textarea: WYSIWYG Editor" >}}
 <form>
    <div class="w-full mb-4 border border-default-medium rounded-base bg-neutral-secondary-medium shadow-xs">
        <div class="flex items-center justify-between px-3 py-2 border-b border-default-medium">
@@ -96,7 +96,7 @@ If you want to add other actions as buttons alongside your textarea component, s
 
 Most often the textarea component is used as the main text field input element in comment sections. Use this example to also apply a helper text and buttons below the textarea itself.
 
-{{< example github="forms/textarea.md" show_dark=true >}}
+{{< example github="forms/textarea.md" show_dark=true agentic="textarea/comment-box" agentic_label="textarea: Comment box" >}}
 <form>
    <div class="w-full mb-4 border border-default-medium rounded-base bg-neutral-secondary-medium shadow-xs">
        <div class="px-4 py-2 bg-neutral-secondary-medium rounded-t-base">
@@ -133,7 +133,7 @@ Most often the textarea component is used as the main text field input element i
 
 If you want to build a chatroom component you will usually want to use a textarea element to allow users to write multi-line chunks of text.
 
-{{< example github="forms/textarea.md" show_dark=true >}}
+{{< example github="forms/textarea.md" show_dark=true agentic="textarea/chatroom-input" agentic_label="textarea: Chatroom input" >}}
 <form>
     <label for="chat" class="sr-only">Your message</label>
     <div class="flex items-center px-3 py-2 rounded-base bg-neutral-secondary-soft">
@@ -153,3 +153,23 @@ If you want to build a chatroom component you will usually want to use a textare
     </div>
 </form>
 {{< /example >}}
+
+## UI SDK integration
+
+Use [UI SDK](https://ui-sdk.dev/) with Flowbite to allow AI agents to enter messages, comments, and longer text using the existing textarea controls.
+
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The examples include a `flowbite-form` adapter built with `definePrimitive` and `createParts`. Keep the wrapper and its field group labeled, and give every control a unique `id` and a `name` for form submission.
+
+Use `setValue(id, value)` to enter a value and `activate(id)` to activate a button by its snapshot ID, or `press` with its accessible label. Each control exposes its label, type, value, constraints, and validation state. Use `focus(id)` to move focus to a field. Disabled and read-only controls cannot be changed.
+
+Connect `snapshot`, `query`, and `act` to your agent’s tools. Listen for the cancelable `valuechange` and `action` events to connect your application. The interaction source is available through `event.detail.source`. Native input events, validation, and form submission continue to work.
+
+Examples with additional Flowbite controls include `connectFormControls` and require the Flowbite JavaScript package. Call this helper after adding the markup. Keep the `data-form-*` attributes from the UI SDK example so each control is initialized once. Use the trigger’s `activate` action to open a menu or dialog before interacting with its fields.

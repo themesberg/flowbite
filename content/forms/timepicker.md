@@ -22,7 +22,7 @@ The timepicker component is often used together with a datepicker so the more ad
 
 Use this example to show a simple input field with the native browser timepicker.
 
-{{< example github="components/timepicker.md" show_dark=true >}}
+{{< example github="components/timepicker.md" show_dark=true agentic="timepicker/default-timepicker" agentic_label="timepicker: Default timepicker" >}}
 <form class="max-w-[8rem] mx-auto">
     <label for="time" class="block mb-2 text-sm font-medium text-heading">Select time:</label>
     <div class="relative">
@@ -38,7 +38,7 @@ Use this example to show a simple input field with the native browser timepicker
 
 This example can be used to select a time via an input field where you can add an icon to the input group.
 
-{{< example github="components/timepicker.md" show_dark=true >}}
+{{< example github="components/timepicker.md" show_dark=true agentic="timepicker/timepicker-with-icon" agentic_label="timepicker: Timepicker with icon" >}}
 <form class="max-w-[8.5rem] mx-auto">
     <label for="time" class="block mb-2 text-sm font-medium text-heading">Select time:</label>
     <div class="flex">
@@ -54,7 +54,7 @@ This example can be used to select a time via an input field where you can add a
 
 Use this example to show a timepicker together with a dropdown menu where you can add options such as selecting the timezone or the duration of an event in minutes or hours.
 
-{{< example github="components/timepicker.md" iframeHeight="300" show_dark=true >}}
+{{< example github="components/timepicker.md" iframeHeight="300" show_dark=true agentic="timepicker/timepicker-with-dropdown" agentic_label="timepicker: Timepicker with dropdown" >}}
 <form class="max-w-[13rem] mx-auto">
     <label for="time" class="block mb-2 text-sm font-medium text-heading">Select time:</label>
     <div class="flex">
@@ -90,7 +90,7 @@ Use this example to show a timepicker together with a dropdown menu where you ca
 
 Use this example to show a select input next to the timepicker to select an option like a timezone.
 
-{{< example class="flex justify-center" github="components/timepicker.md" show_dark=true >}}
+{{< example class="flex justify-center" github="components/timepicker.md" show_dark=true agentic="timepicker/timepicker-with-select" agentic_label="timepicker: Timepicker with select" >}}
 <form>
     <label for="time" class="block mb-2 text-sm font-medium text-heading">Select time:</label>
     <div class="flex">
@@ -117,7 +117,7 @@ Use this example to show a select input next to the timepicker to select an opti
 
 Use this example to select a time interval using two input field often used for the duration of an event.
 
-{{< example github="components/timepicker.md" show_dark=true >}}
+{{< example github="components/timepicker.md" show_dark=true agentic="timepicker/timepicker-range-selector" agentic_label="timepicker: Timepicker range selector" >}}
 <form class="max-w-[16rem] mx-auto grid grid-cols-2 gap-4">
     <div>
         <label for="start-time" class="block mb-2 text-sm font-medium text-heading">Start time:</label>
@@ -152,7 +152,7 @@ $saveTimeButton.addEventListener('click', function() {
     // save time code and then hide the dropdown
     dropdown.hide();
 });
-` >}}
+` agentic="timepicker/timerange-with-dropdown" agentic_label="timepicker: Timerange with dropdown" >}}
 <button id="dropdownTimepickerButton" data-dropdown-toggle="dropdownTimepicker" class="inline-flex items-center text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none" type="button">
 Choose time 
 <svg class="w-4 h-4 ms-1.5 -me-0.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
@@ -191,7 +191,7 @@ Choose time
 
 Use this example to show or hide the timepicker when clicking on an trigger element.
 
-{{< example class="flex items-center justify-center" github="components/timepicker.md" show_dark=true iframeHeight="190" >}}
+{{< example class="flex items-center justify-center" github="components/timepicker.md" show_dark=true iframeHeight="190" agentic="timepicker/timerange-picker-with-toggle" agentic_label="timepicker: Timerange picker with toggle" >}}
 <div class="w-[16rem]">
     <button id="selectTimeToggle" data-collapse-toggle="time-range-container" type="button" class="text-fg-brand text-base font-medium hover:underline p-0 inline-flex items-center mb-2">Select time 
       <svg class="w-5 h-5 ms-1.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
@@ -225,7 +225,7 @@ Use this example to show or hide the timepicker when clicking on an trigger elem
 
 This is an advanced example that you can use to show the details of an event and select a date of the event based on the [Flowbite Datepicker](https://flowbite.com/docs/components/datepicker/) and select the time using a predefined set of time intervals based on checkbox elements.
 
-{{< example github="components/timepicker.md" show_dark=true >}}
+{{< example github="components/timepicker.md" show_dark=true agentic="timepicker/inline-timepicker-buttons" agentic_label="timepicker: Inline timepicker buttons" >}}
 <h2 class="text-xl text-heading font-semibold mb-2">Digital Transformation</h2>
 <div class="flex items-center space-x-4 rtl:space-x-reverse mb-3">
    <div class="flex items-center">
@@ -363,7 +363,7 @@ This is an advanced example that you can use to show the details of an event and
 
 Use this example to select a date and time inside of a modal component based on the [Flowbite Datepicker](https://flowbite.com/docs/components/datepicker/) and select a time interval using checkbox elements with predefined time values for event time scheduling.
 
-{{< example github="components/timepicker.md" class="flex justify-center" show_dark=true iframeHeight="880" >}}
+{{< example github="components/timepicker.md" class="flex justify-center" show_dark=true iframeHeight="880" agentic="timepicker/modal-with-timepicker" agentic_label="timepicker: Modal with timepicker" >}}
 <button type="button" data-modal-target="timepicker-modal" data-modal-toggle="timepicker-modal" class="inline-flex items-center justify-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
    <svg class="w-4 h-4 me-1.5 -ms-0.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
    Schedule appointment
@@ -490,7 +490,7 @@ Use this example to select a date and time inside of a modal component based on 
 
 Use this example to show multiple time interval selections inside of a drawer component to schedule time based on multiple entries (ie. days of the week) using the native browser time selection input element.
 
-{{< example github="components/timepicker.md" class="flex justify-center" show_dark=true iframeHeight="880" >}}
+{{< example github="components/timepicker.md" class="flex justify-center" show_dark=true iframeHeight="880" agentic="timepicker/drawer-with-timepicker" agentic_label="timepicker: Drawer with timepicker" >}}
 <!-- drawer init and show -->
 <div class="text-center">
    <button class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none" type="button" data-drawer-target="drawer-timepicker" data-drawer-show="drawer-timepicker" aria-controls="drawer-timepicker">
@@ -730,3 +730,23 @@ Use this example to show multiple time interval selections inside of a drawer co
    </form>
 </div>
 {{< /example >}}
+
+## UI SDK integration
+
+Use [UI SDK](https://ui-sdk.dev/) with Flowbite to allow AI agents to choose times and timezones, select appointment slots, and use scheduling dialogs.
+
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The examples include a `flowbite-form` adapter built with `definePrimitive` and `createParts`. Keep the wrapper and its field group labeled, and give every control a unique `id` and a `name` for form submission.
+
+Use `setValue(id, value)` to enter a value and `activate(id)` to activate a button by its snapshot ID, or `press` with its accessible label. Each control exposes its label, type, value, constraints, and validation state. Use `focus(id)` to move focus to a field. Disabled and read-only controls cannot be changed. Use `HH:mm` for time values and keep them within the field’s limits. Calendar examples also include the `flowbite-datepicker` adapter for selecting dates.
+
+Connect `snapshot`, `query`, and `act` to your agent’s tools. Listen for the cancelable `valuechange` and `action` events to connect your application. The interaction source is available through `event.detail.source`. Native input events, validation, and form submission continue to work.
+
+Examples with additional Flowbite controls include `connectFormControls` and require the Flowbite JavaScript package. Call this helper after adding the markup. Keep the `data-form-*` attributes from the UI SDK example so each control is initialized once. Use the trigger’s `activate` action to open a menu or dialog before interacting with its fields.

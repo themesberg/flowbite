@@ -32,7 +32,7 @@ function demoValue(field, label) {
 
 export function createFormSimulation(
     wrapper,
-    { submitSelector = 'button[type="submit"]' } = {}
+    { submitSelector = 'button[type="submit"]', sampleValue = demoValue } = {}
 ) {
     const document = wrapper.ownerDocument;
     const agent = createAgent();
@@ -161,7 +161,8 @@ export function createFormSimulation(
                     } else {
                         await act(root, 'setValue', [
                             field.id,
-                            demoValue(field, item.label),
+                            sampleValue(field, item.label) ??
+                                demoValue(field, item.label),
                         ]);
                     }
                     await pause(450, signal);

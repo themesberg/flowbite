@@ -152,7 +152,10 @@ export function createDropdownSimulation(wrapper) {
                 ]);
             }
         };
-        signal.addEventListener('abort', restore, { once: true });
+        // A cancelable SDK event fires before its state is applied. Restore
+        // after that action completes if the preview is stopped in the event.
+        const onAbort = () => queueMicrotask(restore);
+        signal.addEventListener('abort', onAbort, { once: true });
         try {
             if (navigation && navigation.getClientRects().length && navHidden) {
                 await highlight(navigation);
@@ -268,7 +271,7 @@ export function createDropdownSimulation(wrapper) {
                 await pause(300, signal);
             }
         } finally {
-            signal.removeEventListener('abort', restore);
+            signal.removeEventListener('abort', onAbort);
             restore();
             selection.destroy();
         }

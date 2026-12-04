@@ -161,7 +161,9 @@
     {{- $javascriptCode = printf "// Install Flowbite: npm install flowbite\nimport { %s } from 'flowbite';\n\n// Initialize after the HTML has been added to the page.\n%s" $initializers $calls -}}
   {{- else if eq .Component "footer" -}}
     {{- $javascriptCode = "// These footer styles and native links do not require JavaScript.\n// Set each link's href to your website's pages or social profiles." -}}
-  {{- else if eq .Component "forms" -}}
+  {{- else if and (eq .Component "input-field") (in .Markup "data-dropdown-toggle") -}}
+    {{- $javascriptCode = "// Install Flowbite: npm install flowbite\nimport { initDropdowns } from 'flowbite';\n\n// Initialize after the HTML has been added to the page.\ninitDropdowns();\n\n// Connect category links and the Search button to your application's search.\n// The input uses native browser validation." -}}
+  {{- else if in (slice "forms" "input-field") .Component -}}
     {{- $javascriptCode = "// These forms use native HTML controls and browser validation.\n// No Flowbite JavaScript initialization is required.\n// Give controls a name for FormData and handle the form's submit event\n// to connect it to your application." -}}
   {{- else if eq .Component "indicators" -}}
     {{- $javascriptCode = "// These indicators use HTML and Tailwind CSS.\n// No JavaScript initialization is required.\n// Update counts and status from your application state." -}}

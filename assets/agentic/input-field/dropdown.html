@@ -1,0 +1,128 @@
+<flowbite-form class="contents" aria-label="Search with categories"
+    ><form aria-label="Search with categories">
+        <label
+            for="input-field-dropdown-search-dropdown"
+            class="sr-only mb-2 text-sm font-medium text-gray-900 dark:text-white"
+            >Search products</label
+        >
+        <flowbite-dropdown
+            class="shadow-xs rounded-base flex -space-x-0.5"
+            aria-label="Search categories"
+            placement="bottom"
+        >
+            <button
+                id="input-field-dropdown-dropdown-button"
+                type="button"
+                class="text-body bg-neutral-secondary-medium border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-neutral-tertiary rounded-s-base z-10 box-border inline-flex shrink-0 items-center border px-4 py-2.5 text-sm font-medium leading-5 focus:outline-none focus:ring-4"
+            >
+                <svg
+                    class="me-1.5 h-4 w-4"
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M9.143 4H4.857A.857.857 0 0 0 4 4.857v4.286c0 .473.384.857.857.857h4.286A.857.857 0 0 0 10 9.143V4.857A.857.857 0 0 0 9.143 4Zm10 0h-4.286a.857.857 0 0 0-.857.857v4.286c0 .473.384.857.857.857h4.286A.857.857 0 0 0 20 9.143V4.857A.857.857 0 0 0 19.143 4Zm-10 10H4.857a.857.857 0 0 0-.857.857v4.286c0 .473.384.857.857.857h4.286a.857.857 0 0 0 .857-.857v-4.286A.857.857 0 0 0 9.143 14Zm10 0h-4.286a.857.857 0 0 0-.857.857v4.286c0 .473.384.857.857.857h4.286a.857.857 0 0 0 .857-.857v-4.286a.857.857 0 0 0-.857-.857Z"
+                    ></path>
+                </svg>
+                All categories
+                <svg
+                    class="ms-1.5 h-4 w-4"
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="m19 9-7 7-7-7"
+                    ></path>
+                </svg>
+            </button>
+            <flowbite-dropdown-content class="contents"
+                ><div
+                    id="input-field-dropdown-dropdown"
+                    class="bg-neutral-primary-medium border-default-medium rounded-base z-10 hidden w-44 border shadow-lg"
+                >
+                    <ul
+                        class="text-body p-2 text-sm font-medium"
+                        aria-labelledby="input-field-dropdown-dropdown-button"
+                    >
+                        <li>
+                            <a
+                                href="#"
+                                class="hover:bg-neutral-tertiary-medium hover:text-heading block rounded-md p-2"
+                                >Shopping</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="#"
+                                class="hover:bg-neutral-tertiary-medium hover:text-heading block rounded-md p-2"
+                                >Images</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="#"
+                                class="hover:bg-neutral-tertiary-medium hover:text-heading block rounded-md p-2"
+                                >News</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="#"
+                                class="hover:bg-neutral-tertiary-medium hover:text-heading block rounded-md p-2"
+                                >Finance</a
+                            >
+                        </li>
+                    </ul>
+                </div></flowbite-dropdown-content
+            >
+            <input
+                type="search"
+                id="input-field-dropdown-search-dropdown"
+                class="bg-neutral-secondary-medium border-default-medium text-heading focus:ring-brand focus:border-brand placeholder:text-body block w-full min-w-0 border px-3 py-2.5 text-sm"
+                placeholder="Search for products"
+                required=""
+                name="search-dropdown"
+            />
+            <button
+                type="button"
+                class="bg-brand hover:bg-brand-strong focus:ring-brand-medium shadow-xs rounded-e-base box-border inline-flex items-center border border-transparent px-4 py-2.5 text-sm font-medium leading-5 text-white focus:outline-none focus:ring-4"
+                id="input-field-dropdown-button-3"
+                data-input-search=""
+            >
+                <svg
+                    class="me-1.5 h-4 w-4"
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-width="2"
+                        d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"
+                    ></path>
+                </svg>
+                Search
+            </button>
+        </flowbite-dropdown>
+    </form></flowbite-form
+>

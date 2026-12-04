@@ -19,7 +19,7 @@ On this page you will find all of the input types based on multiple variants, st
 
 Use this example as a generic form element which includes multiple input fields types such as text, email, password, number, URL, and phone number and use the grid layout to add multiple columns and rows.
 
-{{< example github="forms/input-field.md" show_dark=true >}}
+{{< example github="forms/input-field.md" show_dark=true agentic="input-field/default" agentic_label="Input fields" >}}
 <form>
     <div class="grid gap-6 mb-6 md:grid-cols-2">
         <div>
@@ -73,22 +73,22 @@ Use this example as a generic form element which includes multiple input fields 
 
 Use the following examples to apply a small, default or large size for the input fields.
 
-{{< example class="space-y-6" github="forms/input-field.md" show_dark=true >}}
+{{< example class="space-y-6" github="forms/input-field.md" show_dark=true agentic="input-field/sizes" agentic_label="Input sizes" >}}
         <div>
-            <label for="visitors" class="block mb-2.5 text-sm font-medium text-heading">Small Input</label>
-            <input type="text" id="visitors" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-2.5 py-2 shadow-xs placeholder:text-body" placeholder="" required />
+            <label for="input-size-1" class="block mb-2.5 text-sm font-medium text-heading">Small Input</label>
+            <input type="text" id="input-size-1" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-2.5 py-2 shadow-xs placeholder:text-body" placeholder="" required />
         </div>
         <div>
-            <label for="visitors" class="block mb-2.5 text-sm font-medium text-heading">Base Input</label>
-            <input type="text" id="visitors" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="" required />
+            <label for="input-size-2" class="block mb-2.5 text-sm font-medium text-heading">Base Input</label>
+            <input type="text" id="input-size-2" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="" required />
         </div>
         <div>
-            <label for="visitors" class="block mb-2.5 text-sm font-medium text-heading">Large Input</label>
-            <input type="text" id="visitors" class="bg-neutral-secondary-medium border border-default-medium text-heading text-base rounded-base focus:ring-brand focus:border-brand block w-full px-3.5 py-3 shadow-xs placeholder:text-body" placeholder="" required />
+            <label for="input-size-3" class="block mb-2.5 text-sm font-medium text-heading">Large Input</label>
+            <input type="text" id="input-size-3" class="bg-neutral-secondary-medium border border-default-medium text-heading text-base rounded-base focus:ring-brand focus:border-brand block w-full px-3.5 py-3 shadow-xs placeholder:text-body" placeholder="" required />
         </div>
         <div>
-            <label for="visitors" class="block mb-2.5 text-sm font-medium text-heading">Extra Large Input</label>
-            <input type="text" id="visitors" class="bg-neutral-secondary-medium border border-default-medium text-heading text-base rounded-base focus:ring-brand focus:border-brand block w-full px-4 py-3.5 shadow-xs placeholder:text-body" placeholder="" required />
+            <label for="input-size-4" class="block mb-2.5 text-sm font-medium text-heading">Extra Large Input</label>
+            <input type="text" id="input-size-4" class="bg-neutral-secondary-medium border border-default-medium text-heading text-base rounded-base focus:ring-brand focus:border-brand block w-full px-4 py-3.5 shadow-xs placeholder:text-body" placeholder="" required />
         </div>
 {{< /example >}}
 
@@ -96,7 +96,7 @@ Use the following examples to apply a small, default or large size for the input
 
 Get started with this example if you want to apply the disabled state to an input field.
 
-{{< example class="space-y-6" github="forms/input-field.md" show_dark=true >}}
+{{< example class="space-y-6" github="forms/input-field.md" show_dark=true agentic="input-field/disabled" agentic_label="Disabled inputs" >}}
 <input type="text" id="disabled-input" aria-label="disabled input" class="bg-neutral-secondary-medium border border-default-medium text-fg-disabled text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" value="Disabled input" disabled>
 <input type="text" id="disabled-input-2" aria-label="disabled input 2" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" value="Disabled readonly input" disabled readonly>
 {{< /example >}}
@@ -105,7 +105,7 @@ Get started with this example if you want to apply the disabled state to an inpu
 
 Use the following example to apply validation styles for success and error messages.
 
-{{< example github="forms/input-field.md" show_dark=true >}}
+{{< example github="forms/input-field.md" show_dark=true agentic="input-field/validation" agentic_label="Input validation" >}}
 <div class="mb-6">
   <label for="success" class="block mb-2.5 text-sm font-medium text-fg-success-strong">Your name</label>
   <input type="text" id="success" class="bg-success-soft border border-success-subtle text-fg-success-strong text-sm rounded-base focus:ring-success focus:border-success block w-full px-3 py-2.5 shadow-xs placeholder:text-fg-success-strong" placeholder="Success input">
@@ -122,7 +122,7 @@ Use the following example to apply validation styles for success and error messa
 
 This example can be used to add a descriptive icon or additional text inside the input field.
 
-{{< example class="space-y-6" github="forms/input-field.md" show_dark=true >}}
+{{< example class="space-y-6" github="forms/input-field.md" show_dark=true agentic="input-field/group" agentic_label="Input groups" >}}
 <label for="input-group-1" class="block mb-2.5 text-sm font-medium text-heading">Your Email</label>
 <div class="relative">
   <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
@@ -151,7 +151,7 @@ https://
 
 Use this example to show a helper text below the input field for additional explanation and links.
 
-{{< example github="forms/input-field.md" show_dark=true >}}
+{{< example github="forms/input-field.md" show_dark=true agentic="input-field/helper-text" agentic_label="Email with helper text" >}}
 <label for="input-group-1" class="block mb-2.5 text-sm font-medium text-heading">Your Email</label>
 <div class="relative">
   <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
@@ -166,7 +166,7 @@ Use this example to show a helper text below the input field for additional expl
 
 Get started with this example where the submit button is positioned inside the input field.
 
-{{< example github="forms/input-field.md" show_dark=true >}}
+{{< example github="forms/input-field.md" show_dark=true agentic="input-field/search" agentic_label="Search input" >}}
 <form>   
     <label for="search" class="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white">Search</label>
     <div class="relative">
@@ -187,10 +187,10 @@ Get started with this example where the submit button is positioned inside the i
 
 Use this example to show a dropdown menu right next to the input field.
 
-{{< example github="forms/input-field.md" show_dark=true iframeHeight="290" >}}
+{{< example github="forms/input-field.md" show_dark=true iframeHeight="290" agentic="input-field/dropdown" agentic_label="Search with categories" >}}
 <form>
     <div class="flex shadow-xs rounded-base -space-x-0.5">
-        <label for="search-dropdown" class="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white">Your Email</label>
+        <label for="search-dropdown" class="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white">Search products</label>
         <button id="dropdown-button" data-dropdown-toggle="dropdown" type="button" class="inline-flex items-center shrink-0 z-10 text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-s-base text-sm px-4 py-2.5 focus:outline-none">
             <svg class="w-4 h-4 me-1.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.143 4H4.857A.857.857 0 0 0 4 4.857v4.286c0 .473.384.857.857.857h4.286A.857.857 0 0 0 10 9.143V4.857A.857.857 0 0 0 9.143 4Zm10 0h-4.286a.857.857 0 0 0-.857.857v4.286c0 .473.384.857.857.857h4.286A.857.857 0 0 0 20 9.143V4.857A.857.857 0 0 0 19.143 4Zm-10 10H4.857a.857.857 0 0 0-.857.857v4.286c0 .473.384.857.857.857h4.286a.857.857 0 0 0 .857-.857v-4.286A.857.857 0 0 0 9.143 14Zm10 0h-4.286a.857.857 0 0 0-.857.857v4.286c0 .473.384.857.857.857h4.286a.857.857 0 0 0 .857-.857v-4.286a.857.857 0 0 0-.857-.857Z"/></svg>
             All categories
@@ -212,7 +212,7 @@ Use this example to show a dropdown menu right next to the input field.
                 </li>
             </ul>
         </div>
-        <input type="search" id="search-dropdown" id="input-group-1" class="px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm focus:ring-brand focus:border-brand block w-full placeholder:text-body" placeholder="Search for products" required>
+        <input type="search" id="search-dropdown" class="min-w-0 px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm focus:ring-brand focus:border-brand block w-full placeholder:text-body" placeholder="Search for products" required>
         <button type="button" class="inline-flex items-center  text-white bg-brand hover:bg-brand-strong box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-e-base text-sm px-4 py-2.5 focus:outline-none">
         <svg class="w-4 h-4 me-1.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
         Search
@@ -220,3 +220,23 @@ Use this example to show a dropdown menu right next to the input field.
     </div>
 </form>
 {{< /example >}}
+
+## UI SDK integration
+
+Use [UI SDK](https://ui-sdk.dev/) with Flowbite to allow AI agents to read input labels and helper text, enter values, and use search controls and category menus. The integration keeps the native input types, validation, disabled states, and Flowbite styles.
+
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The examples include a `flowbite-form` adapter built with `definePrimitive` and `createParts`. Wrap the inputs or native form with this element. Use the same accessible label on the wrapper and its native form or field group. Keep each input's unique `id`, associated label, and `name` attribute. Use `aria-describedby` to connect helper or validation messages and `aria-invalid` to expose errors from your application.
+
+Connect `snapshot`, `query`, and `act` to your agent's tools. Each field exposes its label, type, value, validation state, and constraints. Use `setValue(id, text)` to enter a value, `setChecked(id, checked)` to change a checkbox, and `press(buttonLabel)` to activate a button. Disabled and read-only fields cannot be changed, and password values are omitted from snapshots.
+
+Listen for the cancelable `valuechange` and `action` events to connect your application. The interaction source is available through `event.detail.source`. Native input events, form validation, and submission continue to work. Use the form's `submit` event and `FormData` to process values, or handle the Search button's action to update search results.
+
+The dropdown example also includes the `flowbite-dropdown` adapter and requires Flowbite's JavaScript package. Use `setOpen` to open the category menu and `press` to select an item by its label. Connect the dropdown's `action` event to your application's category filter.

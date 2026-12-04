@@ -99,22 +99,21 @@ export function initiateAgentPreview(element) {
 
     const sizeFrame = (frame) => {
         const preview = frame.contentDocument;
-        const dropdownHeight =
-            markup.dataset.agenticComponent === 'dropdowns'
-                ? reserveDropdownPreviewSpace(preview)
-                : markup.dataset.agenticComponent === 'mega-menu'
-                ? reserveMegaMenuPreviewSpace(preview)
-                : markup.dataset.agenticComponent === 'navbar'
-                ? reserveNavbarPreviewSpace(preview)
-                : markup.dataset.agenticComponent === 'popover'
-                ? reservePopoverPreviewSpace(preview)
-                : ['tooltips', 'qr-code'].includes(
-                      markup.dataset.agenticComponent
-                  )
-                ? reserveTooltipPreviewSpace(preview)
-                : markup.dataset.agenticComponent === 'speed-dial'
-                ? reserveSpeedDialPreviewSpace(preview)
-                : undefined;
+        const dropdownHeight = ['dropdowns', 'input-field'].includes(
+            markup.dataset.agenticComponent
+        )
+            ? reserveDropdownPreviewSpace(preview)
+            : markup.dataset.agenticComponent === 'mega-menu'
+            ? reserveMegaMenuPreviewSpace(preview)
+            : markup.dataset.agenticComponent === 'navbar'
+            ? reserveNavbarPreviewSpace(preview)
+            : markup.dataset.agenticComponent === 'popover'
+            ? reservePopoverPreviewSpace(preview)
+            : ['tooltips', 'qr-code'].includes(markup.dataset.agenticComponent)
+            ? reserveTooltipPreviewSpace(preview)
+            : markup.dataset.agenticComponent === 'speed-dial'
+            ? reserveSpeedDialPreviewSpace(preview)
+            : undefined;
         if (['card', 'tabs'].includes(markup.dataset.agenticComponent)) {
             reserveCardPanelHeight(preview);
         }

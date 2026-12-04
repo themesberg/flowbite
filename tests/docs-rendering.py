@@ -75,10 +75,11 @@ def check_output(project, output):
             assert code.strip() in parser.blocks, (slug, 'Incomplete code block', code[:60])
         markdown = (output / f'getting-started/{slug}/index.md').read_text()
         assert not re.search(r'\{\{[<%]', markdown), slug
-    for slug in COMPONENTS:
-        html = (output / f'components/{slug}/index.html').read_text()
+    for route in [f'components/{slug}' for slug in COMPONENTS] + ['forms/input-field']:
+        slug = route.rsplit('/', 1)[-1]
+        html = (output / f'{route}/index.html').read_text()
         assert not re.search(r'\{\{(?:<|&lt;)|(?:>|&gt;)\}\}|\ufffd', html), slug
-        source = (project / f'content/components/{slug}.md').read_text()
+        source = (project / f'content/{route}.md').read_text()
         parser = CodeBlocks()
         parser.feed(html)
         for code in re.findall(r'\{\{< code .*?>\}\}(.*?)\{\{< /code >\}\}', source, re.S):
@@ -99,6 +100,7 @@ def check_output(project, output):
     assert 'to set up Tailwind CSS and Flowbite before continuing.' in sdk
     for component in COMPONENTS:
         assert re.search(rf'href="https?://[^"/]+/docs/components/{component}/" class="text-fg-brand hover:underline"', sdk), component
+    assert re.search(r'href="https?://[^"/]+/docs/forms/input-field/" class="text-fg-brand hover:underline"', sdk)
     mcp = (output / 'getting-started/mcp-ui/index.html').read_text()
     for text in ['Install dependencies using NPM', 'Run a local development server',
                  'This command will run', 'Web component', 'Finally, register the widget',
@@ -151,6 +153,21 @@ def check_output(project, output):
     source = (project / 'content/components/forms.md').read_text()
     for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
         assert markup.strip() in parser.blocks, 'Incomplete vanilla form markup'
+
+    inputs = (output / 'forms/input-field/index.html').read_text()
+    assert inputs.count('data-agentic-component="input-field"') == 8
+    assert inputs.count('>UI SDK</button>') == 8
+    markdown = (output / 'forms/input-field/index.md').read_text()
+    for example in (project / 'assets/agentic/input-field').glob('*.html'):
+        assert example.read_text().strip() in markdown, example.name
+    for integration in ['flowbiteForm', 'flowbiteDropdown', 'setValue', 'setChecked', 'initDropdowns']:
+        assert integration in markdown, integration
+    assert 'initAccordions' not in markdown
+    parser = CodeBlocks()
+    parser.feed(inputs)
+    source = (project / 'content/forms/input-field.md').read_text()
+    for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
+        assert markup.strip() in parser.blocks, 'Incomplete vanilla input field markup'
 
     gallery = (output / 'components/gallery/index.html').read_text()
     assert gallery.count('data-agentic-component="gallery"') == 7
@@ -792,6 +809,7 @@ def main():
             routes = [path.relative_to(output) for path in output.rglob('index.md')]
             routes += [Path(f'components/{slug}/index.html') for slug in COMPONENTS]
             routes.append(Path('components/forms/index.html'))
+            routes.append(Path('forms/input-field/index.html'))
             routes.append(Path('plugins/datepicker/index.html'))
             routes += [Path(f'getting-started/{slug}/index.html') for slug in ['ui-sdk', 'mcp-ui', 'react', 'changelog']]
 
@@ -838,8 +856,8 @@ def main():
                 # by Hugo. Appending text cannot detect stale shortcode offsets.
                 for replacement in ['UI SDK (agentic code) tab', 'UI SDK tab']:
                     offset = len(log.read_text())
-                    for slug in COMPONENTS:
-                        target = project / f'content/components/{slug}.md'
+                    for route in [f'components/{slug}' for slug in COMPONENTS] + ['forms/input-field']:
+                        target = project / f'content/{route}.md'
                         original = 'UI SDK tab' if 'agentic code' in replacement else 'UI SDK (agentic code) tab'
                         target.write_text(target.read_text().replace(original, replacement))
                     wait_for_rebuild(offset)

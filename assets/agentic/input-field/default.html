@@ -1,0 +1,169 @@
+<flowbite-form class="contents" aria-label="Input fields"
+    ><form aria-label="Input fields">
+        <div class="mb-6 grid gap-6 md:grid-cols-2">
+            <div>
+                <label
+                    for="input-field-default-first_name"
+                    class="text-heading mb-2.5 block text-sm font-medium"
+                    >First name</label
+                >
+                <input
+                    type="text"
+                    id="input-field-default-first_name"
+                    class="bg-neutral-secondary-medium border-default-medium text-heading rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body block w-full border px-3 py-2.5 text-sm"
+                    placeholder="John"
+                    required=""
+                    name="first_name"
+                />
+            </div>
+            <div>
+                <label
+                    for="input-field-default-last_name"
+                    class="text-heading mb-2.5 block text-sm font-medium"
+                    >Last name</label
+                >
+                <input
+                    type="text"
+                    id="input-field-default-last_name"
+                    class="bg-neutral-secondary-medium border-default-medium text-heading rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body block w-full border px-3 py-2.5 text-sm"
+                    placeholder="Doe"
+                    required=""
+                    name="last_name"
+                />
+            </div>
+            <div>
+                <label
+                    for="input-field-default-company"
+                    class="text-heading mb-2.5 block text-sm font-medium"
+                    >Company</label
+                >
+                <input
+                    type="text"
+                    id="input-field-default-company"
+                    class="bg-neutral-secondary-medium border-default-medium text-heading rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body block w-full border px-3 py-2.5 text-sm"
+                    placeholder="Flowbite"
+                    required=""
+                    name="company"
+                />
+            </div>
+            <div>
+                <label
+                    for="input-field-default-phone"
+                    class="text-heading mb-2.5 block text-sm font-medium"
+                    >Phone number</label
+                >
+                <input
+                    type="tel"
+                    id="input-field-default-phone"
+                    class="bg-neutral-secondary-medium border-default-medium text-heading rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body block w-full border px-3 py-2.5 text-sm"
+                    placeholder="123-45-678"
+                    pattern="[0-9]{3}-[0-9]{2}-[0-9]{3}"
+                    required=""
+                    name="phone"
+                />
+            </div>
+            <div>
+                <label
+                    for="input-field-default-website"
+                    class="text-heading mb-2.5 block text-sm font-medium"
+                    >Website URL</label
+                >
+                <input
+                    type="url"
+                    id="input-field-default-website"
+                    class="bg-neutral-secondary-medium border-default-medium text-heading rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body block w-full border px-3 py-2.5 text-sm"
+                    placeholder="flowbite.com"
+                    required=""
+                    name="website"
+                />
+            </div>
+            <div>
+                <label
+                    for="input-field-default-visitors"
+                    class="text-heading mb-2.5 block text-sm font-medium"
+                    >Unique visitors (per month)</label
+                >
+                <input
+                    type="number"
+                    id="input-field-default-visitors"
+                    class="bg-neutral-secondary-medium border-default-medium text-heading rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body block w-full border px-3 py-2.5 text-sm"
+                    placeholder=""
+                    required=""
+                    name="visitors"
+                />
+            </div>
+        </div>
+        <div class="mb-6">
+            <label
+                for="input-field-default-email"
+                class="text-heading mb-2.5 block text-sm font-medium"
+                >Email address</label
+            >
+            <input
+                type="email"
+                id="input-field-default-email"
+                class="bg-neutral-secondary-medium border-default-medium text-heading rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body block w-full border px-3 py-2.5 text-sm"
+                placeholder="john.doe@company.com"
+                required=""
+                name="email"
+            />
+        </div>
+        <div class="mb-6">
+            <label
+                for="input-field-default-password"
+                class="text-heading mb-2.5 block text-sm font-medium"
+                >Password</label
+            >
+            <input
+                type="password"
+                id="input-field-default-password"
+                class="bg-neutral-secondary-medium border-default-medium text-heading rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body block w-full border px-3 py-2.5 text-sm"
+                placeholder="•••••••••"
+                required=""
+                name="password"
+            />
+        </div>
+        <div class="mb-6">
+            <label
+                for="input-field-default-confirm_password"
+                class="text-heading mb-2.5 block text-sm font-medium"
+                >Confirm password</label
+            >
+            <input
+                type="password"
+                id="input-field-default-confirm_password"
+                class="bg-neutral-secondary-medium border-default-medium text-heading rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body block w-full border px-3 py-2.5 text-sm"
+                placeholder="•••••••••"
+                required=""
+                name="confirm_password"
+            />
+        </div>
+        <div class="mb-6 flex items-start">
+            <div class="flex h-5 items-center">
+                <input
+                    id="input-field-default-remember"
+                    type="checkbox"
+                    value=""
+                    class="border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-brand-soft h-4 w-4 border focus:ring-2"
+                    required=""
+                    name="remember"
+                />
+            </div>
+            <label
+                for="input-field-default-remember"
+                class="ms-2 text-heading text-sm font-medium"
+                >I agree with the
+                <a href="#" class="text-fg-brand hover:underline"
+                    >terms and conditions</a
+                >.</label
+            >
+        </div>
+        <button
+            type="submit"
+            class="bg-brand hover:bg-brand-strong focus:ring-brand-medium shadow-xs rounded-base box-border border border-transparent px-4 py-2.5 text-sm font-medium leading-5 text-white focus:outline-none focus:ring-4"
+            id="input-field-default-button-11"
+        >
+            Submit
+        </button>
+    </form></flowbite-form
+>

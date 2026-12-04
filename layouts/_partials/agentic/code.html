@@ -1189,8 +1189,16 @@ const tools = {
 %s
 </script>` $imports $setup $usage -}}
 {{- end -}}
-{{- if eq .Component "forms" -}}
-  {{- $adapter := resources.Get "agentic/forms/adapter.js" -}}
+{{- if in (slice "forms" "input-field") .Component -}}
+  {{- $adapter := (resources.Get "agentic/forms/adapter.js").Content -}}
+  {{- $dropdownUsage := "" -}}
+  {{- if in .Markup "<flowbite-dropdown" -}}
+    {{- $dropdown := (resources.Get "agentic/dropdowns/adapter.js").Content -}}
+    {{- $dropdown = replace $dropdown "import { createChange, definePrimitive, dispatch } from '@ui-sdk/core';" "import { createChange } from '@ui-sdk/core';" -}}
+    {{- $dropdown = replace $dropdown "import { createParts } from '@ui-sdk/web';" "" -}}
+    {{- $adapter = printf "// Requires Flowbite: npm install flowbite\n%s\n%s" $adapter $dropdown -}}
+    {{- $dropdownUsage = "\n// Open the search categories and select an item:\n// const [categories] = await tools.query({ kind: 'flowbite-dropdown', text: 'Search categories' });\n// await tools.act({ steps: [\n//   { ref: categories.ref, action: 'setOpen', args: [true] },\n//   { ref: categories.ref, action: 'press', args: ['Shopping'] },\n// ] });\n// Handle action on flowbite-dropdown to apply the selected category.\n// Its value contains the item's ID and label; event.detail.source identifies agents.\n// Keep the category menu and the search form's handlers scoped to their roots." -}}
+  {{- end -}}
   {{- $script = printf `<script type="module">
 %s
 
@@ -1205,9 +1213,9 @@ const tools = {
 
 // Read this form and its labeled controls:
 // const form = (await tools.snapshot()).find((item) => item.label === %s);
-// console.log(form.items);
-// items pair a label with the control ID in item.value. form.value[id]
-// contains its type, currentValue, options, constraints, and description.
+// console.log(form.value);
+// form.value maps control IDs to labels, types, currentValue, options,
+// constraints, and descriptions, including fields omitted from compact items.
 // Use a control ID with setValue(id, text),
 // setChecked(id, true), or press(buttonLabel). For selects, use an option value.
 // Disabled and read-only fields cannot be changed. File selection stays
@@ -1219,7 +1227,8 @@ const tools = {
 // Native input/change events, validation, and form submission still work.
 // Handle the native form's submit event and read new FormData(event.target)
 // to connect your application. Call sync() after changing fields directly.
-</script>` (trim $adapter.Content "\n") (.Label | jsonify) -}}
+%s
+</script>` (trim $adapter "\n") (.Label | jsonify) $dropdownUsage -}}
 {{- end -}}
 {{- if eq .Component "footer" -}}
   {{- $adapter := resources.Get "agentic/footer/footer.js" -}}

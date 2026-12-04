@@ -252,6 +252,12 @@ The following component pages include UI SDK integrations:
             </tr>
             <tr class="border-b bg-neutral-primary border-default">
                 <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "forms/input-field" >}}" class="text-fg-brand hover:underline">Input Field</a>
+                </th>
+                <td class="px-6 py-4">Read labels and validation messages, fill input fields, and use search and category menus</td>
+            </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
                     <a href="{{< ref "components/gallery" >}}" class="text-fg-brand hover:underline">Gallery</a>
                 </th>
                 <td class="px-6 py-4">Read image descriptions, navigate sliders, and filter images by category</td>

@@ -18,6 +18,7 @@ import { createDrawerSimulation } from './docs-agent-drawer';
 import { createDropdownSimulation } from './docs-agent-dropdowns';
 import { createFooterSimulation } from './docs-agent-footer';
 import { createFormSimulation } from './docs-agent-forms';
+import { createInputFieldSimulation } from './docs-agent-input-field';
 import { createGallerySimulation } from './docs-agent-gallery';
 import { createIndicatorSimulation } from './docs-agent-indicators';
 import { createJumbotronSimulation } from './docs-agent-jumbotron';
@@ -98,6 +99,8 @@ if (wrapper) {
         window.simulateAgent = createIndicatorSimulation(wrapper);
     } else if (wrapper.dataset.agenticComponent === 'gallery') {
         window.simulateAgent = createGallerySimulation(wrapper);
+    } else if (wrapper.dataset.agenticComponent === 'input-field') {
+        window.simulateAgent = createInputFieldSimulation(wrapper);
     } else if (wrapper.dataset.agenticComponent === 'forms') {
         window.simulateAgent = createFormSimulation(wrapper);
     } else if (wrapper.dataset.agenticComponent === 'footer') {

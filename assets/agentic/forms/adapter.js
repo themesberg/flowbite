@@ -64,6 +64,11 @@ export const flowbiteForm = definePrimitive({
                 disabled: disabled(el),
                 readOnly: Boolean(el.readOnly),
                 required: el.required,
+                constraints: Object.fromEntries(
+                    ['min', 'max', 'step', 'minlength', 'maxlength', 'pattern']
+                        .filter((name) => el.hasAttribute(name))
+                        .map((name) => [name, el.getAttribute(name)])
+                ),
                 invalid:
                     el.getAttribute('aria-invalid') === 'true' ||
                     !el.validity.valid,
@@ -232,6 +237,12 @@ export const flowbiteForm = definePrimitive({
                         'disabled',
                         'readonly',
                         'required',
+                        'min',
+                        'max',
+                        'step',
+                        'minlength',
+                        'maxlength',
+                        'pattern',
                         'aria-invalid',
                         'aria-label',
                         'aria-describedby',

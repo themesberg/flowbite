@@ -1,0 +1,86 @@
+<ui-pagination
+    aria-label="Single pagination"
+    data-flowbite-pagination="single"
+    default-page="1"
+    page-count="99"
+>
+    <ui-pagination-list class="rounded-base shadow-xs inline-flex -space-x-px">
+        <ui-pagination-item class="flex"
+            ><ui-pagination-previous
+                ><button
+                    data-pagination-tooltip="pagination-single-tooltip-previous"
+                    type="button"
+                    class="text-body bg-neutral-secondary-medium rounded-s-base border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-3 focus:ring-neutral-tertiary box-border inline-flex h-9 w-9 items-center justify-center border leading-5 focus:outline-none"
+                    aria-label="Previous page"
+                >
+                    <svg
+                        class="h-4 w-4"
+                        aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="m15 19-7-7 7-7"
+                        ></path>
+                    </svg></button></ui-pagination-previous
+        ></ui-pagination-item>
+        <div
+            id="pagination-single-tooltip-previous"
+            role="tooltip"
+            class="bg-dark rounded-base shadow-xs tooltip invisible absolute z-10 inline-block px-3 py-2 text-sm font-medium leading-4 text-white opacity-0 transition-opacity duration-300"
+        >
+            Previous
+            <div class="tooltip-arrow" data-popper-arrow=""></div>
+        </div>
+        <ui-pagination-item class="flex"
+            ><span
+                class="text-body bg-neutral-secondary-medium border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading box-border inline-flex h-9 shrink-0 items-center justify-center border px-3 text-sm leading-5 focus:outline-none"
+                data-page-label=""
+                aria-live="polite"
+            >
+                1 of 99
+            </span></ui-pagination-item
+        >
+        <ui-pagination-item class="flex"
+            ><ui-pagination-next
+                ><button
+                    data-pagination-tooltip="pagination-single-tooltip-next"
+                    type="button"
+                    class="text-body bg-neutral-secondary-medium rounded-e-base border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-3 focus:ring-neutral-tertiary box-border inline-flex h-9 w-9 items-center justify-center border leading-5 focus:outline-none"
+                    aria-label="Next page"
+                >
+                    <svg
+                        class="h-4 w-4"
+                        aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="m9 5 7 7-7 7"
+                        ></path>
+                    </svg></button></ui-pagination-next
+        ></ui-pagination-item>
+        <div
+            id="pagination-single-tooltip-next"
+            role="tooltip"
+            class="bg-dark rounded-base shadow-xs tooltip invisible absolute z-10 inline-block px-3 py-2 text-sm font-medium leading-4 text-white opacity-0 transition-opacity duration-300"
+        >
+            Next
+            <div class="tooltip-arrow" data-popper-arrow=""></div>
+        </div>
+    </ui-pagination-list>
+</ui-pagination>

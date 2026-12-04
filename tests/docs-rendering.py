@@ -11,7 +11,7 @@ import time
 from urllib.request import urlopen
 
 
-COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns', 'footer', 'forms', 'gallery', 'indicators', 'jumbotron', 'kbd', 'list-group', 'mega-menu', 'modal', 'navbar']
+COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns', 'footer', 'forms', 'gallery', 'indicators', 'jumbotron', 'kbd', 'list-group', 'mega-menu', 'modal', 'navbar', 'pagination']
 
 
 class PageText(HTMLParser):
@@ -241,6 +241,21 @@ def check_output(project, output):
     source = (project / 'content/components/mega-menu.md').read_text()
     for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
         assert markup.strip() in parser.blocks, 'Incomplete vanilla mega menu markup'
+
+    pagination = (output / 'components/pagination/index.html').read_text()
+    assert pagination.count('data-agentic-component="pagination"') == 11
+    assert pagination.count('>UI SDK</button>') == 11
+    markdown = (output / 'components/pagination/index.md').read_text()
+    for example in (project / 'assets/agentic/pagination').glob('*.html'):
+        assert example.read_text().strip() in markdown, example.name
+    for integration in ['ui-pagination', 'initPagination', 'flowbiteForm', 'initTooltips']:
+        assert integration in markdown, integration
+    assert 'initAccordions' not in markdown
+    parser = CodeBlocks()
+    parser.feed(pagination)
+    source = (project / 'content/components/pagination.md').read_text()
+    for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
+        assert markup.strip() in parser.blocks, 'Incomplete vanilla pagination markup'
 
     navbar = (output / 'components/navbar/index.html').read_text()
     assert navbar.count('data-agentic-component="navbar"') == 12

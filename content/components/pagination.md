@@ -17,7 +17,7 @@ The pagination component can be used to navigate across a series of content and 
 
 Use the following list of pagination items based on two sizes powered by Tailwind CSS utility classes to indicate a series of content for your website.
 
-{{< example class="flex flex-col space-y-6 items-center" github="components/pagination.md" show_dark=true >}}
+{{< example class="flex flex-col space-y-6 items-center" github="components/pagination.md" show_dark=true agentic="pagination/default" agentic_label="Default pagination" >}}
 
 <nav aria-label="Page navigation example">
   <ul class="flex -space-x-px text-sm">
@@ -77,7 +77,7 @@ Use the following list of pagination items based on two sizes powered by Tailwin
 
 The following pagination component example shows how you can use [SVG icons](https://flowbite.com/icons/) instead of text to show the previous and next pages.
 
-{{< example class="flex flex-col space-y-6 items-center" github="components/pagination.md" show_dark=true >}}
+{{< example class="flex flex-col space-y-6 items-center" github="components/pagination.md" show_dark=true agentic="pagination/icons" agentic_label="Pagination with icons" >}}
 
 <nav aria-label="Page navigation example">
   <ul class="flex -space-x-px text-sm">
@@ -148,7 +148,7 @@ The following pagination component example shows how you can use [SVG icons](htt
 
 Use the following markup to show simple previous and next elements.
 
-{{< example class="flex flex-col space-y-4 items-center justify-center" github="components/pagination.md" show_dark=true >}}
+{{< example class="flex flex-col space-y-4 items-center justify-center" github="components/pagination.md" show_dark=true agentic="pagination/previous-next" agentic_label="Previous and next" >}}
 
 <div class="flex space-x-2">
   <!-- Previous Button -->
@@ -179,7 +179,7 @@ Use the following markup to show simple previous and next elements.
 
 Use the following code to show simple previous and next elements with icons.
 
-{{< example class="flex flex-col space-y-4 items-center justify-center" github="components/pagination.md" show_dark=true >}}
+{{< example class="flex flex-col space-y-4 items-center justify-center" github="components/pagination.md" show_dark=true agentic="pagination/previous-next-icons" agentic_label="Previous and next with icons" >}}
 <div class="flex space-x-2">
   <!-- Previous Button -->
   <a href="#" class="inline-flex items-center text-body bg-neutral-secondary-medium border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading shadow-xs font-medium leading-5 rounded-base text-sm px-3 py-2 focus:outline-none">
@@ -213,7 +213,7 @@ Use the following code to show simple previous and next elements with icons.
 
 You can use the following markup to show the number of data shown inside a table element and also the previous and next action buttons.
 
-{{< example class="flex flex-col space-y-4 items-center justify-center" github="components/pagination.md" show_dark=true >}}
+{{< example class="flex flex-col space-y-4 items-center justify-center" github="components/pagination.md" show_dark=true agentic="pagination/table" agentic_label="Table data pagination" >}}
 
 <div class="flex flex-col items-center">
   <!-- Help text -->
@@ -255,7 +255,7 @@ You can use the following markup to show the number of data shown inside a table
 
 You can use the following code to show the number of data shown inside a table element and also the previous and next action buttons coupled with icons.
 
-{{< example class="flex flex-col space-y-4 items-center justify-center" github="components/pagination.md" show_dark=true >}}
+{{< example class="flex flex-col space-y-4 items-center justify-center" github="components/pagination.md" show_dark=true agentic="pagination/table-icons" agentic_label="Table pagination with icons" >}}
 
 <div class="flex flex-col items-center">
   <!-- Help text -->
@@ -301,7 +301,7 @@ You can use the following code to show the number of data shown inside a table e
 
 Use this example of a pagination component with a dropdown to select the number of items per page.
 
-{{< example class="flex flex-col space-y-6 items-center" github="components/pagination.md" show_dark=true >}}
+{{< example class="flex flex-col space-y-6 items-center" github="components/pagination.md" show_dark=true agentic="pagination/dropdown" agentic_label="Pagination with dropdown" >}}
 
 <nav aria-label="Page navigation example" class="flex items-center space-x-4">
   <ul class="flex -space-x-px text-sm">
@@ -344,7 +344,7 @@ Use this example of a pagination component with a dropdown to select the number 
 
 Use this pagination component with an input field to navigate through pages directly.
 
-{{< example class="flex flex-col space-y-6 items-center" github="components/pagination.md" show_dark=true >}}
+{{< example class="flex flex-col space-y-6 items-center" github="components/pagination.md" show_dark=true agentic="pagination/input" agentic_label="Pagination with input" >}}
 
 <nav aria-label="Page navigation example" class="flex items-center space-x-4">
   <ul class="flex -space-x-px text-sm">
@@ -385,7 +385,7 @@ Use this pagination component with an input field to navigate through pages dire
 
 This example can be used to introduce the page number inside the input field and navigate by clicking on a button.
 
-{{< example class="flex flex-col space-y-6 items-center" github="components/pagination.md" show_dark=true >}}
+{{< example class="flex flex-col space-y-6 items-center" github="components/pagination.md" show_dark=true agentic="pagination/input-button" agentic_label="Input field and button" >}}
 
 <nav aria-label="Page navigation example">
   <form class="mx-auto flex items-center space-x-3">
@@ -404,7 +404,7 @@ This example can be used to introduce the page number inside the input field and
 
 This example can be used to select the number of pages and navigate using the left and right arrows.
 
-{{< example class="flex flex-col space-y-6 py-8 items-center" github="components/pagination.md" show_dark=true >}}
+{{< example class="flex flex-col space-y-6 py-8 items-center" github="components/pagination.md" show_dark=true agentic="pagination/select" agentic_label="Select input and buttons" >}}
 
 <nav aria-label="Page navigation example">
   <form class="mx-auto flex items-center space-x-3">
@@ -445,7 +445,7 @@ This example can be used to select the number of pages and navigate using the le
 
 This example can be used to show an interval of items per page and navigate using the left and right arrows.
 
-{{< example class="flex flex-col space-y-6 py-8 items-center" github="components/pagination.md" show_dark=true >}}
+{{< example class="flex flex-col space-y-6 py-8 items-center" github="components/pagination.md" show_dark=true agentic="pagination/single" agentic_label="Single pagination" >}}
 
 <nav aria-label="Page navigation example">
   <div class="inline-flex rounded-base shadow-xs -space-x-px" role="group">
@@ -470,3 +470,23 @@ This example can be used to show an interval of items per page and navigate usin
 </nav>
 
 {{< /example >}}
+
+## UI SDK integration
+
+Use UI SDK with Flowbite to make pagination available to AI agents. Agents can read the current page, move between pages, change the number of items per page, and enter a page number.
+
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. Import `@ui-sdk/web/pagination` and use `ui-pagination` with an accessible label. Set `page-count`, or provide `total` and `page-size` to calculate the number of pages from your data. Use `default-page` for the initial page.
+
+The page links and previous and next controls keep Flowbite's styles. The included bindings update the current page, item ranges, and page selectors. Examples with a select or input include a `flowbite-form` adapter to expose the native fields. Tooltip examples also use Flowbite's `Tooltip` class.
+
+Connect `snapshot`, `query`, and `act` to your agent's tools. Pagination supports `setPage`, `next`, `previous`, `first`, and `last`. Query `flowbite-form` for field IDs and available options, then use `setValue` to edit a field or `press` to use the Go button.
+
+Listen for `pagechange` on each `ui-pagination` element to load the corresponding data or update your router. The event includes the requested page in `event.detail.value` and can be canceled with `preventDefault()`. Read `pagination.page` for the current page and keep `total` in sync with your data.

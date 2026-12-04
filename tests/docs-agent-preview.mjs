@@ -291,6 +291,7 @@ for (const component of [
     'mega-menu',
     'modal',
     'navbar',
+    'pagination',
 ]) {
     test(`${component}: keep the current preview visible until all assets and layout are ready`, async () => {
         const view = fixture(component);
@@ -533,6 +534,7 @@ test('static examples retain their height during dismissal; accordions can expan
         'mega-menu',
         'modal',
         'navbar',
+        'pagination',
         'accordion',
     ]) {
         const view = fixture(component);

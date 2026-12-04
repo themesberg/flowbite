@@ -1,0 +1,108 @@
+<ui-pagination
+    aria-label="Pagination with dropdown"
+    class="flex items-center space-x-4"
+    data-flowbite-pagination="dropdown"
+    default-page="3"
+    total="500"
+    page-size="10"
+>
+    <ui-pagination-list class="flex -space-x-px text-sm" data-page-window="">
+        <ui-pagination-item class="flex">
+            <ui-pagination-previous
+                ><button
+                    class="text-body bg-neutral-secondary-medium border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading shadow-xs rounded-s-base flex h-9 items-center justify-center border px-3 text-sm font-medium leading-5 focus:outline-none"
+                    type="button"
+                    aria-label="Previous page"
+                >
+                    Previous
+                </button></ui-pagination-previous
+            >
+        </ui-pagination-item>
+        <ui-pagination-item class="flex">
+            <ui-pagination-link page="1"
+                ><button
+                    class="text-body bg-neutral-secondary-medium border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading shadow-xs data-current:bg-neutral-tertiary-medium data-current:text-fg-brand data-current:hover:text-fg-brand data-current:shadow-none flex h-9 w-9 items-center justify-center border text-sm font-medium leading-5 focus:outline-none"
+                    type="button"
+                    aria-label="Page 1"
+                >
+                    1
+                </button></ui-pagination-link
+            >
+        </ui-pagination-item>
+        <ui-pagination-item class="flex">
+            <ui-pagination-link page="2"
+                ><button
+                    class="text-body bg-neutral-secondary-medium border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading shadow-xs data-current:bg-neutral-tertiary-medium data-current:text-fg-brand data-current:hover:text-fg-brand data-current:shadow-none flex h-9 w-9 items-center justify-center border text-sm font-medium leading-5 focus:outline-none"
+                    type="button"
+                    aria-label="Page 2"
+                >
+                    2
+                </button></ui-pagination-link
+            >
+        </ui-pagination-item>
+        <ui-pagination-item class="flex">
+            <ui-pagination-link page="3"
+                ><button
+                    class="text-body bg-neutral-secondary-medium border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading shadow-xs data-current:bg-neutral-tertiary-medium data-current:text-fg-brand data-current:hover:text-fg-brand data-current:shadow-none flex h-9 w-9 items-center justify-center border text-sm font-medium leading-5 focus:outline-none"
+                    type="button"
+                    aria-label="Page 3"
+                >
+                    3
+                </button></ui-pagination-link
+            >
+        </ui-pagination-item>
+        <ui-pagination-item class="flex">
+            <ui-pagination-link page="4"
+                ><button
+                    class="text-body bg-neutral-secondary-medium border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading shadow-xs data-current:bg-neutral-tertiary-medium data-current:text-fg-brand data-current:hover:text-fg-brand data-current:shadow-none flex h-9 w-9 items-center justify-center border text-sm font-medium leading-5 focus:outline-none"
+                    type="button"
+                    aria-label="Page 4"
+                >
+                    4
+                </button></ui-pagination-link
+            >
+        </ui-pagination-item>
+        <ui-pagination-item class="flex">
+            <ui-pagination-link page="5"
+                ><button
+                    class="text-body bg-neutral-secondary-medium border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading shadow-xs data-current:bg-neutral-tertiary-medium data-current:text-fg-brand data-current:hover:text-fg-brand data-current:shadow-none flex h-9 w-9 items-center justify-center border text-sm font-medium leading-5 focus:outline-none"
+                    type="button"
+                    aria-label="Page 5"
+                >
+                    5
+                </button></ui-pagination-link
+            >
+        </ui-pagination-item>
+        <ui-pagination-item class="flex">
+            <ui-pagination-next
+                ><button
+                    class="text-body bg-neutral-secondary-medium border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading shadow-xs rounded-e-base flex h-9 items-center justify-center border px-3 text-sm font-medium leading-5 focus:outline-none"
+                    type="button"
+                    aria-label="Next page"
+                >
+                    Next
+                </button></ui-pagination-next
+            >
+        </ui-pagination-item>
+    </ui-pagination-list>
+    <flowbite-form
+        aria-label="Pagination with dropdown controls"
+        class="mx-auto block w-32"
+        ><form class="w-full" aria-label="Pagination with dropdown controls">
+            <label for="pagination-dropdown-select-0" class="sr-only"
+                >Select an option</label
+            >
+            <select
+                id="pagination-dropdown-select-0"
+                class="bg-neutral-secondary-medium border-default-medium text-heading rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body block w-full border px-3 py-2.5 text-sm leading-4"
+                aria-label="Items per page"
+                data-page-size=""
+            >
+                <option selected="" value="10">10 per page</option>
+                <option value="25">25 per page</option>
+                <option value="50">50 per page</option>
+                <option value="100">100 per page</option>
+            </select>
+        </form></flowbite-form
+    >
+</ui-pagination>

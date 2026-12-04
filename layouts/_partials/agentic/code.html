@@ -478,6 +478,37 @@ const tools = {
 // receive changes from people and agents through event.detail.source.
 </script>` $imports -}}
 {{- end -}}
+{{- if eq .Component "pagination" -}}
+  {{- $form := "" -}}
+  {{- if in .Markup "<flowbite-form" -}}
+    {{- $form = (resources.Get "agentic/forms/adapter.js").Content -}}
+  {{- end -}}
+  {{- $binding := (resources.Get "agentic/pagination/pagination.js").Content -}}
+  {{- $script = printf `<script type="module">
+// Requires Flowbite: npm install flowbite
+%s
+%s
+import { createAgent } from '@ui-sdk/web/agent';
+
+document.querySelectorAll('[data-flowbite-pagination]').forEach(initPagination);
+const agent = createAgent();
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+// const pages = await tools.query({ kind: 'pagination' });
+// Choose a pagination by its accessible label when several are on the page.
+// await tools.act({ steps: [{ ref: pages[0].ref, action: 'setPage', args: [4] }] });
+// Other actions: next(), previous(), first(), last().
+// For field examples, query kind: 'flowbite-form'. Its value contains field IDs
+// and options. Use setValue(fieldId, '25') for a page size or page number,
+// and press('Go') for examples with a Go button.
+// Listen for pagechange on ui-pagination to load data or update your router.
+// event.detail.value is the requested page. preventDefault() cancels it.
+</script>` (trim $form "\n") (trim $binding "\n") -}}
+{{- end -}}
 {{- if eq .Component "navbar" -}}
   {{- $adapter := resources.Get "agentic/navbar/navbar.js" -}}
   {{- $script = printf `<script type="module">

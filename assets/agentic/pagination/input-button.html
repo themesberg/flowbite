@@ -1,0 +1,41 @@
+<ui-pagination
+    aria-label="Input field and button"
+    data-flowbite-pagination="input-button"
+    default-page="1"
+    page-count="99"
+>
+    <flowbite-form aria-label="Input field and button controls" class="block"
+        ><form
+            class="mx-auto flex items-center space-x-3"
+            data-page-form=""
+            aria-label="Input field and button controls"
+        >
+            <div class="flex items-center space-x-2">
+                <label
+                    for="pagination-input-button-input-0"
+                    class="text-heading shrink-0 text-sm font-medium"
+                    >Go to</label
+                >
+                <input
+                    type="text"
+                    id="pagination-input-button-input-0"
+                    class="bg-neutral-secondary-medium border-default-medium text-heading rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body block w-10 border px-2.5 py-2 text-sm"
+                    placeholder="99"
+                    aria-label="Page number"
+                    inputmode="numeric"
+                    pattern="[0-9]+"
+                    data-page-input=""
+                />
+                <span class="text-heading text-sm font-medium">page</span>
+            </div>
+            <button
+                type="submit"
+                class="bg-brand hover:bg-brand-strong focus:ring-brand-medium shadow-xs rounded-base box-border border border-transparent px-3 py-2 text-sm font-medium leading-5 text-white focus:outline-none focus:ring-4"
+                id="pagination-input-button-button-1"
+                aria-label="Go"
+            >
+                Go
+            </button>
+        </form></flowbite-form
+    >
+</ui-pagination>

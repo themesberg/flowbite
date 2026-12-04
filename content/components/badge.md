@@ -423,7 +423,7 @@ Messages
 
 Use [UI SDK](https://ui-sdk.dev/) with Flowbite to allow AI agents to read badge labels and counts, follow badge links, and remove dismissible chips.
 
-Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
 
 Install the packages in a project with a JavaScript bundler:
 
@@ -436,5 +436,3 @@ Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The exam
 Give each badge an accessible label so an agent can identify it. Include a text alternative for badges that contain only an icon. Badge links and buttons use `ui-button` around the native element, keeping its styles and keyboard behavior. Listen for the `action` event to connect a button to your application.
 
 Connect `snapshot`, `query`, and `act` to your agent’s tools to read badges and use their available actions. Dismissible chips expose `dismiss` and emit a cancelable `openchange` event with the interaction source. Keep related chips in a `data-badge-group` container so focus can move to the next remove button when a focused chip is dismissed.
-
-The preview restores any chips it removes when the sequence finishes or is stopped. Badge links stay within the example, and the notification and message buttons show the interaction without changing their counts.

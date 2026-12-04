@@ -204,7 +204,7 @@ If you would like to enable dark mode for the datepicker please follow the [dark
 
 Use UI SDK with Flowbite to allow AI agents to open calendars, select dates and date ranges, navigate between months, and clear selections. The adapter connects to Flowbite’s built-in datepicker, keeping the same markup, styles, and behavior as the standard component.
 
-Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
 
 Install the following packages in a project with a JavaScript bundler:
 
@@ -216,7 +216,7 @@ Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. Keep the
 
 Give each datepicker an accessible label so an agent can identify it. Use `setValue` with a date in `YYYY-MM-DD` format or a range as `[start, end]`. The input keeps the format configured with `datepicker-format`. Use `setOpen`, `setMonth`, `previous`, `next`, and `clear` to control the calendar. For date ranges, pass `1` as the second argument to `setOpen` to open the end-date calendar. The time input uses `ui-input` and accepts values in `HH:mm` format.
 
-Connect `snapshot`, `query`, and `act` to your agent’s tools. Listen for `valuechange` on the adapter to receive the selected value and interaction source. The preview restores the original values and calendar state when the sequence finishes or is stopped.
+Connect `snapshot`, `query`, and `act` to your agent’s tools. Listen for `valuechange` on the adapter to receive the selected value and interaction source.
 
 ## JavaScript Behaviour
 

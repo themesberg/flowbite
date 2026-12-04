@@ -144,7 +144,7 @@ This example can be used to share important information with your website visito
 
 Use [UI SDK](https://ui-sdk.dev/) with Flowbite to allow AI agents to read banner messages, use CTA links and buttons, fill the newsletter form, and dismiss banners.
 
-Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
 
 Install the packages in a project with a JavaScript bundler:
 
@@ -158,7 +158,6 @@ Give each banner an accessible label so an agent can identify it. CTA links and 
 
 Connect `snapshot`, `query`, and `act` to your agent’s tools to read messages and use their available actions. Dismissal emits a cancelable `openchange` event with the interaction source. Set `data-focus-return` to the ID of a focusable element in your main content, such as a container with `tabindex="-1"`, to move focus there when a focused banner is dismissed.
 
-The preview restores dismissed banners and the original email value when the sequence finishes or is stopped. Links stay within the example, and the newsletter demonstration does not submit a subscription.
 
 ## More examples
 

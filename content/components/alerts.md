@@ -436,7 +436,7 @@ Use this alert component to make announcements with a CTA link.
 
 Use [UI SDK](https://ui-sdk.dev/docs/web-components/agents) with Flowbite to allow AI agents to read alert messages and dismiss alerts with a close button.
 
-Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
 
 Install the following packages in a project with a JavaScript bundler:
 

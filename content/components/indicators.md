@@ -266,7 +266,7 @@ Use these examples to position the indicator component anywhere relative to the 
 
 Use UI SDK with Flowbite to make counts, account status, loading messages, and step progress available to AI agents. The indicator examples expose their labels and descriptions for agents to read. The count example also lets an agent press the Messages button.
 
-Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
 
 Install the following packages in a project with a JavaScript bundler:
 
@@ -278,4 +278,4 @@ Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The exam
 
 Keep the description and accessible name in sync with your application. Agents read this text instead of inferring meaning from a color or animation. Static indicators expose no actions. For an indicator inside a button, wrap the native button with `ui-button` and import `@ui-sdk/web/button`. Listen for its `action` event to handle the interaction and read `event.detail.source` to distinguish people and agents.
 
-Connect `snapshot`, `query`, and `act` to your agent's tools to read indicators and press supported buttons. The preview highlights the indicators without changing counts, availability, loading state, or completed steps.
+Connect `snapshot`, `query`, and `act` to your agent's tools to read indicators and press supported buttons.

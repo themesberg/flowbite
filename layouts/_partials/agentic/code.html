@@ -478,6 +478,44 @@ const tools = {
 // receive changes from people and agents through event.detail.source.
 </script>` $imports -}}
 {{- end -}}
+{{- if eq .Component "modal" -}}
+  {{- $adapter := (resources.Get "agentic/modal/modal.js").Content -}}
+  {{- $formUsage := "" -}}
+  {{- if in .Markup "<flowbite-form" -}}
+    {{- $form := (resources.Get "agentic/forms/adapter.js").Content -}}
+    {{- $form = replace $form "import { definePrimitive, dispatch } from '@ui-sdk/core';\n" "" -}}
+    {{- $form = replace $form "import { createParts } from '@ui-sdk/web';\n" "" -}}
+    {{- $adapter = printf "%s\n%s" $adapter $form -}}
+    {{- $formUsage = "// After opening, query kind: 'flowbite-form' for the modal's fields.\n// form.value contains control IDs, labels, values, and select options.\n// setValue(controlId, value) edits text or selects an option.\n// setChecked(controlId, true) checks a checkbox or selects a radio.\n// Password values are omitted from snapshots. Native form validation still applies.\n// Handle form submission in your application." -}}
+  {{- end -}}
+  {{- $script = printf `<script type="module">
+// Requires Flowbite: npm install flowbite
+%s
+import { createAgent } from '@ui-sdk/web/agent';
+
+const agent = createAgent();
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+// Find a modal by its accessible label and open it first:
+// const modals = await tools.query({ kind: 'flowbite-modal' });
+// const modal = modals[0]; // choose the label you need if several are present
+// await tools.act({ steps: [{ ref: modal.ref, action: 'setOpen', args: [true] }] });
+// Read a fresh snapshot for the dialog text and available actions.
+// modal.items contains unique action values and labels; modal.value includes
+// disabled states, destinations, and whether an action closes the dialog.
+// await tools.act({ steps: [{ ref: modal.ref, action: 'activate', args: [actionValue] }] });
+// Close with setOpen(false). Connect the native buttons and links to your app.
+// Listen for action and openchange on flowbite-modal. event.detail.source
+// identifies people and agents; preventDefault() cancels the proposed action.
+// static-backdrop prevents outside clicks from closing the modal.
+// The close controls and Escape still work, and focus returns after closing.
+%s
+</script>` (trim $adapter "\n") $formUsage -}}
+{{- end -}}
 {{- if eq .Component "mega-menu" -}}
   {{- $adapter := resources.Get "agentic/mega-menu/mega-menu.js" -}}
   {{- $script = printf `<script type="module">

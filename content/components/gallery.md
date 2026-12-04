@@ -326,7 +326,7 @@ Use this example to show a list of tags and filter the images below based on the
 
 Use UI SDK with Flowbite to make image galleries available to AI agents. Agents can read image descriptions, navigate the gallery sliders, and filter images by category.
 
-Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
 
 Install the following packages in a project with a JavaScript bundler:
 
@@ -338,4 +338,4 @@ Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The exam
 
 The slider examples use `@ui-sdk/web/carousel` to expose the current page and the `next`, `previous`, `setPage`, `play`, and `pause` actions. The category example uses `@ui-sdk/web/toggle` with a `setupGalleryFilters` function to show matching images. Pass an array such as `['shoes']` to the toggle group's `setValue` action, or select a category with a mouse or keyboard. Listen for `valuechange` to receive the selection and its interaction source.
 
-Connect `snapshot`, `query`, and `act` to your agent's tools to read images and use the gallery controls. The preview restores the selected category or slide and its playback state when the sequence finishes or is stopped.
+Connect `snapshot`, `query`, and `act` to your agent's tools to read images and use the gallery controls.

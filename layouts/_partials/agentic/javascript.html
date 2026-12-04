@@ -38,6 +38,8 @@
     {{- else -}}
       {{- $javascriptCode = "// Install Flowbite: npm install flowbite\nimport { initDatepickers } from 'flowbite';\n\n// Initialize after the HTML has been added to the page.\ninitDatepickers();" -}}
     {{- end -}}
+  {{- else if eq .Component "modal" -}}
+    {{- $javascriptCode = "// Install Flowbite: npm install flowbite\nimport { initModals } from 'flowbite';\n\n// Initialize after the HTML has been added to the page.\ninitModals();\n\n// Connect forms and modal actions to your application." -}}
   {{- else if eq .Component "mega-menu" -}}
     {{- $initializers := "initCollapses" -}}
     {{- $calls := "initCollapses();" -}}

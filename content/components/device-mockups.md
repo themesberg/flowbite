@@ -155,7 +155,7 @@ Use the brand color from the selected Flowbite theme for the frame and buttons. 
 
 Use UI SDK with Flowbite to make device mockups available to AI agents. Agents can identify each device and read a description of its screen while keeping the original frames, screenshots, and responsive styles.
 
-Use the Agentic preview button in each example to simulate reading the device and its screen. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
 
 Install the following packages in a project with a JavaScript bundler:
 
@@ -167,4 +167,4 @@ Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The exam
 
 Give each device a unique `aria-label` and describe the screen in the description part. Update this text and the image `alt` attributes when replacing a screenshot. The agent reads the description you provide; the adapter does not extract text from the image. Screenshots and decorative hardware do not expose click actions.
 
-Connect `snapshot` and `query` to your agent's tools to read the device labels and screen descriptions. The preview highlights the device and its visible screenshot without changing the content or navigating away.
+Connect `snapshot` and `query` to your agent's tools to read the device labels and screen descriptions.

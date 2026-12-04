@@ -181,7 +181,7 @@ Choose from multiple sizing options for the avatar component from this example.
 
 Use [UI SDK](https://ui-sdk.dev/docs/web-components/components/avatar) with Flowbite to allow AI agents to identify user profiles and interact with avatar tooltips and menus.
 
-Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
 
 Install the following packages in a project with a JavaScript bundler:
 
@@ -193,4 +193,4 @@ Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. Import `
 
 Give each avatar an accessible name using `aria-label`. Include the user's status when showing a dot indicator, and use distinct labels when the same person appears more than once. The tooltip and dropdown examples use `@ui-sdk/web/tooltip` and `@ui-sdk/web/menu` with native button triggers for mouse and keyboard interaction.
 
-Connect `snapshot`, `query`, and `act` to your agent's tools to read profiles, show tooltips, and open user menus. Static avatars expose their names without click actions. The dropdown preview opens the menu and selects Settings, then restores its initial state when the sequence finishes or is stopped.
+Connect `snapshot`, `query`, and `act` to your agent's tools to read profiles, show tooltips, and open user menus. Static avatars expose their names without click actions.

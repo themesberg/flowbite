@@ -384,7 +384,7 @@ Use the following styles to indicate a disabled button. This can be often used i
 
 Use [UI SDK](https://ui-sdk.dev/) with Flowbite to make buttons available to AI agents. Agents can read button labels and availability, then press controls through the same action handlers used by people.
 
-Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
 
 Install the packages in a project with a JavaScript bundler:
 
@@ -396,6 +396,6 @@ Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. Import `
 
 Listen for the `action` event on each `ui-button` to connect your application behavior. The event does not bubble. Its `detail.source` identifies agent interactions. For asynchronous work, call `event.detail.waitUntil(promise)` inside the listener to keep the button pending until the operation finishes.
 
-Set `disabled` on `ui-button` when a control is unavailable. The loader and disabled examples keep this state in the preview. The agent highlights these buttons without pressing them. Social and payment examples simulate button presses without starting sign-in or checkout.
+Set `disabled` on `ui-button` when a control is unavailable.
 
-Connect `snapshot`, `query`, and `act` to your agent's tools. Read the available actions before calling `press`; disabled and pending buttons cannot be pressed. The preview clears its selection and restores focus when the sequence finishes or is stopped.
+Connect `snapshot`, `query`, and `act` to your agent's tools. Read the available actions before calling `press`; disabled and pending buttons cannot be pressed.

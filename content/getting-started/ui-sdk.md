@@ -19,7 +19,7 @@ Use UI SDK together with Flowbite to build interfaces that keep Flowbite's desig
 
 Make sure that you have [Node.js](https://nodejs.org/) and a JavaScript bundler such as Vite installed. Follow the [Flowbite quickstart guide]({{< ref "getting-started/quickstart" >}}) to set up Tailwind CSS and Flowbite before continuing.
 
-The examples below use the same UI SDK package versions as the agentic previews in the Flowbite documentation.
+The examples below use UI SDK version `0.1.0-beta.17`.
 
 ## Install UI SDK
 
@@ -125,7 +125,7 @@ Give each component a clear, unique accessible name. Use the actions returned by
 
 ## Flowbite components
 
-The following component pages include UI SDK integrations and an Agentic preview button:
+The following component pages include UI SDK integrations:
 
 <div class="relative my-10 overflow-x-auto shadow-xs rounded-base border border-default">
     <table class="w-full text-sm text-left rtl:text-right text-body">
@@ -280,17 +280,23 @@ The following component pages include UI SDK integrations and an Agentic preview
                 </th>
                 <td class="px-6 py-4">Read rows, feature availability, and statistics, select links and buttons, and show user tooltips</td>
             </tr>
-            <tr class="bg-neutral-primary">
+            <tr class="border-b bg-neutral-primary border-default">
                 <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
                     <a href="{{< ref "components/mega-menu" >}}" class="text-fg-brand hover:underline">Mega menu</a>
                 </th>
                 <td class="px-6 py-4">Open mobile navigation and mega menus, read destinations, and select links or calls to action</td>
             </tr>
+            <tr class="bg-neutral-primary">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "components/modal" >}}" class="text-fg-brand hover:underline">Modal</a>
+                </th>
+                <td class="px-6 py-4">Open dialogs, read content, fill forms, select choices, and use modal actions</td>
+            </tr>
         </tbody>
     </table>
 </div>
 
-Use Agentic preview to simulate the interactions. Select the UI SDK tab to copy the integration for an example. The HTML and JavaScript tabs contain the standard Flowbite version.
+Select the UI SDK tab to copy the integration for an example. The HTML and JavaScript tabs contain the standard Flowbite version.
 
 Some examples include a custom adapter built with `definePrimitive` and `createParts`. Copy that adapter along with the markup and imports. Use the UI SDK markup shown for each example when converting an existing component. The datepicker and dropdown adapters connect to Flowbite's components, preserving their styles and behavior. Follow each example's attributes so one instance manages the component's state.
 

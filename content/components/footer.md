@@ -295,7 +295,7 @@ Use this example to set create a sticky footer by using a fixed position to the 
 
 Use UI SDK with Flowbite to make footer information and navigation available to AI agents. Agents can read copyright notices and link groups, identify social profiles, and select links.
 
-Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
 
 Install the following packages in a project with a JavaScript bundler:
 
@@ -307,7 +307,7 @@ Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The exam
 
 Wrap each link with `ui-button` and give it an accessible label. Use distinct labels for the logo, copyright link, and repeated links so an agent can identify the correct destination. Set each `href` to your website's pages or social profiles. The links continue to work with a mouse and keyboard.
 
-Connect `snapshot`, `query`, and `act` to your agent's tools to read the footer and activate links with the `press` action. Handle the native link's `click` event when using a client-side router. Listen for `action` on each `ui-button` to identify agent interactions through `event.detail.source`. The documentation preview keeps navigation inside the example.
+Connect `snapshot`, `query`, and `act` to your agent's tools to read the footer and activate links with the `press` action. Handle the native link's `click` event when using a client-side router. Listen for `action` on each `ui-button` to identify agent interactions through `event.detail.source`.
 
 ## More examples
 

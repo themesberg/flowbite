@@ -714,7 +714,7 @@ Use this web3 card component to show a list of applications that you can use to 
 
 Use [UI SDK](https://ui-sdk.dev/) with Flowbite to make cards available to AI agents. Agents can read card content, select links and buttons, use profile menus, fill form fields, and switch between tabs or FAQ answers.
 
-Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
 
 Install the packages in a project with a JavaScript bundler:
 
@@ -727,5 +727,3 @@ Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The exam
 Wrap links and native buttons with `ui-button`. Profile menus use `ui-menu`, and form fields use `ui-input`, `ui-password-input`, and `ui-checkbox`. Tabbed cards use `ui-tabs`, with `ui-accordion` for FAQ answers. The full width tabs example also keeps its mobile select in sync with the selected tab. Copy the adapter and any helper functions along with the markup and imports.
 
 Connect `snapshot`, `query`, and `act` to your agent's tools. Use `press` for buttons, `setValue` for fields and tabs, `setChecked` for checkboxes, and `open` for accordion answers. UI SDK redacts password values in snapshots. Set link destinations and connect button, menu, and form events to your application.
-
-The preview keeps navigation and form submissions inside the example. It restores the original field values, checkbox, menus, tabs, FAQ answers, and focus when the sequence finishes or is stopped.

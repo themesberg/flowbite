@@ -1,0 +1,32 @@
+<flowbite-modal aria-label="Storage progress modal"><button class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none" type="button">
+  Toggle modal
+</button><flowbite-modal-content><div id="progress-modal" tabindex="-1" aria-hidden="true" class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
+    <div class="relative p-4 w-full max-w-md max-h-full">
+        <!-- Modal content -->
+        <div class="relative bg-neutral-primary-soft border border-default rounded-base shadow-sm p-4 md:p-6">
+                <button type="button" class="absolute top-3 end-2.5 text-body bg-transparent hover:bg-neutral-tertiary hover:text-heading rounded-base text-sm w-9 h-9 ms-auto inline-flex justify-center items-center" data-modal-close="" aria-label="Close Storage progress modal" data-modal-action="close-storage-progress-modal">
+                    <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"></path></svg>
+                    <span class="sr-only">Close modal</span>
+                </button>
+            <div>
+                <svg class="w-12 h-12 text-fg-disabled mb-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 6c0 1.657-3.134 3-7 3S5 7.657 5 6m14 0c0-1.657-3.134-3-7-3S5 4.343 5 6m14 0v6M5 6v6m0 0c0 1.657 3.134 3 7 3s7-1.343 7-3M5 12v6c0 1.657 3.134 3 7 3s7-1.343 7-3v-6"></path></svg>
+                <h3 class="mb-1 text-lg font-semibold text-heading">Approaching Full Capacity</h3>
+                <p class="text-body">Choosing the right server storage solution is essential for maintaining data integrity.</p><p>
+                </p><div class="flex justify-between mb-1.5 text-sm text-body mt-6">
+                    <span class="font-normal">My storage</span>
+                    <span class="font-medium">376,3 of 500 GB used</span>
+                </div>
+                <div class="w-full bg-neutral-quaternary rounded-full h-2.5 mb-6">
+                    <div class="bg-danger h-2.5 rounded-full" style="width: 85%"></div>
+                </div>
+                <!-- Modal footer -->
+                <div class="flex items-center mt-6 space-x-4 rtl:space-x-reverse">
+                    <button type="button" class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none" data-modal-close="" aria-label="Upgrade to PRO" data-modal-action="upgrade-to-pro">Upgrade to PRO</button>
+                    <button type="button" class="text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none" data-modal-close="" aria-label="Cancel" data-modal-action="cancel">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div></flowbite-modal-content></flowbite-modal>
+
+<!-- Main modal -->

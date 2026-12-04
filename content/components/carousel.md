@@ -227,7 +227,7 @@ You can easily customize the duration and animation style of the carousel compon
 
 Use UI SDK with Flowbite to allow AI agents to read the current slide, move through a carousel, select a slide, and control automatic playback.
 
-Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
 
 Install the following packages in a project with a JavaScript bundler:
 
@@ -241,7 +241,7 @@ Use `ui-carousel-previous`, `ui-carousel-next`, and `ui-carousel-indicator` with
 
 Add `default-playing` and an `interval` in milliseconds to enable automatic playback. Include a `ui-carousel-play-toggle` button so users can pause and resume the slideshow. UI SDK pauses rotation while the carousel is hovered or out of view, and stops it when users navigate or move keyboard focus inside.
 
-Connect `snapshot`, `query`, and `act` to your agent's tools to read the current page and use the `next`, `previous`, `setPage`, `play`, and `pause` actions. The documentation preview restores the selected slide and playback state when the sequence finishes or is stopped.
+Connect `snapshot`, `query`, and `act` to your agent's tools to read the current page and use the `next`, `previous`, `setPage`, `play`, and `pause` actions.
 
 ## JavaScript behaviour
 

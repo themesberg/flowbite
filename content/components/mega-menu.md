@@ -557,7 +557,7 @@ This example can be used to also show a CTA with a backdround image inside the d
 
 Use UI SDK with Flowbite to make mega menu navigation available to AI agents. Agents can open the mobile navigation and company menu, read the available links, and select a destination or call to action.
 
-Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
 
 Install the following packages in a project with a JavaScript bundler:
 
@@ -569,7 +569,7 @@ Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The exam
 
 Give the navigation an accessible label and each link a unique `data-mega-menu-item` value. Connect `snapshot`, `query`, and `act` to your agent's tools. Use `setNavigationOpen(true)` to expand the mobile navigation, `setOpen(true)` to open the company menu, and `activate(itemValue)` to select an available link. A fresh snapshot exposes the visible items and the current menu state.
 
-Set link destinations to your application's routes and keep `aria-current` in sync with the current page. Listen for `action`, `openchange`, and `navigationopenchange` to handle interactions from people and agents. These events are cancelable and include the interaction source. The documentation preview keeps navigation inside the example and restores the menus when the sequence finishes or is stopped.
+Set link destinations to your application's routes and keep `aria-current` in sync with the current page. Listen for `action`, `openchange`, and `navigationopenchange` to handle interactions from people and agents. These events are cancelable and include the interaction source.
 
 ## More examples
 

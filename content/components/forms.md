@@ -357,7 +357,7 @@ Use the following toggle switch component to ask for a yes or no type of input f
 
 Use UI SDK with Flowbite to allow AI agents to read form fields, enter text, select options, and update checkboxes, radio buttons, and switches. Agents can also activate submit buttons using the form's native validation.
 
-Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
 
 Install the following packages in a project with a JavaScript bundler:
 
@@ -371,7 +371,6 @@ Give each control a unique `id` and an associated label. Add a `name` to include
 
 Connect `snapshot`, `query`, and `act` to your agent's tools. Each item in the form's `items` pairs a label with its control ID in `item.value`. Read the control details from `form.value[id]` and use the ID with `setValue` or `setChecked`. Use `press` with the button label to activate a submit button. Listen for `valuechange` and `action` on `flowbite-form` to receive changes and their interaction source. Call `preventDefault()` to cancel a change or button action. Native input and change events continue to work, and the form's `submit` event can be used to connect your application.
 
-The documentation preview uses sample values and keeps submissions inside the example. It restores the original values and selections when the sequence finishes or is stopped. Disabled and read-only controls are shown without changing them, and file inputs keep the user's selected files.
 
 ## More examples
 

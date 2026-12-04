@@ -702,7 +702,7 @@ window.addEventListener('load', function() {
 
 Use UI SDK with Flowbite to allow AI agents to read copyable content and use clipboard buttons for commands, URLs, source code, and contact details.
 
-Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
 
 Install the following packages in a project with a JavaScript bundler:
 
@@ -716,7 +716,7 @@ The `connectClipboards` helper connects each button to its source using `data-cl
 
 Use `ui-tooltip` for copy hints and `ui-dialog` for the sharing modal. The API key field uses `data-agent-secret` to keep its value redacted in agent snapshots. Connect the Generate button and the card's navigation controls to your application's handlers.
 
-Connect `snapshot`, `query`, and `act` to your agent's tools to read sources, open the sharing dialog, and press copy buttons. Agentic preview simulates copying without changing your clipboard. Clicking a copy button copies its source. The preview restores feedback, tooltips, and the dialog when the sequence finishes or is stopped.
+Connect `snapshot`, `query`, and `act` to your agent's tools to read sources, open the sharing dialog, and press copy buttons. Agentic preview simulates copying without changing your clipboard. Clicking a copy button copies its source.
 
 ## JavaScript behaviour
 

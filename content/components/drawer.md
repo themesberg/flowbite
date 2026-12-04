@@ -878,7 +878,7 @@ For more drawer component examples you can check out the following resources fro
 
 Use UI SDK with Flowbite to make drawers available to AI agents. Agents can open and close a drawer, read its content, expand navigation sections, and fill form fields. The swipeable edge example also lets agents expand or collapse the sheet using snap points.
 
-Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
 
 Install the following packages in a project with a JavaScript bundler:
 
@@ -890,7 +890,7 @@ Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. Import `
 
 Wrap links and action buttons with `ui-button`, and form fields with `ui-input` or `ui-textarea`. Navigation examples use `ui-collapsible` for the E-commerce section. The event form uses Flowbite's datepicker with the UI SDK adapter included in its code. Give each drawer a title and each control an accessible label so an agent can identify it.
 
-Connect `snapshot`, `query`, and `act` to your agent's tools. Use `setOpen` to open or close a drawer, and read a new snapshot to find the controls inside it. The edge example uses `setSnapPoint` with `60px` and `content`. Connect links, buttons, and form submissions to your application, and use the component events to respond to changes from people and agents. The documentation preview restores the drawer and its fields when the sequence finishes or is stopped.
+Connect `snapshot`, `query`, and `act` to your agent's tools. Use `setOpen` to open or close a drawer, and read a new snapshot to find the controls inside it. The edge example uses `setSnapPoint` with `60px` and `content`. Connect links, buttons, and form submissions to your application, and use the component events to respond to changes from people and agents.
 
 ## JavaScript behaviour
 

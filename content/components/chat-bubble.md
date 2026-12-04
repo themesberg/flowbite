@@ -1066,7 +1066,7 @@ This example can be used to show a URL preview with a transparent background.
 
 Use UI SDK with Flowbite to allow AI agents to read chat messages, identify attachments, and interact with message menus, voice note controls, and shared links.
 
-Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
 
 Install the following packages in a project with a JavaScript bundler:
 
@@ -1080,4 +1080,4 @@ Wrap links and attachment buttons with `ui-button`. Use `ui-menu` for message ac
 
 The voice note examples use `ui-toggle` to expose playback as a pressed state. Listen for `pressedchange` to connect the toggle to your audio player and keep its state synchronized with playback. The example waveform and duration are illustrative; add your own audio source.
 
-Connect `snapshot`, `query`, and `act` to your agent's tools to read messages and use the available actions. The documentation preview selects Reply from the message menu and restores menus, tooltips, and playback controls when the sequence finishes or is stopped. Links and attachment controls stay inside the preview.
+Connect `snapshot`, `query`, and `act` to your agent's tools to read messages and use the available actions.

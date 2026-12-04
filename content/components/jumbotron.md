@@ -212,7 +212,7 @@ This example can be used to show cards with headings, descriptions, and CTA butt
 
 Use UI SDK with Flowbite to make jumbotron content and calls to action available to AI agents. Agents can read the headline and description, select links and buttons, and fill the sign-in and search forms.
 
-Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
 
 Install the following packages in a project with a JavaScript bundler:
 
@@ -226,7 +226,7 @@ Wrap native links and buttons with `ui-button` and import `@ui-sdk/web/button`. 
 
 The form examples also include the `flowbite-form` adapter. Its snapshot describes each field, and its `setValue`, `setChecked`, and `press` actions work with native inputs and buttons. Password values are omitted from snapshots. Labels, validation, and keyboard interaction continue to work. Handle the native sign-in form's `submit` event and the search form's `action` event to connect your application.
 
-Connect `snapshot`, `query`, and `act` to your agent's tools. The preview keeps navigation and form submissions inside the example and restores field values when the sequence finishes or is stopped.
+Connect `snapshot`, `query`, and `act` to your agent's tools.
 
 ## More examples
 

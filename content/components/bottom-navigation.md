@@ -516,7 +516,7 @@ Use this component to show control buttons for a video or audio that is playing 
 
 Use [UI SDK](https://ui-sdk.dev/) with Flowbite to allow AI agents to select navigation items, change pages, switch filters, and use meeting or video controls.
 
-Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
 
 Install the packages in a project with a JavaScript bundler:
 
@@ -529,5 +529,3 @@ Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. Wrap nav
 Give each control an accessible label so an agent can identify it. Keep the Flowbite classes on the native buttons and use the UI SDK state attributes to style the selected or pressed state. The navigation handler updates `aria-current`, and the pagination handler updates the current page label.
 
 Connect `snapshot`, `query`, and `act` to your agent’s tools. Listen for `action`, `pressedchange`, `valuechange`, `pagechange`, or menu item `select` events to connect the controls to your router, content, and media APIs. The same events are available when people use the controls with a mouse or keyboard.
-
-The preview restores the original selections, page number, and menu state when the sequence finishes or is stopped. Navigation and media actions are demonstrated within the example.

@@ -220,7 +220,7 @@ This example can be used to denote function keys inside the KBD component.
 
 Use UI SDK with Flowbite to make keyboard labels and shortcut instructions available to AI agents. Agents can read key names, including arrow icons, and the descriptions shown in paragraphs and tables.
 
-Use the Agentic preview button in each example to simulate reading these labels. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
 
 Install the following packages in a project with a JavaScript bundler:
 
@@ -232,4 +232,4 @@ Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The exam
 
 Use `flowbite-kbd-description` to provide the shortcut's purpose or its surrounding instructions. Connect it to the key using `aria-describedby` and a unique ID. Keep the label and description in sync when your application's shortcuts change.
 
-Connect `snapshot` and `query` to your agent's tools to read the keys and their context. KBD labels expose no actions. Implement actual keyboard shortcuts in your application's event handlers and use the underlying component's supported actions for agent interactions. The preview highlights the labels without sending keyboard events or changing focus.
+Connect `snapshot` and `query` to your agent's tools to read the keys and their context. KBD labels expose no actions. Implement actual keyboard shortcuts in your application's event handlers and use the underlying component's supported actions for agent interactions.

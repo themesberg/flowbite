@@ -1483,7 +1483,7 @@ For more dropdown examples you can check out the [dropdown filter](https://flowb
 
 Use UI SDK with Flowbite to make dropdowns available to AI agents. Agents can open menus, read their items, select links, change checkboxes and radio options, and use toggle switches. The search and datepicker examples also support filtering users and selecting a date range.
 
-Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
 
 Install the following packages in a project with a JavaScript bundler and Flowbite:
 
@@ -1495,7 +1495,7 @@ Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The exam
 
 Give each dropdown an accessible label. Its snapshot includes the open state and an `items` list containing labels and control IDs. The snapshot's `value` contains the current checked states and text values, keyed by control ID. Use `setOpen` to open a dropdown, `press` to select a link or action, `setChecked` for checkboxes, radio options, and switches, and `setText` for text fields. Use a link's label with `press`, and the control ID from an item's `value` for field actions. Nested dropdowns expose their own state and actions.
 
-Connect `snapshot`, `query`, and `act` to your agent's tools. Listen for `action`, `openchange`, and `valuechange` to connect application behavior, and use `event.detail.source` to identify interactions from people and agents. The date range example includes the Flowbite datepicker adapter. The documentation preview restores selections, text, dates, and open menus when the sequence finishes or is stopped.
+Connect `snapshot`, `query`, and `act` to your agent's tools. Listen for `action`, `openchange`, and `valuechange` to connect application behavior, and use `event.detail.source` to identify interactions from people and agents. The date range example includes the Flowbite datepicker adapter.
 
 ## JavaScript behaviour
 

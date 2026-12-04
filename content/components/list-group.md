@@ -368,7 +368,7 @@ Use this component to show a list of users with avatars and CTA buttons.
 
 Use UI SDK with Flowbite to make list items, features, statistics, and user details available to AI agents. Agents can read each row, identify current and disabled items, select links and buttons, and open the user list's tooltips.
 
-Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
 
 Install the following packages in a project with a JavaScript bundler:
 
@@ -384,4 +384,4 @@ Wrap native links and buttons with `ui-button` and import `@ui-sdk/web/button`. 
 
 The user list uses `ui-tooltip`, `ui-tooltip-trigger`, and `ui-tooltip-content` from `@ui-sdk/web/tooltip`. These replace the Flowbite tooltip attributes in the UI SDK version and support hover, keyboard focus, and the agent's `setOpen` action.
 
-Connect `snapshot`, `query`, and `act` to your agent's tools. The preview reads representative rows, uses enabled controls, and shows a user's remove tooltip. Navigation stays inside the example, and the preview restores focus and tooltip visibility when it finishes or is stopped.
+Connect `snapshot`, `query`, and `act` to your agent's tools.

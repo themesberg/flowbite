@@ -275,7 +275,7 @@ Use this example to navigate between pages with a button group component next to
 
 Use [UI SDK](https://ui-sdk.dev/) with Flowbite to make breadcrumb navigation available to AI agents. Agents can read the page hierarchy and current location, select links, and use dropdown menus or navigation buttons.
 
-Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
 
 Install the packages in a project with a JavaScript bundler:
 
@@ -287,4 +287,4 @@ Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The exam
 
 Wrap links and navigation buttons with `ui-button`. For dropdown examples, use `ui-menu`, `ui-menu-trigger`, `ui-menu-content`, and `ui-menu-item`. These components keep Flowbite’s styles and expose the `press` and `setOpen` actions. Give each control an accessible label so an agent can identify it.
 
-Connect `snapshot`, `query`, and `act` to your agent’s tools. Set the link destinations to your application’s routes and listen for `action` events to connect menu items and navigation buttons to your router. The documentation preview keeps navigation inside the example and restores the menus when the sequence finishes or is stopped.
+Connect `snapshot`, `query`, and `act` to your agent’s tools. Set the link destinations to your application’s routes and listen for `action` events to connect menu items and navigation buttons to your router.

@@ -413,7 +413,7 @@ Use these examples as an alternative style with an outline.
 
 Use [UI SDK](https://ui-sdk.dev/) with Flowbite to make button groups available to AI agents. Agents can read grouped controls, press buttons and links, show tooltips, and choose commands from dropdown menus.
 
-Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
 
 Install the packages in a project with a JavaScript bundler:
 
@@ -427,4 +427,4 @@ For tooltip examples, import `@ui-sdk/web/tooltip` and use `ui-tooltip`, `ui-too
 
 Connect `snapshot`, `query`, and `act` to your agent's tools. Listen for `action` on each `ui-button` and `select` on menu items to connect your application's commands. Set link destinations and connect pagination buttons to your routes or data. Keep `aria-current="page"` in sync with the current route.
 
-Set `disabled` on `ui-button` when a control is unavailable. The preview highlights these controls without pressing them. It keeps links inside the example and restores the original tooltip, menu, and focus state when the sequence finishes or is stopped.
+Set `disabled` on `ui-button` when a control is unavailable.

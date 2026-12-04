@@ -75,6 +75,12 @@
     {{- $javascriptCode = "// This jumbotron uses HTML and Tailwind CSS.\n// No Flowbite JavaScript initialization is required.\n// Connect links, buttons, and forms to your application's routes and handlers." -}}
   {{- else if eq .Component "kbd" -}}
     {{- $javascriptCode = "// KBD labels use semantic HTML and Tailwind CSS.\n// No JavaScript initialization is required.\n// Implement actual keyboard shortcuts in your application's event handlers." -}}
+  {{- else if eq .Component "list-group" -}}
+    {{- if in .Markup "data-tooltip-target" -}}
+      {{- $javascriptCode = "// Install Flowbite: npm install flowbite\nimport { initTooltips } from 'flowbite';\n\n// Initialize after the HTML has been added to the page.\ninitTooltips();\n\n// Connect the Follow and Remove buttons to your application's handlers." -}}
+    {{- else -}}
+      {{- $javascriptCode = "// These list group styles do not require JavaScript.\n// Connect links and buttons to your application's routes and handlers.\n// Keep aria-current and active styles in sync with the current item." -}}
+    {{- end -}}
   {{- else if eq .Component "device-mockups" -}}
     {{- $javascriptCode = "// These device mockups use HTML and Tailwind CSS.\n// The frames and screenshots do not require JavaScript." -}}
   {{- else if and (eq .Component "gallery") (not (in .Markup "data-carousel")) -}}

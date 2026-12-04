@@ -11,7 +11,7 @@ import time
 from urllib.request import urlopen
 
 
-COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns', 'footer', 'forms', 'gallery', 'indicators', 'jumbotron', 'kbd']
+COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns', 'footer', 'forms', 'gallery', 'indicators', 'jumbotron', 'kbd', 'list-group']
 
 
 class PageText(HTMLParser):
@@ -211,6 +211,21 @@ def check_output(project, output):
     source = (project / 'content/components/kbd.md').read_text()
     for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
         assert markup.strip() in parser.blocks, 'Incomplete vanilla KBD markup'
+
+    groups = (output / 'components/list-group/index.html').read_text()
+    assert groups.count('data-agentic-component="list-group"') == 7
+    assert groups.count('>UI SDK</button>') == 7
+    markdown = (output / 'components/list-group/index.md').read_text()
+    for example in (project / 'assets/agentic/list-group').glob('*.html'):
+        assert example.read_text().strip() in markdown, example.name
+    for integration in ['flowbiteListGroup', "import '@ui-sdk/web/button';", "import '@ui-sdk/web/tooltip';", 'initTooltips', 'data-list-group-included']:
+        assert integration in markdown, integration
+    assert 'initAccordions' not in markdown
+    parser = CodeBlocks()
+    parser.feed(groups)
+    source = (project / 'content/components/list-group.md').read_text()
+    for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
+        assert markup.strip() in parser.blocks, 'Incomplete vanilla list group markup'
 
     navigation = (output / 'components/bottom-navigation/index.html').read_text()
     assert navigation.count('data-agentic-markup') == 8

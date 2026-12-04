@@ -478,6 +478,34 @@ const tools = {
 // receive changes from people and agents through event.detail.source.
 </script>` $imports -}}
 {{- end -}}
+{{- if eq .Component "list-group" -}}
+  {{- $adapter := resources.Get "agentic/list-group/list-group.js" -}}
+  {{- $imports := trim $adapter.Content "\n" -}}
+  {{- $usage := "// Read the list and its rows:\n// const [list] = await tools.query({ kind: 'flowbite-list-group' });\n// console.log(list.items); // row identifiers and labels\n// console.log(list.value); // descriptions, current, disabled, and included\n// Keep data-list-group-item values unique within the list.\n// Row text and attribute changes are reflected in subsequent snapshots.\n// The list adapter is read-only; controls expose their own actions." -}}
+  {{- if in .Markup "<ui-button" -}}
+    {{- $imports = printf "%s\n\nimport '@ui-sdk/web/button';" $imports -}}
+    {{- $label := "Settings" -}}
+    {{- if in .Markup "<ui-tooltip" -}}{{- $label = "Follow Neil Sims" -}}{{- end -}}
+    {{- $usage = printf "%s\n\n// Choose a control by its accessible name:\n// const [control] = await tools.query({ kind: 'button', text: %s });\n// await tools.act({ steps: [{ ref: control.ref, action: 'press' }] });\n// Set disabled on ui-button for unavailable actions.\n// Listen for 'action' on each ui-button and read event.detail.source to\n// distinguish agent interactions. Set hrefs and handlers for your app.\n// Keep aria-current and the active item's styles in sync with your route." $usage ($label | jsonify) -}}
+  {{- end -}}
+  {{- if in .Markup "<ui-tooltip" -}}
+    {{- $imports = printf "%s\nimport '@ui-sdk/web/tooltip';" $imports -}}
+    {{- $usage = printf "%s\n\n// Open a user's tooltip:\n// const [hint] = await tools.query({ kind: 'tooltip', text: 'Remove Neil Sims' });\n// await tools.act({ steps: [{ ref: hint.ref, action: 'setOpen', args: [true] }] });\n// Close with setOpen(false). Hover and keyboard focus also show the hint.\n// Listen for openchange on ui-tooltip; preventDefault() cancels the change." $usage -}}
+  {{- end -}}
+  {{- $script = printf `<script type="module">
+%s
+import { createAgent } from '@ui-sdk/web/agent';
+
+const agent = createAgent();
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+%s
+</script>` $imports $usage -}}
+{{- end -}}
 {{- if eq .Component "kbd" -}}
   {{- $adapter := resources.Get "agentic/kbd/kbd.js" -}}
   {{- $script = printf `<script type="module">

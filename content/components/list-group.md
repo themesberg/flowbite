@@ -17,7 +17,7 @@ The list group component can be used to display a series of elements, buttons or
 
 Here's an example of a list group that you can use right away.
 
-{{< example class="flex justify-center" github="components/list-group.md" show_dark=true >}}
+{{< example class="flex justify-center" github="components/list-group.md" agentic="list-group/default" agentic_label="Default list group" show_dark=true >}}
 
 <ul class="w-48 text-sm font-medium text-heading bg-neutral-primary-soft border border-default rounded-base">
     <li class="w-full px-4 py-2 border-b border-default rounded-t-lg">Profile</li>
@@ -31,7 +31,7 @@ Here's an example of a list group that you can use right away.
 
 You can also display a series of links inside the list group element.
 
-{{< example class="flex justify-center" github="components/list-group.md" show_dark=true >}}
+{{< example class="flex justify-center" github="components/list-group.md" agentic="list-group/links" agentic_label="Account links" show_dark=true >}}
 
 <div class="w-48 text-sm font-medium text-heading bg-neutral-primary-soft border border-default rounded-base">
     <a href="#" aria-current="true" class="block w-full px-4 py-2 text-fg-brand bg-neutral-secondary-medium border-b border-default rounded-t-base cursor-pointer">
@@ -53,7 +53,7 @@ You can also display a series of links inside the list group element.
 
 It is also possible to display a list of button element inside the list group component. The following example includes an active and disabled item as well.
 
-{{< example class="flex justify-center" github="components/list-group.md" show_dark=true >}}
+{{< example class="flex justify-center" github="components/list-group.md" agentic="list-group/buttons" agentic_label="Account actions" show_dark=true >}}
 
 <div class="w-48 text-sm font-medium text-heading bg-neutral-primary-soft border border-default rounded-base">
     <button aria-current="true" type="button" class="w-full px-4 py-2 font-medium text-left rtl:text-right text-fg-brand bg-neutral-secondary-medium border-b border-default rounded-t-base cursor-pointer focus:outline-none">
@@ -78,7 +78,7 @@ It is also possible to display a list of button element inside the list group co
 
 Use the following example to create a list of buttons as a menu together with [SVG icons](https://flowbite.com/icons/).
 
-{{< example class="flex justify-center" github="components/list-group.md" show_dark=true >}}
+{{< example class="flex justify-center" github="components/list-group.md" agentic="list-group/icons" agentic_label="Account links with icons" show_dark=true >}}
 
 <div class="w-48 text-sm font-medium text-heading bg-neutral-primary-soft border border-default rounded-base">
     <a href="#" aria-current="true" class="flex items-center w-full px-4 py-2 text-fg-brand bg-neutral-secondary-medium border-b border-default rounded-t-base cursor-pointer">
@@ -105,7 +105,7 @@ Use the following example to create a list of buttons as a menu together with [S
 
 Use this example to show a list of features with icons in a card component.
 
-{{< example class="flex justify-center" github="components/list-group.md" show_dark=true >}}
+{{< example class="flex justify-center" github="components/list-group.md" agentic="list-group/features" agentic_label="Plan features" show_dark=true >}}
 
 <div class="w-72 bg-neutral-primary-soft border border-default rounded-base shadow-xs">
     <ul role="list" class="space-y-4 p-6">
@@ -145,7 +145,7 @@ Use this example to show a list of features with icons in a card component.
 
 This example can be used to show a list of statistical data in a card component.
 
-{{< example class="flex justify-center" github="components/list-group.md" show_dark=true >}}
+{{< example class="flex justify-center" github="components/list-group.md" agentic="list-group/statistics" agentic_label="Industry statistics" show_dark=true >}}
 
 <div class="w-96 bg-neutral-primary-soft border border-default rounded-base shadow-xs">
     <ul role="list" class="space-y-3 p-6 divide-y divide-default">
@@ -227,7 +227,7 @@ This example can be used to show a list of statistical data in a card component.
 
 Use this component to show a list of users with avatars and CTA buttons.
 
-{{< example class="flex justify-center" github="components/list-group.md" show_dark=true >}}
+{{< example class="flex justify-center" github="components/list-group.md" agentic="list-group/avatars" agentic_label="Latest users" show_dark=true >}}
 
 <div class="w-full max-w-sm p-6 bg-neutral-primary-soft border border-default rounded-base shadow-xs">
     <h5 class="text-xl font-semibold text-heading mb-6">Latest users</h5>
@@ -363,3 +363,25 @@ Use this component to show a list of users with avatars and CTA buttons.
 </div>
 
 {{< /example >}}
+
+## UI SDK integration
+
+Use UI SDK with Flowbite to make list items, features, statistics, and user details available to AI agents. Agents can read each row, identify current and disabled items, select links and buttons, and open the user list's tooltips.
+
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The examples include a `flowbite-list-group` adapter built with `definePrimitive` and `createParts`. It keeps the original list elements, dividers, and spacing. Give the list an accessible name and mark each row with a unique `data-list-group-item` value. Use `data-list-group-label` and `data-list-group-description` to identify a row's text when it contains other content or controls.
+
+The snapshot's `items` contain row labels and identifiers. Its `value` contains the descriptions, current state from `aria-current`, and disabled state. The features example also uses `data-list-group-included` to describe which features are available. Keep these attributes and the visual state in sync with your application. The adapter updates when the row content or attributes change.
+
+Wrap native links and buttons with `ui-button` and import `@ui-sdk/web/button`. Set `disabled` on the wrapper for unavailable buttons. Give repeated actions distinct names, such as Follow Neil Sims or Remove Bonnie Green. Listen for `action` on each `ui-button` and use `event.detail.source` to identify interactions from people and agents. Set link destinations and connect button handlers to your application.
+
+The user list uses `ui-tooltip`, `ui-tooltip-trigger`, and `ui-tooltip-content` from `@ui-sdk/web/tooltip`. These replace the Flowbite tooltip attributes in the UI SDK version and support hover, keyboard focus, and the agent's `setOpen` action.
+
+Connect `snapshot`, `query`, and `act` to your agent's tools. The preview reads representative rows, uses enabled controls, and shows a user's remove tooltip. Navigation stays inside the example, and the preview restores focus and tooltip visibility when it finishes or is stopped.

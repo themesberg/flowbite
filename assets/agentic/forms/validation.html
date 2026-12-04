@@ -1,0 +1,43 @@
+<flowbite-form class="contents" aria-label="Form validation"
+    ><form class="mx-auto max-w-sm" aria-label="Form validation">
+        <div class="mb-6">
+            <label
+                for="forms-validation-success"
+                class="text-fg-success-strong mb-2.5 block text-sm font-medium"
+                >Your name</label
+            >
+            <input
+                type="text"
+                id="forms-validation-success"
+                class="bg-success-soft border-success-subtle text-fg-success-strong rounded-base focus:ring-success focus:border-success shadow-xs placeholder:text-fg-success-strong block w-full border px-3 py-2.5 text-sm"
+                placeholder="Success input"
+                name="success"
+                aria-label="Your name (success)"
+                aria-describedby="forms-validation-success-message"
+            />
+            <p class="text-fg-success-strong mt-2.5 text-sm" id="forms-validation-success-message">
+                <span class="font-medium">Well done!</span> Some success message.
+            </p>
+        </div>
+        <div class="mb-6">
+            <label
+                for="forms-validation-danger"
+                class="text-fg-danger-strong mb-2.5 block text-sm font-medium"
+                >Your name</label
+            >
+            <input
+                type="text"
+                id="forms-validation-danger"
+                class="bg-danger-soft border-danger-subtle text-fg-danger-strong rounded-base focus:ring-danger focus:border-danger shadow-xs placeholder:text-fg-danger-strong block w-full border px-3 py-2.5 text-sm"
+                placeholder="Error input"
+                name="danger"
+                aria-label="Your name (error)"
+                aria-describedby="forms-validation-danger-message"
+                aria-invalid="true"
+            />
+            <p class="text-fg-danger-strong mt-2.5 text-sm" id="forms-validation-danger-message">
+                <span class="font-medium">Oh, snapp!</span> Some error message.
+            </p>
+        </div>
+    </form>
+</flowbite-form>

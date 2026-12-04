@@ -64,6 +64,8 @@
     {{- $javascriptCode = printf "// Install Flowbite: npm install flowbite\nimport { %s } from 'flowbite';\n\n// Initialize after the HTML has been added to the page.\n%s" $initializers $calls -}}
   {{- else if eq .Component "footer" -}}
     {{- $javascriptCode = "// These footer styles and native links do not require JavaScript.\n// Set each link's href to your website's pages or social profiles." -}}
+  {{- else if eq .Component "forms" -}}
+    {{- $javascriptCode = "// These forms use native HTML controls and browser validation.\n// No Flowbite JavaScript initialization is required.\n// Give controls a name for FormData and handle the form's submit event\n// to connect it to your application." -}}
   {{- else if eq .Component "device-mockups" -}}
     {{- $javascriptCode = "// These device mockups use HTML and Tailwind CSS.\n// The frames and screenshots do not require JavaScript." -}}
   {{- else if eq .Component "carousel" -}}

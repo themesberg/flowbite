@@ -478,6 +478,38 @@ const tools = {
 // receive changes from people and agents through event.detail.source.
 </script>` $imports -}}
 {{- end -}}
+{{- if eq .Component "forms" -}}
+  {{- $adapter := resources.Get "agentic/forms/adapter.js" -}}
+  {{- $script = printf `<script type="module">
+%s
+
+import { createAgent } from '@ui-sdk/web/agent';
+
+const agent = createAgent();
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+// Read this form and its labeled controls:
+// const form = (await tools.snapshot()).find((item) => item.label === %s);
+// console.log(form.items);
+// items pair a label with the control ID in item.value. form.value[id]
+// contains its type, currentValue, options, constraints, and description.
+// Use a control ID with setValue(id, text),
+// setChecked(id, true), or press(buttonLabel). For selects, use an option value.
+// Disabled and read-only fields cannot be changed. File selection stays
+// with the user; snapshots include selected file metadata. Password values
+// are omitted from snapshots.
+// Listen for valuechange and action on flowbite-form. event.detail.value
+// contains { id, value } or { id, label }; event.detail.source identifies
+// people and agents. preventDefault() cancels the action or value change.
+// Native input/change events, validation, and form submission still work.
+// Handle the native form's submit event and read new FormData(event.target)
+// to connect your application. Call sync() after changing fields directly.
+</script>` (trim $adapter.Content "\n") (.Label | jsonify) -}}
+{{- end -}}
 {{- if eq .Component "footer" -}}
   {{- $adapter := resources.Get "agentic/footer/footer.js" -}}
   {{- $script = printf `<script type="module">

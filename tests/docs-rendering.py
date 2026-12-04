@@ -11,7 +11,7 @@ import time
 from urllib.request import urlopen
 
 
-COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns', 'footer']
+COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns', 'footer', 'forms']
 
 
 class PageText(HTMLParser):
@@ -137,6 +137,20 @@ def check_output(project, output):
         assert example.read_text().strip() in markdown, example.name
     assert 'flowbiteFooter' in markdown and "import '@ui-sdk/web/button';" in markdown
     assert 'initAccordions' not in markdown
+
+    forms = (output / 'components/forms/index.html').read_text()
+    assert forms.count('data-agentic-component="forms"') == 15
+    assert forms.count('>UI SDK</button>') == 15
+    markdown = (output / 'components/forms/index.md').read_text()
+    for example in (project / 'assets/agentic/forms').glob('*.html'):
+        assert example.read_text().strip() in markdown, example.name
+    assert 'flowbiteForm' in markdown and 'setChecked' in markdown
+    assert 'initAccordions' not in markdown
+    parser = CodeBlocks()
+    parser.feed(forms)
+    source = (project / 'content/components/forms.md').read_text()
+    for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
+        assert markup.strip() in parser.blocks, 'Incomplete vanilla form markup'
 
     navigation = (output / 'components/bottom-navigation/index.html').read_text()
     assert navigation.count('data-agentic-markup') == 8

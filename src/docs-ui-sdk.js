@@ -17,12 +17,15 @@ import { createDeviceMockupSimulation } from './docs-agent-device-mockups';
 import { createDrawerSimulation } from './docs-agent-drawer';
 import { createDropdownSimulation } from './docs-agent-dropdowns';
 import { createFooterSimulation } from './docs-agent-footer';
+import { createFormSimulation } from './docs-agent-forms';
 export { createAgent } from '@ui-sdk/web/agent';
 export { createHighlighter } from './docs-agent-highlight';
 
 const wrapper = document.getElementById('exampleWrapper');
 if (wrapper) {
-    if (wrapper.dataset.agenticComponent === 'footer') {
+    if (wrapper.dataset.agenticComponent === 'forms') {
+        window.simulateAgent = createFormSimulation(wrapper);
+    } else if (wrapper.dataset.agenticComponent === 'footer') {
         window.simulateAgent = createFooterSimulation(wrapper);
     } else if (wrapper.dataset.agenticComponent === 'dropdowns') {
         window.simulateAgent = createDropdownSimulation(wrapper);

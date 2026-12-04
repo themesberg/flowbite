@@ -478,6 +478,37 @@ const tools = {
 // receive changes from people and agents through event.detail.source.
 </script>` $imports -}}
 {{- end -}}
+{{- if eq .Component "mega-menu" -}}
+  {{- $adapter := resources.Get "agentic/mega-menu/mega-menu.js" -}}
+  {{- $script = printf `<script type="module">
+// Requires Flowbite: npm install flowbite
+%s
+import { createAgent } from '@ui-sdk/web/agent';
+
+const agent = createAgent();
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+// Read this navigation and open its company menu:
+// const [menu] = await tools.query({ kind: 'flowbite-mega-menu' });
+// if (menu.value.mobile) {
+//   await tools.act({ steps: [{ ref: menu.ref, action: 'setNavigationOpen', args: [true] }] });
+// }
+// await tools.act({ steps: [{ ref: menu.ref, action: 'setOpen', args: [true] }] });
+// Read a fresh snapshot after opening. menu.items contains visible item IDs
+// and labels; menu.value.items includes destinations, descriptions, current
+// locations, disabled states, and visibility. Select a unique item value:
+// await tools.act({ steps: [{ ref: menu.ref, action: 'activate', args: ['library'] }] });
+// Choose a value from your example. Close with setOpen(false).
+// Set hrefs for your app and keep aria-current in sync with its route.
+// Listen for action, openchange, and navigationopenchange on flowbite-mega-menu.
+// event.detail.source identifies people and agents; preventDefault() cancels.
+// Keep the SDK attributes so native Flowbite initializers do not bind twice.
+</script>` (trim $adapter.Content "\n") -}}
+{{- end -}}
 {{- if eq .Component "list-group" -}}
   {{- $adapter := resources.Get "agentic/list-group/list-group.js" -}}
   {{- $imports := trim $adapter.Content "\n" -}}

@@ -11,7 +11,7 @@ import time
 from urllib.request import urlopen
 
 
-COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns', 'footer', 'forms', 'gallery', 'indicators', 'jumbotron', 'kbd', 'list-group']
+COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns', 'footer', 'forms', 'gallery', 'indicators', 'jumbotron', 'kbd', 'list-group', 'mega-menu']
 
 
 class PageText(HTMLParser):
@@ -226,6 +226,21 @@ def check_output(project, output):
     source = (project / 'content/components/list-group.md').read_text()
     for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
         assert markup.strip() in parser.blocks, 'Incomplete vanilla list group markup'
+
+    mega = (output / 'components/mega-menu/index.html').read_text()
+    assert mega.count('data-agentic-component="mega-menu"') == 5
+    assert mega.count('>UI SDK</button>') == 5
+    markdown = (output / 'components/mega-menu/index.md').read_text()
+    for example in (project / 'assets/agentic/mega-menu').glob('*.html'):
+        assert example.read_text().strip() in markdown, example.name
+    for integration in ['flowbiteMegaMenu', 'setNavigationOpen', 'activate', 'initCollapses', 'initDropdowns']:
+        assert integration in markdown, integration
+    assert 'initAccordions' not in markdown
+    parser = CodeBlocks()
+    parser.feed(mega)
+    source = (project / 'content/components/mega-menu.md').read_text()
+    for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
+        assert markup.strip() in parser.blocks, 'Incomplete vanilla mega menu markup'
 
     navigation = (output / 'components/bottom-navigation/index.html').read_text()
     assert navigation.count('data-agentic-markup') == 8

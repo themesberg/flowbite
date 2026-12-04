@@ -20,7 +20,7 @@ Make sure that you have included the Flowbite JavaScript file inside your projec
 
 Use this example to show a list of links aligned on three columns inside the mega menu dropdown.
 
-{{< example bodyClass="!p-0" github="components/mega-menu.md" show_dark=true iframeHeight="300" >}}
+{{< example bodyClass="!p-0" github="components/mega-menu.md" show_dark=true agentic="mega-menu/default" agentic_label="Default mega menu" iframeHeight="300" >}}
 
 <nav class="bg-neutral-primary border-default">
     <div class="flex flex-wrap items-center justify-between max-w-screen-xl mx-auto p-4">
@@ -132,7 +132,7 @@ Use this example to show a list of links aligned on three columns inside the meg
 
 This example of a mega menu dropdown can be used to also show an icon near the text of the link.
 
-{{< example bodyClass="!p-0" github="components/mega-menu.md" show_dark=true iframeHeight="300" >}}
+{{< example bodyClass="!p-0" github="components/mega-menu.md" show_dark=true agentic="mega-menu/icons" agentic_label="Mega menu with icons" iframeHeight="300" >}}
 
 <nav class="bg-neutral-primary border-default">
     <div class="flex flex-wrap items-center justify-between max-w-screen-xl mx-auto p-4">
@@ -255,7 +255,7 @@ This example of a mega menu dropdown can be used to also show an icon near the t
 
 Use this example to show a mega menu dropdown that spans the entire width of the document page.
 
-{{< example bodyClass="!p-0" github="components/mega-menu.md" show_dark=true iframeHeight="440" >}}
+{{< example bodyClass="!p-0" github="components/mega-menu.md" show_dark=true agentic="mega-menu/full-width" agentic_label="Full width mega menu" iframeHeight="440" >}}
 
 <nav class="bg-neutral-primary-soft border-default">
     <div class="flex flex-wrap justify-between items-center mx-auto max-w-screen-xl p-4">
@@ -361,7 +361,7 @@ Use this example to show a mega menu dropdown that spans the entire width of the
 
 This example can be used to also show a CTA button or link next to the menu items inside the dropdown.
 
-{{< example bodyClass="!p-0" github="components/mega-menu.md" show_dark=true iframeHeight="360" >}}
+{{< example bodyClass="!p-0" github="components/mega-menu.md" show_dark=true agentic="mega-menu/cta" agentic_label="Mega menu with CTA" iframeHeight="360" >}}
 
 <nav class="bg-neutral-primary-soft border-default">
     <div class="flex flex-wrap justify-between items-center mx-auto max-w-screen-xl p-4">
@@ -460,7 +460,7 @@ This example can be used to also show a CTA button or link next to the menu item
 
 This example can be used to also show a CTA with a backdround image inside the dropdown next to the other menu items and links.
 
-{{< example bodyClass="!p-0" github="components/mega-menu.md" show_dark=true iframeHeight="360" >}}
+{{< example bodyClass="!p-0" github="components/mega-menu.md" show_dark=true agentic="mega-menu/image" agentic_label="Mega menu with image" iframeHeight="360" >}}
 
 <nav class="bg-neutral-primary-soft border-default">
     <div class="flex flex-wrap justify-between items-center mx-auto max-w-screen-xl p-4">
@@ -552,6 +552,24 @@ This example can be used to also show a CTA with a backdround image inside the d
     </div>
 </nav>
 {{< /example >}}
+
+## UI SDK integration
+
+Use UI SDK with Flowbite to make mega menu navigation available to AI agents. Agents can open the mobile navigation and company menu, read the available links, and select a destination or call to action.
+
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The examples define a `flowbite-mega-menu` adapter using `definePrimitive` and `createParts`. The adapter keeps the native navigation markup and responsive styles, and uses Flowbite's `Dropdown` class to position floating menus. Use the attributes from the UI SDK example so the adapter manages the toggles without a second Flowbite instance.
+
+Give the navigation an accessible label and each link a unique `data-mega-menu-item` value. Connect `snapshot`, `query`, and `act` to your agent's tools. Use `setNavigationOpen(true)` to expand the mobile navigation, `setOpen(true)` to open the company menu, and `activate(itemValue)` to select an available link. A fresh snapshot exposes the visible items and the current menu state.
+
+Set link destinations to your application's routes and keep `aria-current` in sync with the current page. Listen for `action`, `openchange`, and `navigationopenchange` to handle interactions from people and agents. These events are cancelable and include the interaction source. The documentation preview keeps navigation inside the example and restores the menus when the sequence finishes or is stopped.
 
 ## More examples
 

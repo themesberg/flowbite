@@ -25,7 +25,7 @@ export async function loadPreview(component, name) {
     const { window } = dom;
     const { document } = window;
     document
-        .querySelectorAll('ui-drawer, ui-menu, flowbite-dropdown')
+        .querySelectorAll('ui-drawer, ui-menu, flowbite-dropdown, flowbite-mega-menu')
         .forEach((el) => el.removeAttribute('default-open'));
     const script = document.createElement('script');
     script.src = 'http://localhost/docs/runtime.js';

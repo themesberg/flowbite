@@ -23,12 +23,15 @@ import { createIndicatorSimulation } from './docs-agent-indicators';
 import { createJumbotronSimulation } from './docs-agent-jumbotron';
 import { createKbdSimulation } from './docs-agent-kbd';
 import { createListGroupSimulation } from './docs-agent-list-group';
+import { createMegaMenuSimulation } from './docs-agent-mega-menu';
 export { createAgent } from '@ui-sdk/web/agent';
 export { createHighlighter } from './docs-agent-highlight';
 
 const wrapper = document.getElementById('exampleWrapper');
 if (wrapper) {
-    if (wrapper.dataset.agenticComponent === 'list-group') {
+    if (wrapper.dataset.agenticComponent === 'mega-menu') {
+        window.simulateAgent = createMegaMenuSimulation(wrapper);
+    } else if (wrapper.dataset.agenticComponent === 'list-group') {
         window.simulateAgent = createListGroupSimulation(wrapper);
     } else if (wrapper.dataset.agenticComponent === 'kbd') {
         window.simulateAgent = createKbdSimulation(wrapper);

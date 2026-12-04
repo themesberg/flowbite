@@ -2,6 +2,7 @@ import { selectCodeTab } from './docs-code-tabs';
 import { reserveCardPanelHeight } from './docs-card-preview-layout';
 import { reserveDropdownPreviewSpace } from './docs-dropdown-preview-layout';
 import { reserveGalleryPreviewSpace } from './docs-gallery-preview-layout';
+import { reserveMegaMenuPreviewSpace } from './docs-mega-menu-preview-layout';
 import {
     captureCarouselPreview,
     prepareCarouselPreview,
@@ -14,7 +15,7 @@ export function initiateAgentPreview(element) {
     if (!button || !markup || !iframe) return;
     const keepHeight = Boolean(
         markup.content.querySelector(
-            'flowbite-alert, flowbite-dismissible-alert, ui-avatar, flowbite-badge, flowbite-dismissible-badge, ui-button, flowbite-banner, [data-bottom-navigation], flowbite-breadcrumb, flowbite-card, ui-carousel, flowbite-chat-bubble, flowbite-clipboard, flowbite-datepicker, flowbite-device-mockup, ui-input, ui-drawer, flowbite-dropdown, flowbite-footer, flowbite-form, flowbite-gallery-image, flowbite-indicator, flowbite-jumbotron, flowbite-kbd, flowbite-list-group'
+            'flowbite-alert, flowbite-dismissible-alert, ui-avatar, flowbite-badge, flowbite-dismissible-badge, ui-button, flowbite-banner, [data-bottom-navigation], flowbite-breadcrumb, flowbite-card, ui-carousel, flowbite-chat-bubble, flowbite-clipboard, flowbite-datepicker, flowbite-device-mockup, ui-input, ui-drawer, flowbite-dropdown, flowbite-footer, flowbite-form, flowbite-gallery-image, flowbite-indicator, flowbite-jumbotron, flowbite-kbd, flowbite-list-group, flowbite-mega-menu'
         )
     );
     iframe.dataset.agenticPreview = 'true';
@@ -45,7 +46,7 @@ export function initiateAgentPreview(element) {
     // without showing a close/reset animation or changing the copied markup.
     wrapper
         .querySelectorAll(
-            'flowbite-dropdown, ui-menu, ui-tooltip, ui-popover, ui-dialog, ui-drawer'
+            'flowbite-dropdown, flowbite-mega-menu, ui-menu, ui-tooltip, ui-popover, ui-dialog, ui-drawer'
         )
         .forEach((popup) => popup.removeAttribute('default-open'));
     if (placeholder) wrapper.append(placeholder);
@@ -87,6 +88,8 @@ export function initiateAgentPreview(element) {
         const dropdownHeight =
             markup.dataset.agenticComponent === 'dropdowns'
                 ? reserveDropdownPreviewSpace(preview)
+                : markup.dataset.agenticComponent === 'mega-menu'
+                ? reserveMegaMenuPreviewSpace(preview)
                 : undefined;
         if (markup.dataset.agenticComponent === 'card') {
             reserveCardPanelHeight(preview);

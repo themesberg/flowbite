@@ -274,11 +274,17 @@ The following component pages include UI SDK integrations and an Agentic preview
                 </th>
                 <td class="px-6 py-4">Read key names and shortcut instructions in text and tables</td>
             </tr>
-            <tr class="bg-neutral-primary">
+            <tr class="border-b bg-neutral-primary border-default">
                 <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
                     <a href="{{< ref "components/list-group" >}}" class="text-fg-brand hover:underline">List group</a>
                 </th>
                 <td class="px-6 py-4">Read rows, feature availability, and statistics, select links and buttons, and show user tooltips</td>
+            </tr>
+            <tr class="bg-neutral-primary">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "components/mega-menu" >}}" class="text-fg-brand hover:underline">Mega menu</a>
+                </th>
+                <td class="px-6 py-4">Open mobile navigation and mega menus, read destinations, and select links or calls to action</td>
             </tr>
         </tbody>
     </table>

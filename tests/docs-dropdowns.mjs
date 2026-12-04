@@ -218,6 +218,13 @@ try {
                 ].map((button) => ({ id: button.id, rect: rect(button) }));
             const checkSpace = (card, index, balanced = false) => {
                 const page = doc(card);
+                const navbar = page.querySelector('#exampleWrapper nav');
+                if (navbar) {
+                    assert(
+                        Math.abs(navbar.getBoundingClientRect().top) <= 1,
+                        'Navbar starts at the preview top: ' + index
+                    );
+                }
                 const dropdowns = Object.values(
                     page.defaultView.FlowbiteInstances.getInstances('Dropdown')
                 );
@@ -627,8 +634,13 @@ try {
                                 page.body
                             );
                             assert(
-                                styles.paddingTop === styles.paddingBottom,
-                                'Equal vertical padding: ' + index
+                                page.querySelector('#exampleWrapper nav')
+                                    ? styles.paddingTop === '0px' &&
+                                          styles.paddingBottom === '40px'
+                                    : styles.paddingTop ===
+                                          styles.paddingBottom,
+                                'Navbar top alignment or balanced standalone padding: ' +
+                                    index
                             );
                             assert(
                                 bounds.width <= frame(card).clientWidth + 1,

@@ -11,6 +11,8 @@ export function reserveDropdownPreviewSpace(document) {
         view.FlowbiteInstances?.getInstances('Dropdown') || {}
     ).filter((dropdown) => wrapper.contains(dropdown._triggerEl));
     if (!dropdowns.length) return;
+    // Navbar examples start at the top; standalone dropdowns stay padded.
+    const topPadding = wrapper.querySelector('nav') ? 0 : padding;
 
     const html = document.documentElement;
     const key = [
@@ -42,7 +44,7 @@ export function reserveDropdownPreviewSpace(document) {
 
         document.body.style.setProperty(
             'padding-top',
-            `${padding}px`,
+            `${topPadding}px`,
             'important'
         );
         document.body.style.setProperty(
@@ -116,7 +118,10 @@ export function reserveDropdownPreviewSpace(document) {
             });
             wrapper.style.paddingTop = `${bounds.top - top}px`;
             wrapper.style.paddingBottom = `${bottom - bounds.bottom}px`;
-            layout = { key, height: Math.ceil(bottom - top + padding * 2) };
+            layout = {
+                key,
+                height: Math.ceil(bottom - top + topPadding + padding),
+            };
             measured.set(document, layout);
         } finally {
             for (const [node, style] of originals) {

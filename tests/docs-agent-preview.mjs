@@ -230,6 +230,7 @@ function fixture(component = 'badge', { placeholder = false } = {}) {
         selectCodeTab: (_, type) => select(type),
         reserveCardPanelHeight: () => undefined,
         reserveDropdownPreviewSpace: () => undefined,
+        reserveMegaMenuPreviewSpace: () => undefined,
         reserveGalleryPreviewSpace: () => undefined,
         captureCarouselPreview: () => ({ page: 3, playing: true, resume() {} }),
         prepareCarouselPreview: () => undefined,
@@ -286,6 +287,7 @@ for (const component of [
     'jumbotron',
     'kbd',
     'list-group',
+    'mega-menu',
 ]) {
     test(`${component}: keep the current preview visible until all assets and layout are ready`, async () => {
         const view = fixture(component);
@@ -525,6 +527,7 @@ test('static examples retain their height during dismissal; accordions can expan
         'jumbotron',
         'kbd',
         'list-group',
+        'mega-menu',
         'accordion',
     ]) {
         const view = fixture(component);

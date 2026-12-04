@@ -478,6 +478,28 @@ const tools = {
 // receive changes from people and agents through event.detail.source.
 </script>` $imports -}}
 {{- end -}}
+{{- if eq .Component "rating" -}}
+  {{- $adapter := (resources.Get "agentic/rating/rating.js").Content -}}
+  {{- $imports := trim $adapter "\n" -}}
+  {{- $usage := "// Read ratings and their details by accessible name:\n// const ratings = await tools.query({ kind: 'flowbite-rating' });\n// console.log(ratings.map(({ label, value }) => ({ label, ...value })));\n// value contains score, max, reviewCount, text, and breakdown.\n// Ratings are read-only. Keep data-rating-* attributes and displayed\n// values in sync with application data; snapshots reflect their changes." -}}
+  {{- if in .Markup "<ui-button" -}}
+    {{- $imports = printf "%s\n\nimport '@ui-sdk/web/button';" $imports -}}
+    {{- $usage = printf "%s\n\n// Read the available review links and feedback controls:\n// const controls = await tools.query({ kind: 'button' });\n// Choose a control by its label, then use its ref:\n// await tools.act({ steps: [{ ref: controls[0].ref, action: 'press' }] });\n// Set hrefs for your app. Listen for 'action' on ui-button to handle\n// feedback; event.detail.source distinguishes agent interactions.\n// Call event.preventDefault() to cancel an action." $usage -}}
+  {{- end -}}
+  {{- $script = printf `<script type="module">
+%s
+import { createAgent } from '@ui-sdk/web/agent';
+
+const agent = createAgent();
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+%s
+</script>` $imports $usage -}}
+{{- end -}}
 {{- if eq .Component "progress" -}}
   {{- $script = `<script type="module">
 import '@ui-sdk/web/progress';

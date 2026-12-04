@@ -19,7 +19,7 @@ You can find multiple examples on this page including different styles, sizes, a
 
 Use this simple example of a star rating component for showing review results.
 
-{{< example class="flex justify-center" github="components/rating.md" show_dark=true >}}
+{{< example class="flex justify-center" github="components/rating.md" show_dark=true agentic="rating/default" agentic_component="rating" agentic_label="Default rating" >}}
 
 <div class="flex items-center space-x-1">
     <svg class="w-5 h-5 text-fg-yellow" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/></svg>
@@ -34,7 +34,7 @@ Use this simple example of a star rating component for showing review results.
 
 If you also want to show a text near the stars you can use this example as a reference.
 
-{{< example class="flex justify-center" github="components/rating.md" show_dark=true >}}
+{{< example class="flex justify-center" github="components/rating.md" show_dark=true agentic="rating/text" agentic_component="rating" agentic_label="Rating with text" >}}
 
 <div class="flex items-center">
     <div class="flex items-center space-x-1">
@@ -52,7 +52,7 @@ If you also want to show a text near the stars you can use this example as a ref
 
 Aggregate more results by using this example to show the amount of reviews and the average score.
 
-{{< example class="flex justify-center" github="components/rating.md" show_dark=true >}}
+{{< example class="flex justify-center" github="components/rating.md" show_dark=true agentic="rating/count" agentic_component="rating" agentic_label="Rating count" >}}
 
 <div class="flex items-center">
     <svg class="w-5 h-5 text-fg-yellow" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/></svg>
@@ -66,7 +66,7 @@ Aggregate more results by using this example to show the amount of reviews and t
 
 Check out the different sizing options for the star review component from small, medium, and large.
 
-{{< example class="flex flex-col items-center space-y-4" github="components/rating.md" show_dark=true >}}
+{{< example class="flex flex-col items-center space-y-4" github="components/rating.md" show_dark=true agentic="rating/sizes" agentic_component="rating" agentic_label="Star sizes" >}}
 <div class="flex items-center space-x-1">
     <svg class="w-5 h-5 text-fg-yellow" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/></svg>
     <svg class="w-5 h-5 text-fg-yellow" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/></svg>
@@ -94,7 +94,7 @@ Check out the different sizing options for the star review component from small,
 
 This advanced rating component can be used to also show how many reviews have been posted for each star rating (eg. 4% for the 2 star ratings, 17% for 4 star rating etc).
 
-{{< example github="components/rating.md" show_dark=true >}}
+{{< example github="components/rating.md" show_dark=true agentic="rating/advanced" agentic_component="rating" agentic_label="Advanced rating" >}}
 
 <div class="flex items-center mb-3">
     <div class="flex items-center space-x-1">
@@ -148,7 +148,7 @@ This advanced rating component can be used to also show how many reviews have be
 
 This component can be used to break up a general rating score into multiple categories using progress bars.
 
-{{< example github="components/rating.md" show_dark=true >}}
+{{< example github="components/rating.md" show_dark=true agentic="rating/score" agentic_component="rating" agentic_label="Score rating" >}}
 
 <div class="flex items-center mb-5">
     <p class="bg-brand-softer text-fg-brand-strong text-sm font-semibold inline-flex items-center p-1.5 rounded-base">8.7</p>
@@ -232,7 +232,7 @@ This component can be used to break up a general rating score into multiple cate
 
 Use this component to show a single rating comment and its score alongside other components such as the user profile avatar, name, post date, and more.
 
-{{< example github="components/rating.md" show_dark=true >}}
+{{< example github="components/rating.md" show_dark=true agentic="rating/comment" agentic_component="rating" agentic_label="Rating comment" >}}
 
 <article>
     <div class="flex items-center mb-4">
@@ -267,7 +267,7 @@ Use this component to show a single rating comment and its score alongside other
 
 Use this component to show the review content from a user alongside the avatar, location, details, and the score inside a card element.
 
-{{< example github="components/rating.md" show_dark=true >}}
+{{< example github="components/rating.md" show_dark=true agentic="rating/review" agentic_component="rating" agentic_label="Review content" >}}
 
 <article class="md:gap-8 md:grid md:grid-cols-3">
     <div>
@@ -321,3 +321,23 @@ Use this component to show the review content from a user alongside the avatar, 
     </div>
 </article>
 {{< /example >}}
+
+## UI SDK integration
+
+Use UI SDK with Flowbite to make ratings and reviews available to AI agents. Agents can read scores, review counts, and category breakdowns, follow review links, and use feedback buttons.
+
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The examples include a `flowbite-rating` adapter built with `definePrimitive` and `createParts`. It keeps the original markup and styles and exposes the score, maximum score, review count, text, and breakdown through its `value`. These ratings are read-only.
+
+Give each rating an accessible name on its inner element. Keep `data-rating-score`, `data-rating-max`, and `data-rating-reviews` in sync with the displayed values. Use `data-rating-detail` for category names and `data-rating-share` for the percentage of reviews at each star level. Text and attribute changes are included in subsequent snapshots.
+
+Wrap review links and feedback buttons with `ui-button` to expose the `press` action. Set the link destinations and connect the `action` event to your application. The event's `detail.source` identifies interactions from people and agents, and `preventDefault()` cancels the action.
+
+Connect `snapshot`, `query`, and `act` from `createAgent` to your agent's tools to read ratings and use their controls.

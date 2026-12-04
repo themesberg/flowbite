@@ -310,11 +310,17 @@ The following component pages include UI SDK integrations:
                 </th>
                 <td class="px-6 py-4">Open contextual content, read profiles and requirements, and use links, buttons, and nested menus</td>
             </tr>
-            <tr class="bg-neutral-primary">
+            <tr class="border-b bg-neutral-primary border-default">
                 <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
                     <a href="{{< ref "components/progress" >}}" class="text-fg-brand hover:underline">Progress</a>
                 </th>
                 <td class="px-6 py-4">Read a task's current value, percentage, and completion state</td>
+            </tr>
+            <tr class="bg-neutral-primary">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "components/rating" >}}" class="text-fg-brand hover:underline">Rating</a>
+                </th>
+                <td class="px-6 py-4">Read scores, reviews, and category breakdowns, follow review links, and use feedback buttons</td>
             </tr>
         </tbody>
     </table>

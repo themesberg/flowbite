@@ -478,6 +478,34 @@ const tools = {
 // receive changes from people and agents through event.detail.source.
 </script>` $imports -}}
 {{- end -}}
+{{- if eq .Component "footer" -}}
+  {{- $adapter := resources.Get "agentic/footer/footer.js" -}}
+  {{- $script = printf `<script type="module">
+%s
+
+import '@ui-sdk/web/button';
+import { createAgent } from '@ui-sdk/web/agent';
+
+const agent = createAgent();
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+// Read the footer's copyright notice and navigation groups:
+// const footer = (await tools.snapshot()).find((item) => item.label === %s);
+// console.log(footer.text);
+
+// Find a link by its accessible label and activate it:
+// const [link] = await tools.query({ kind: 'button', text: 'Privacy Policy' });
+// await tools.act({ steps: [{ ref: link.ref, action: 'press' }] });
+// Set hrefs to your pages and social profiles. Native links work with
+// mouse and keyboard too. Handle each link's native click event for a
+// client-side router. Listen for action on each ui-button to identify
+// agent interactions through event.detail.source.
+</script>` (trim $adapter.Content "\n") (.Label | jsonify) -}}
+{{- end -}}
 {{- if eq .Component "device-mockups" -}}
   {{- $adapter := resources.Get "agentic/device-mockups/device-mockups.js" -}}
   {{- $script = printf `<script type="module">

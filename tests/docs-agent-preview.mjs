@@ -273,6 +273,7 @@ for (const component of [
     'device-mockups',
     'drawer',
     'dropdowns',
+    'footer',
 ]) {
     test(`${component}: keep the current preview visible until all assets and layout are ready`, async () => {
         const view = fixture(component);
@@ -485,6 +486,7 @@ test('static examples retain their height during dismissal; accordions can expan
         'device-mockups',
         'drawer',
         'dropdowns',
+        'footer',
         'accordion',
     ]) {
         const view = fixture(component);

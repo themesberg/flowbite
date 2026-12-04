@@ -11,7 +11,7 @@ import time
 from urllib.request import urlopen
 
 
-COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns']
+COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns', 'footer']
 
 
 class PageText(HTMLParser):
@@ -127,6 +127,15 @@ def check_output(project, output):
         assert example.read_text().strip() in markdown, example.name
     for integration in ['flowbiteDropdown', 'flowbiteDatepicker', 'initDropdownNavigation', 'initDropdowns', 'initDatepickers', 'initCollapses']:
         assert integration in markdown, integration
+    assert 'initAccordions' not in markdown
+
+    footer = (output / 'components/footer/index.html').read_text()
+    assert footer.count('data-agentic-component="footer"') == 5
+    assert footer.count('>UI SDK</button>') == 5
+    markdown = (output / 'components/footer/index.md').read_text()
+    for example in (project / 'assets/agentic/footer').glob('*.html'):
+        assert example.read_text().strip() in markdown, example.name
+    assert 'flowbiteFooter' in markdown and "import '@ui-sdk/web/button';" in markdown
     assert 'initAccordions' not in markdown
 
     navigation = (output / 'components/bottom-navigation/index.html').read_text()

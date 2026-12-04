@@ -171,6 +171,11 @@ test('all six breadcrumbs read the path, press controls, and restore menus', asy
             );
         }
         for (const label of config.menus) {
+            assert.equal(
+                preview.calls.find((step) => step.ref === label)?.args[0],
+                true,
+                'Open the menu before interacting'
+            );
             assert.ok(
                 preview.calls.some(
                     (step) =>

@@ -1,5 +1,5 @@
 <div id="navWrapper" class="overflow-y-auto z-20 xl:z-10 px-2 md:px-6 bg-neutral-primary sm:bg-transparent scrolling-touch max-w-2xs lg:block lg:sticky lg:mr-0">
-  <nav id="nav" class="px-1 pl-3 lg:pl-0 font-normal text-base lg:text-sm pb-10 lg:pb-20" aria-label="Docs navigation">
+  <nav id="nav" class="select-none px-1 pl-3 lg:pl-0 font-normal text-base lg:text-sm pb-10 lg:pb-20" aria-label="Docs navigation">
     {{- $url := split .Permalink "/" -}}
     {{- $page_slug := index $url (sub (len $url) 2) -}}
 

@@ -194,6 +194,11 @@ function fixture({ interrupt, failure, userFocus = false } = {}) {
 test('button groups press enabled controls, show tooltips, choose commands, and restore state', async () => {
     const preview = fixture();
     await preview.run();
+    assert.equal(
+        preview.calls.find((step) => step.ref === 'File options')?.args[0],
+        true,
+        'Open the menu before interacting'
+    );
     assert.deepEqual(
         preview.calls
             .filter((step) => step.action === 'press')

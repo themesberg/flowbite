@@ -19,7 +19,7 @@ Use these footer sections coded with the utility classes from Tailwind CSS and c
 
 Use this footer component to show a copyright notice and some helpful website links.
 
-{{< example bodyClass="!p-0" github="components/footer.md" class="p-2" show_dark=true >}}
+{{< example bodyClass="!p-0" github="components/footer.md" class="p-2" show_dark=true agentic="footer/default" agentic_label="Default footer" >}}
 
 <footer class="bg-neutral-primary-soft rounded-base shadow-xs border border-default m-4">
     <div class="w-full mx-auto max-w-screen-xl p-4 md:flex md:items-center md:justify-between">
@@ -47,7 +47,7 @@ Use this footer component to show a copyright notice and some helpful website li
 
 Use this component to show your brand's logo, a few website links and the copyright notice on a second row.
 
-{{< example bodyClass="!p-0" github="components/footer.md" class="p-2" show_dark=true >}}
+{{< example bodyClass="!p-0" github="components/footer.md" class="p-2" show_dark=true agentic="footer/logo" agentic_label="Footer with logo" >}}
 
 <footer class="bg-neutral-primary-soft rounded-base shadow-xs border border-default m-4">
     <div class="w-full max-w-screen-xl mx-auto p-4 md:py-8">
@@ -82,7 +82,7 @@ Use this component to show your brand's logo, a few website links and the copyri
 
 This footer component can be used to show your brand's logo, multiple rows of website links, a copyright notice and social media profile icons including Twitter, Facebook, Instagram, and more.
 
-{{< example bodyClass="!p-0" github="components/footer.md" show_dark=true >}}
+{{< example bodyClass="!p-0" github="components/footer.md" show_dark=true agentic="footer/social" agentic_label="Social media footer" >}}
 
 <footer class="bg-neutral-primary-soft">
     <div class="mx-auto w-full max-w-screen-xl p-4 py-6 lg:py-8">
@@ -164,7 +164,7 @@ This footer component can be used to show your brand's logo, multiple rows of we
 
 If you have a website with many pages you can use this footer component to show a sitemap spanning the entire width of a row followed below by a copyright notice and social media icons.
 
-{{< example bodyClass="!p-0" github="components/footer.md" show_dark=true >}}
+{{< example bodyClass="!p-0" github="components/footer.md" show_dark=true agentic="footer/sitemap" agentic_label="Sitemap footer" >}}
 
 <footer class="bg-neutral-primary">
     <div class="mx-auto w-full max-w-screen-xl">
@@ -269,7 +269,7 @@ If you have a website with many pages you can use this footer component to show 
 
 Use this example to set create a sticky footer by using a fixed position to the bottom of the document page as the user scrolls up or down the main content area.
 
-{{< example bodyClass="!p-0" github="components/navbar.md" show_dark=true iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true >}}
+{{< example bodyClass="!p-0" github="components/footer.md" show_dark=true iframeHeight="480" iframeMaxHeight="480" skeletonPlaceholders=true agentic="footer/sticky" agentic_label="Sticky footer" >}}
 
 <footer class="fixed bottom-0 left-0 z-20 w-full p-4 bg-neutral-primary-soft border-t border-default shadow-sm md:flex md:items-center md:justify-between md:p-6">
     <span class="text-sm text-body sm:text-center">© 2023 <a href="{{< param homepage >}}/" class="hover:underline">Flowbite™</a>. All Rights Reserved.
@@ -290,6 +290,24 @@ Use this example to set create a sticky footer by using a fixed position to the 
     </ul>
 </footer>
 {{< /example >}}
+
+## UI SDK integration
+
+Use UI SDK with Flowbite to make footer information and navigation available to AI agents. Agents can read copyright notices and link groups, identify social profiles, and select links.
+
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The examples define a `flowbite-footer` adapter using UI SDK's `definePrimitive` and `createParts` APIs. It keeps the native `footer` element and Flowbite's styles, and exposes the footer's content through a description part.
+
+Wrap each link with `ui-button` and give it an accessible label. Use distinct labels for the logo, copyright link, and repeated links so an agent can identify the correct destination. Set each `href` to your website's pages or social profiles. The links continue to work with a mouse and keyboard.
+
+Connect `snapshot`, `query`, and `act` to your agent's tools to read the footer and activate links with the `press` action. Handle the native link's `click` event when using a client-side router. Listen for `action` on each `ui-button` to identify agent interactions through `event.detail.source`. The documentation preview keeps navigation inside the example.
 
 ## More examples
 

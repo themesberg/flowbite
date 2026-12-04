@@ -293,6 +293,11 @@ test('reads a clean text bubble without inventing actions', async () => {
 test('reads messages, reveals attachment controls, toggles voice playback, and chooses Reply', async () => {
     const view = fixture();
     await view.run();
+    assert.equal(
+        view.calls.find((call) => call.action === 'menu:setOpen')?.args[0],
+        true,
+        'Open the menu before interacting'
+    );
     assert.ok(
         view.calls.some(
             (call) =>

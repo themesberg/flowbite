@@ -292,6 +292,12 @@ test('cards simulate fields, checkbox, buttons, menus, tabs and FAQ through the 
         const preview = fixture({ mobile });
         await preview.run();
         preview.assertRestored();
+        assert.equal(
+            preview.calls.find((step) => step.ref === 'Profile actions')
+                ?.args[0],
+            true,
+            'Open the menu before interacting'
+        );
         const actions = preview.calls.map(
             (step) => `${step.ref}:${step.action}`
         );

@@ -1,6 +1,7 @@
 import { selectCodeTab } from './docs-code-tabs';
 import { reserveCardPanelHeight } from './docs-card-preview-layout';
 import { reserveDropdownPreviewSpace } from './docs-dropdown-preview-layout';
+import { reserveGalleryPreviewSpace } from './docs-gallery-preview-layout';
 import {
     captureCarouselPreview,
     prepareCarouselPreview,
@@ -13,7 +14,7 @@ export function initiateAgentPreview(element) {
     if (!button || !markup || !iframe) return;
     const keepHeight = Boolean(
         markup.content.querySelector(
-            'flowbite-alert, flowbite-dismissible-alert, ui-avatar, flowbite-badge, flowbite-dismissible-badge, ui-button, flowbite-banner, [data-bottom-navigation], flowbite-breadcrumb, flowbite-card, ui-carousel, flowbite-chat-bubble, flowbite-clipboard, flowbite-datepicker, flowbite-device-mockup, ui-input, ui-drawer, flowbite-dropdown, flowbite-footer, flowbite-form'
+            'flowbite-alert, flowbite-dismissible-alert, ui-avatar, flowbite-badge, flowbite-dismissible-badge, ui-button, flowbite-banner, [data-bottom-navigation], flowbite-breadcrumb, flowbite-card, ui-carousel, flowbite-chat-bubble, flowbite-clipboard, flowbite-datepicker, flowbite-device-mockup, ui-input, ui-drawer, flowbite-dropdown, flowbite-footer, flowbite-form, flowbite-gallery-image'
         )
     );
     iframe.dataset.agenticPreview = 'true';
@@ -89,6 +90,9 @@ export function initiateAgentPreview(element) {
                 : undefined;
         if (markup.dataset.agenticComponent === 'card') {
             reserveCardPanelHeight(preview);
+        }
+        if (markup.dataset.agenticComponent === 'gallery') {
+            reserveGalleryPreviewSpace(preview);
         }
         const bodyStyle = getComputedStyle(preview.body);
         const contentHeight =
@@ -182,7 +186,7 @@ export function initiateAgentPreview(element) {
         incoming.setAttribute('tabindex', '-1');
         incoming.setAttribute('inert', '');
         const request = { frame: incoming, mode: next };
-        if (markup.dataset.agenticComponent === 'carousel') {
+        if (['carousel', 'gallery'].includes(markup.dataset.agenticComponent)) {
             request.carousel = captureCarouselPreview(iframe);
         }
         pending = request;

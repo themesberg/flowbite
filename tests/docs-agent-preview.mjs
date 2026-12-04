@@ -225,6 +225,7 @@ function fixture(component = 'badge', { placeholder = false } = {}) {
         selectCodeTab: (_, type) => select(type),
         reserveCardPanelHeight: () => undefined,
         reserveDropdownPreviewSpace: () => undefined,
+        reserveGalleryPreviewSpace: () => undefined,
         captureCarouselPreview: () => ({ page: 3, playing: true, resume() {} }),
         prepareCarouselPreview: () => undefined,
     });
@@ -275,6 +276,7 @@ for (const component of [
     'dropdowns',
     'footer',
     'forms',
+    'gallery',
 ]) {
     test(`${component}: keep the current preview visible until all assets and layout are ready`, async () => {
         const view = fixture(component);
@@ -489,6 +491,7 @@ test('static examples retain their height during dismissal; accordions can expan
         'dropdowns',
         'footer',
         'forms',
+        'gallery',
         'accordion',
     ]) {
         const view = fixture(component);

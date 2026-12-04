@@ -478,6 +478,35 @@ const tools = {
 // receive changes from people and agents through event.detail.source.
 </script>` $imports -}}
 {{- end -}}
+{{- if eq .Component "gallery" -}}
+  {{- $adapter := resources.Get "agentic/gallery/gallery.js" -}}
+  {{- $imports := trim $adapter.Content "\n" -}}
+  {{- $setup := "" -}}
+  {{- $usage := "// Read the descriptions supplied in the image labels:\n// const images = await tools.query({ kind: 'flowbite-gallery-image' });\n// console.log(images.map((image) => image.label));\n// Update aria-label and alt when replacing images. Static images have no actions." -}}
+  {{- if in .Markup "<ui-carousel" -}}
+    {{- $imports = printf "%s\n\nimport '@ui-sdk/web/carousel';" $imports -}}
+    {{- $usage = printf "%s\n\n// Pause rotation and move to the next slide:\n// const carousel = (await tools.snapshot()).find((item) => item.label === %s);\n// await tools.act({ steps: [\n//   { ref: carousel.ref, action: 'pause' },\n//   { ref: carousel.ref, action: 'next' },\n// ] });\n// Use previous, setPage(pageNumber), play, and pause for other controls.\n// Listen for pagechange and playingchange; preventDefault() cancels changes." $usage (.Label | jsonify) -}}
+  {{- end -}}
+  {{- if in .Markup "data-gallery-filters" -}}
+    {{- $filters := resources.Get "agentic/gallery/filters.js" -}}
+    {{- $imports = printf "%s\n\n%s" $imports (trim $filters.Content "\n") -}}
+    {{- $setup = "setupGalleryFilters();\n\n" -}}
+    {{- $usage = printf "%s\n\n// Select a category:\n// const [filters] = await tools.query({ kind: 'toggle', text: 'Gallery categories' });\n// await tools.act({ steps: [{ ref: filters.ref, action: 'setValue', args: [['shoes']] }] });\n// Select ['all'] to show every image. Match toggle values to data-gallery-category.\n// Listen for valuechange on ui-toggle-group to read event.detail.value and\n// event.detail.source. preventDefault() cancels the category change.\n// setupGalleryFilters() returns a cleanup function for removing its listeners." $usage -}}
+  {{- end -}}
+  {{- $script = printf `<script type="module">
+%s
+import { createAgent } from '@ui-sdk/web/agent';
+
+%sconst agent = createAgent();
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+%s
+</script>` $imports $setup $usage -}}
+{{- end -}}
 {{- if eq .Component "forms" -}}
   {{- $adapter := resources.Get "agentic/forms/adapter.js" -}}
   {{- $script = printf `<script type="module">

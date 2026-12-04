@@ -1,0 +1,133 @@
+<ui-carousel
+    id="gallery"
+    class="relative block w-full"
+    aria-label="Gallery with slider"
+    default-page="2"
+    default-playing=""
+    loop=""
+>
+    <!-- Carousel wrapper -->
+    <ui-carousel-viewport
+        class="relative block h-56 overflow-hidden rounded-lg [scrollbar-width:none] md:h-96 [&::-webkit-scrollbar]:hidden"
+        ><ui-carousel-content class="flex h-full"
+            ><ui-carousel-item
+                class="relative h-full min-w-0 shrink-0 basis-full"
+                aria-label="Slide 1 of 5"
+            >
+                <flowbite-gallery-image
+                    class="contents"
+                    aria-label="Colorful sneakers with red laces"
+                    ><img
+                        src="/docs/images/gallery/square/image-1.jpg"
+                        class="absolute top-1/2 left-1/2 block h-auto max-w-full -translate-x-1/2 -translate-y-1/2"
+                        alt="Colorful sneakers with red laces"
+                /></flowbite-gallery-image> </ui-carousel-item
+            ><ui-carousel-item
+                class="relative h-full min-w-0 shrink-0 basis-full"
+                aria-label="Slide 2 of 5"
+            >
+                <flowbite-gallery-image
+                    class="contents"
+                    aria-label="White fabric and paper shopping bags"
+                    ><img
+                        src="/docs/images/gallery/square/image-2.jpg"
+                        class="absolute top-1/2 left-1/2 block h-auto max-w-full -translate-x-1/2 -translate-y-1/2"
+                        alt="White fabric and paper shopping bags"
+                /></flowbite-gallery-image> </ui-carousel-item
+            ><ui-carousel-item
+                class="relative h-full min-w-0 shrink-0 basis-full"
+                aria-label="Slide 3 of 5"
+            >
+                <flowbite-gallery-image
+                    class="contents"
+                    aria-label="Wall terrariums with green plants"
+                    ><img
+                        src="/docs/images/gallery/square/image-3.jpg"
+                        class="absolute top-1/2 left-1/2 block h-auto max-w-full -translate-x-1/2 -translate-y-1/2"
+                        alt="Wall terrariums with green plants"
+                /></flowbite-gallery-image> </ui-carousel-item
+            ><ui-carousel-item
+                class="relative h-full min-w-0 shrink-0 basis-full"
+                aria-label="Slide 4 of 5"
+            >
+                <flowbite-gallery-image
+                    class="contents"
+                    aria-label="Black smartwatch with a woven strap"
+                    ><img
+                        src="/docs/images/gallery/square/image-4.jpg"
+                        class="absolute top-1/2 left-1/2 block h-auto max-w-full -translate-x-1/2 -translate-y-1/2"
+                        alt="Black smartwatch with a woven strap"
+                /></flowbite-gallery-image> </ui-carousel-item
+            ><ui-carousel-item
+                class="relative h-full min-w-0 shrink-0 basis-full"
+                aria-label="Slide 5 of 5"
+            >
+                <flowbite-gallery-image
+                    class="contents"
+                    aria-label="Blue running shoe with yellow laces"
+                    ><img
+                        src="/docs/images/gallery/square/image-5.jpg"
+                        class="absolute top-1/2 left-1/2 block h-auto max-w-full -translate-x-1/2 -translate-y-1/2"
+                        alt="Blue running shoe with yellow laces"
+                /></flowbite-gallery-image> </ui-carousel-item></ui-carousel-content
+    ></ui-carousel-viewport>
+    <!-- Slider controls -->
+    <ui-carousel-previous class="contents"
+        ><button
+            type="button"
+            class="start-0 group absolute top-0 z-30 flex h-full cursor-pointer items-center justify-center px-4 focus:outline-none"
+        >
+            <span
+                class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/30 group-hover:bg-white/50 group-focus:outline-none group-focus:ring-4 group-focus:ring-white dark:bg-gray-800/30 dark:group-hover:bg-gray-800/60 dark:group-focus:ring-gray-800/70"
+            >
+                <svg
+                    class="h-5 w-5 text-white rtl:rotate-180"
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="m15 19-7-7 7-7"
+                    ></path>
+                </svg>
+                <span class="sr-only">Previous</span>
+            </span>
+        </button></ui-carousel-previous
+    >
+    <ui-carousel-next class="contents"
+        ><button
+            type="button"
+            class="end-0 group absolute top-0 z-30 flex h-full cursor-pointer items-center justify-center px-4 focus:outline-none"
+        >
+            <span
+                class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/30 group-hover:bg-white/50 group-focus:outline-none group-focus:ring-4 group-focus:ring-white dark:bg-gray-800/30 dark:group-hover:bg-gray-800/60 dark:group-focus:ring-gray-800/70"
+            >
+                <svg
+                    class="h-5 w-5 text-white rtl:rotate-180"
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="m9 5 7 7-7 7"
+                    ></path>
+                </svg>
+                <span class="sr-only">Next</span>
+            </span>
+        </button></ui-carousel-next
+    >
+</ui-carousel>

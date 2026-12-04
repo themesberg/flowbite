@@ -478,6 +478,29 @@ const tools = {
 // receive changes from people and agents through event.detail.source.
 </script>` $imports -}}
 {{- end -}}
+{{- if eq .Component "kbd" -}}
+  {{- $adapter := resources.Get "agentic/kbd/kbd.js" -}}
+  {{- $script = printf `<script type="module">
+%s
+
+import { createAgent } from '@ui-sdk/web/agent';
+
+const agent = createAgent();
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+// Read the displayed keys and their shortcut descriptions:
+// const keys = await tools.query({ kind: 'flowbite-kbd' });
+// console.log(keys.map(({ label, text, row }) => ({ label, text, row })));
+// Keep flowbite-kbd-label and flowbite-kbd-description in sync with your UI.
+// These labels expose no actions. Implement actual keyboard shortcuts in
+// your application's event handlers, and connect an agent to the underlying
+// component's supported actions when it needs to perform that operation.
+</script>` (trim $adapter.Content "\n") -}}
+{{- end -}}
 {{- if eq .Component "jumbotron" -}}
   {{- $adapter := resources.Get "agentic/jumbotron/jumbotron.js" -}}
   {{- $imports := trim $adapter.Content "\n" -}}

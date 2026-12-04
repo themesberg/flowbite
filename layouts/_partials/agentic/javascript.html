@@ -68,11 +68,13 @@
     {{- $javascriptCode = "// These forms use native HTML controls and browser validation.\n// No Flowbite JavaScript initialization is required.\n// Give controls a name for FormData and handle the form's submit event\n// to connect it to your application." -}}
   {{- else if eq .Component "indicators" -}}
     {{- $javascriptCode = "// These indicators use HTML and Tailwind CSS.\n// No JavaScript initialization is required.\n// Update counts and status from your application state." -}}
-  {{- else if eq .Component "jumbotron" -}}
-    {{- $javascriptCode = "// This jumbotron uses HTML and Tailwind CSS.\n// No Flowbite JavaScript initialization is required.\n// Connect links, buttons, and forms to your application's routes and handlers." -}}
     {{- if in .Markup "<button" -}}
       {{- $javascriptCode = printf "%s\n// Connect the Messages button's click event to your application." $javascriptCode -}}
     {{- end -}}
+  {{- else if eq .Component "jumbotron" -}}
+    {{- $javascriptCode = "// This jumbotron uses HTML and Tailwind CSS.\n// No Flowbite JavaScript initialization is required.\n// Connect links, buttons, and forms to your application's routes and handlers." -}}
+  {{- else if eq .Component "kbd" -}}
+    {{- $javascriptCode = "// KBD labels use semantic HTML and Tailwind CSS.\n// No JavaScript initialization is required.\n// Implement actual keyboard shortcuts in your application's event handlers." -}}
   {{- else if eq .Component "device-mockups" -}}
     {{- $javascriptCode = "// These device mockups use HTML and Tailwind CSS.\n// The frames and screenshots do not require JavaScript." -}}
   {{- else if and (eq .Component "gallery") (not (in .Markup "data-carousel")) -}}

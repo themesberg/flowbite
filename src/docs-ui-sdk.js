@@ -21,12 +21,15 @@ import { createFormSimulation } from './docs-agent-forms';
 import { createGallerySimulation } from './docs-agent-gallery';
 import { createIndicatorSimulation } from './docs-agent-indicators';
 import { createJumbotronSimulation } from './docs-agent-jumbotron';
+import { createKbdSimulation } from './docs-agent-kbd';
 export { createAgent } from '@ui-sdk/web/agent';
 export { createHighlighter } from './docs-agent-highlight';
 
 const wrapper = document.getElementById('exampleWrapper');
 if (wrapper) {
-    if (wrapper.dataset.agenticComponent === 'jumbotron') {
+    if (wrapper.dataset.agenticComponent === 'kbd') {
+        window.simulateAgent = createKbdSimulation(wrapper);
+    } else if (wrapper.dataset.agenticComponent === 'jumbotron') {
         window.simulateAgent = createJumbotronSimulation(wrapper);
     } else if (wrapper.dataset.agenticComponent === 'indicators') {
         window.simulateAgent = createIndicatorSimulation(wrapper);

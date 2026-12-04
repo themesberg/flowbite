@@ -262,11 +262,17 @@ The following component pages include UI SDK integrations and an Agentic preview
                 </th>
                 <td class="px-6 py-4">Read counts, status, loading messages, and step progress, and press the Messages button</td>
             </tr>
-            <tr class="bg-neutral-primary">
+            <tr class="border-b bg-neutral-primary border-default">
                 <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
                     <a href="{{< ref "components/jumbotron" >}}" class="text-fg-brand hover:underline">Jumbotron</a>
                 </th>
                 <td class="px-6 py-4">Read hero content, select calls to action, and fill sign-in and search forms</td>
+            </tr>
+            <tr class="bg-neutral-primary">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "components/kbd" >}}" class="text-fg-brand hover:underline">KBD (Keyboard)</a>
+                </th>
+                <td class="px-6 py-4">Read key names and shortcut instructions in text and tables</td>
             </tr>
         </tbody>
     </table>

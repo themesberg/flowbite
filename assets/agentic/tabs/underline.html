@@ -1,0 +1,65 @@
+<ui-tabs
+    class="block"
+    aria-label="Underlined account navigation"
+    default-value="dashboard"
+    data-active-classes="text-fg-brand border-brand active"
+    data-inactive-classes="border-transparent hover:text-fg-brand hover:border-brand"
+    data-route-tabs=""
+>
+    <div
+        class="text-body border-default border-b text-center text-sm font-medium"
+    >
+        <ui-tabs-list
+            class="contents"
+            aria-label="Underlined account navigation"
+            ><ul class="-mb-px flex flex-wrap" role="presentation">
+                <li class="me-2" role="presentation">
+                    <ui-tabs-tab value="profile"
+                        ><a
+                            href="#"
+                            class="rounded-t-base hover:text-fg-brand hover:border-brand inline-block border-b border-transparent p-4"
+                            >Profile</a
+                        ></ui-tabs-tab
+                    >
+                </li>
+                <li class="me-2" role="presentation">
+                    <ui-tabs-tab value="dashboard"
+                        ><a
+                            href="#"
+                            class="rounded-t-base text-fg-brand border-brand active inline-block border-b p-4"
+                            aria-current="page"
+                            >Dashboard</a
+                        ></ui-tabs-tab
+                    >
+                </li>
+                <li class="me-2" role="presentation">
+                    <ui-tabs-tab value="settings"
+                        ><a
+                            href="#"
+                            class="rounded-t-base hover:text-fg-brand hover:border-brand inline-block border-b border-transparent p-4"
+                            >Settings</a
+                        ></ui-tabs-tab
+                    >
+                </li>
+                <li class="me-2" role="presentation">
+                    <ui-tabs-tab value="contacts"
+                        ><a
+                            href="#"
+                            class="rounded-t-base hover:text-fg-brand hover:border-brand inline-block border-b border-transparent p-4"
+                            >Contacts</a
+                        ></ui-tabs-tab
+                    >
+                </li>
+                <li role="presentation">
+                    <ui-tabs-tab value="disabled" disabled=""
+                        ><a
+                            class="text-fg-disabled rounded-t-base dark:text-body inline-block cursor-not-allowed p-4"
+                            aria-disabled="true"
+                            >Disabled</a
+                        ></ui-tabs-tab
+                    >
+                </li>
+            </ul></ui-tabs-list
+        >
+    </div>
+</ui-tabs>

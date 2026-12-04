@@ -1,0 +1,138 @@
+<ui-tabs
+    class="block"
+    aria-label="Full width navigation with icons"
+    default-value="profile"
+    data-active-classes=""
+    data-inactive-classes=""
+    data-route-tabs=""
+>
+    <div class="sm:hidden">
+        <label for="tabs-icons" class="sr-only">Select account page</label>
+        <select
+            id="tabs-icons"
+            class="bg-neutral-secondary-medium border-default-medium text-heading rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body block w-full border px-3 px-3 py-2.5 py-2.5 text-sm"
+            data-tab-select=""
+            aria-label="Select account page"
+        >
+            <option value="profile">Profile</option>
+            <option value="dashboard">Dashboard</option>
+            <option value="settings">Settings</option>
+            <option value="invoice">Invoice</option>
+        </select>
+    </div>
+    <ui-tabs-list class="contents" aria-label="Full width navigation with icons"
+        ><ul
+            class="text-body hidden -space-x-px text-center text-sm font-medium sm:flex"
+            role="presentation"
+        >
+            <li class="w-full focus-within:z-10" role="presentation">
+                <ui-tabs-tab value="profile"
+                    ><a
+                        href="#"
+                        class="text-body bg-neutral-primary-soft border-default rounded-s-base hover:bg-neutral-secondary-medium hover:text-heading focus:ring-neutral-secondary-strong inline-flex w-full items-center justify-center border px-4 py-2.5 text-sm font-medium leading-5 focus:outline-none focus:ring-4"
+                        aria-current="page"
+                    >
+                        <svg
+                            class="me-1.5 h-4 w-4"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0a8.949 8.949 0 0 0 4.951-1.488A3.987 3.987 0 0 0 13 16h-2a3.987 3.987 0 0 0-3.951 3.512A8.948 8.948 0 0 0 12 21Zm3-11a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+                            ></path>
+                        </svg>
+                        Profile
+                    </a></ui-tabs-tab
+                >
+            </li>
+            <li class="w-full focus-within:z-10" role="presentation">
+                <ui-tabs-tab value="dashboard"
+                    ><a
+                        href="#"
+                        class="text-body bg-neutral-primary-soft border-default hover:bg-neutral-secondary-medium hover:text-heading focus:ring-neutral-secondary-strong inline-flex w-full items-center justify-center border px-4 py-2.5 text-sm font-medium leading-5 focus:outline-none focus:ring-4"
+                    >
+                        <svg
+                            class="me-1.5 h-4 w-4"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M9.143 4H4.857A.857.857 0 0 0 4 4.857v4.286c0 .473.384.857.857.857h4.286A.857.857 0 0 0 10 9.143V4.857A.857.857 0 0 0 9.143 4Zm10 0h-4.286a.857.857 0 0 0-.857.857v4.286c0 .473.384.857.857.857h4.286A.857.857 0 0 0 20 9.143V4.857A.857.857 0 0 0 19.143 4Zm-10 10H4.857a.857.857 0 0 0-.857.857v4.286c0 .473.384.857.857.857h4.286a.857.857 0 0 0 .857-.857v-4.286A.857.857 0 0 0 9.143 14Zm10 0h-4.286a.857.857 0 0 0-.857.857v4.286c0 .473.384.857.857.857h4.286a.857.857 0 0 0 .857-.857v-4.286a.857.857 0 0 0-.857-.857Z"
+                            ></path>
+                        </svg>
+                        Dashboard
+                    </a></ui-tabs-tab
+                >
+            </li>
+            <li class="w-full focus-within:z-10" role="presentation">
+                <ui-tabs-tab value="settings"
+                    ><a
+                        href="#"
+                        class="text-body bg-neutral-primary-soft border-default hover:bg-neutral-secondary-medium hover:text-heading focus:ring-neutral-secondary-strong inline-flex w-full items-center justify-center border px-4 py-2.5 text-sm font-medium leading-5 focus:outline-none focus:ring-4"
+                    >
+                        <svg
+                            class="me-1.5 h-4 w-4"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-width="2"
+                                d="M20 6H10m0 0a2 2 0 1 0-4 0m4 0a2 2 0 1 1-4 0m0 0H4m16 6h-2m0 0a2 2 0 1 0-4 0m4 0a2 2 0 1 1-4 0m0 0H4m16 6H10m0 0a2 2 0 1 0-4 0m4 0a2 2 0 1 1-4 0m0 0H4"
+                            ></path>
+                        </svg>
+                        Settings
+                    </a></ui-tabs-tab
+                >
+            </li>
+            <li class="w-full focus-within:z-10" role="presentation">
+                <ui-tabs-tab value="invoice"
+                    ><a
+                        href="#"
+                        class="text-body bg-neutral-primary-soft border-default rounded-e-base hover:bg-neutral-secondary-medium hover:text-heading focus:ring-neutral-secondary-strong inline-flex w-full items-center justify-center border px-4 py-2.5 text-sm font-medium leading-5 focus:outline-none focus:ring-4"
+                    >
+                        <svg
+                            class="me-1.5 h-4 w-4"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M10 3v4a1 1 0 0 1-1 1H5m8-2h3m-3 3h3m-4 3v6m4-3H8M19 4v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7.914a1 1 0 0 1 .293-.707l3.914-3.914A1 1 0 0 1 9.914 3H18a1 1 0 0 1 1 1ZM8 12v6h8v-6H8Z"
+                            ></path>
+                        </svg>
+                        Invoice
+                    </a></ui-tabs-tab
+                >
+            </li>
+        </ul></ui-tabs-list
+    >
+</ui-tabs>

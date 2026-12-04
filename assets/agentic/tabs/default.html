@@ -1,0 +1,62 @@
+<ui-tabs
+    class="block"
+    aria-label="Account navigation"
+    default-value="profile"
+    data-active-classes="text-fg-brand bg-neutral-secondary-soft active"
+    data-inactive-classes="hover:text-heading hover:bg-neutral-secondary-soft"
+    data-route-tabs=""
+>
+    <ui-tabs-list class="contents" aria-label="Account navigation"
+        ><ul
+            class="text-body border-default flex flex-wrap border-b text-center text-sm font-medium"
+            role="presentation"
+        >
+            <li class="me-2" role="presentation">
+                <ui-tabs-tab value="profile"
+                    ><a
+                        href="#"
+                        aria-current="page"
+                        class="rounded-t-base text-fg-brand bg-neutral-secondary-soft active inline-block p-4"
+                        >Profile</a
+                    ></ui-tabs-tab
+                >
+            </li>
+            <li class="me-2" role="presentation">
+                <ui-tabs-tab value="dashboard"
+                    ><a
+                        href="#"
+                        class="rounded-t-base hover:text-heading hover:bg-neutral-secondary-soft inline-block p-4"
+                        >Dashboard</a
+                    ></ui-tabs-tab
+                >
+            </li>
+            <li class="me-2" role="presentation">
+                <ui-tabs-tab value="settings"
+                    ><a
+                        href="#"
+                        class="rounded-t-base hover:text-heading hover:bg-neutral-secondary-soft inline-block p-4"
+                        >Settings</a
+                    ></ui-tabs-tab
+                >
+            </li>
+            <li class="me-2" role="presentation">
+                <ui-tabs-tab value="contacts"
+                    ><a
+                        href="#"
+                        class="rounded-t-base hover:text-heading hover:bg-neutral-secondary-soft inline-block p-4"
+                        >Contacts</a
+                    ></ui-tabs-tab
+                >
+            </li>
+            <li role="presentation">
+                <ui-tabs-tab value="disabled" disabled=""
+                    ><a
+                        class="text-fg-disabled rounded-t-base inline-block cursor-not-allowed p-4"
+                        aria-disabled="true"
+                        >Disabled</a
+                    ></ui-tabs-tab
+                >
+            </li>
+        </ul></ui-tabs-list
+    >
+</ui-tabs>

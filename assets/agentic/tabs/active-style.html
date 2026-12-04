@@ -1,0 +1,127 @@
+<ui-tabs
+    class="block"
+    aria-label="Purple account details"
+    default-value="profile"
+    data-active-classes="text-purple hover:text-purple border-purple"
+    data-inactive-classes="dark:border-transparent text-body hover:text-fg-brand border-default hover:border-brand"
+>
+    <div class="border-default mb-4 border-b">
+        <ui-tabs-list class="contents" aria-label="Purple account details"
+            ><ul
+                class="-mb-px flex flex-wrap text-center text-sm font-medium"
+                id="default-styled-tab"
+                role="presentation"
+            >
+                <li class="me-2" role="presentation">
+                    <ui-tabs-tab value="profile"
+                        ><button
+                            class="rounded-t-base text-purple hover:text-purple border-purple inline-block border-b-2 p-4"
+                            id="profile-styled-tab"
+                            type="button"
+                        >
+                            Profile
+                        </button></ui-tabs-tab
+                    >
+                </li>
+                <li class="me-2" role="presentation">
+                    <ui-tabs-tab value="dashboard"
+                        ><button
+                            class="rounded-t-base text-body hover:text-fg-brand border-default hover:border-brand inline-block border-b-2 p-4 dark:border-transparent"
+                            id="dashboard-styled-tab"
+                            type="button"
+                        >
+                            Dashboard
+                        </button></ui-tabs-tab
+                    >
+                </li>
+                <li class="me-2" role="presentation">
+                    <ui-tabs-tab value="settings"
+                        ><button
+                            class="rounded-t-base text-body hover:text-fg-brand border-default hover:border-brand inline-block border-b-2 p-4 dark:border-transparent"
+                            id="settings-styled-tab"
+                            type="button"
+                        >
+                            Settings
+                        </button></ui-tabs-tab
+                    >
+                </li>
+                <li role="presentation">
+                    <ui-tabs-tab value="contacts"
+                        ><button
+                            class="rounded-t-base text-body hover:text-fg-brand border-default hover:border-brand inline-block border-b-2 p-4 dark:border-transparent"
+                            id="contacts-styled-tab"
+                            type="button"
+                        >
+                            Contacts
+                        </button></ui-tabs-tab
+                    >
+                </li>
+            </ul></ui-tabs-list
+        >
+    </div>
+    <div id="default-styled-tab-content">
+        <ui-tabs-panel
+            class="rounded-base bg-neutral-secondary-soft p-4"
+            value="profile"
+            keep-mounted=""
+            ><flowbite-tab-content class="block" aria-label="Profile panel">
+                <p class="text-body text-sm">
+                    This is some placeholder content the
+                    <strong class="text-heading font-medium"
+                        >Profile tab's associated content</strong
+                    >. Clicking another tab will toggle the visibility of this
+                    one for the next. The tab JavaScript swaps classes to
+                    control the content visibility and styling.
+                </p>
+            </flowbite-tab-content></ui-tabs-panel
+        >
+        <ui-tabs-panel
+            class="rounded-base bg-neutral-secondary-soft p-4"
+            value="dashboard"
+            keep-mounted=""
+            hidden=""
+            ><flowbite-tab-content class="block" aria-label="Dashboard panel">
+                <p class="text-body text-sm">
+                    This is some placeholder content the
+                    <strong class="text-heading font-medium"
+                        >Dashboard tab's associated content</strong
+                    >. Clicking another tab will toggle the visibility of this
+                    one for the next. The tab JavaScript swaps classes to
+                    control the content visibility and styling.
+                </p>
+            </flowbite-tab-content></ui-tabs-panel
+        >
+        <ui-tabs-panel
+            class="rounded-base bg-neutral-secondary-soft p-4"
+            value="settings"
+            keep-mounted=""
+            hidden=""
+            ><flowbite-tab-content class="block" aria-label="Settings panel">
+                <p class="text-body text-sm">
+                    This is some placeholder content the
+                    <strong class="text-heading font-medium"
+                        >Settings tab's associated content</strong
+                    >. Clicking another tab will toggle the visibility of this
+                    one for the next. The tab JavaScript swaps classes to
+                    control the content visibility and styling.
+                </p>
+            </flowbite-tab-content></ui-tabs-panel
+        >
+        <ui-tabs-panel
+            class="rounded-base bg-neutral-secondary-soft p-4"
+            value="contacts"
+            keep-mounted=""
+            hidden=""
+            ><flowbite-tab-content class="block" aria-label="Contacts panel">
+                <p class="text-body text-sm">
+                    This is some placeholder content the
+                    <strong class="text-heading font-medium"
+                        >Contacts tab's associated content</strong
+                    >. Clicking another tab will toggle the visibility of this
+                    one for the next. The tab JavaScript swaps classes to
+                    control the content visibility and styling.
+                </p>
+            </flowbite-tab-content></ui-tabs-panel
+        >
+    </div>
+</ui-tabs>

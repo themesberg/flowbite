@@ -102,7 +102,7 @@ export function initiateAgentPreview(element) {
                 : markup.dataset.agenticComponent === 'speed-dial'
                 ? reserveSpeedDialPreviewSpace(preview)
                 : undefined;
-        if (markup.dataset.agenticComponent === 'card') {
+        if (['card', 'tabs'].includes(markup.dataset.agenticComponent)) {
             reserveCardPanelHeight(preview);
         }
         if (markup.dataset.agenticComponent === 'gallery') {

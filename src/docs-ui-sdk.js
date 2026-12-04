@@ -36,12 +36,15 @@ import { createSpeedDialSimulation } from './docs-agent-speed-dial';
 import { createSpinnerSimulation } from './docs-agent-spinner';
 import { createStepperSimulation } from './docs-agent-stepper';
 import { createTableSimulation } from './docs-agent-tables';
+import { createTabsSimulation } from './docs-agent-tabs';
 export { createAgent } from '@ui-sdk/web/agent';
 export { createHighlighter } from './docs-agent-highlight';
 
 const wrapper = document.getElementById('exampleWrapper');
 if (wrapper) {
-    if (wrapper.dataset.agenticComponent === 'tables') {
+    if (wrapper.dataset.agenticComponent === 'tabs') {
+        window.simulateAgent = createTabsSimulation(wrapper);
+    } else if (wrapper.dataset.agenticComponent === 'tables') {
         window.simulateAgent = createTableSimulation(wrapper);
     } else if (wrapper.dataset.agenticComponent === 'stepper') {
         window.simulateAgent = createStepperSimulation(wrapper);

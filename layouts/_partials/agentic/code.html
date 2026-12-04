@@ -536,6 +536,35 @@ const tools = {
 // attributes so Flowbite's automatic initializers do not bind twice.
 </script>` (trim $adapter "\n") -}}
 {{- end -}}
+{{- if eq .Component "tabs" -}}
+  {{- $adapter := (resources.Get "agentic/tabs/tabs.js").Content -}}
+  {{- $script = printf `<script type="module">
+%s
+
+import { createAgent } from '@ui-sdk/web/agent';
+
+document.querySelectorAll('ui-tabs').forEach(connectFlowbiteTabs);
+
+const agent = createAgent();
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+// Select a tab by its value or accessible name:
+// const tabs = (await tools.query({ kind: 'tabs' })).find(
+//   (item) => item.label === %s
+// );
+// await tools.act({ steps: [{ ref: tabs.ref, action: 'setValue', args: [%s] }] });
+// Read the updated snapshot after selecting a panel.
+// valuechange is cancelable; event.detail includes value, reason, and source.
+// Set link destinations to your application's routes. For client-side routing,
+// handle the native link clicks and keep the tabs' value in sync with the route.
+// The data-route-tabs helper follows links for agent and mobile-select changes.
+// The helper's return value removes its listeners when the view is unmounted.
+</script>` (trim $adapter "\n") (.Label | jsonify) ((.Value | default "dashboard") | jsonify) -}}
+{{- end -}}
 {{- if eq .Component "tables" -}}
   {{- $adapter := (resources.Get "agentic/tables/table.js").Content -}}
   {{- if in .Markup "<flowbite-dropdown" -}}

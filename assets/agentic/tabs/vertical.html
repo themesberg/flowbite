@@ -1,0 +1,242 @@
+<ui-tabs
+    class="block"
+    aria-label="Account tabs"
+    default-value="profile"
+    data-active-classes="text-white bg-brand active"
+    data-inactive-classes="hover:text-heading hover:bg-neutral-secondary-soft"
+    orientation="vertical"
+>
+    <div class="md:flex">
+        <ui-tabs-list class="contents" aria-label="Account tabs"
+            ><ul
+                class="flex-column space-y text-body md:me-4 mb-4 space-y-4 text-sm font-medium md:mb-0"
+                role="presentation"
+            >
+                <li role="presentation">
+                    <ui-tabs-tab value="profile"
+                        ><button
+                            class="rounded-base bg-brand active inline-flex w-full items-center px-4 py-2.5 text-white"
+                            type="button"
+                        >
+                            <svg
+                                class="me-2 h-4 w-4"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0a8.949 8.949 0 0 0 4.951-1.488A3.987 3.987 0 0 0 13 16h-2a3.987 3.987 0 0 0-3.951 3.512A8.948 8.948 0 0 0 12 21Zm3-11a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+                                ></path>
+                            </svg>
+                            Profile
+                        </button></ui-tabs-tab
+                    >
+                </li>
+                <li role="presentation">
+                    <ui-tabs-tab value="dashboard"
+                        ><button
+                            class="rounded-base hover:text-heading hover:bg-neutral-secondary-soft inline-flex w-full items-center px-4 py-3"
+                            type="button"
+                        >
+                            <svg
+                                class="me-2 h-4 w-4"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M10 3v4a1 1 0 0 1-1 1H5m4 10v-2m3 2v-6m3 6v-3m4-11v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7.914a1 1 0 0 1 .293-.707l3.914-3.914A1 1 0 0 1 9.914 3H18a1 1 0 0 1 1 1Z"
+                                ></path>
+                            </svg>
+                            Dashboard
+                        </button></ui-tabs-tab
+                    >
+                </li>
+                <li role="presentation">
+                    <ui-tabs-tab value="settings"
+                        ><button
+                            class="rounded-base hover:text-heading hover:bg-neutral-secondary-soft inline-flex w-full items-center px-4 py-3"
+                            type="button"
+                        >
+                            <svg
+                                class="me-2 h-4 w-4"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M21 13v-2a1 1 0 0 0-1-1h-.757l-.707-1.707.535-.536a1 1 0 0 0 0-1.414l-1.414-1.414a1 1 0 0 0-1.414 0l-.536.535L14 4.757V4a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v.757l-1.707.707-.536-.535a1 1 0 0 0-1.414 0L4.929 6.343a1 1 0 0 0 0 1.414l.536.536L4.757 10H4a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h.757l.707 1.707-.535.536a1 1 0 0 0 0 1.414l1.414 1.414a1 1 0 0 0 1.414 0l.536-.535 1.707.707V20a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-.757l1.707-.708.536.536a1 1 0 0 0 1.414 0l1.414-1.414a1 1 0 0 0 0-1.414l-.535-.536.707-1.707H20a1 1 0 0 0 1-1Z"
+                                ></path>
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"
+                                ></path>
+                            </svg>
+                            Settings
+                        </button></ui-tabs-tab
+                    >
+                </li>
+                <li role="presentation">
+                    <ui-tabs-tab value="contact"
+                        ><button
+                            class="rounded-base hover:text-heading hover:bg-neutral-secondary-soft inline-flex w-full items-center px-4 py-3"
+                            type="button"
+                        >
+                            <svg
+                                class="me-2 h-4 w-4"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M14.079 6.839a3 3 0 0 0-4.255.1M13 20h1.083A3.916 3.916 0 0 0 18 16.083V9A6 6 0 1 0 6 9v7m7 4v-1a1 1 0 0 0-1-1h-1a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1Zm-7-4v-6H5a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h1Zm12-6h1a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-1v-6Z"
+                                ></path>
+                            </svg>
+                            Contact
+                        </button></ui-tabs-tab
+                    >
+                </li>
+                <li role="presentation">
+                    <ui-tabs-tab value="disabled" disabled=""
+                        ><button
+                            class="text-fg-disabled rounded-base inline-flex w-full cursor-not-allowed items-center px-4 py-3"
+                            aria-disabled="true"
+                            type="button"
+                        >
+                            <svg
+                                class="me-2 h-4 w-4"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="m15 9-6 6m0-6 6 6m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                                ></path>
+                            </svg>
+                            Disabled
+                        </button></ui-tabs-tab
+                    >
+                </li>
+            </ul></ui-tabs-list
+        >
+        <div class="grid w-full" data-tabs-panels="">
+            <ui-tabs-panel
+                class="bg-neutral-secondary text-medium text-body rounded-base w-full p-6 [grid-area:1/1]"
+                value="profile"
+                keep-mounted=""
+                ><flowbite-tab-content class="block" aria-label="Profile panel">
+                    <h3 class="text-heading mb-4 text-lg font-semibold">
+                        Profile Tab
+                    </h3>
+                    <p class="mb-2">
+                        This is some placeholder content the Profile tab's
+                        associated content, clicking another tab will toggle the
+                        visibility of this one for the next.
+                    </p>
+                    <p>
+                        The tab JavaScript swaps classes to control the content
+                        visibility and styling.
+                    </p>
+                </flowbite-tab-content></ui-tabs-panel
+            ><ui-tabs-panel
+                class="bg-neutral-secondary text-medium text-body rounded-base w-full p-6 [grid-area:1/1]"
+                value="dashboard"
+                keep-mounted=""
+                hidden=""
+                ><flowbite-tab-content
+                    class="block"
+                    aria-label="Dashboard panel"
+                >
+                    <h3 class="text-heading mb-4 text-lg font-semibold">
+                        Dashboard Tab
+                    </h3>
+                    <p class="mb-2">
+                        This is some placeholder content for the Dashboard tab.
+                        Select another tab to show its content.
+                    </p>
+                    <p>
+                        The tab JavaScript swaps classes to control the content
+                        visibility and styling.
+                    </p>
+                </flowbite-tab-content></ui-tabs-panel
+            ><ui-tabs-panel
+                class="bg-neutral-secondary text-medium text-body rounded-base w-full p-6 [grid-area:1/1]"
+                value="settings"
+                keep-mounted=""
+                hidden=""
+                ><flowbite-tab-content
+                    class="block"
+                    aria-label="Settings panel"
+                >
+                    <h3 class="text-heading mb-4 text-lg font-semibold">
+                        Settings Tab
+                    </h3>
+                    <p class="mb-2">
+                        This is some placeholder content for the Settings tab.
+                        Select another tab to show its content.
+                    </p>
+                    <p>
+                        The tab JavaScript swaps classes to control the content
+                        visibility and styling.
+                    </p>
+                </flowbite-tab-content></ui-tabs-panel
+            ><ui-tabs-panel
+                class="bg-neutral-secondary text-medium text-body rounded-base w-full p-6 [grid-area:1/1]"
+                value="contact"
+                keep-mounted=""
+                hidden=""
+                ><flowbite-tab-content class="block" aria-label="Contact panel">
+                    <h3 class="text-heading mb-4 text-lg font-semibold">
+                        Contact Tab
+                    </h3>
+                    <p class="mb-2">
+                        This is some placeholder content for the Contact tab.
+                        Select another tab to show its content.
+                    </p>
+                    <p>
+                        The tab JavaScript swaps classes to control the content
+                        visibility and styling.
+                    </p>
+                </flowbite-tab-content></ui-tabs-panel
+            >
+        </div>
+    </div>
+</ui-tabs>

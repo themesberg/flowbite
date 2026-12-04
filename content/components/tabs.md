@@ -17,7 +17,7 @@ The tabs component can be used either as an extra navigational hierarchy complem
 
 Use the following default tabs component example to show a list of links that the user can navigate from on your website.
 
-{{< example github="components/tabs.md" show_dark=true >}}
+{{< example github="components/tabs.md" show_dark=true agentic="tabs/default" agentic_component="tabs" agentic_label="Account navigation" >}}
 
 <ul class="flex flex-wrap text-sm font-medium text-center text-body border-b border-default">
     <li class="me-2">
@@ -42,7 +42,7 @@ Use the following default tabs component example to show a list of links that th
 
 Use this alternative tabs component style with an underline instead of a background when hovering and being active on a certain page.
 
-{{< example github="components/tabs.md" show_dark=true >}}
+{{< example github="components/tabs.md" show_dark=true agentic="tabs/underline" agentic_component="tabs" agentic_label="Underlined account navigation" >}}
 
 <div class="text-sm font-medium text-center text-body border-b border-default">
     <ul class="flex flex-wrap -mb-px">
@@ -69,7 +69,7 @@ Use this alternative tabs component style with an underline instead of a backgro
 
 This is an example of the tabs component where you can also use a SVG powered icon to complement the text within the navigational tabs.
 
-{{< example github="components/tabs.md" show_dark=true >}}
+{{< example github="components/tabs.md" show_dark=true agentic="tabs/icons" agentic_component="tabs" agentic_label="Account navigation with icons" >}}
 
 <div class="border-b border-default">
     <ul class="flex flex-wrap -mb-px text-sm font-medium text-center text-body">
@@ -108,7 +108,7 @@ This is an example of the tabs component where you can also use a SVG powered ic
 
 If you want to use pills as a style for the tabs component you can do so by using this example.
 
-{{< example github="components/tabs.md" show_dark=true >}}
+{{< example github="components/tabs.md" show_dark=true agentic="tabs/pills" agentic_component="tabs" agentic_label="Page navigation" agentic_value="tab-2" >}}
 
 <ul class="flex flex-wrap text-sm font-medium text-center text-body">
     <li class="me-2">
@@ -133,7 +133,7 @@ If you want to use pills as a style for the tabs component you can do so by usin
 
 Use this example to show a vertically aligned set of tabs on the left side of the page.
 
-{{< example github="components/tabs.md" show_dark=true >}}
+{{< example github="components/tabs.md" show_dark=true agentic="tabs/vertical" agentic_component="tabs" agentic_label="Account tabs" >}}
 
 <div class="md:flex">
     <ul class="flex-column space-y space-y-4 text-sm font-medium text-body md:me-4 mb-4 md:mb-0">
@@ -182,7 +182,7 @@ Use this example to show a vertically aligned set of tabs on the left side of th
 
 If you want to show the tabs on the full width relative to the parent element you can do so by using the full width tabs component example.
 
-{{< example github="components/tabs.md" show_dark=true >}}
+{{< example github="components/tabs.md" show_dark=true agentic="tabs/full-width" agentic_component="tabs" agentic_label="Full width account navigation" >}}
 
 <div class="sm:hidden">
     <label for="tabs" class="sr-only">Select your country</label>
@@ -213,7 +213,7 @@ If you want to show the tabs on the full width relative to the parent element yo
 
 This example can be used to show a list of tabs with icons from our [SVG icons](https://flowbite.com/icons/).
 
-{{< example github="components/tabs.md" show_dark=true >}}
+{{< example github="components/tabs.md" show_dark=true agentic="tabs/full-width-icons" agentic_component="tabs" agentic_label="Full width navigation with icons" >}}
 
 <div class="sm:hidden">
     <label for="tabs-icons" class="sr-only">Select your country</label>
@@ -268,7 +268,7 @@ Apply the `role="tabpanel"` data attribute to every tab content element and set 
 
 You can use multiple tab components on a single page but make sure that the id's are different.
 
-{{< example github="components/tabs.md" show_dark=true >}}
+{{< example github="components/tabs.md" show_dark=true agentic="tabs/interactive" agentic_component="tabs" agentic_label="Account details" >}}
 
 <div class="mb-4 border-b border-default">
     <ul class="flex flex-wrap -mb-px text-sm font-medium text-center" id="default-tab" data-tabs-toggle="#default-tab-content" role="tablist">
@@ -306,7 +306,7 @@ You can use multiple tab components on a single page but make sure that the id's
 
 Use the `data-tabs-active-classes` and the `data-tabs-inactive-classes` to set the active and inactive tab Tailwind CSS classes. In this example we set the active classes to the purple color instead of blue.
 
-{{< example github="components/tabs.md" show_dark=true >}}
+{{< example github="components/tabs.md" show_dark=true agentic="tabs/active-style" agentic_component="tabs" agentic_label="Purple account details" >}}
 
 <div class="mb-4 border-b border-default">
     <ul class="flex flex-wrap -mb-px text-sm font-medium text-center" id="default-styled-tab" data-tabs-toggle="#default-styled-tab-content" data-tabs-active-classes="text-purple hover:text-purple border-purple" data-tabs-inactive-classes="dark:border-transparent text-body hover:text-fg-brand border-default hover:border-brand" role="tablist">
@@ -339,6 +339,24 @@ Use the `data-tabs-active-classes` and the `data-tabs-inactive-classes` to set t
     </div>
 </div>
 {{< /example >}}
+
+## UI SDK integration
+
+Use UI SDK with Flowbite to allow AI agents to read tab names, select enabled tabs, and access the content of the selected panel. Navigation examples use links, while interactive tabs switch between panels on the same page.
+
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. Import `@ui-sdk/web/tabs` and use `ui-tabs`, `ui-tabs-list`, `ui-tabs-tab`, and `ui-tabs-panel`. Give each tab and its panel the same `value`, then set `default-value` on the root element to choose the initial tab. Use `orientation="vertical"` for vertical tabs and `disabled` to prevent a tab from being selected.
+
+Include the `connectFlowbiteTabs` helper to apply Flowbite's active and inactive classes and keep the mobile selector in sync. For navigation tabs, set each link's destination to your application's route and keep the selected value in sync with the current page. The `data-route-tabs` attribute enables link navigation from agent actions and the mobile selector.
+
+Give each tab group an accessible name using `aria-label`. Connect `snapshot`, `query`, and `act` to your agent's tools, then use `setValue` to select a tab by its value or name. The included `flowbite-tab-content` adapter exposes the selected panel's text as a read-only value in the updated snapshot. Listen for the cancelable `valuechange` event to handle selection changes; `event.detail.source` identifies agent interactions.
 
 ## JavaScript behaviour
 

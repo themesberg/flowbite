@@ -19,7 +19,7 @@ Use this responsive Tailwind CSS timeline component to show a series of data ent
 
 Optionally, you can also add a CTA button to any of the timeline elements.
 
-{{< example github="components/timeline.md" show_dark=true >}}
+{{< example github="components/timeline.md" show_dark=true agentic="timeline/default" agentic_value="Learn more about Application UI code in Tailwind CSS" agentic_component="timeline" agentic_label="Product milestones" >}}
 <ol class="relative border-s border-default">                  
     <li class="mb-10 ms-4">
         <div class="absolute w-3 h-3 bg-neutral-quaternary rounded-full mt-1.5 -start-1.5 border border-buffer"></div>
@@ -51,7 +51,7 @@ Optionally, you can also add a CTA button to any of the timeline elements.
 
 Use this vertical timeline component with icons and badges to show a more advanced set of data.
 
-{{< example github="components/timeline.md" show_dark=true >}}
+{{< example github="components/timeline.md" show_dark=true agentic="timeline/vertical" agentic_value="Download Flowbite Application UI v2.0.0 ZIP" agentic_component="timeline" agentic_label="Flowbite releases" >}}
 <ol class="relative border-s border-default">                  
     <li class="mb-10 ms-6">            
         <span class="absolute flex items-center justify-center w-6 h-6 bg-brand-softer rounded-full -start-3 ring-8 ring-buffer">
@@ -89,7 +89,7 @@ Use this vertical timeline component with icons and badges to show a more advanc
 
 Use this horizontally aligned timeline component to show a series of data in a chronological order.
 
-{{< example github="components/timeline.md" show_dark=true >}}
+{{< example github="components/timeline.md" show_dark=true agentic="timeline/stepper" agentic_value="Read more about Flowbite Library v1.0.0" agentic_component="timeline" agentic_label="Library release history" >}}
 <ol class="items-center sm:flex">
     <li class="relative mb-6 sm:mb-0">
         <div class="flex items-center">
@@ -141,7 +141,7 @@ Use this horizontally aligned timeline component to show a series of data in a c
 
 This component can be used to show the timline of a user's activity history inside your application by using an avatar, datetime, description, and links to specific pages.
 
-{{< example github="components/timeline.md" show_dark=true >}}
+{{< example github="components/timeline.md" show_dark=true agentic="timeline/activity" agentic_value="Bonnie Green — just now" agentic_component="timeline" agentic_label="Team activity" >}}
 <ol class="relative border-s border-default">                  
     <li class="mb-10 ms-6">            
         <span class="absolute flex items-center justify-center w-6 h-6 rounded-full -start-3 ring-8 ring-buffer">
@@ -188,7 +188,7 @@ This component can be used to show the timline of a user's activity history insi
 
 Use this component to group multiple data entries inside a single date and show elements like the avatar, title, description, tag and link to a relevant page.
 
-{{< example github="components/timeline.md" show_dark=true >}}
+{{< example github="components/timeline.md" show_dark=true agentic="timeline/grouped" agentic_value="Laura Romeros likes Bonnie Green's post in How to start with Flowbite library — January 15th, 2025" agentic_component="timeline" agentic_label="Grouped team activity" >}}
 <div class="p-5 bg-neutral-secondary-soft border border-default rounded-base mb-4">
     <time class="text-lg font-semibold text-heading">January 15th, 2025</time>
     <ol class="mt-3 divide-y divide-default">
@@ -302,3 +302,24 @@ Use this component to group multiple data entries inside a single date and show 
     </ol>
 </div>
 {{< /example >}}
+
+
+## UI SDK integration
+
+Use UI SDK with Flowbite to allow AI agents to read timeline events, dates, descriptions, and tags. Agents can also follow event links and use actions such as reading release details or replying to a comment.
+
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The examples include a `flowbite-timeline` adapter built with UI SDK's `definePrimitive` and `createParts` APIs. It keeps the native ordered lists and exposes each event as a read-only value.
+
+Give each timeline an accessible name using `aria-label`. Use a stable `data-timeline-item` value for each event, then mark its title, date, description, and tags with the attributes shown in the example. Add `datetime` to each `time` element when the date is known. Grouped events inherit the date above their list. Relative dates keep their displayed text; supply the original timestamp from your application when available.
+
+Wrap links and buttons with `ui-button` and give repeated actions distinct accessible names that identify their event. Set link destinations and connect button clicks to your application's handlers. Listen for the `action` event on `ui-button`; `event.detail.source` identifies agent interactions. Pass a Promise to `event.detail.waitUntil()` to keep the button pending while an asynchronous operation completes.
+
+Connect `snapshot`, `query`, and `act` to your agent's tools. Query `flowbite-timeline` to read events in their displayed order, including their date labels and machine-readable dates. Query `button` and use `press` to activate a link or event action.

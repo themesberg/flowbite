@@ -6,6 +6,8 @@
     {{- else -}}
       {{- $javascriptCode = "// This alert example does not require JavaScript." -}}
     {{- end -}}
+  {{- else if eq .Component "timeline" -}}
+    {{- $javascriptCode = "// These timeline styles use HTML and Tailwind CSS.\n// No JavaScript initialization is required.\n// Connect links and buttons to your application's routes and event handlers." -}}
   {{- else if eq .Component "tabs" -}}
     {{- if in .Markup "data-tabs-toggle" -}}
       {{- $javascriptCode = "// Install Flowbite: npm install flowbite\nimport { initTabs } from 'flowbite';\n\n// Initialize after the HTML has been added to the page.\ninitTabs();" -}}

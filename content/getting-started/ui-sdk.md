@@ -358,11 +358,17 @@ The following component pages include UI SDK integrations:
                 </th>
                 <td class="px-6 py-4">Read table data, search and sort rows, select records, change quantities, and use menus and editing forms</td>
             </tr>
-            <tr class="bg-neutral-primary">
+            <tr class="border-b bg-neutral-primary border-default">
                 <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
                     <a href="{{< ref "components/tabs" >}}" class="text-fg-brand hover:underline">Tabs</a>
                 </th>
                 <td class="px-6 py-4">Read tab names, select enabled tabs, follow navigation links, and access the selected panel</td>
+            </tr>
+            <tr class="bg-neutral-primary">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "components/timeline" >}}" class="text-fg-brand hover:underline">Timeline</a>
+                </th>
+                <td class="px-6 py-4">Read dated events, descriptions, and tags, follow links, and use event actions</td>
             </tr>
         </tbody>
     </table>

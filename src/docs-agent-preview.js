@@ -17,7 +17,7 @@ export function initiateAgentPreview(element) {
     let iframe = element.querySelector('.iframe-code');
     if (!button || !markup || !iframe) return;
     const keepHeight =
-        markup.dataset.agenticComponent !== 'tables' &&
+        !['tables', 'timeline'].includes(markup.dataset.agenticComponent) &&
         Boolean(
             markup.content.querySelector(
                 'flowbite-alert, flowbite-dismissible-alert, ui-avatar, flowbite-badge, flowbite-dismissible-badge, ui-button, flowbite-banner, [data-bottom-navigation], flowbite-breadcrumb, flowbite-card, ui-carousel, flowbite-chat-bubble, flowbite-clipboard, flowbite-datepicker, flowbite-device-mockup, ui-input, ui-drawer, flowbite-dropdown, flowbite-footer, flowbite-form, flowbite-gallery-image, flowbite-indicator, flowbite-jumbotron, flowbite-kbd, flowbite-list-group, flowbite-mega-menu, flowbite-modal, flowbite-navbar, ui-pagination, flowbite-popover, ui-progress, flowbite-rating, flowbite-sidebar, flowbite-skeleton, flowbite-speed-dial'

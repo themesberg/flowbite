@@ -536,6 +536,38 @@ const tools = {
 // attributes so Flowbite's automatic initializers do not bind twice.
 </script>` (trim $adapter "\n") -}}
 {{- end -}}
+{{- if eq .Component "timeline" -}}
+  {{- $adapter := (resources.Get "agentic/timeline/timeline.js").Content -}}
+  {{- $script = printf `<script type="module">
+%s
+
+import '@ui-sdk/web/button';
+import { createAgent } from '@ui-sdk/web/agent';
+
+const agent = createAgent();
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+// Read events in their displayed order:
+// const timelines = await tools.query({ kind: 'flowbite-timeline' });
+// Each timeline's value contains event IDs, labels, date labels, datetime
+// values, descriptions, and tags. Grouped events share their group's date.
+// Relative labels such as '2 hours ago' have no datetime unless you supply one.
+// Timeline entries are read-only; query their links and buttons separately:
+// const actions = await tools.query({ kind: 'button' });
+// const action = actions.find((item) => item.label === %s);
+// await tools.act({ steps: [{ ref: action.ref, action: 'press' }] });
+// Set link destinations and handle native button clicks in your application.
+// Give repeated actions distinct accessible labels that identify their event.
+// Listen for the action event on ui-button to handle agent actions.
+// event.detail.source identifies their source; event.detail.waitUntil(promise)
+// keeps the button pending while an asynchronous operation completes.
+// Keep data-timeline-item IDs stable when updating or reordering your data.
+</script>` (trim $adapter "\n") (.Value | jsonify) -}}
+{{- end -}}
 {{- if eq .Component "tabs" -}}
   {{- $adapter := (resources.Get "agentic/tabs/tabs.js").Content -}}
   {{- $script = printf `<script type="module">

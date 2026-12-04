@@ -304,6 +304,7 @@ for (const component of [
     'stepper',
     'tables',
     'tabs',
+    'timeline',
 ]) {
     test(`${component}: keep the current preview visible until all assets and layout are ready`, async () => {
         const view = fixture(component);

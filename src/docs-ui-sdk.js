@@ -37,12 +37,15 @@ import { createSpinnerSimulation } from './docs-agent-spinner';
 import { createStepperSimulation } from './docs-agent-stepper';
 import { createTableSimulation } from './docs-agent-tables';
 import { createTabsSimulation } from './docs-agent-tabs';
+import { createTimelineSimulation } from './docs-agent-timeline';
 export { createAgent } from '@ui-sdk/web/agent';
 export { createHighlighter } from './docs-agent-highlight';
 
 const wrapper = document.getElementById('exampleWrapper');
 if (wrapper) {
-    if (wrapper.dataset.agenticComponent === 'tabs') {
+    if (wrapper.dataset.agenticComponent === 'timeline') {
+        window.simulateAgent = createTimelineSimulation(wrapper);
+    } else if (wrapper.dataset.agenticComponent === 'tabs') {
         window.simulateAgent = createTabsSimulation(wrapper);
     } else if (wrapper.dataset.agenticComponent === 'tables') {
         window.simulateAgent = createTableSimulation(wrapper);

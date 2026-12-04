@@ -19,7 +19,7 @@ There are multiple examples that you can use including horizontal or vertical al
 
 Use this example to show a list of form steps with a number and title of the step in a horizontal alignment.
 
-{{< example github="components/stepper.md" show_dark=true >}}
+{{< example github="components/stepper.md" show_dark=true agentic="stepper/default" agentic_component="stepper" agentic_label="Default stepper" >}}
 
 <ol class="flex items-center w-full text-sm font-medium text-center text-body sm:text-base">
     <li class="flex md:w-full items-center text-fg-brand sm:after:content-[''] after:w-full after:h-1 after:border-b after:border-default after:border-px after:hidden sm:after:inline-block after:mx-6 xl:after:mx-10">
@@ -45,7 +45,7 @@ Use this example to show a list of form steps with a number and title of the ste
 
 This example can be used to show the progress of the stepper component based only on icons and showing a checkmark when the step has been finished.
 
-{{< example github="components/stepper.md" show_dark=true >}}
+{{< example github="components/stepper.md" show_dark=true agentic="stepper/progress" agentic_component="stepper" agentic_label="Progress stepper" >}}
 
 <ol class="flex items-center w-full space-x-4">
     <li class="flex w-full items-center text-fg-brand after:content-[''] after:w-full after:h-1 after:border-b after:border-brand-subtle after:border-4 after:inline-block after:ms-4 after:rounded-full">
@@ -70,7 +70,7 @@ This example can be used to show the progress of the stepper component based onl
 
 Use this example to show an extra subtitle next to the number and the title of the steppper component based on an ordered list element.
 
-{{< example github="components/stepper.md" show_dark=true >}}
+{{< example github="components/stepper.md" show_dark=true agentic="stepper/detailed" agentic_component="stepper" agentic_label="Detailed stepper" >}}
 <ol class="items-center w-full space-y-4 sm:flex sm:space-x-8 sm:space-y-0 rtl:space-x-reverse">
     <li class="flex items-center text-fg-brand space-x-3 rtl:space-x-reverse">
         <span class="flex items-center justify-center w-10 h-10 bg-brand-softer rounded-full lg:h-12 lg:w-12 shrink-0">
@@ -107,7 +107,7 @@ Use this example to show an extra subtitle next to the number and the title of t
 
 This example can be used to show a list of steps aligned vertically where you can indicate the completed, currently active, and the unexplored steps.
 
-{{< example github="components/stepper.md" show_dark=true >}}
+{{< example github="components/stepper.md" show_dark=true agentic="stepper/vertical" agentic_component="stepper" agentic_label="Vertical stepper" >}}
 <ol class="space-y-4 w-72">
     <li>
         <div class="w-full p-4 bg-success-soft border border-success-subtle text-fg-success-strong rounded-base" role="alert">
@@ -161,7 +161,7 @@ This example can be used to show a list of steps aligned vertically where you ca
 
 This example can be used to show the number of steps similar to how a breadcrumb component looks like by using double chevron icons between the items.
 
-{{< example github="components/stepper.md" show_dark=true >}}
+{{< example github="components/stepper.md" show_dark=true agentic="stepper/breadcrumb" agentic_component="stepper" agentic_label="Breadcrumb stepper" >}}
 <ol class="flex items-center w-full p-3 space-x-2 text-sm font-medium text-center text-body bg-neutral-primary-soft border border-default rounded-base shadow-xs sm:p-4 sm:space-x-4 rtl:space-x-reverse">
     <li class="flex items-center text-fg-brand">
         <span class="flex items-center justify-center w-5 h-5 me-2 text-xs border border-brand rounded-full shrink-0">
@@ -191,7 +191,7 @@ This example can be used to show the number of steps similar to how a breadcrumb
 
 Use this example to show the number of steps inside a timeline component using icons, title, and subtitle for each step.
 
-{{< example github="components/stepper.md" class="p-4" show_dark=true >}}
+{{< example github="components/stepper.md" class="p-4" show_dark=true agentic="stepper/timeline" agentic_component="stepper" agentic_label="Timeline stepper" >}}
 
 <ol class="relative text-body border-s border-default">                  
     <li class="mb-10 ms-7">            
@@ -229,7 +229,7 @@ Use this example to show the number of steps inside a timeline component using i
 
 Use this example to show the stepper component next to a form layout and change the content based on which currently step your are completing.
 
-{{< example github="components/stepper.md" show_dark=true >}}
+{{< example github="components/stepper.md" show_dark=true agentic="stepper/form" agentic_component="stepper" agentic_label="Account setup steps" >}}
 
 <ol class="flex items-center w-full space-x-4 mb-8">
     <li class="flex w-full items-center text-fg-brand after:content-[''] after:w-full after:h-1 after:border-b after:border-brand-subtle after:border-4 after:inline-block after:ms-4 after:rounded-full">
@@ -269,3 +269,23 @@ Use this example to show the stepper component next to a form layout and change 
 </form>
 
 {{< /example >}}
+
+## UI SDK integration
+
+Use UI SDK with Flowbite to make stepper progress available to AI agents. Agents can read the ordered steps, their descriptions, and which steps are completed, current, or pending. The form example also supports entering account details, checking the terms checkbox, and selecting the next step button.
+
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The examples include a `flowbite-stepper` adapter built with `definePrimitive` and `createParts`. It keeps the native ordered list, list items, and Flowbite classes.
+
+Give the stepper an accessible name using `aria-label`. Each list item uses a unique `data-stepper-item` value and an accessible label, including steps that only show an icon. Set `aria-current="step"` on the current item and `data-stepper-state="completed"` on finished items. Other items are pending. Use `data-stepper-description` for additional step details, and keep the attributes and visual styles in sync as your application progresses.
+
+Connect `snapshot` and `query` to your agent's tools to read the stepper. Its `value` contains the ordered steps and their states. The list is read-only; your application controls when a step is completed and which form is displayed.
+
+The form example includes the `flowbite-form` adapter. Connect `act` to use `setValue`, `setChecked`, and `press` with the field IDs and button labels from its snapshot. Native form validation still applies, and password values are omitted from snapshots. Handle the form's submit event to save its values and advance to the next step.

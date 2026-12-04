@@ -536,6 +536,39 @@ const tools = {
 // attributes so Flowbite's automatic initializers do not bind twice.
 </script>` (trim $adapter "\n") -}}
 {{- end -}}
+{{- if eq .Component "stepper" -}}
+  {{- $adapter := (resources.Get "agentic/stepper/stepper.js").Content -}}
+  {{- $formUsage := "" -}}
+  {{- if in .Markup "<flowbite-form" -}}
+    {{- $form := (resources.Get "agentic/forms/adapter.js").Content -}}
+    {{- $form = replace $form "import { definePrimitive, dispatch } from '@ui-sdk/core';\n" "import { dispatch } from '@ui-sdk/core';\n" -}}
+    {{- $form = replace $form "import { createParts } from '@ui-sdk/web';\n" "" -}}
+    {{- $adapter = printf "%s\n%s" $adapter $form -}}
+    {{- $formUsage = "// Query the form separately to enter account details:\n// const [form] = await tools.query({ kind: 'flowbite-form', text: 'Account details' });\n// form.value contains field IDs, labels, validation, and values.\n// await tools.act({ steps: [\n//   { ref: form.ref, action: 'setValue', args: ['stepper-email', 'alex@example.com'] },\n//   { ref: form.ref, action: 'setValue', args: ['stepper-password', 'your-password'] },\n//   { ref: form.ref, action: 'setChecked', args: ['stepper-terms', true] },\n//   { ref: form.ref, action: 'press', args: ['Next Step: Payment Info'] },\n// ] });\n// Passwords are omitted from snapshots; native form validation still applies.\n// Handle the native submit event to save values and advance your form.\n// Update the stepper attributes and styles when your application advances.\n// Listen for valuechange and action on flowbite-form to receive agent actions;\n// event.detail.source identifies their source. preventDefault() cancels them." -}}
+  {{- end -}}
+  {{- $script = printf `<script type="module">
+%s
+
+import { createAgent } from '@ui-sdk/web/agent';
+
+const agent = createAgent();
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+// Read the ordered steps by the stepper's accessible name:
+// const steppers = await tools.query({ kind: 'flowbite-stepper' });
+// const current = steppers[0].value.find((step) => step.status === 'current');
+// Each step has a value, label, description, and status:
+// 'completed', 'current', or 'pending'. The step list is read-only.
+// Set aria-current="step" on the current li and remove it from the previous li.
+// Mark finished steps with data-stepper-state="completed".
+// Keep these attributes and the visual styles in sync with your application.
+%s
+</script>` (trim $adapter "\n") $formUsage -}}
+{{- end -}}
 {{- if eq .Component "spinner" -}}
   {{- $adapter := (resources.Get "agentic/spinner/spinner.js").Content -}}
   {{- $script = printf `<script type="module">

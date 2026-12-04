@@ -62,6 +62,8 @@
     {{- else -}}
       {{- $javascriptCode = "// Install Flowbite: npm install flowbite\nimport { initDials } from 'flowbite';\n\ninitDials();\n\n// Connect the action buttons and links to your application." -}}
     {{- end -}}
+  {{- else if eq .Component "stepper" -}}
+    {{- $javascriptCode = "// These steppers use HTML and Tailwind CSS.\n// No JavaScript initialization is required.\n// Update the step labels, styles, and aria-current in your application\n// as the user progresses. Handle the native form's submit event\n// to save its values and move to the next step." -}}
   {{- else if eq .Component "spinner" -}}
     {{- $javascriptCode = "// These spinners use HTML and Tailwind CSS.\n// No JavaScript initialization is required.\n// Show the spinner while loading and remove it when your request finishes." -}}
   {{- else if eq .Component "skeleton" -}}

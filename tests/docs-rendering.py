@@ -11,7 +11,7 @@ import time
 from urllib.request import urlopen
 
 
-COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns', 'footer', 'forms', 'gallery', 'indicators', 'jumbotron', 'kbd', 'list-group', 'mega-menu', 'modal', 'navbar', 'pagination', 'popover', 'progress', 'rating', 'sidebar', 'skeleton', 'speed-dial', 'spinner']
+COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns', 'footer', 'forms', 'gallery', 'indicators', 'jumbotron', 'kbd', 'list-group', 'mega-menu', 'modal', 'navbar', 'pagination', 'popover', 'progress', 'rating', 'sidebar', 'skeleton', 'speed-dial', 'spinner', 'stepper']
 
 
 class PageText(HTMLParser):
@@ -271,6 +271,21 @@ def check_output(project, output):
     source = (project / 'content/components/speed-dial.md').read_text()
     for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
         assert markup.strip() in parser.blocks, 'Incomplete vanilla speed dial markup'
+
+    stepper = (output / 'components/stepper/index.html').read_text()
+    assert stepper.count('data-agentic-component="stepper"') == 7
+    assert stepper.count('>UI SDK</button>') == 7
+    markdown = (output / 'components/stepper/index.md').read_text()
+    for example in (project / 'assets/agentic/stepper').glob('*.html'):
+        assert example.read_text().strip() in markdown, example.name
+    for integration in ['flowbiteStepper', 'data-stepper-state', "kind: 'flowbite-stepper'", 'flowbiteForm', 'stepper-terms']:
+        assert integration in markdown, integration
+    assert 'initAccordions' not in markdown
+    parser = CodeBlocks()
+    parser.feed(stepper)
+    source = (project / 'content/components/stepper.md').read_text()
+    for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
+        assert markup.strip() in parser.blocks, 'Incomplete vanilla stepper markup'
 
     spinner = (output / 'components/spinner/index.html').read_text()
     assert spinner.count('data-agentic-component="spinner"') == 7

@@ -340,11 +340,17 @@ The following component pages include UI SDK integrations:
                 </th>
                 <td class="px-6 py-4">Open action menus, read available commands, and activate buttons and links</td>
             </tr>
-            <tr class="bg-neutral-primary">
+            <tr class="border-b bg-neutral-primary border-default">
                 <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
                     <a href="{{< ref "components/spinner" >}}" class="text-fg-brand hover:underline">Spinner</a>
                 </th>
                 <td class="px-6 py-4">Identify loading indicators and read their current status messages</td>
+            </tr>
+            <tr class="bg-neutral-primary">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "components/stepper" >}}" class="text-fg-brand hover:underline">Stepper</a>
+                </th>
+                <td class="px-6 py-4">Read step progress and descriptions, enter form values, and use the next step button</td>
             </tr>
         </tbody>
     </table>

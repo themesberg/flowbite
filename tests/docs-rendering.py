@@ -11,7 +11,7 @@ import time
 from urllib.request import urlopen
 
 
-COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns', 'footer', 'forms', 'gallery', 'indicators']
+COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns', 'footer', 'forms', 'gallery', 'indicators', 'jumbotron']
 
 
 class PageText(HTMLParser):
@@ -181,6 +181,21 @@ def check_output(project, output):
     source = (project / 'content/components/indicators.md').read_text()
     for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
         assert markup.strip() in parser.blocks, 'Incomplete vanilla indicator markup'
+
+    jumbotron = (output / 'components/jumbotron/index.html').read_text()
+    assert jumbotron.count('data-agentic-component="jumbotron"') == 6
+    assert jumbotron.count('>UI SDK</button>') == 6
+    markdown = (output / 'components/jumbotron/index.md').read_text()
+    for example in (project / 'assets/agentic/jumbotron').glob('*.html'):
+        assert example.read_text().strip() in markdown, example.name
+    for integration in ['flowbiteJumbotron', 'flowbiteForm', "import '@ui-sdk/web/button';", 'flowbite-jumbotron-description']:
+        assert integration in markdown, integration
+    assert 'initAccordions' not in markdown
+    parser = CodeBlocks()
+    parser.feed(jumbotron)
+    source = (project / 'content/components/jumbotron.md').read_text()
+    for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
+        assert markup.strip() in parser.blocks, 'Incomplete vanilla jumbotron markup'
 
     navigation = (output / 'components/bottom-navigation/index.html').read_text()
     assert navigation.count('data-agentic-markup') == 8

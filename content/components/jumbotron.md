@@ -21,7 +21,7 @@ The jumbotron component from Flowbite is responsive on all devices, natively sup
 
 Use this default example to show a title, description, and two CTA buttons for the jumbotron component.
 
-{{< example bodyClass="p-0" github="components/jumbotron.md" show_dark=true >}}
+{{< example bodyClass="p-0" github="components/jumbotron.md" agentic="jumbotron/default" agentic_label="Default jumbotron" show_dark=true >}}
 
 <section class="bg-neutral-primary">
     <div class="py-8 px-4 mx-auto max-w-screen-2xl text-center lg:py-16">
@@ -42,7 +42,7 @@ Use this default example to show a title, description, and two CTA buttons for t
 
 Use this jumbotron to apply a background image with a darkening opacity effect to improve readability.
 
-{{< example bodyClass="!p-0" github="components/jumbotron.md" show_dark=true >}}
+{{< example bodyClass="!p-0" github="components/jumbotron.md" agentic="jumbotron/background-image" agentic_label="Background image jumbotron" show_dark=true >}}
 
 <section class="bg-center bg-no-repeat bg-[url('/docs/images/jumbotron/conference.jpg')] bg-dark bg-blend-multiply">
     <div class="px-4 mx-auto max-w-screen-xl text-center py-24 lg:py-56">
@@ -63,7 +63,7 @@ Use this jumbotron to apply a background image with a darkening opacity effect t
 
 This component can be used to feature a video together with a heading title, description, and CTA buttons.
 
-{{< example bodyClass="!p-0" github="components/jumbotron.md" show_dark=true >}}
+{{< example bodyClass="!p-0" github="components/jumbotron.md" agentic="jumbotron/video" agentic_label="Featured video jumbotron" show_dark=true >}}
 
 <section class="bg-neutral-primary">
     <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16 grid lg:grid-cols-2 gap-8 lg:gap-16">
@@ -89,7 +89,7 @@ This component can be used to feature a video together with a heading title, des
 
 Use this component to show a sign in or register form as the first section of your website.
 
-{{< example bodyClass="!p-0 bg-gray-50 dark:bg-gray-900" github="components/jumbotron.md" show_dark=true >}}
+{{< example bodyClass="!p-0 bg-gray-50 dark:bg-gray-900" github="components/jumbotron.md" agentic="jumbotron/authentication" agentic_label="Authentication jumbotron" show_dark=true >}}
 
 <section class="bg-neutral-primary">
     <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16 grid lg:grid-cols-2 gap-8 lg:gap-16">
@@ -132,7 +132,7 @@ Use this component to show a sign in or register form as the first section of yo
 
 Use this component to show a hero pattern with a linear gradient layout as an overlay for added effects.
 
-{{< example bodyClass="!p-0" github="components/jumbotron.md" show_dark=true >}}
+{{< example bodyClass="!p-0" github="components/jumbotron.md" agentic="jumbotron/gradient" agentic_label="Gradient background jumbotron" show_dark=true >}}
 
 <section class="bg-neutral-primary bg-[url('/docs/images/jumbotron/hero-pattern.svg')] dark:bg-[url('/docs/images/jumbotron/hero-pattern-dark.svg')]">
     <div class="py-8 px-4 mx-auto max-w-screen-xl text-center lg:py-16 z-10 relative">
@@ -164,7 +164,7 @@ Use this component to show a hero pattern with a linear gradient layout as an ov
 
 This example can be used to show cards with headings, descriptions, and CTA buttons inside a grid layout.
 
-{{< example bodyClass="!p-0" github="components/jumbotron.md" show_dark=true >}}
+{{< example bodyClass="!p-0" github="components/jumbotron.md" agentic="jumbotron/cards" agentic_label="Jumbotron with cards" show_dark=true >}}
 
 <section class="bg-neutral-primary">
     <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16">
@@ -207,6 +207,26 @@ This example can be used to show cards with headings, descriptions, and CTA butt
     </div>
 </section>
 {{< /example >}}
+
+## UI SDK integration
+
+Use UI SDK with Flowbite to make jumbotron content and calls to action available to AI agents. Agents can read the headline and description, select links and buttons, and fill the sign-in and search forms.
+
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The examples include a `flowbite-jumbotron` adapter built with `definePrimitive` and `createParts`. It keeps the original section, headings, images, and styles. Connect the section to its heading with `aria-labelledby` and wrap the description with `flowbite-jumbotron-description`.
+
+Wrap native links and buttons with `ui-button` and import `@ui-sdk/web/button`. Give each control an accessible name, including distinct labels for repeated links. Listen for `action` on each `ui-button` to handle the interaction and read `event.detail.source` to distinguish people and agents. Set link destinations and connect button handlers to your application. The embedded video keeps its native player controls.
+
+The form examples also include the `flowbite-form` adapter. Its snapshot describes each field, and its `setValue`, `setChecked`, and `press` actions work with native inputs and buttons. Password values are omitted from snapshots. Labels, validation, and keyboard interaction continue to work. Handle the native sign-in form's `submit` event and the search form's `action` event to connect your application.
+
+Connect `snapshot`, `query`, and `act` to your agent's tools. The preview keeps navigation and form submissions inside the example and restores field values when the sequence finishes or is stopped.
 
 ## More examples
 

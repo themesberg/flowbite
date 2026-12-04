@@ -478,6 +478,39 @@ const tools = {
 // receive changes from people and agents through event.detail.source.
 </script>` $imports -}}
 {{- end -}}
+{{- if eq .Component "jumbotron" -}}
+  {{- $adapter := resources.Get "agentic/jumbotron/jumbotron.js" -}}
+  {{- $imports := trim $adapter.Content "\n" -}}
+  {{- $usage := "// Read the hero's heading and descriptions:\n// const [hero] = await tools.query({ kind: 'flowbite-jumbotron' });\n// console.log(hero.label, hero.text);\n// Select a CTA by its accessible name:\n// const [button] = await tools.query({ kind: 'button' });\n// await tools.act({ steps: [{ ref: button.ref, action: 'press' }] });\n// Listen for 'action' on each ui-button and use event.detail.source to\n// identify agent interactions. Set hrefs and button handlers for your app.\n// Keep the embedded video's native player controls." -}}
+  {{- if in .Markup "<flowbite-form" -}}
+    {{- $form := resources.Get "agentic/forms/adapter.js" -}}
+    {{- $formCode := replace (trim $form.Content "\n") "import { definePrimitive, dispatch } from '@ui-sdk/core';" "import { dispatch } from '@ui-sdk/core';" -}}
+    {{- $formCode = replace $formCode "import { createParts } from '@ui-sdk/web';\n" "" -}}
+    {{- $imports = printf "%s\n\n%s" $imports $formCode -}}
+    {{- $field := "email" -}}
+    {{- $value := "alex@example.com" -}}
+    {{- if in .Markup "type=\"search\"" -}}
+      {{- $field = "search" -}}
+      {{- $value = "Flowbite components" -}}
+    {{- end -}}
+    {{- $usage = printf "%s\n\n// Read and fill a native field:\n// const [form] = await tools.query({ kind: 'flowbite-form' });\n// console.log(form.value); // field details by ID; passwords are omitted\n// await tools.act({ steps: [\n//   { ref: form.ref, action: 'setValue', args: [%s, %s] },\n// ] });\n// Use setChecked(id, boolean) for checkboxes and press(buttonLabel) for\n// form buttons. Listen for valuechange and action on flowbite-form.\n// event.detail.value contains { id, value } or { id, label };\n// event.detail.source identifies interactions from people and agents.\n// preventDefault() cancels these form events. Native validation still runs.\n// Handle the native sign-in form's submit event, or the search form's\n// action event, to connect your application. Read FormData from the form.\n// Call the adapter's sync() after changing input values directly." $usage ($field | jsonify) ($value | jsonify) -}}
+  {{- end -}}
+  {{- $script = printf `<script type="module">
+%s
+
+import '@ui-sdk/web/button';
+import { createAgent } from '@ui-sdk/web/agent';
+
+const agent = createAgent();
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+%s
+</script>` $imports $usage -}}
+{{- end -}}
 {{- if eq .Component "indicators" -}}
   {{- $adapter := resources.Get "agentic/indicators/indicator.js" -}}
   {{- $imports := trim $adapter.Content "\n" -}}

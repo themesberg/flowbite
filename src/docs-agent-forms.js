@@ -30,7 +30,10 @@ function demoValue(field, label) {
     return 'Flowbite project';
 }
 
-export function createFormSimulation(wrapper) {
+export function createFormSimulation(
+    wrapper,
+    { submitSelector = 'button[type="submit"]' } = {}
+) {
     const document = wrapper.ownerDocument;
     const agent = createAgent();
     return async (signal) => {
@@ -163,7 +166,7 @@ export function createFormSimulation(wrapper) {
                     }
                     await pause(450, signal);
                 }
-                const submit = root.querySelector('button[type="submit"]');
+                const submit = root.querySelector(submitSelector);
                 if (submit && !signal.aborted && submit.form.checkValidity()) {
                     await highlight(submit);
                     ownedFocus.add(submit);

@@ -300,6 +300,7 @@ for (const component of [
     'sidebar',
     'skeleton',
     'speed-dial',
+    'spinner',
 ]) {
     test(`${component}: keep the current preview visible until all assets and layout are ready`, async () => {
         const view = fixture(component);
@@ -412,7 +413,7 @@ test('banner backgrounds and their animation phase survive runtime switches', as
     );
 });
 
-for (const component of ['indicators', 'skeleton']) {
+for (const component of ['indicators', 'skeleton', 'spinner']) {
     test(`${component}: loading and nested pulse phases survive both runtime switches`, async () => {
         const view = fixture(component);
         view.original.contentDocument.wrapper.animations = [

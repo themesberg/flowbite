@@ -17,7 +17,7 @@ The spinner component can be used as a loading indicator which comes in multiple
 
 Use the following SVG element with the `animate-spin` animation class to show a loading animation:
 
-{{< example github="components/spinner.md" show_dark=true >}}
+{{< example github="components/spinner.md" show_dark=true agentic="spinner/default" agentic_component="spinner" agentic_label="Default spinner" >}}
 <div role="status">
     <svg aria-hidden="true" class="w-8 h-8 text-neutral-tertiary animate-spin fill-brand" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/>
@@ -34,7 +34,7 @@ You can change the colors of the spinner element using the fill and color utilit
 -   use `fill-{*}` to change the main colors
 -   use `text-{*}` to change the background
 
-{{< example github="components/spinner.md" class="flex items-center space-x-2 rtl:space-x-reverse" show_dark=true >}}
+{{< example github="components/spinner.md" class="flex items-center space-x-2 rtl:space-x-reverse" show_dark=true agentic="spinner/colors" agentic_component="spinner" agentic_label="Colors" >}}
 <div role="status">
     <svg aria-hidden="true" class="inline w-8 h-8 w-8 h-8 text-neutral-tertiary animate-spin fill-brand" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/>
@@ -90,7 +90,7 @@ You can change the colors of the spinner element using the fill and color utilit
 
 Change the size of the spinner component using the `h-{*}` and `w-{*}` utility classes from Tailwind CSS:
 
-{{< example github="components/spinner.md" class="flex items-center space-x-2 rtl:space-x-reverse" show_dark=true >}}
+{{< example github="components/spinner.md" class="flex items-center space-x-2 rtl:space-x-reverse" show_dark=true agentic="spinner/sizes" agentic_component="spinner" agentic_label="Sizes" >}}
 
 <div role="status">
     <svg aria-hidden="true" class="inline w-4 h-4 w-8 h-8 text-neutral-tertiary animate-spin fill-brand" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -126,7 +126,7 @@ Change the size of the spinner component using the `h-{*}` and `w-{*}` utility c
 
 Because the spinner component is an inline HTML element it can easily be aligned on the left, center, or right side using the `text-{left|center|right}` utility classes:
 
-{{< example github="components/spinner.md" show_dark=true >}}
+{{< example github="components/spinner.md" show_dark=true agentic="spinner/alignment" agentic_component="spinner" agentic_label="Alignment" >}}
 
 <div class="text-left rtl:text-right">
     <div role="status">
@@ -161,7 +161,7 @@ Because the spinner component is an inline HTML element it can easily be aligned
 
 Use this animated loading indicator when content inside of a card is still loading.
 
-{{< example github="components/spinner.md" show_dark=true >}}
+{{< example github="components/spinner.md" show_dark=true agentic="spinner/card" agentic_component="spinner" agentic_label="Spinner with card" >}}
 
 <div class="relative items-center block max-w-sm p-6 bg-neutral-primary-soft border border-default rounded-base shadow-xs">
     <h5 class="mb-2 text-xl font-semibold tracking-tight text-heading opacity-20">Noteworthy technology acquisitions 2021</h5>
@@ -177,7 +177,7 @@ Use this animated loading indicator when content inside of a card is still loadi
 
 Use this animated spinner component inside a list of steppers elements.
 
-{{< example github="components/spinner.md" show_dark=true >}}
+{{< example github="components/spinner.md" show_dark=true agentic="spinner/progress" agentic_component="spinner" agentic_label="Progress spinner" >}}
 
 <h2 class="mb-4 text-lg font-medium text-heading">Converting your image:</h2>
 <ul class="max-w-md space-y-3 text-body list-inside">
@@ -203,7 +203,7 @@ Use this animated spinner component inside a list of steppers elements.
 
 The spinner component can also be used inside elements such as buttons when submitting form data:
 
-{{< example github="components/spinner.md" show_dark=true >}}
+{{< example github="components/spinner.md" show_dark=true agentic="spinner/buttons" agentic_component="spinner" agentic_label="Buttons" >}}
 
 <button type="button" class="inline-flex items-center text-body bg-neutral-primary-soft border border-default hover:bg-neutral-secondary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary-soft shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
     <svg aria-hidden="true" class="w-4 h-4 text-neutral-tertiary animate-spin fill-brand me-2" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -214,6 +214,24 @@ The spinner component can also be used inside elements such as buttons when subm
 </button>
 
 {{< /example >}}
+
+## UI SDK integration
+
+Use UI SDK with Flowbite to make loading indicators available to AI agents. Agents can identify what is loading and read status messages from standalone spinners, cards, steps, and loading buttons.
+
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The examples include a `flowbite-spinner` adapter built with `definePrimitive` and `createParts`. Wrap the loading indicator in `flowbite-spinner` and keep Flowbite's classes on its first child to preserve the layout and animation.
+
+Give each loading indicator an accessible name using `aria-label`. Keep `role="status"` on status containers and add `data-spinner-message` to the loading text. For loading buttons, place `data-spinner-message` and `aria-busy="true"` on the button. Updates to the message are reflected in the agent's next reading.
+
+Connect `snapshot` and `query` to your agent's tools and query the `flowbite-spinner` component. Its `value` contains `loading: true` and the current `message`. Spinners are read-only and do not expose actions. Remove or replace the entire `flowbite-spinner` element when loading finishes. For loading buttons, replace it with the ready button and clear `aria-busy`. Removed indicators no longer appear in fresh snapshots.
 
 ## Accessibillity
 

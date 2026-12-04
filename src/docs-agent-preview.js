@@ -244,9 +244,11 @@ export function initiateAgentPreview(element) {
                     const previous = iframe;
                     // Preserve loading/spinner phases and background skeletons
                     // when replacing the iframe so they don't visibly restart.
-                    const animatedRoot = ['indicators', 'skeleton'].includes(
-                        markup.dataset.agenticComponent
-                    )
+                    const animatedRoot = [
+                        'indicators',
+                        'skeleton',
+                        'spinner',
+                    ].includes(markup.dataset.agenticComponent)
                         ? '#exampleWrapper'
                         : '[data-preview-placeholder]';
                     const animations = previous.contentDocument

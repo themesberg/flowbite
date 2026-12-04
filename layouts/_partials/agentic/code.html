@@ -536,6 +536,30 @@ const tools = {
 // attributes so Flowbite's automatic initializers do not bind twice.
 </script>` (trim $adapter "\n") -}}
 {{- end -}}
+{{- if eq .Component "spinner" -}}
+  {{- $adapter := (resources.Get "agentic/spinner/spinner.js").Content -}}
+  {{- $script = printf `<script type="module">
+%s
+
+import { createAgent } from '@ui-sdk/web/agent';
+
+const agent = createAgent();
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+};
+
+// Read loading indicators by their accessible names:
+// const spinners = await tools.query({ kind: 'flowbite-spinner' });
+// console.log(spinners.map(({ label, value }) => ({ label, ...value })));
+// value contains loading: true and the current loading message.
+// Spinners are read-only; your application manages the request.
+// Keep data-spinner-message on the loading text when updating it.
+// Remove or replace the entire flowbite-spinner when loading finishes.
+// For a loading button, replace it with your ready button and clear aria-busy.
+// Removed indicators no longer appear in fresh snapshots.
+</script>` (trim $adapter "\n") -}}
+{{- end -}}
 {{- if eq .Component "skeleton" -}}
   {{- $adapter := (resources.Get "agentic/skeleton/skeleton.js").Content -}}
   {{- $script = printf `<script type="module">

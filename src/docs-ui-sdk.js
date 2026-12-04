@@ -33,12 +33,15 @@ import { createRatingSimulation } from './docs-agent-rating';
 import { createSidebarSimulation } from './docs-agent-sidebar';
 import { createSkeletonSimulation } from './docs-agent-skeleton';
 import { createSpeedDialSimulation } from './docs-agent-speed-dial';
+import { createSpinnerSimulation } from './docs-agent-spinner';
 export { createAgent } from '@ui-sdk/web/agent';
 export { createHighlighter } from './docs-agent-highlight';
 
 const wrapper = document.getElementById('exampleWrapper');
 if (wrapper) {
-    if (wrapper.dataset.agenticComponent === 'speed-dial') {
+    if (wrapper.dataset.agenticComponent === 'spinner') {
+        window.simulateAgent = createSpinnerSimulation(wrapper);
+    } else if (wrapper.dataset.agenticComponent === 'speed-dial') {
         window.simulateAgent = createSpeedDialSimulation(wrapper);
     } else if (wrapper.dataset.agenticComponent === 'skeleton') {
         window.simulateAgent = createSkeletonSimulation(wrapper);

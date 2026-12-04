@@ -250,11 +250,17 @@ The following component pages include UI SDK integrations and an Agentic preview
                 </th>
                 <td class="px-6 py-4">Read fields, enter text, select options, change checkboxes and switches, and submit forms</td>
             </tr>
-            <tr class="bg-neutral-primary">
+            <tr class="border-b bg-neutral-primary border-default">
                 <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
                     <a href="{{< ref "components/gallery" >}}" class="text-fg-brand hover:underline">Gallery</a>
                 </th>
                 <td class="px-6 py-4">Read image descriptions, navigate sliders, and filter images by category</td>
+            </tr>
+            <tr class="bg-neutral-primary">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "components/indicators" >}}" class="text-fg-brand hover:underline">Indicators</a>
+                </th>
+                <td class="px-6 py-4">Read counts, status, loading messages, and step progress, and press the Messages button</td>
             </tr>
         </tbody>
     </table>

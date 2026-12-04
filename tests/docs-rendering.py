@@ -11,7 +11,7 @@ import time
 from urllib.request import urlopen
 
 
-COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns', 'footer', 'forms', 'gallery']
+COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns', 'footer', 'forms', 'gallery', 'indicators']
 
 
 class PageText(HTMLParser):
@@ -166,6 +166,21 @@ def check_output(project, output):
     source = (project / 'content/components/gallery.md').read_text()
     for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
         assert markup.strip() in parser.blocks, 'Incomplete vanilla gallery markup'
+
+    indicators = (output / 'components/indicators/index.html').read_text()
+    assert indicators.count('data-agentic-component="indicators"') == 9
+    assert indicators.count('>UI SDK</button>') == 9
+    markdown = (output / 'components/indicators/index.md').read_text()
+    for example in (project / 'assets/agentic/indicators').glob('*.html'):
+        assert example.read_text().strip() in markdown, example.name
+    for integration in ['flowbiteIndicator', "import '@ui-sdk/web/button';", 'flowbite-indicator-description']:
+        assert integration in markdown, integration
+    assert 'initAccordions' not in markdown
+    parser = CodeBlocks()
+    parser.feed(indicators)
+    source = (project / 'content/components/indicators.md').read_text()
+    for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
+        assert markup.strip() in parser.blocks, 'Incomplete vanilla indicator markup'
 
     navigation = (output / 'components/bottom-navigation/index.html').read_text()
     assert navigation.count('data-agentic-markup') == 8

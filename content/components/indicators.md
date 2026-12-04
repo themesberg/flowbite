@@ -19,7 +19,7 @@ Check out the following examples for multiple sizes, colors, positionings, style
 
 Use this example to create a simple indicator with multiple colors and position it anywhere on the website.
 
-{{< example class="flex items-center justify-center" github="components/indicators.md" show_dark=true >}}
+{{< example class="flex items-center justify-center" github="components/indicators.md" show_dark=true agentic="indicators/default" agentic_label="Default indicators" >}}
 <span class="flex w-3 h-3 me-3 bg-neutral-quaternary rounded-full"></span>
 <span class="flex w-3 h-3 me-3 bg-dark rounded-full"></span>
 <span class="flex w-3 h-3 me-3 bg-brand rounded-full"></span>
@@ -35,7 +35,7 @@ Use this example to create a simple indicator with multiple colors and position 
 
 This example can be used as a legend indicator for charts to also add a text next to the bullet point.
 
-{{< example class="flex items-center justify-center" github="components/indicators.md" show_dark=true >}}
+{{< example class="flex flex-wrap gap-y-3 items-center justify-center" github="components/indicators.md" show_dark=true agentic="indicators/legend" agentic_label="Legend indicators" >}}
 <span class="flex items-center text-sm font-medium text-heading me-3"><span class="flex w-2.5 h-2.5 bg-brand rounded-full me-1.5 shrink-0"></span>Visitors</span>
 <span class="flex items-center text-sm font-medium text-heading me-3"><span class="flex w-2.5 h-2.5 bg-purple rounded-full me-1.5 shrink-0"></span>Sessions</span>
 <span class="flex items-center text-sm font-medium text-heading me-3"><span class="flex w-2.5 h-2.5 bg-indigo rounded-full me-1.5 shrink-0"></span>Customers</span>
@@ -46,7 +46,7 @@ This example can be used as a legend indicator for charts to also add a text nex
 
 This example can be used to show a number count inside the indicator and position it relative to a button component.
 
-{{< example github="components/indicators.md" class="flex items-center justify-center" show_dark=true >}}
+{{< example github="components/indicators.md" class="flex items-center justify-center" show_dark=true agentic="indicators/count" agentic_label="Message count indicator" >}}
 <button type="button" class="relative inline-flex items-center text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
     <svg class="w-4 h-4 me-1.5 -ms-0.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 13h3.439a.991.991 0 0 1 .908.6 3.978 3.978 0 0 0 7.306 0 .99.99 0 0 1 .908-.6H20M4 13v6a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-6M4 13l2-9h12l2 9M9 7h6m-7 3h8"/></svg>
     <span class="sr-only">Notifications</span>
@@ -59,7 +59,7 @@ This example can be used to show a number count inside the indicator and positio
 
 Use this example to show a status indicator for the currently logged in user by showing red for offline and green for online.
 
-{{< example github="components/indicators.md" class="flex items-center justify-center" show_dark=true >}}
+{{< example github="components/indicators.md" class="flex items-center justify-center" show_dark=true agentic="indicators/status" agentic_label="Profile status indicators" >}}
 
 <div class="relative me-4">
     <img class="w-10 h-10 rounded-full" src="/docs/images/people/profile-picture-5.jpg" alt="profile image">
@@ -75,7 +75,7 @@ Use this example to show a status indicator for the currently logged in user by 
 
 This example can be used to add an indicator inside of a badge component.
 
-{{< example github="components/indicators.md" class="flex items-center justify-center" show_dark=true >}}
+{{< example github="components/indicators.md" class="flex items-center justify-center" show_dark=true agentic="indicators/badge" agentic_label="Availability indicators" >}}
 
 <ul role="list" class="max-w-md divide-y divide-default">
     <li class="py-3 sm:py-4">
@@ -100,7 +100,7 @@ This example can be used to add an indicator inside of a badge component.
     <li class="py-3 sm:py-4">
         <div class="flex items-center space-x-3 rtl:space-x-reverse">
             <div class="shrink-0">
-                <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-4.jpg" alt="Neil image">
+                <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-4.jpg" alt="Bonnie Green image">
             </div>
             <div class="flex-1 min-w-0">
                 <p class="text-sm font-semibold text-heading truncate">
@@ -123,7 +123,7 @@ This example can be used to add an indicator inside of a badge component.
 
 You can also use the indicators inside of a stepper component when completing a form element.
 
-{{< example class="space-y-8" github="components/indicators.md" show_dark=true >}}
+{{< example class="space-y-8" github="components/indicators.md" show_dark=true agentic="indicators/stepper" agentic_label="Stepper indicators" >}}
 
 <ol class="flex items-center">
     <li class="relative w-full mb-6">
@@ -156,7 +156,7 @@ You can also use the indicators inside of a stepper component when completing a 
             <div class="flex w-full bg-base h-0.5"></div>
         </div>
         <div class="mt-3">
-            <h3 class="font-medium text-heading">Step 2</h3>
+            <h3 class="font-medium text-heading">Step 3</h3>
         </div>
     </li>
     <li class="relative w-full mb-6">
@@ -166,7 +166,7 @@ You can also use the indicators inside of a stepper component when completing a 
             </div>
         </div>
         <div class="mt-3">
-            <h3 class="font-medium text-heading">Step 3</h3>
+            <h3 class="font-medium text-heading">Step 4</h3>
         </div>
     </li>
 </ol>
@@ -201,7 +201,7 @@ You can also use the indicators inside of a stepper component when completing a 
             <div class="flex w-full bg-base h-0.5"></div>
         </div>
         <div class="mt-3">
-            <h3 class="font-medium text-heading">Step 2</h3>
+            <h3 class="font-medium text-heading">Step 3</h3>
         </div>
     </li>
     <li class="relative w-full mb-6">
@@ -211,7 +211,7 @@ You can also use the indicators inside of a stepper component when completing a 
             </div>
         </div>
         <div class="mt-3">
-            <h3 class="font-medium text-heading">Step 3</h3>
+            <h3 class="font-medium text-heading">Step 4</h3>
         </div>
     </li>
 </ol>
@@ -221,7 +221,7 @@ You can also use the indicators inside of a stepper component when completing a 
 
 Use this animated loading indicator when content inside of a card is still loading.
 
-{{< example class="space-y-8 flex items-center justify-center" github="components/indicators.md" show_dark=true >}}
+{{< example class="space-y-8 flex items-center justify-center" github="components/indicators.md" show_dark=true agentic="indicators/loading" agentic_label="Loading indicator" >}}
 
 <div class="flex items-center justify-center bg-neutral-secondary-soft h-56 w-56 border border-default text-fg-brand-strong text-xs font-medium rounded-base">
     <div class="px-2 py-px ring-1 ring-inset ring-brand-subtle text-fg-brand-strong text-xs font-medium rounded-sm bg-brand-softer animate-pulse">loading...</div>
@@ -232,7 +232,7 @@ Use this animated loading indicator when content inside of a card is still loadi
 
 Use this animated spinner component inside of a card component that hasn't loaded yet.
 
-{{< example class="space-y-8 flex items-center justify-center" github="components/indicators.md" show_dark=true >}}
+{{< example class="space-y-8 flex items-center justify-center" github="components/indicators.md" show_dark=true agentic="indicators/spinner" agentic_label="Spinner indicator" >}}
 
 <div class="flex items-center justify-center bg-neutral-secondary-soft h-56 w-56 border border-default text-fg-brand-strong text-xs font-medium rounded-base">
     <div role="status">
@@ -246,7 +246,7 @@ Use this animated spinner component inside of a card component that hasn't loade
 
 Use these examples to position the indicator component anywhere relative to the parent element.
 
-{{< example class="flex items-center justify-center space-y-8" github="components/indicators.md" show_dark=true >}}
+{{< example class="flex items-center justify-center space-y-8" github="components/indicators.md" show_dark=true agentic="indicators/position" agentic_label="Indicator positions" >}}
 
 <div class="relative bg-neutral-secondary-soft h-56 w-56 border border-default text-fg-brand-strong text-xs font-medium rounded-base">
     <span class="bg-brand-softer text-xs font-medium text-fg-brand text-center p-0.5 ring-1 ring-inset ring-brand-subtle rounded-base px-2 absolute -translate-y-1/2 translate-x-1/2 right-1/2">top-center</span>
@@ -260,3 +260,22 @@ Use these examples to position the indicator component anywhere relative to the 
     <span class="bg-brand-softer text-xs font-medium text-fg-brand text-center p-0.5 ring-1 ring-inset ring-brand-subtle rounded-base px-2 absolute translate-y-1/2 translate-x-1/2 left-auto bottom-0 right-0">bottom-right</span>
 </div>
 {{< /example >}}
+
+
+## UI SDK integration
+
+Use UI SDK with Flowbite to make counts, account status, loading messages, and step progress available to AI agents. The indicator examples expose their labels and descriptions for agents to read. The count example also lets an agent press the Messages button.
+
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The examples include a `flowbite-indicator` adapter built with `definePrimitive` and `createParts`. It keeps the original element and its styles. Give the original element an accessible name with `aria-label` and place its count, status, or description inside `flowbite-indicator-description`. Connect this description using `aria-describedby` and a unique ID. Use `sr-only` for descriptions that should not appear visually, such as a status dot's meaning.
+
+Keep the description and accessible name in sync with your application. Agents read this text instead of inferring meaning from a color or animation. Static indicators expose no actions. For an indicator inside a button, wrap the native button with `ui-button` and import `@ui-sdk/web/button`. Listen for its `action` event to handle the interaction and read `event.detail.source` to distinguish people and agents.
+
+Connect `snapshot`, `query`, and `act` to your agent's tools to read indicators and press supported buttons. The preview highlights the indicators without changing counts, availability, loading state, or completed steps.

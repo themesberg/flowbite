@@ -14,7 +14,7 @@ export function initiateAgentPreview(element) {
     if (!button || !markup || !iframe) return;
     const keepHeight = Boolean(
         markup.content.querySelector(
-            'flowbite-alert, flowbite-dismissible-alert, ui-avatar, flowbite-badge, flowbite-dismissible-badge, ui-button, flowbite-banner, [data-bottom-navigation], flowbite-breadcrumb, flowbite-card, ui-carousel, flowbite-chat-bubble, flowbite-clipboard, flowbite-datepicker, flowbite-device-mockup, ui-input, ui-drawer, flowbite-dropdown, flowbite-footer, flowbite-form, flowbite-gallery-image'
+            'flowbite-alert, flowbite-dismissible-alert, ui-avatar, flowbite-badge, flowbite-dismissible-badge, ui-button, flowbite-banner, [data-bottom-navigation], flowbite-breadcrumb, flowbite-card, ui-carousel, flowbite-chat-bubble, flowbite-clipboard, flowbite-datepicker, flowbite-device-mockup, ui-input, ui-drawer, flowbite-dropdown, flowbite-footer, flowbite-form, flowbite-gallery-image, flowbite-indicator'
         )
     );
     iframe.dataset.agenticPreview = 'true';
@@ -230,12 +230,17 @@ export function initiateAgentPreview(element) {
                     await nextFrame();
                     if (pending !== request) return;
                     const previous = iframe;
-                    // Preserve the background skeleton's animation phase too.
+                    // Preserve loading/spinner phases and background skeletons
+                    // when replacing the iframe so they don't visibly restart.
+                    const animatedRoot =
+                        markup.dataset.agenticComponent === 'indicators'
+                            ? '#exampleWrapper'
+                            : '[data-preview-placeholder]';
                     const animations = previous.contentDocument
-                        .querySelector('[data-preview-placeholder]')
+                        .querySelector(animatedRoot)
                         ?.getAnimations?.({ subtree: true });
                     incoming.contentDocument
-                        .querySelector('[data-preview-placeholder]')
+                        .querySelector(animatedRoot)
                         ?.getAnimations?.({ subtree: true })
                         .forEach((animation, index) => {
                             const time = animations?.[index]?.currentTime;

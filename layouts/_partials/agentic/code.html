@@ -478,6 +478,28 @@ const tools = {
 // receive changes from people and agents through event.detail.source.
 </script>` $imports -}}
 {{- end -}}
+{{- if eq .Component "indicators" -}}
+  {{- $adapter := resources.Get "agentic/indicators/indicator.js" -}}
+  {{- $imports := trim $adapter.Content "\n" -}}
+  {{- $usage := "// Read each indicator's name and current description:\n// const indicators = await tools.query({ kind: 'flowbite-indicator' });\n// console.log(indicators.map(({ label, text }) => ({ label, text })));\n// Update the description, accessible name, and visual state together in\n// your application. Counts and status dots expose no actions themselves." -}}
+  {{- if in .Markup "<ui-button" -}}
+    {{- $imports = printf "%s\n\nimport '@ui-sdk/web/button';" $imports -}}
+    {{- $usage = printf "%s\n\n// Press the Messages button after reading its unread count:\n// const [messages] = await tools.query({ kind: 'button', text: 'Messages' });\n// await tools.act({ steps: [{ ref: messages.ref, action: 'press' }] });\n// Listen for 'action' on ui-button to connect your application's handler.\n// event.detail.source identifies interactions from people and agents." $usage -}}
+  {{- end -}}
+  {{- $script = printf `<script type="module">
+%s
+import { createAgent } from '@ui-sdk/web/agent';
+
+const agent = createAgent();
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+%s
+</script>` $imports $usage -}}
+{{- end -}}
 {{- if eq .Component "gallery" -}}
   {{- $adapter := resources.Get "agentic/gallery/gallery.js" -}}
   {{- $imports := trim $adapter.Content "\n" -}}

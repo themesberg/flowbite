@@ -70,6 +70,10 @@ class Preview extends EventTarget {
         }
         let markup = state.markup || 'vanilla';
         this.wrapper = {
+            animations: [{ currentTime: 0 }],
+            getAnimations() {
+                return this.animations;
+            },
             dataset: { agenticComponent: state.component },
             height: 100,
             querySelector: () => this.placeholder,
@@ -100,6 +104,7 @@ class Preview extends EventTarget {
         return this.wrapper;
     }
     querySelector(selector) {
+        if (selector === '#exampleWrapper') return this.wrapper;
         if (selector === '[data-preview-placeholder]') return this.placeholder;
         return this.stylesheet;
     }
@@ -277,6 +282,7 @@ for (const component of [
     'footer',
     'forms',
     'gallery',
+    'indicators',
 ]) {
     test(`${component}: keep the current preview visible until all assets and layout are ready`, async () => {
         const view = fixture(component);
@@ -389,6 +395,26 @@ test('banner backgrounds and their animation phase survive runtime switches', as
     );
 });
 
+test('indicator loading animations preserve their phase across both runtime switches', async () => {
+    const view = fixture('indicators');
+    view.original.contentDocument.wrapper.animations[0].currentTime = 750;
+    view.select('agentic');
+    const incoming = view.frames[1];
+    incoming.load();
+    await flush();
+    await view.tick();
+    await view.tick();
+    assert.equal(incoming.contentDocument.wrapper.animations[0].currentTime, 750);
+    incoming.contentDocument.wrapper.animations[0].currentTime = 950;
+    view.select('html');
+    const vanilla = view.frames[1];
+    vanilla.load({ runtime: false });
+    await flush();
+    await view.tick();
+    await view.tick();
+    assert.equal(vanilla.contentDocument.wrapper.animations[0].currentTime, 950);
+});
+
 test('forms stay inside the documentation preview', () => {
     const view = fixture('banner');
     const submit = new Event('submit', { cancelable: true });
@@ -492,6 +518,7 @@ test('static examples retain their height during dismissal; accordions can expan
         'footer',
         'forms',
         'gallery',
+        'indicators',
         'accordion',
     ]) {
         const view = fixture(component);

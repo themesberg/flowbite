@@ -6,6 +6,12 @@
     {{- else -}}
       {{- $javascriptCode = "// This alert example does not require JavaScript." -}}
     {{- end -}}
+  {{- else if eq .Component "toast" -}}
+    {{- if in .Markup "data-dismiss-target" -}}
+      {{- $javascriptCode = "// Install Flowbite: npm install flowbite\nimport { initDismisses } from 'flowbite';\n\n// Initialize after the HTML has been added to the page.\ninitDismisses();\n// Connect any other buttons to your application's event handlers." -}}
+    {{- else -}}
+      {{- $javascriptCode = "// These toast styles do not require JavaScript initialization.\n// Connect any buttons and upload progress to your application's state." -}}
+    {{- end -}}
   {{- else if eq .Component "timeline" -}}
     {{- $javascriptCode = "// These timeline styles use HTML and Tailwind CSS.\n// No JavaScript initialization is required.\n// Connect links and buttons to your application's routes and event handlers." -}}
   {{- else if eq .Component "tabs" -}}

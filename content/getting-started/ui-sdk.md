@@ -364,11 +364,17 @@ The following component pages include UI SDK integrations:
                 </th>
                 <td class="px-6 py-4">Read tab names, select enabled tabs, follow navigation links, and access the selected panel</td>
             </tr>
-            <tr class="bg-neutral-primary">
+            <tr class="border-b bg-neutral-primary border-default">
                 <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
                     <a href="{{< ref "components/timeline" >}}" class="text-fg-brand hover:underline">Timeline</a>
                 </th>
                 <td class="px-6 py-4">Read dated events, descriptions, and tags, follow links, and use event actions</td>
+            </tr>
+            <tr class="bg-neutral-primary">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "components/toast" >}}" class="text-fg-brand hover:underline">Toast</a>
+                </th>
+                <td class="px-6 py-4">Read notifications and upload progress, use action buttons, and dismiss supported toasts</td>
             </tr>
         </tbody>
     </table>

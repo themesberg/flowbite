@@ -38,12 +38,15 @@ import { createStepperSimulation } from './docs-agent-stepper';
 import { createTableSimulation } from './docs-agent-tables';
 import { createTabsSimulation } from './docs-agent-tabs';
 import { createTimelineSimulation } from './docs-agent-timeline';
+import { createToastSimulation } from './docs-agent-toast';
 export { createAgent } from '@ui-sdk/web/agent';
 export { createHighlighter } from './docs-agent-highlight';
 
 const wrapper = document.getElementById('exampleWrapper');
 if (wrapper) {
-    if (wrapper.dataset.agenticComponent === 'timeline') {
+    if (wrapper.dataset.agenticComponent === 'toast') {
+        window.simulateAgent = createToastSimulation(wrapper);
+    } else if (wrapper.dataset.agenticComponent === 'timeline') {
         window.simulateAgent = createTimelineSimulation(wrapper);
     } else if (wrapper.dataset.agenticComponent === 'tabs') {
         window.simulateAgent = createTabsSimulation(wrapper);

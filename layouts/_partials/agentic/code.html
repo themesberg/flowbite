@@ -536,6 +536,36 @@ const tools = {
 // attributes so Flowbite's automatic initializers do not bind twice.
 </script>` (trim $adapter "\n") -}}
 {{- end -}}
+{{- if eq .Component "toast" -}}
+  {{- $adapter := (resources.Get "agentic/toast/toast.js").Content -}}
+  {{- $script = printf `<script type="module">
+%s
+
+import { createAgent } from '@ui-sdk/web/agent';
+
+const agent = createAgent();
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+// Read the message, progress, and available controls:
+// const [toast] = await tools.query({ kind: 'flowbite-toast' });
+// const action = toast?.value.actions.find((item) => !item.dismiss && !item.disabled);
+// if (action) {
+//   await tools.act({ steps: [{ ref: toast.ref, action: 'activate', args: [action.value] }] });
+// }
+// if (toast?.actions.includes('dismiss')) {
+//   await tools.act({ steps: [{ ref: toast.ref, action: 'dismiss' }] });
+// }
+// Only toasts with the corresponding feature expose activate or dismiss.
+// Listen for action on flowbite-toast to connect its controls to your app.
+// event.detail.value contains the action ID and label; event.detail.source
+// identifies a user or agent interaction. Use openchange to handle dismissal.
+// Keep progress text, width, and aria-valuenow in sync with your upload state.
+</script>` (trim $adapter "\n") -}}
+{{- end -}}
 {{- if eq .Component "timeline" -}}
   {{- $adapter := (resources.Get "agentic/timeline/timeline.js").Content -}}
   {{- $script = printf `<script type="module">

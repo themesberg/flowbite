@@ -305,6 +305,7 @@ for (const component of [
     'tables',
     'tabs',
     'timeline',
+    'toast',
 ]) {
     test(`${component}: keep the current preview visible until all assets and layout are ready`, async () => {
         const view = fixture(component);

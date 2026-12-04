@@ -1,3 +1,4 @@
+import { syncQRCodePreview } from './docs-qr-code-preview';
 // css for docs
 import docsearch from '@docsearch/js';
 import { codeToHtml } from 'shiki';
@@ -766,27 +767,22 @@ const modifyQRCodeSVG = (svgString) => {
     return new XMLSerializer().serializeToString(doc);
 };
 
-const updateQRCodeIframesValue = (value, level = 'M') => {
-    const iframeCodeEls = document.querySelectorAll('.iframe-code');
-    iframeCodeEls.forEach((iframeCodeEl) => {
-        if (iframeCodeEl.contentDocument) {
-            updateQRCodeiFrameValue(iframeCodeEl, value, level);
-        }
-    });
+const updateQRCodeIframesValue = () => {
+    document
+        .querySelectorAll('.iframe-code, .docs-agent-preview-pending')
+        .forEach((frame) => {
+            syncQRCodePreview(frame.contentDocument, QRCodeEl);
+        });
 };
 
-const updateQRCodeiFrameValue = (iframe, value, level = 'M') => {
-    const iframeQRCodeEl = iframe.contentDocument.getElementById('qrcode');
-    if (iframeQRCodeEl && value) {
-        QRCode.toString(
-            iframeQRCodeEl,
-            value,
-            { errorCorrectionLevel: level },
-            function (_err, svg) {
-                iframeQRCodeEl.innerHTML = modifyQRCodeSVG(svg);
-            }
-        );
-    }
+const renderQRCode = (value, level) => {
+    QRCode.toString(value, { errorCorrectionLevel: level }, (error, svg) => {
+        if (error) return;
+        QRCodeEl.innerHTML = modifyQRCodeSVG(svg);
+        QRCodeEl.dataset.qrValue = value;
+        QRCodeEl.dataset.qrLevel = level;
+        updateQRCodeIframesValue();
+    });
 };
 
 const QRCodeEl = document.getElementById('qrcode');
@@ -796,62 +792,25 @@ const QRCodeCopySVGButton = document.getElementById('copy-qr-code-button');
 const saveQRCodeButton = document.getElementById('save-qr-code-button');
 
 if (QRCodeEl) {
-    // default value
-    QRCode.toString(
-        QRCodeEl,
-        'https://flowbite.com',
-        { errorCorrectionLevel: 'M' },
-        function (_err, svg) {
-            QRCodeEl.innerHTML = modifyQRCodeSVG(svg);
-        }
-    );
-    updateQRCodeIframesValue('https://flowbite.com', 'M');
+    renderQRCode('https://flowbite.com', 'M');
 
-    QRCodeValInput.addEventListener('keyup', function () {
-        const value = this.value;
-        const QrCodeLevel = document
-            .querySelector('[data-qr-code-active="true"]')
-            ?.getAttribute('data-qr-code-level');
-        if (value && QrCodeLevel) {
-            QRCode.toString(
-                QRCodeEl,
-                value,
-                { errorCorrectionLevel: QrCodeLevel },
-                function (_err, svg) {
-                    QRCodeEl.innerHTML = modifyQRCodeSVG(svg);
-                }
-            );
-            updateQRCodeIframesValue(value, QrCodeLevel);
-        }
+    QRCodeValInput.addEventListener('input', function () {
+        const level =
+            document.querySelector('[data-qr-code-active="true"]')?.dataset
+                .qrCodeLevel || 'M';
+        renderQRCode(this.value || 'https://flowbite.com', level);
     });
 
     QRCodeLevelButtons.forEach((button) => {
         button.addEventListener('click', function () {
-            const level = this.getAttribute('data-qr-code-level');
-            const value = QRCodeValInput.value || 'https://flowbite.com';
-            const isActive =
-                this.getAttribute('data-qr-code-active') === 'true';
-
-            if (isActive) return;
-
-            button.setAttribute('data-qr-code-active', 'true');
-
-            // Deactivate other buttons
-            QRCodeLevelButtons.forEach((btn) => {
-                if (btn !== button) {
-                    btn.setAttribute('data-qr-code-active', 'false');
-                }
+            if (button.dataset.qrCodeActive === 'true') return;
+            QRCodeLevelButtons.forEach((item) => {
+                item.dataset.qrCodeActive = String(item === button);
             });
-
-            QRCode.toString(
-                QRCodeEl,
-                value,
-                { errorCorrectionLevel: level },
-                function (_err, svg) {
-                    QRCodeEl.innerHTML = modifyQRCodeSVG(svg);
-                }
+            renderQRCode(
+                QRCodeValInput.value || 'https://flowbite.com',
+                button.dataset.qrCodeLevel
             );
-            updateQRCodeIframesValue(value, level);
         });
     });
 

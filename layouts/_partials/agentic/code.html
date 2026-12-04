@@ -536,6 +536,96 @@ const tools = {
 // attributes so Flowbite's automatic initializers do not bind twice.
 </script>` (trim $adapter "\n") -}}
 {{- end -}}
+{{- if eq .Component "qr-code" -}}
+  {{- $adapter := resources.Get "agentic/qr-code/qr-code.js" | js.Build (dict "target" "es2020" "format" "esm" "externals" (slice "@ui-sdk/core" "@ui-sdk/web" "@ui-sdk/web/button" "flowbite")) -}}
+  {{- $adapterCode := replaceRE "(?m)^// [^\n]*\n" "" $adapter.Content -}}
+  {{- $script = printf `<script type="module">
+// Requires Flowbite: npm install flowbite
+%s
+
+import { createAgent } from '@ui-sdk/web/agent';
+connectQRCodes();
+const agent = createAgent();
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+// const [code] = await tools.query({ kind: 'flowbite-qr-code' });
+// Read code.value.payload, correctionLevel, status, and description.
+// const buttons = await tools.query({ kind: 'button' });
+// await tools.act({ steps: [{ ref: buttons[0].ref, action: 'press' }] });
+// Set href destinations and listen for action on ui-button[data-qr-refresh]
+// to request a fresh code from your application. Use event.detail.waitUntil(promise)
+// for async work, and update the SVG, data-qr-value, and data-qr-status together.
+</script>` (trim $adapterCode "\n") -}}
+{{- end -}}
+{{- if eq .Component "video" -}}
+  {{- $adapter := (resources.Get "agentic/video/video.js").Content -}}
+  {{- $script = printf `<script type="module">
+%s
+
+import { createAgent } from '@ui-sdk/web/agent';
+const agent = createAgent();
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+// const [video] = await tools.query({ kind: 'flowbite-video' });
+// Read video.value for the duration, playback position, and audio settings.
+// await tools.act({ steps: [{ ref: video.ref, action: 'play' }] });
+// await tools.act({ steps: [{ ref: video.ref, action: 'seek', args: [5] }] });
+// await tools.act({ steps: [{ ref: video.ref, action: 'setMuted', args: [true] }] });
+// await tools.act({ steps: [{ ref: video.ref, action: 'pause' }] });
+// Check the action result: browser playback policies can reject play().
+</script>` (trim $adapter "\n") -}}
+{{- end -}}
+{{- if eq .Component "typography" -}}
+  {{- $adapter := (resources.Get "agentic/typography/typography.js").Content -}}
+  {{- $script = printf `<script type="module">
+%s
+
+import { createAgent } from '@ui-sdk/web/agent';
+const agent = createAgent();
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+// const [article] = await tools.query({ kind: 'flowbite-typography' });
+// Read article.value.blocks for headings, paragraphs, and list items in order.
+// Choose an enabled link from article.value.links:
+// await tools.act({ steps: [{ ref: article.ref, action: 'activate', args: ['link-1'] }] });
+// Set native href destinations. Listen for action on flowbite-typography;
+// event.detail.value contains the link and event.detail.source identifies the interaction.
+</script>` (trim $adapter "\n") -}}
+{{- end -}}
+{{- if eq .Component "tooltips" -}}
+  {{- $adapter := (resources.Get "agentic/tooltips/tooltip.js").Content -}}
+  {{- $script = printf `<script type="module">
+// Requires Flowbite: npm install flowbite
+%s
+
+import { createAgent } from '@ui-sdk/web/agent';
+
+const agent = createAgent();
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+// const tooltips = await tools.query({ kind: 'flowbite-tooltip' });
+// Choose a tooltip by its accessible label when several are on the page.
+// await tools.act({ steps: [{ ref: tooltips[0].ref, action: 'setOpen', args: [true] }] });
+// Read a fresh snapshot for the text and current placement.
+// await tools.act({ steps: [{ ref: tooltips[0].ref, action: 'setOpen', args: [false] }] });
+// Listen for openchange on flowbite-tooltip. event.detail.value contains
+// the requested open state; event.detail.source identifies the interaction.
+// Call event.preventDefault() to cancel the change.
+</script>` (trim $adapter "\n") -}}
+{{- end -}}
 {{- if eq .Component "toast" -}}
   {{- $adapter := (resources.Get "agentic/toast/toast.js").Content -}}
   {{- $script = printf `<script type="module">

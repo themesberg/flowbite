@@ -24,7 +24,8 @@ export function connectClipboards(root = document, options = {}) {
         (control) => {
             const button = control.querySelector('button');
             const status = control.querySelector('[data-clipboard-status]');
-            const tooltip = control.closest('ui-tooltip');
+            const tooltip =
+                options.tooltip?.(control) || control.closest('ui-tooltip');
             // Tooltip and dialog content can be portaled outside the component.
             const feedback = Array.from(
                 page.querySelectorAll('[data-clipboard-owner]')

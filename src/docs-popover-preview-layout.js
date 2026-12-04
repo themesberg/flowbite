@@ -4,11 +4,22 @@ const padding = 40;
 // Measure closed panels without opening them or emitting actions. Both runtimes
 // reserve the same complete footprint, including the company profile's menu.
 export function reservePopoverPreviewSpace(document) {
+    return reserveFloatingPreviewSpace(document, 'Popover');
+}
+
+export function reserveTooltipPreviewSpace(document) {
+    return reserveFloatingPreviewSpace(document, 'Tooltip');
+}
+
+function reserveFloatingPreviewSpace(document, type) {
     const wrapper = document.getElementById('exampleWrapper');
     const view = document.defaultView;
     const instances = view.FlowbiteInstances;
-    const popovers = Object.values(instances?.getInstances('Popover') || {});
-    const dropdowns = Object.values(instances?.getInstances('Dropdown') || {});
+    const popovers = Object.values(instances?.getInstances(type) || {});
+    const dropdowns =
+        type === 'Popover'
+            ? Object.values(instances?.getInstances('Dropdown') || {})
+            : [];
     const floating = [...popovers, ...dropdowns].filter((instance) =>
         wrapper.contains(instance._triggerEl)
     );
@@ -64,7 +75,8 @@ export function reservePopoverPreviewSpace(document) {
                 const distance =
                     Number(
                         instance._options.offset ??
-                            instance._options.offsetDistance
+                            instance._options.offsetDistance ??
+                            (type === 'Tooltip' ? 8 : 0)
                     ) || 0;
                 let placement = instance._options.placement;
                 let [side, alignment] = placement.split('-');

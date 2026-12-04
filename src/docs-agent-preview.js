@@ -4,8 +4,17 @@ import { reserveDropdownPreviewSpace } from './docs-dropdown-preview-layout';
 import { reserveGalleryPreviewSpace } from './docs-gallery-preview-layout';
 import { reserveMegaMenuPreviewSpace } from './docs-mega-menu-preview-layout';
 import { reserveNavbarPreviewSpace } from './docs-navbar-preview-layout';
-import { reservePopoverPreviewSpace } from './docs-popover-preview-layout';
+import {
+    reservePopoverPreviewSpace,
+    reserveTooltipPreviewSpace,
+} from './docs-popover-preview-layout';
 import { reserveSpeedDialPreviewSpace } from './docs-speed-dial-preview-layout';
+import { syncQRCodePreview } from './docs-qr-code-preview';
+import {
+    captureVideoState,
+    restoreVideoState,
+    waitForVideo,
+} from './docs-video-preview-state';
 import {
     captureCarouselPreview,
     prepareCarouselPreview,
@@ -51,7 +60,7 @@ export function initiateAgentPreview(element) {
     // without showing a close/reset animation or changing the copied markup.
     wrapper
         .querySelectorAll(
-            'flowbite-dropdown, flowbite-mega-menu, flowbite-popover, ui-menu, ui-tooltip, ui-popover, ui-dialog, ui-drawer'
+            'flowbite-dropdown, flowbite-mega-menu, flowbite-popover, flowbite-tooltip, ui-menu, ui-tooltip, ui-popover, ui-dialog, ui-drawer'
         )
         .forEach((popup) => popup.removeAttribute('default-open'));
     if (placeholder) wrapper.append(placeholder);
@@ -99,6 +108,10 @@ export function initiateAgentPreview(element) {
                 ? reserveNavbarPreviewSpace(preview)
                 : markup.dataset.agenticComponent === 'popover'
                 ? reservePopoverPreviewSpace(preview)
+                : ['tooltips', 'qr-code'].includes(
+                      markup.dataset.agenticComponent
+                  )
+                ? reserveTooltipPreviewSpace(preview)
                 : markup.dataset.agenticComponent === 'speed-dial'
                 ? reserveSpeedDialPreviewSpace(preview)
                 : undefined;
@@ -160,6 +173,12 @@ export function initiateAgentPreview(element) {
         const frame = iframe;
         const preview = frame.contentDocument;
         applyAppearance(preview);
+        if (markup.dataset.agenticComponent === 'qr-code') {
+            syncQRCodePreview(
+                preview,
+                window.document.getElementById('qrcode')
+            );
+        }
         preview.documentElement.setAttribute('data-loaded', 'true');
         element
             .querySelector('[data-component-loader]')
@@ -249,15 +268,39 @@ export function initiateAgentPreview(element) {
                         throw new Error('The preview assets could not load.');
                     }
                     applyAppearance(preview);
+                    if (markup.dataset.agenticComponent === 'qr-code') {
+                        syncQRCodePreview(
+                            preview,
+                            window.document.getElementById('qrcode')
+                        );
+                    }
                     preview.body.getBoundingClientRect();
+                    const incomingVideo =
+                        markup.dataset.agenticComponent === 'video'
+                            ? preview.querySelector('video')
+                            : null;
+                    incomingVideo?.pause();
                     await Promise.all([
                         preview.fonts.ready,
+                        ...(incomingVideo ? [waitForVideo(incomingVideo)] : []),
                         ...Array.from(preview.images, (image) =>
                             image.decode().catch(() => undefined)
                         ),
                     ]);
                     // Use the parent's frames; hidden iframes may throttle theirs.
                     if (pending !== request) return;
+                    if (incomingVideo) {
+                        await restoreVideoState(
+                            incomingVideo,
+                            captureVideoState(
+                                iframe.contentDocument.querySelector('video')
+                            )
+                        );
+                        if (pending !== request) {
+                            incomingVideo.pause();
+                            return;
+                        }
+                    }
                     sizeFrame(incoming);
                     await nextFrame();
                     if (pending !== request) return;
@@ -271,6 +314,7 @@ export function initiateAgentPreview(element) {
                         'indicators',
                         'skeleton',
                         'spinner',
+                        'qr-code',
                     ].includes(markup.dataset.agenticComponent)
                         ? '#exampleWrapper'
                         : '[data-preview-placeholder]';

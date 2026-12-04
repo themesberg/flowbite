@@ -101,9 +101,9 @@ The component examples below are generated using the data you provided in the ge
 
 Use this example as a simple QR code with SVG embedded directly in the HTML.
 
-{{< example github="components/alerts.md" class="flex justify-center" show_dark=true >}}
+{{< example github="components/qr-code.md" class="flex justify-center" show_dark=true agentic="qr-code/default" >}}
 <div id="qrcode" class="w-48 h-48">
-  <svg class="text-heading" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges"><path fill="none" d="M0 0h29v29H0z"></path><path stroke="currentColor" d="M4 4.5h7m1 0h1m1 0h2m2 0h7M4 5.5h1m5 0h1m4 0h2m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m3 0h1m3 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m5 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h7M13 11.5h2M5 12.5h7m3 0h2m2 0h2m3 0h1M6 13.5h1m1 0h1m6 0h1m1 0h1m2 0h5M4 14.5h3m1 0h3m1 0h2m3 0h2m2 0h1m1 0h1M4 15.5h1m2 0h1m3 0h1m5 0h1m1 0h4m1 0h1M4 16.5h1m1 0h2m2 0h2m3 0h1m2 0h1m4 0h1M12 17.5h2m2 0h2m1 0h4m1 0h1M4 18.5h7m1 0h3m2 0h1m3 0h3M4 19.5h1m5 0h1m1 0h1m2 0h1m1 0h1m3 0h2m1 0h1M4 20.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m5 0h1M4 21.5h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h4M4 22.5h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1M4 23.5h1m5 0h1m1 0h1m1 0h1m5 0h3M4 24.5h7m2 0h3m5 0h1m1 0h1"></path></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges" class="text-heading"><path fill="none" d="M0 0h33v33H0z"></path><path stroke="currentColor" d="M4 4.5h7m1 0h4m1 0h4m1 0h7M4 5.5h1m5 0h1m3 0h3m1 0h1m3 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h1m4 0h1m3 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h2m3 0h2m1 0h1m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h2m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m1 0h3m3 0h1m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m2 0h2m1 0h2M4 12.5h1m3 0h1m1 0h4m1 0h1m5 0h5m2 0h1M4 13.5h3m1 0h1m2 0h1m1 0h2m1 0h1m1 0h3m3 0h2m1 0h1M4 14.5h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1m1 0h3M4 15.5h2m5 0h1m2 0h3m1 0h2m1 0h1m1 0h1m2 0h2M6 16.5h2m1 0h3m3 0h1m1 0h2m1 0h4m1 0h4M4 17.5h3m2 0h1m3 0h2m1 0h1m1 0h3m3 0h1m2 0h1M6 18.5h5m2 0h7m2 0h5M6 19.5h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h3m1 0h2M4 20.5h3m2 0h3m2 0h1m1 0h2m1 0h8M12 21.5h1m4 0h2m1 0h1m3 0h1M4 22.5h7m1 0h3m5 0h1m1 0h1m1 0h1M4 23.5h1m5 0h1m5 0h1m1 0h1m1 0h1m3 0h4M4 24.5h1m1 0h3m1 0h1m1 0h4m1 0h2m1 0h9M4 25.5h1m1 0h3m1 0h1m3 0h1m1 0h1m3 0h4m2 0h3M4 26.5h1m1 0h3m1 0h1m3 0h7m1 0h1m2 0h1m1 0h1M4 27.5h1m5 0h1m4 0h1m1 0h1m1 0h1m3 0h5M4 28.5h7m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m4 0h3"></path></svg>
 </div>
 {{< /example >}}
 
@@ -111,7 +111,7 @@ Use this example as a simple QR code with SVG embedded directly in the HTML.
 
 Use this example to show a QR code with SVG and a copy to clipboard input element below.
 
-{{< example github="components/alerts.md" class="flex justify-center" show_dark=true javascript=`
+{{< example github="components/qr-code.md" class="flex justify-center" show_dark=true javascript=`
 
 window.addEventListener('load', function () {
     const clipboard = FlowbiteInstances.getInstance('CopyClipboard', 'npm-install-copy-button');
@@ -148,16 +148,16 @@ window.addEventListener('load', function () {
         tooltip.hide();
     }
 })
-` >}}
+` agentic="qr-code/input" >}}
 <div class="w-56 flex justify-center items-center flex-col">
   <div id="qrcode" class="w-48 h-48">
-    <svg class="text-heading" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges"><path fill="none" d="M0 0h29v29H0z"></path><path stroke="currentColor" d="M4 4.5h7m1 0h1m1 0h2m2 0h7M4 5.5h1m5 0h1m4 0h2m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m3 0h1m3 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m5 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h7M13 11.5h2M5 12.5h7m3 0h2m2 0h2m3 0h1M6 13.5h1m1 0h1m6 0h1m1 0h1m2 0h5M4 14.5h3m1 0h3m1 0h2m3 0h2m2 0h1m1 0h1M4 15.5h1m2 0h1m3 0h1m5 0h1m1 0h4m1 0h1M4 16.5h1m1 0h2m2 0h2m3 0h1m2 0h1m4 0h1M12 17.5h2m2 0h2m1 0h4m1 0h1M4 18.5h7m1 0h3m2 0h1m3 0h3M4 19.5h1m5 0h1m1 0h1m2 0h1m1 0h1m3 0h2m1 0h1M4 20.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m5 0h1M4 21.5h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h4M4 22.5h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1M4 23.5h1m5 0h1m1 0h1m1 0h1m5 0h3M4 24.5h7m2 0h3m5 0h1m1 0h1"></path></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges" class="text-heading"><path fill="none" d="M0 0h33v33H0z"></path><path stroke="currentColor" d="M4 4.5h7m1 0h4m1 0h4m1 0h7M4 5.5h1m5 0h1m3 0h3m1 0h1m3 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h1m4 0h1m3 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h2m3 0h2m1 0h1m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h2m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m1 0h3m3 0h1m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m2 0h2m1 0h2M4 12.5h1m3 0h1m1 0h4m1 0h1m5 0h5m2 0h1M4 13.5h3m1 0h1m2 0h1m1 0h2m1 0h1m1 0h3m3 0h2m1 0h1M4 14.5h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1m1 0h3M4 15.5h2m5 0h1m2 0h3m1 0h2m1 0h1m1 0h1m2 0h2M6 16.5h2m1 0h3m3 0h1m1 0h2m1 0h4m1 0h4M4 17.5h3m2 0h1m3 0h2m1 0h1m1 0h3m3 0h1m2 0h1M6 18.5h5m2 0h7m2 0h5M6 19.5h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h3m1 0h2M4 20.5h3m2 0h3m2 0h1m1 0h2m1 0h8M12 21.5h1m4 0h2m1 0h1m3 0h1M4 22.5h7m1 0h3m5 0h1m1 0h1m1 0h1M4 23.5h1m5 0h1m5 0h1m1 0h1m1 0h1m3 0h4M4 24.5h1m1 0h3m1 0h1m1 0h4m1 0h2m1 0h9M4 25.5h1m1 0h3m1 0h1m3 0h1m1 0h1m3 0h4m2 0h3M4 26.5h1m1 0h3m1 0h1m3 0h7m1 0h1m2 0h1m1 0h1M4 27.5h1m5 0h1m4 0h1m1 0h1m1 0h1m3 0h5M4 28.5h7m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m4 0h3"></path></svg>
   </div>
 
   <div class="w-full max-w-[18rem]">
       <div class="relative">
           <label for="npm-install-copy-button" class="sr-only">Label</label>
-          <input id="npm-install-copy-button" type="text" class="col-span-6 bg-neutral-secondary-medium border border-default-medium text-body text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" value="flowbite.com" disabled readonly>
+          <input id="npm-install-copy-button" type="text" class="col-span-6 bg-neutral-secondary-medium border border-default-medium text-body text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" value="https://flowbite.com" disabled readonly>
           <button data-copy-to-clipboard-target="npm-install-copy-button" data-tooltip-target="tooltip-copy-npm-install-copy-button" class="absolute end-2 top-1/2 -translate-y-1/2 text-body hover:bg-neutral-quaternary rounded p-1.5 inline-flex items-center justify-center">
               <span id="default-icon">
                   <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 4h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3m0 3h6m-6 5h6m-6 4h6M10 3v4h4V3h-4Z"/></svg>
@@ -180,7 +180,7 @@ window.addEventListener('load', function () {
 
 This example can be used to show a QR code inside a card element with a title and description.
 
-{{< example github="components/alerts.md" class="flex justify-center" show_dark=true >}}
+{{< example github="components/qr-code.md" class="flex justify-center" show_dark=true agentic="qr-code/card" >}}
 <div class="bg-neutral-primary-soft block max-w-sm p-6 border border-default rounded-base shadow-xs">
     <a href="#">
         <div class="rounded-base bg-brand flex justify-center items-center">
@@ -203,7 +203,7 @@ This example can be used to show a QR code inside a card element with a title an
 
 Use this example to share profile information using a QR code with profile details.
 
-{{< example github="components/alerts.md" class="flex justify-center" show_dark=true >}}
+{{< example github="components/qr-code.md" class="flex justify-center" show_dark=true agentic="qr-code/profile" >}}
 <div class="bg-neutral-primary-soft block max-w-sm p-6 border border-default rounded-base shadow-xs">
     <div class="flex flex-col items-center justify-center gap-2">
       <img class="w-10 h-10 rounded-full" src="/docs/images/people/profile-picture-5.jpg" alt="Rounded avatar">
@@ -211,7 +211,7 @@ Use this example to share profile information using a QR code with profile detai
     </div>
     <a href="#" class="block mx-auto flex justify-center items-center">
         <div id="qrcode" class="w-56 h-56">
-          <svg class="text-heading" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges"><path fill="none" d="M0 0h29v29H0z"></path><path stroke="currentColor" d="M4 4.5h7m1 0h1m1 0h2m2 0h7M4 5.5h1m5 0h1m4 0h2m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m3 0h1m3 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m5 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h7M13 11.5h2M5 12.5h7m3 0h2m2 0h2m3 0h1M6 13.5h1m1 0h1m6 0h1m1 0h1m2 0h5M4 14.5h3m1 0h3m1 0h2m3 0h2m2 0h1m1 0h1M4 15.5h1m2 0h1m3 0h1m5 0h1m1 0h4m1 0h1M4 16.5h1m1 0h2m2 0h2m3 0h1m2 0h1m4 0h1M12 17.5h2m2 0h2m1 0h4m1 0h1M4 18.5h7m1 0h3m2 0h1m3 0h3M4 19.5h1m5 0h1m1 0h1m2 0h1m1 0h1m3 0h2m1 0h1M4 20.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m5 0h1M4 21.5h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h4M4 22.5h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1M4 23.5h1m5 0h1m1 0h1m1 0h1m5 0h3M4 24.5h7m2 0h3m5 0h1m1 0h1"></path></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges" class="text-heading"><path fill="none" d="M0 0h33v33H0z"></path><path stroke="currentColor" d="M4 4.5h7m1 0h4m1 0h4m1 0h7M4 5.5h1m5 0h1m3 0h3m1 0h1m3 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h1m4 0h1m3 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h2m3 0h2m1 0h1m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h2m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m1 0h3m3 0h1m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m2 0h2m1 0h2M4 12.5h1m3 0h1m1 0h4m1 0h1m5 0h5m2 0h1M4 13.5h3m1 0h1m2 0h1m1 0h2m1 0h1m1 0h3m3 0h2m1 0h1M4 14.5h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1m1 0h3M4 15.5h2m5 0h1m2 0h3m1 0h2m1 0h1m1 0h1m2 0h2M6 16.5h2m1 0h3m3 0h1m1 0h2m1 0h4m1 0h4M4 17.5h3m2 0h1m3 0h2m1 0h1m1 0h3m3 0h1m2 0h1M6 18.5h5m2 0h7m2 0h5M6 19.5h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h3m1 0h2M4 20.5h3m2 0h3m2 0h1m1 0h2m1 0h8M12 21.5h1m4 0h2m1 0h1m3 0h1M4 22.5h7m1 0h3m5 0h1m1 0h1m1 0h1M4 23.5h1m5 0h1m5 0h1m1 0h1m1 0h1m3 0h4M4 24.5h1m1 0h3m1 0h1m1 0h4m1 0h2m1 0h9M4 25.5h1m1 0h3m1 0h1m3 0h1m1 0h1m3 0h4m2 0h3M4 26.5h1m1 0h3m1 0h1m3 0h7m1 0h1m2 0h1m1 0h1M4 27.5h1m5 0h1m4 0h1m1 0h1m1 0h1m3 0h5M4 28.5h7m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m4 0h3"></path></svg>
         </div>
     </a>
     <p class="text-body text-center">Share your QR code and make it easy for others to follow you.</p>
@@ -222,7 +222,7 @@ Use this example to share profile information using a QR code with profile detai
 
 This example can be used to show a loading state right after the QR code was scanned with the camera.
 
-{{< example github="components/alerts.md" class="flex justify-center" show_dark=true >}}
+{{< example github="components/qr-code.md" class="flex justify-center" show_dark=true agentic="qr-code/loading" >}}
 <div class="relative">
   <div class="absolute top-0 start-0 w-full h-full bg-neutral-primary/95 z-10 gap-2 flex items-center justify-center flex-col">
     <div role="status">
@@ -234,7 +234,7 @@ This example can be used to show a loading state right after the QR code was sca
     </div>
   </div>
   <div id="qrcode" class="w-48 h-48">
-    <svg class="text-heading" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges"><path fill="none" d="M0 0h29v29H0z"></path><path stroke="currentColor" d="M4 4.5h7m1 0h1m1 0h2m2 0h7M4 5.5h1m5 0h1m4 0h2m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m3 0h1m3 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m5 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h7M13 11.5h2M5 12.5h7m3 0h2m2 0h2m3 0h1M6 13.5h1m1 0h1m6 0h1m1 0h1m2 0h5M4 14.5h3m1 0h3m1 0h2m3 0h2m2 0h1m1 0h1M4 15.5h1m2 0h1m3 0h1m5 0h1m1 0h4m1 0h1M4 16.5h1m1 0h2m2 0h2m3 0h1m2 0h1m4 0h1M12 17.5h2m2 0h2m1 0h4m1 0h1M4 18.5h7m1 0h3m2 0h1m3 0h3M4 19.5h1m5 0h1m1 0h1m2 0h1m1 0h1m3 0h2m1 0h1M4 20.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m5 0h1M4 21.5h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h4M4 22.5h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1M4 23.5h1m5 0h1m1 0h1m1 0h1m5 0h3M4 24.5h7m2 0h3m5 0h1m1 0h1"></path></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges" class="text-heading"><path fill="none" d="M0 0h33v33H0z"></path><path stroke="currentColor" d="M4 4.5h7m1 0h4m1 0h4m1 0h7M4 5.5h1m5 0h1m3 0h3m1 0h1m3 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h1m4 0h1m3 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h2m3 0h2m1 0h1m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h2m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m1 0h3m3 0h1m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m2 0h2m1 0h2M4 12.5h1m3 0h1m1 0h4m1 0h1m5 0h5m2 0h1M4 13.5h3m1 0h1m2 0h1m1 0h2m1 0h1m1 0h3m3 0h2m1 0h1M4 14.5h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1m1 0h3M4 15.5h2m5 0h1m2 0h3m1 0h2m1 0h1m1 0h1m2 0h2M6 16.5h2m1 0h3m3 0h1m1 0h2m1 0h4m1 0h4M4 17.5h3m2 0h1m3 0h2m1 0h1m1 0h3m3 0h1m2 0h1M6 18.5h5m2 0h7m2 0h5M6 19.5h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h3m1 0h2M4 20.5h3m2 0h3m2 0h1m1 0h2m1 0h8M12 21.5h1m4 0h2m1 0h1m3 0h1M4 22.5h7m1 0h3m5 0h1m1 0h1m1 0h1M4 23.5h1m5 0h1m5 0h1m1 0h1m1 0h1m3 0h4M4 24.5h1m1 0h3m1 0h1m1 0h4m1 0h2m1 0h9M4 25.5h1m1 0h3m1 0h1m3 0h1m1 0h1m3 0h4m2 0h3M4 26.5h1m1 0h3m1 0h1m3 0h7m1 0h1m2 0h1m1 0h1M4 27.5h1m5 0h1m4 0h1m1 0h1m1 0h1m3 0h5M4 28.5h7m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m4 0h3"></path></svg>
   </div>
 </div>
 {{< /example >}}
@@ -243,7 +243,7 @@ This example can be used to show a loading state right after the QR code was sca
 
 Use this component to show a success state after the QR code was scanned and the data was processed.
 
-{{< example github="components/alerts.md" class="flex justify-center" show_dark=true >}}
+{{< example github="components/qr-code.md" class="flex justify-center" show_dark=true agentic="qr-code/success" >}}
 <div class="relative">
   <div class="absolute top-0 start-0 w-full h-full bg-neutral-primary/95 z-10 gap-2 flex items-center justify-center flex-col">
     <svg class="w-6 h-6 text-fg-success" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
@@ -252,7 +252,7 @@ Use this component to show a success state after the QR code was scanned and the
     <span class="font-medium text-heading text-sm">Scanned</span>
   </div>
   <div id="qrcode" class="w-48 h-48">
-    <svg class="text-heading" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges"><path fill="none" d="M0 0h29v29H0z"></path><path stroke="currentColor" d="M4 4.5h7m1 0h1m1 0h2m2 0h7M4 5.5h1m5 0h1m4 0h2m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m3 0h1m3 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m5 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h7M13 11.5h2M5 12.5h7m3 0h2m2 0h2m3 0h1M6 13.5h1m1 0h1m6 0h1m1 0h1m2 0h5M4 14.5h3m1 0h3m1 0h2m3 0h2m2 0h1m1 0h1M4 15.5h1m2 0h1m3 0h1m5 0h1m1 0h4m1 0h1M4 16.5h1m1 0h2m2 0h2m3 0h1m2 0h1m4 0h1M12 17.5h2m2 0h2m1 0h4m1 0h1M4 18.5h7m1 0h3m2 0h1m3 0h3M4 19.5h1m5 0h1m1 0h1m2 0h1m1 0h1m3 0h2m1 0h1M4 20.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m5 0h1M4 21.5h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h4M4 22.5h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1M4 23.5h1m5 0h1m1 0h1m1 0h1m5 0h3M4 24.5h7m2 0h3m5 0h1m1 0h1"></path></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges" class="text-heading"><path fill="none" d="M0 0h33v33H0z"></path><path stroke="currentColor" d="M4 4.5h7m1 0h4m1 0h4m1 0h7M4 5.5h1m5 0h1m3 0h3m1 0h1m3 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h1m4 0h1m3 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h2m3 0h2m1 0h1m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h2m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m1 0h3m3 0h1m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m2 0h2m1 0h2M4 12.5h1m3 0h1m1 0h4m1 0h1m5 0h5m2 0h1M4 13.5h3m1 0h1m2 0h1m1 0h2m1 0h1m1 0h3m3 0h2m1 0h1M4 14.5h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1m1 0h3M4 15.5h2m5 0h1m2 0h3m1 0h2m1 0h1m1 0h1m2 0h2M6 16.5h2m1 0h3m3 0h1m1 0h2m1 0h4m1 0h4M4 17.5h3m2 0h1m3 0h2m1 0h1m1 0h3m3 0h1m2 0h1M6 18.5h5m2 0h7m2 0h5M6 19.5h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h3m1 0h2M4 20.5h3m2 0h3m2 0h1m1 0h2m1 0h8M12 21.5h1m4 0h2m1 0h1m3 0h1M4 22.5h7m1 0h3m5 0h1m1 0h1m1 0h1M4 23.5h1m5 0h1m5 0h1m1 0h1m1 0h1m3 0h4M4 24.5h1m1 0h3m1 0h1m1 0h4m1 0h2m1 0h9M4 25.5h1m1 0h3m1 0h1m3 0h1m1 0h1m3 0h4m2 0h3M4 26.5h1m1 0h3m1 0h1m3 0h7m1 0h1m2 0h1m1 0h1M4 27.5h1m5 0h1m4 0h1m1 0h1m1 0h1m3 0h5M4 28.5h7m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m4 0h3"></path></svg>
   </div>
 </div>
 {{< /example >}}
@@ -261,7 +261,7 @@ Use this component to show a success state after the QR code was scanned and the
 
 You can use this component to show that the QR code has expired and allow the user to refresh the code.
 
-{{< example github="components/alerts.md" class="flex justify-center" show_dark=true >}}
+{{< example github="components/qr-code.md" class="flex justify-center" show_dark=true agentic="qr-code/expired" >}}
 <div class="relative">
   <div class="absolute top-0 start-0 w-full h-full bg-neutral-primary/95 z-10 gap-2 flex items-center justify-center flex-col">
     <svg class="w-6 h-6 text-fg-danger" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
@@ -274,7 +274,25 @@ You can use this component to show that the QR code has expired and allow the us
 Refresh</button>
   </div>
   <div id="qrcode" class="w-48 h-48">
-    <svg class="text-heading" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges"><path fill="none" d="M0 0h29v29H0z"></path><path stroke="currentColor" d="M4 4.5h7m1 0h1m1 0h2m2 0h7M4 5.5h1m5 0h1m4 0h2m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m3 0h1m3 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m5 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h7M13 11.5h2M5 12.5h7m3 0h2m2 0h2m3 0h1M6 13.5h1m1 0h1m6 0h1m1 0h1m2 0h5M4 14.5h3m1 0h3m1 0h2m3 0h2m2 0h1m1 0h1M4 15.5h1m2 0h1m3 0h1m5 0h1m1 0h4m1 0h1M4 16.5h1m1 0h2m2 0h2m3 0h1m2 0h1m4 0h1M12 17.5h2m2 0h2m1 0h4m1 0h1M4 18.5h7m1 0h3m2 0h1m3 0h3M4 19.5h1m5 0h1m1 0h1m2 0h1m1 0h1m3 0h2m1 0h1M4 20.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m5 0h1M4 21.5h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h4M4 22.5h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1M4 23.5h1m5 0h1m1 0h1m1 0h1m5 0h3M4 24.5h7m2 0h3m5 0h1m1 0h1"></path></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges" class="text-heading"><path fill="none" d="M0 0h33v33H0z"></path><path stroke="currentColor" d="M4 4.5h7m1 0h4m1 0h4m1 0h7M4 5.5h1m5 0h1m3 0h3m1 0h1m3 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h1m4 0h1m3 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h2m3 0h2m1 0h1m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h2m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m1 0h3m3 0h1m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m2 0h2m1 0h2M4 12.5h1m3 0h1m1 0h4m1 0h1m5 0h5m2 0h1M4 13.5h3m1 0h1m2 0h1m1 0h2m1 0h1m1 0h3m3 0h2m1 0h1M4 14.5h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1m1 0h3M4 15.5h2m5 0h1m2 0h3m1 0h2m1 0h1m1 0h1m2 0h2M6 16.5h2m1 0h3m3 0h1m1 0h2m1 0h4m1 0h4M4 17.5h3m2 0h1m3 0h2m1 0h1m1 0h3m3 0h1m2 0h1M6 18.5h5m2 0h7m2 0h5M6 19.5h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h3m1 0h2M4 20.5h3m2 0h3m2 0h1m1 0h2m1 0h8M12 21.5h1m4 0h2m1 0h1m3 0h1M4 22.5h7m1 0h3m5 0h1m1 0h1m1 0h1M4 23.5h1m5 0h1m5 0h1m1 0h1m1 0h1m3 0h4M4 24.5h1m1 0h3m1 0h1m1 0h4m1 0h2m1 0h9M4 25.5h1m1 0h3m1 0h1m3 0h1m1 0h1m3 0h4m2 0h3M4 26.5h1m1 0h3m1 0h1m3 0h7m1 0h1m2 0h1m1 0h1M4 27.5h1m5 0h1m4 0h1m1 0h1m1 0h1m3 0h5M4 28.5h7m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m4 0h3"></path></svg>
   </div>
 </div>
 {{< /example >}}
+
+## UI SDK integration
+
+Use UI SDK with Flowbite to make QR code values and statuses available to AI agents. Agents can read the encoded value, follow links, copy the value, and use refresh buttons.
+
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The examples define a `flowbite-qr-code` adapter using `definePrimitive` and `createParts`. Keep `data-qr-value` and `data-qr-level` in sync with the SVG generated by your application. Use `data-qr-status` to expose ready, loading, scanned, or expired states.
+
+Wrap links and buttons with `ui-button` to expose the `press` action. The input example includes `connectQRCodes` for clipboard feedback and Flowbite tooltip positioning. Clipboard access requires a secure context and browser permission. Listen for `action` on the refresh button to request a new code, then update the SVG and its metadata. Use `event.detail.waitUntil(promise)` for asynchronous work.
+
+Connect `snapshot`, `query`, and `act` to your agent's tools to read QR code data and use the available controls.

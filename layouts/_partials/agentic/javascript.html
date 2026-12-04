@@ -6,6 +6,14 @@
     {{- else -}}
       {{- $javascriptCode = "// This alert example does not require JavaScript." -}}
     {{- end -}}
+  {{- else if eq .Component "qr-code" -}}
+    {{- $javascriptCode = "// The QR code is embedded as an SVG. No initialization is required.\n// Generate the SVG using your application's QR code library.\n// Connect links and refresh buttons to your application's handlers." -}}
+  {{- else if eq .Component "video" -}}
+    {{- $javascriptCode = "// This example uses the browser's native video controls.\n// No JavaScript initialization is required.\n// Use the HTMLMediaElement API for custom playback controls." -}}
+  {{- else if eq .Component "typography" -}}
+    {{- $javascriptCode = "// Typography is styled by the flowbite-typography Tailwind plugin.\n// No JavaScript initialization is required.\n// Set link destinations to your application's routes." -}}
+  {{- else if eq .Component "tooltips" -}}
+    {{- $javascriptCode = "// Install Flowbite: npm install flowbite\nimport { initTooltips } from 'flowbite';\n\n// Initialize after the HTML has been added to the page.\ninitTooltips();" -}}
   {{- else if eq .Component "toast" -}}
     {{- if in .Markup "data-dismiss-target" -}}
       {{- $javascriptCode = "// Install Flowbite: npm install flowbite\nimport { initDismisses } from 'flowbite';\n\n// Initialize after the HTML has been added to the page.\ninitDismisses();\n// Connect any other buttons to your application's event handlers." -}}

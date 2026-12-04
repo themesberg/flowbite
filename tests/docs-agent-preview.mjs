@@ -104,6 +104,7 @@ class Preview extends EventTarget {
         return this.wrapper;
     }
     querySelector(selector) {
+        if (selector === 'video') return null;
         if (selector === '#exampleWrapper') return this.wrapper;
         if (selector === '[data-preview-placeholder]') return this.placeholder;
         return this.stylesheet;
@@ -208,7 +209,12 @@ function fixture(component = 'badge', { placeholder = false } = {}) {
             '[data-component-loader]': loader,
         }[selector]);
     const context = vm.createContext({
-        window: { document: { documentElement: { dataset: {} } } },
+        window: {
+            document: {
+                documentElement: { dataset: {} },
+                getElementById: () => null,
+            },
+        },
         DOMParser: class {
             parseFromString(value) {
                 return new Preview(value);
@@ -232,6 +238,11 @@ function fixture(component = 'badge', { placeholder = false } = {}) {
         reserveDropdownPreviewSpace: () => undefined,
         reserveNavbarPreviewSpace: () => undefined,
         reservePopoverPreviewSpace: () => undefined,
+        reserveTooltipPreviewSpace: () => undefined,
+        syncQRCodePreview: () => undefined,
+        captureVideoState: () => ({}),
+        restoreVideoState: async () => undefined,
+        waitForVideo: async () => undefined,
         reserveSpeedDialPreviewSpace: () => undefined,
         reserveMegaMenuPreviewSpace: () => undefined,
         reserveGalleryPreviewSpace: () => undefined,
@@ -306,6 +317,10 @@ for (const component of [
     'tabs',
     'timeline',
     'toast',
+    'tooltips',
+    'typography',
+    'qr-code',
+    'video',
 ]) {
     test(`${component}: keep the current preview visible until all assets and layout are ready`, async () => {
         const view = fixture(component);

@@ -54,7 +54,7 @@ Once you have installed the plugin inside your project you can add the `format` 
 
 All of these elements will be automatically styled with proper spacing, font sizing, font weight, colors, and more based on recommended UI/UX readability and accessibility standards.
 
-{{< code lang="html" >}}
+{{< example github="components/typography.md" class="max-h-96 overflow-y-auto" show_dark=true agentic="typography/default" >}}
 <article class="format lg:format-lg">
     <h1>Prototyping from A to Z: best practices for successful prototypes</h1>
     <p class="lead">Flowbite is an open-source library of UI components built with the utility-first classes from Tailwind CSS. It also includes interactive elements such as dropdowns, modals, datepickers.</p>
@@ -72,7 +72,7 @@ All of these elements will be automatically styled with proper spacing, font siz
         <li><strong>Communicating your vision</strong>. By using an interactive medium to preview and test design elements, designers and developers can understand each other — and the project — better.</li>
     </ol>
 </article>
-{{< /code >}}
+{{< /example >}}
 
 You can also set the `lg:format-lg` class to set increase font sizes and spacings for larger viewport devices.
 
@@ -80,19 +80,19 @@ You can also set the `lg:format-lg` class to set increase font sizes and spacing
 
 You can update the default blue link color to anything you'd like by setting the `format-{color}` class:
 
-{{< code lang="html" >}}
+{{< example github="components/typography.md" class="max-h-96 overflow-y-auto" show_dark=true agentic="typography/link-colors" >}}
 <article class="format lg:format-lg format-red">
     <h1>Prototyping from A to Z: best practices for successful prototypes</h1>
     <p class="lead">Flowbite is an open-source library of UI components built with the utility-first classes from Tailwind CSS. It also includes interactive elements such as dropdowns, modals, datepickers.</p>
     <p>Before going digital, you might benefit from scribbling down some ideas in a sketchbook. This way, you can think things through before committing to an actual design project.</p>
     <p>But then I found a <a href="#">component library based on Tailwind CSS called Flowbite</a>. It comes with the most commonly used UI components, such as buttons, navigation bars, cards, form elements, and more which are conveniently built with the utility classes from Tailwind CSS.</p>
 </article>
-{{< /code >}}
+{{< /example >}}
 ## Dark mode
 
 Enable dark mode for the typography by using the `dark:format-invert` class on the article wrapper element:
 
-{{< code lang="html" >}}
+{{< example github="components/typography.md" class="max-h-96 overflow-y-auto" show_dark=true agentic="typography/dark-mode" >}}
 <article class="format lg:format-lg dark:format-invert">
     <h1>The content inside this article will invert when switching to dark mode</h1>
     <p class="lead">Flowbite is an open-source library of UI components built with the utility-first classes from Tailwind CSS. It also includes interactive elements such as dropdowns, modals, datepickers.</p>
@@ -110,26 +110,26 @@ Enable dark mode for the typography by using the `dark:format-invert` class on t
         <li><strong>Communicating your vision</strong>. By using an interactive medium to preview and test design elements, designers and developers can understand each other — and the project — better.</li>
     </ol>
 </article>
-{{< /code >}}
+{{< /example >}}
 
 ## Max width
 
 Override the default maximum width by setting a custom `max-w-{size}` class next to the `format` class:
 
-{{< code lang="html" >}}
+{{< example github="components/typography.md" class="max-h-96 overflow-y-auto" show_dark=true agentic="typography/max-width" >}}
 <article class="max-w-none format lg:format-lg format-red">
     <h1>Prototyping from A to Z: best practices for successful prototypes</h1>
     <p class="lead">Flowbite is an open-source library of UI components built with the utility-first classes from Tailwind CSS. It also includes interactive elements such as dropdowns, modals, datepickers.</p>
     <p>Before going digital, you might benefit from scribbling down some ideas in a sketchbook. This way, you can think things through before committing to an actual design project.</p>
     <p>But then I found a <a href="#">component library based on Tailwind CSS called Flowbite</a>. It comes with the most commonly used UI components, such as buttons, navigation bars, cards, form elements, and more which are conveniently built with the utility classes from Tailwind CSS.</p>
 </article>
-{{< /code >}}
+{{< /example >}}
 
 ## Disable format
 
 If you want to disable formatting inside the typography content you can use the `not-format` class:
 
-{{< code lang="html" >}}
+{{< example github="components/typography.md" class="max-h-96 overflow-y-auto" show_dark=true agentic="typography/not-format" >}}
 <article class="format lg:format-lg dark:format-invert">
     <h1>The content inside this article will invert when switching to dark mode</h1>
     <p class="lead">Flowbite is an open-source library of UI components built with the utility-first classes from Tailwind CSS. It also includes interactive elements such as dropdowns, modals, datepickers.</p>
@@ -150,7 +150,7 @@ If you want to disable formatting inside the typography content you can use the 
         </ol>
     </div>
 </article>
-{{< /code >}}
+{{< /example >}}
 
 ## Options
 
@@ -263,6 +263,24 @@ module.exports = {
   ],
 }
 {{< /code >}}
+
+## UI SDK integration
+
+Use UI SDK with Flowbite to make formatted content available to AI agents. Agents can read headings, paragraphs, and list items in their displayed order and follow links within the article.
+
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. Keep the `flowbite-typography` plugin configured as described above. The examples define a `flowbite-typography` adapter using `definePrimitive` and `createParts`. It wraps the native article without changing the `format` styles or document structure.
+
+Give the article an accessible label and use stable `data-typography-block` IDs for readable content. Add `data-typography-link` to links and set their destinations using `href`. The snapshot includes each block's text and heading level, together with the available link labels and destinations.
+
+Connect `snapshot`, `query`, and `act` to your agent's tools. Use `activate` with a link ID from the snapshot to follow a link. Listen for `action` to receive the link details and interaction source, or call `preventDefault()` to cancel navigation. The text remains read-only.
 
 ## Blog templates
 

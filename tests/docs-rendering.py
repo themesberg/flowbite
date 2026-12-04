@@ -11,7 +11,7 @@ import time
 from urllib.request import urlopen
 
 
-COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns', 'footer', 'forms', 'gallery', 'indicators', 'jumbotron', 'kbd', 'list-group', 'mega-menu', 'modal', 'navbar', 'pagination', 'popover', 'progress', 'rating', 'sidebar', 'skeleton', 'speed-dial', 'spinner', 'stepper', 'tables', 'tabs', 'timeline', 'toast']
+COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns', 'footer', 'forms', 'gallery', 'indicators', 'jumbotron', 'kbd', 'list-group', 'mega-menu', 'modal', 'navbar', 'pagination', 'popover', 'progress', 'rating', 'sidebar', 'skeleton', 'speed-dial', 'spinner', 'stepper', 'tables', 'tabs', 'timeline', 'toast', 'tooltips', 'typography', 'qr-code', 'video']
 
 
 class PageText(HTMLParser):
@@ -271,6 +271,41 @@ def check_output(project, output):
     source = (project / 'content/components/speed-dial.md').read_text()
     for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
         assert markup.strip() in parser.blocks, 'Incomplete vanilla speed dial markup'
+
+    for component, count, keywords in [
+        ('typography', 5, ['flowbiteTypography', 'data-typography-block', 'activate']),
+        ('qr-code', 7, ['flowbiteQRCode', 'data-qr-value', 'connectQRCodes']),
+        ('video', 7, ['flowbiteVideo', 'setMuted', 'setPlaybackRate']),
+    ]:
+        html = (output / f'components/{component}/index.html').read_text()
+        assert html.count(f'data-agentic-component="{component}"') == count, component
+        assert html.count('>UI SDK</button>') == count, component
+        markdown = (output / f'components/{component}/index.md').read_text()
+        for example in (project / f'assets/agentic/{component}').glob('*.html'):
+            assert example.read_text().strip() in markdown, example.name
+        for keyword in keywords:
+            assert keyword in markdown, keyword
+        assert 'initAccordions' not in markdown
+        parser = CodeBlocks()
+        parser.feed(html)
+        source = (project / f'content/components/{component}.md').read_text()
+        for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
+            assert markup.strip() in parser.blocks, f'Incomplete vanilla {component} markup'
+
+    tooltips = (output / 'components/tooltips/index.html').read_text()
+    assert tooltips.count('data-agentic-component="tooltips"') == 6
+    assert tooltips.count('>UI SDK</button>') == 6
+    markdown = (output / 'components/tooltips/index.md').read_text()
+    for example in (project / 'assets/agentic/tooltips').glob('*.html'):
+        assert example.read_text().strip() in markdown, example.name
+    for integration in ['flowbiteTooltip', "kind: 'flowbite-tooltip'", 'setOpen', 'flowbite-tooltip-content', 'aria-describedby', 'initTooltips']:
+        assert integration in markdown, integration
+    assert 'initAccordions' not in markdown
+    parser = CodeBlocks()
+    parser.feed(tooltips)
+    source = (project / 'content/components/tooltips.md').read_text()
+    for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
+        assert markup.strip() in parser.blocks, 'Incomplete vanilla tooltips markup'
 
     toast = (output / 'components/toast/index.html').read_text()
     assert toast.count('data-agentic-component="toast"') == 12

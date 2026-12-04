@@ -370,11 +370,35 @@ The following component pages include UI SDK integrations:
                 </th>
                 <td class="px-6 py-4">Read dated events, descriptions, and tags, follow links, and use event actions</td>
             </tr>
-            <tr class="bg-neutral-primary">
+            <tr class="border-b bg-neutral-primary border-default">
                 <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
                     <a href="{{< ref "components/toast" >}}" class="text-fg-brand hover:underline">Toast</a>
                 </th>
                 <td class="px-6 py-4">Read notifications and upload progress, use action buttons, and dismiss supported toasts</td>
+            </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "components/tooltips" >}}" class="text-fg-brand hover:underline">Tooltip</a>
+                </th>
+                <td class="px-6 py-4">Identify tooltip triggers, show or hide hints, and read their text and placement</td>
+            </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "components/typography" >}}" class="text-fg-brand hover:underline">Typography</a>
+                </th>
+                <td class="px-6 py-4">Read article headings, paragraphs, and lists, and follow links</td>
+            </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "components/qr-code" >}}" class="text-fg-brand hover:underline">QR Code</a>
+                </th>
+                <td class="px-6 py-4">Read encoded values and statuses, copy values, follow links, and request refreshed codes</td>
+            </tr>
+            <tr class="bg-neutral-primary">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "components/video" >}}" class="text-fg-brand hover:underline">Video</a>
+                </th>
+                <td class="px-6 py-4">Read playback information, play and pause videos, seek, and change audio settings and playback speed</td>
             </tr>
         </tbody>
     </table>

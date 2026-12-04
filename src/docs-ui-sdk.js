@@ -39,12 +39,24 @@ import { createTableSimulation } from './docs-agent-tables';
 import { createTabsSimulation } from './docs-agent-tabs';
 import { createTimelineSimulation } from './docs-agent-timeline';
 import { createToastSimulation } from './docs-agent-toast';
+import { createTooltipSimulation } from './docs-agent-tooltips';
+import { createTypographySimulation } from './docs-agent-typography';
+import { createQRCodeSimulation } from './docs-agent-qr-code';
+import { createVideoSimulation } from './docs-agent-video';
 export { createAgent } from '@ui-sdk/web/agent';
 export { createHighlighter } from './docs-agent-highlight';
 
 const wrapper = document.getElementById('exampleWrapper');
 if (wrapper) {
-    if (wrapper.dataset.agenticComponent === 'toast') {
+    if (wrapper.dataset.agenticComponent === 'video') {
+        window.simulateAgent = createVideoSimulation(wrapper);
+    } else if (wrapper.dataset.agenticComponent === 'qr-code') {
+        window.simulateAgent = createQRCodeSimulation(wrapper);
+    } else if (wrapper.dataset.agenticComponent === 'typography') {
+        window.simulateAgent = createTypographySimulation(wrapper);
+    } else if (wrapper.dataset.agenticComponent === 'tooltips') {
+        window.simulateAgent = createTooltipSimulation(wrapper);
+    } else if (wrapper.dataset.agenticComponent === 'toast') {
         window.simulateAgent = createToastSimulation(wrapper);
     } else if (wrapper.dataset.agenticComponent === 'timeline') {
         window.simulateAgent = createTimelineSimulation(wrapper);

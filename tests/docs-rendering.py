@@ -11,7 +11,7 @@ import time
 from urllib.request import urlopen
 
 
-COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns', 'footer', 'forms', 'gallery', 'indicators', 'jumbotron', 'kbd', 'list-group', 'mega-menu', 'modal', 'navbar', 'pagination']
+COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns', 'footer', 'forms', 'gallery', 'indicators', 'jumbotron', 'kbd', 'list-group', 'mega-menu', 'modal', 'navbar', 'pagination', 'popover']
 
 
 class PageText(HTMLParser):
@@ -241,6 +241,21 @@ def check_output(project, output):
     source = (project / 'content/components/mega-menu.md').read_text()
     for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
         assert markup.strip() in parser.blocks, 'Incomplete vanilla mega menu markup'
+
+    popover = (output / 'components/popover/index.html').read_text()
+    assert popover.count('data-agentic-component="popover"') == 12
+    assert popover.count('>UI SDK</button>') == 12
+    markdown = (output / 'components/popover/index.md').read_text()
+    for example in (project / 'assets/agentic/popover').glob('*.html'):
+        assert example.read_text().strip() in markdown, example.name
+    for integration in ['flowbitePopover', 'flowbiteDropdown', 'initPopovers', 'initDropdowns']:
+        assert integration in markdown, integration
+    assert 'initAccordions' not in markdown
+    parser = CodeBlocks()
+    parser.feed(popover)
+    source = (project / 'content/components/popover.md').read_text()
+    for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
+        assert markup.strip() in parser.blocks, 'Incomplete vanilla popover markup'
 
     pagination = (output / 'components/pagination/index.html').read_text()
     assert pagination.count('data-agentic-component="pagination"') == 11

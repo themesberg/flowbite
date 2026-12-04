@@ -298,11 +298,17 @@ The following component pages include UI SDK integrations:
                 </th>
                 <td class="px-6 py-4">Read navigation links, open mobile and nested menus, select destinations, and enter search queries</td>
             </tr>
-            <tr class="bg-neutral-primary">
+            <tr class="border-b bg-neutral-primary border-default">
                 <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
                     <a href="{{< ref "components/pagination" >}}" class="text-fg-brand hover:underline">Pagination</a>
                 </th>
                 <td class="px-6 py-4">Read the current page, navigate pages, change the page size, and enter a page number</td>
+            </tr>
+            <tr class="bg-neutral-primary">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "components/popover" >}}" class="text-fg-brand hover:underline">Popover</a>
+                </th>
+                <td class="px-6 py-4">Open contextual content, read profiles and requirements, and use links, buttons, and nested menus</td>
             </tr>
         </tbody>
     </table>

@@ -1,0 +1,74 @@
+<flowbite-popover
+    class="contents"
+    aria-label="About Italy"
+    placement="top"
+    trigger="hover"
+    ><p class="text-body">
+        Due to its central geographic location in Southern Europe,
+        <a
+            href="#"
+            class="text-fg-brand font-medium underline hover:no-underline"
+            data-popover-toggle=""
+            >Italy</a
+        >
+        has historically been home to myriad peoples and cultures. In addition
+        to the various ancient peoples dispersed throughout what is now
+        modern-day Italy, the most predominant being the Indo-European Italic
+        peoples who gave the peninsula its name, beginning from the classical
+        era, Phoenicians and Carthaginians founded colonies mostly in insular
+        Italy
+    </p>
+    <flowbite-popover-content class="contents"
+        ><div
+            data-popover=""
+            id="popover-image"
+            role="tooltip"
+            class="text-body bg-neutral-primary-soft border-default shadow-xs invisible absolute z-10 inline-block w-96 rounded-lg border p-3 text-sm opacity-0 transition-opacity duration-300"
+        >
+            <div class="grid grid-cols-5">
+                <div class="pe-3 col-span-3">
+                    <div class="space-y-2">
+                        <h3 class="text-heading font-semibold">About Italy</h3>
+                        <p class="mb-2">
+                            Italy is located in the middle of the Mediterranean
+                            Sea, in Southern Europe it is also part of Western
+                            Europe.
+                        </p>
+                        <p>
+                            A unitary parliamentary republic with Rome as its
+                            capital and largest city.
+                        </p>
+                        <a
+                            href="#"
+                            class="text-fg-brand flex items-center font-medium hover:underline"
+                            data-popover-action="popover-image-action-1"
+                        >
+                            Read more
+                            <svg
+                                class="ms-1 h-4 w-4 rtl:rotate-180"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M19 12H5m14 0-4 4m4-4-4-4"
+                                ></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <img
+                    src="/docs/images/popovers/italy.png"
+                    class="col-span-2 h-full rounded"
+                    alt="Italy map"
+                />
+            </div>
+            <div data-popper-arrow=""></div></div></flowbite-popover-content
+></flowbite-popover>

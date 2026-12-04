@@ -27,12 +27,15 @@ import { createMegaMenuSimulation } from './docs-agent-mega-menu';
 import { createModalSimulation } from './docs-agent-modal';
 import { createNavbarSimulation } from './docs-agent-navbar';
 import { createPaginationSimulation } from './docs-agent-pagination';
+import { createPopoverSimulation } from './docs-agent-popover';
 export { createAgent } from '@ui-sdk/web/agent';
 export { createHighlighter } from './docs-agent-highlight';
 
 const wrapper = document.getElementById('exampleWrapper');
 if (wrapper) {
-    if (wrapper.dataset.agenticComponent === 'pagination') {
+    if (wrapper.dataset.agenticComponent === 'popover') {
+        window.simulateAgent = createPopoverSimulation(wrapper);
+    } else if (wrapper.dataset.agenticComponent === 'pagination') {
         window.simulateAgent = createPaginationSimulation(wrapper);
     } else if (wrapper.dataset.agenticComponent === 'navbar') {
         window.simulateAgent = createNavbarSimulation(wrapper);

@@ -21,7 +21,7 @@ Make sure that you have the Flowbite JavaScript included in your project to enab
 
 Initialize a new popover by adding the `data-popover-target="{elementId}"` data attribute to the trigger element where `elementId` is the id of the popover component.
 
-{{< example class="flex justify-center pt-32" github="components/popover.md" show_dark=true >}}
+{{< example class="flex justify-center pt-32" github="components/popover.md" show_dark=true agentic="popover/default" agentic_label="Default popover" >}}
 <button data-popover-target="popover-default" type="button" class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Default popover</button>
 
 <div data-popover id="popover-default" role="tooltip" class="absolute z-10 invisible inline-block w-64 text-sm text-body transition-opacity duration-300 bg-neutral-primary-soft border border-default rounded-base shadow-xs opacity-0">
@@ -39,7 +39,7 @@ Initialize a new popover by adding the `data-popover-target="{elementId}"` data 
 
 Use this example to show more information about a user profile when hovering over the trigger component.
 
-{{< example class="flex justify-center pt-60" github="components/popover.md" show_dark=true >}}
+{{< example class="flex justify-center pt-60" github="components/popover.md" show_dark=true agentic="popover/user-profile" agentic_label="User profile" >}}
 <button data-popover-target="popover-user-profile" type="button" class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">User profile</button>
 
 <div data-popover id="popover-user-profile" role="tooltip" class="absolute z-10 invisible inline-block w-64 text-sm text-body transition-opacity duration-300 bg-neutral-primary-soft border border-default rounded-base shadow-xs opacity-0">
@@ -82,7 +82,7 @@ Use this example to show more information about a user profile when hovering ove
 
 This example can be used to show more information about a company profile.
 
-{{< example class="flex justify-center pt-80" github="components/popover.md" disable_init_js=true show_dark=true >}}
+{{< example class="flex justify-center pt-80" github="components/popover.md" disable_init_js=true show_dark=true agentic="popover/company-profile" agentic_label="Company profile" >}}
 <button data-popover-target="popover-company-profile" type="button" class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Company profile</button>
 
 <div data-popover id="popover-company-profile" role="tooltip" class="absolute z-10 invisible inline-block w-80 text-sm text-body transition-opacity duration-300 bg-neutral-primary-soft border border-default rounded-base shadow-xs opacity-0">
@@ -157,7 +157,7 @@ This example can be used to show more information about a company profile.
 
 Use this example to trigger a popover component with detailed information and an image when hovering over a portion of highlighted text inspired by Wikipedia and other large news outlets.
 
-{{< example class="flex justify-center pt-72" github="components/popover.md" show_dark=true >}}
+{{< example class="flex justify-center pt-72" github="components/popover.md" show_dark=true agentic="popover/image" agentic_label="About Italy" >}}
 
 <p class="text-body">Due to its central geographic location in Southern Europe, <a href="#" class="text-fg-brand font-medium underline hover:no-underline" data-popover-target="popover-image">Italy</a> has historically been home to myriad peoples and cultures. In addition to the various ancient peoples dispersed throughout what is now modern-day Italy, the most predominant being the Indo-European Italic peoples who gave the peninsula its name, beginning from the classical era, Phoenicians and Carthaginians founded colonies mostly in insular Italy</p>
 <div data-popover id="popover-image" role="tooltip" class="absolute z-10 p-3 invisible inline-block text-sm text-body transition-opacity duration-300 bg-neutral-primary-soft border border-default rounded-lg shadow-xs opacity-0 w-96">
@@ -183,7 +183,7 @@ Use this example to trigger a popover component with detailed information and an
 
 Show helpful information inside a popover when hovering over a question mark button.
 
-{{< example class="pb-96" github="components/popover.md" show_dark=true >}}
+{{< example class="pb-96" github="components/popover.md" show_dark=true agentic="popover/description" agentic_label="Activity growth" >}}
 
 <p class="flex items-center text-sm text-body">This is just some informational text <button data-popover-target="popover-description" data-popover-placement="bottom-end" type="button"><svg class="w-4 h-4 text-body hover:text-heading ms-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.529 9.988a2.502 2.502 0 1 1 5 .191A2.441 2.441 0 0 1 12 12.582V14m-.01 3.008H12M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg><span class="sr-only">Show information</span></button></p>
 <div data-popover id="popover-description" role="tooltip" class="absolute z-10 p-3 invisible inline-block text-sm text-body transition-opacity duration-300 bg-neutral-primary-soft border border-default rounded-base shadow-xs opacity-0 w-72">
@@ -205,7 +205,7 @@ Show helpful information inside a popover when hovering over a question mark but
 
 Show a progress bar with details inside a popover when hovering over a settings button.
 
-{{< example class="flex justify-center pt-52" github="components/popover.md" show_dark=true >}}
+{{< example class="flex justify-center pt-52" github="components/popover.md" show_dark=true agentic="popover/progress" agentic_label="Available storage" >}}
 <button data-popover-target="popover-description" type="button" class="inline-flex items-center  text-white bg-brand hover:bg-brand-strong box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
     <svg class="w-4 h-4 me-1.5 -ms-0.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 6c0 1.657-3.134 3-7 3S5 7.657 5 6m14 0c0-1.657-3.134-3-7-3S5 4.343 5 6m14 0v6M5 6v6m0 0c0 1.657 3.134 3 7 3s7-1.343 7-3M5 12v6c0 1.657 3.134 3 7 3s7-1.343 7-3v-6"/></svg>
     Storage status
@@ -231,7 +231,7 @@ Show a progress bar with details inside a popover when hovering over a settings 
 
 Dynamically show the password strength progress when creating a new password positioned relative to the input element.
 
-{{< example github="components/popover.md" iframeHeight="480" show_dark=true >}}
+{{< example github="components/popover.md" iframeHeight="480" show_dark=true agentic="popover/password" agentic_label="Password requirements" >}}
 
 <form>
     <div class="mb-6">
@@ -283,7 +283,7 @@ Dynamically show the password strength progress when creating a new password pos
 
 Set the position of the popover component relative to the trigger element by using the `data-popover-placement="{top|right|bottom|left}"` data attribute and its values.
 
-{{< example class="flex flex-wrap justify-center py-24 space-x-4" github="components/popover.md" show_dark=true >}}
+{{< example class="flex flex-wrap justify-center py-24 gap-4" github="components/popover.md" show_dark=true agentic="popover/placement" agentic_label="Popover placement" >}}
 <button data-popover-target="popover-top" data-popover-placement="top" type="button" class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Top popover</button>
 
 <div data-popover id="popover-top" role="tooltip" class="absolute z-10 invisible inline-block w-64 text-sm text-body transition-opacity duration-300 bg-neutral-primary-soft border border-default rounded-base shadow-xs opacity-0">
@@ -331,7 +331,7 @@ Set the position of the popover component relative to the trigger element by usi
 
 Manually set the trigger event by adding the `data-popover-trigger="{hover|click}"` data attribute to the trigger element choosing between a hover or click event. By default it is set to `hover`.
 
-{{< example class="flex justify-center space-x-4 pt-32" github="components/popover.md" show_dark=true >}}
+{{< example class="flex justify-center gap-4 pt-32" github="components/popover.md" show_dark=true agentic="popover/triggering" agentic_label="Popover triggers" >}}
 <button data-popover-target="popover-hover" data-popover-trigger="hover" type="button" class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Hover popover</button>
 
 <div data-popover id="popover-hover" role="tooltip" class="absolute z-10 invisible inline-block w-64 text-sm text-body transition-opacity duration-300 bg-neutral-primary-soft border border-default rounded-base shadow-xs opacity-0">
@@ -361,7 +361,7 @@ Manually set the trigger event by adding the `data-popover-trigger="{hover|click
 
 Increase or decrease the default offset by adding the `data-popover-offset="{offset}"` data attribute where the value is an integer.
 
-{{< example class="flex justify-center pt-32" github="components/popover.md" show_dark=true >}}
+{{< example class="flex justify-center pt-32" github="components/popover.md" show_dark=true agentic="popover/offset" agentic_label="Popover offset" >}}
 <button data-popover-target="popover-offset" data-popover-offset="30" type="button" class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Offset popover</button>
 
 <div data-popover id="popover-offset" role="tooltip" class="absolute z-10 invisible inline-block w-64 text-sm text-body transition-opacity duration-300 bg-neutral-primary-soft border border-default rounded-base shadow-xs opacity-0">
@@ -379,7 +379,7 @@ Increase or decrease the default offset by adding the `data-popover-offset="{off
 
 Customize the animation of the popover component by using the utility classes from Tailwind CSS such as `transition-opacity` and `duration-{x}`.
 
-{{< example class="flex justify-center pt-32" github="components/popover.md" show_dark=true >}}
+{{< example class="flex justify-center pt-32" github="components/popover.md" show_dark=true agentic="popover/animation" agentic_label="Popover animation" >}}
 <button data-popover-target="popover-animation" type="button" class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Animated popover</button>
 
 <div data-popover id="popover-animation" role="tooltip" class="absolute z-10 invisible inline-block w-64 text-sm text-body transition-opacity duration-300 bg-neutral-primary-soft border border-default rounded-base shadow-xs opacity-0">
@@ -397,7 +397,7 @@ Customize the animation of the popover component by using the utility classes fr
 
 You can also disable the popover arrow by not including the `data-popper-arrow` element.
 
-{{< example class="flex justify-center pt-32" github="components/popover.md" show_dark=true >}}
+{{< example class="flex justify-center pt-32" github="components/popover.md" show_dark=true agentic="popover/no-arrow" agentic_label="Popover without arrow" >}}
 <button data-popover-target="popover-no-arrow" type="button" class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Default popover</button>
 
 <div data-popover id="popover-no-arrow" role="tooltip" class="absolute z-10 invisible inline-block w-64 text-sm text-body transition-opacity duration-300 bg-neutral-primary-soft border border-default rounded-base shadow-xs opacity-0">
@@ -409,6 +409,26 @@ You can also disable the popover arrow by not including the `data-popper-arrow` 
     </div>
 </div>
 {{< /example >}}
+
+## UI SDK integration
+
+Use UI SDK with Flowbite to make popovers available to AI agents. Agents can open popovers, read profile details and contextual information, and use links, buttons, and nested menus.
+
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The examples include a `flowbite-popover` adapter built with `definePrimitive` and `createParts`. It uses Flowbite's `Popover` class to keep the original positioning, arrows, transitions, and styles.
+
+Give each popover an accessible label and mark its trigger with `data-popover-toggle`. Use `flowbite-popover-content` for the content, `placement` and `offset` for positioning, and `trigger="hover"` or `trigger="click"` for mouse interaction. Hover popovers also open when their trigger receives keyboard focus. The company profile includes a `flowbite-dropdown` adapter for its nested menu.
+
+Connect `snapshot`, `query`, and `act` to your agent's tools. Query `flowbite-popover` and use `setOpen` to open or close it. Read a fresh snapshot for its content and available items, then call `activate` with an item's value. The password example exposes the password requirements without exposing the field's value.
+
+Listen for `openchange` and `action` on each popover to connect your application. These events include `event.detail.value` and `event.detail.source`, and can be canceled with `preventDefault()`. Set link destinations to your application's routes. Use the UI SDK markup in place of the standard Flowbite behavior attributes so one instance manages each popover.
 
 ## JavaScript behaviour
 

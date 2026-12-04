@@ -1,0 +1,101 @@
+<flowbite-editor
+    class="contents"
+    aria-label="Undo and redo"
+    data-plugin-example="wysiwyg/undo-and-redo"
+    ><div data-plugin-layout="" class="flex justify-center bg-neutral-primary">
+        <div
+            class="w-full bg-neutral-secondary-medium border border-default-medium rounded-base"
+        >
+            <div class="p-2 border-b border-default-medium">
+                <div class="flex flex-wrap items-center">
+                    <div
+                        class="flex items-center space-x-1 rtl:space-x-reverse flex-wrap"
+                    >
+                        <button
+                            id="toggleUndoButton"
+                            data-tooltip-target="tooltip-undo"
+                            type="button"
+                            class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                            data-plugin-control="control-1"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M3 9h13a5 5 0 0 1 0 10H7M3 9l4-4M3 9l4 4"
+                                ></path>
+                            </svg>
+                            <span class="sr-only">Undo</span>
+                        </button>
+                        <div
+                            id="tooltip-undo"
+                            role="tooltip"
+                            class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                        >
+                            Undo
+                            <div
+                                class="tooltip-arrow"
+                                data-popper-arrow=""
+                            ></div>
+                        </div>
+                        <button
+                            id="toggleRedoButton"
+                            data-tooltip-target="tooltip-redo"
+                            type="button"
+                            class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                            data-plugin-control="control-2"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M21 9H8a5 5 0 0 0 0 10h9m4-10-4-4m4 4-4 4"
+                                ></path>
+                            </svg>
+                            <span class="sr-only">Redo</span>
+                        </button>
+                        <div
+                            id="tooltip-redo"
+                            role="tooltip"
+                            class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                        >
+                            Redo
+                            <div
+                                class="tooltip-arrow"
+                                data-popper-arrow=""
+                            ></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="p-3 rounded-b-base bg-neutral-primary">
+                <label for="wysiwyg-history-example" class="sr-only"
+                    >Publish post</label
+                >
+                <div
+                    id="wysiwyg-history-example"
+                    class="block w-full px-0 text-sm text-body bg-neutral-primary border-0 focus:ring-0"
+                ></div>
+            </div>
+        </div></div
+></flowbite-editor>

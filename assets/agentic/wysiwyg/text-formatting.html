@@ -1,0 +1,979 @@
+<flowbite-editor
+    class="contents"
+    aria-label="Text formatting"
+    data-plugin-example="wysiwyg/text-formatting"
+    ><div data-plugin-layout="" class="flex justify-center bg-neutral-primary">
+        <div
+            class="w-full bg-neutral-secondary-medium border border-default-medium rounded-base"
+        >
+            <div class="p-2 border-b border-default-medium">
+                <div class="flex flex-wrap items-center">
+                    <div
+                        class="flex items-center space-x-1 rtl:space-x-reverse flex-wrap"
+                    >
+                        <button
+                            id="toggleBoldButton"
+                            data-tooltip-target="tooltip-bold"
+                            type="button"
+                            class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                            data-plugin-control="control-1"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M8 5h4.5a3.5 3.5 0 1 1 0 7H8m0-7v7m0-7H6m2 7h6.5a3.5 3.5 0 1 1 0 7H8m0-7v7m0 0H6"
+                                ></path>
+                            </svg>
+                            <span class="sr-only">Bold</span>
+                        </button>
+                        <div
+                            id="tooltip-bold"
+                            role="tooltip"
+                            class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                        >
+                            Toggle bold
+                            <div
+                                class="tooltip-arrow"
+                                data-popper-arrow=""
+                            ></div>
+                        </div>
+                        <button
+                            id="toggleItalicButton"
+                            data-tooltip-target="tooltip-italic"
+                            type="button"
+                            class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                            data-plugin-control="control-2"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="m8.874 19 6.143-14M6 19h6.33m-.66-14H18"
+                                ></path>
+                            </svg>
+                            <span class="sr-only">Italic</span>
+                        </button>
+                        <div
+                            id="tooltip-italic"
+                            role="tooltip"
+                            class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                        >
+                            Toggle italic
+                            <div
+                                class="tooltip-arrow"
+                                data-popper-arrow=""
+                            ></div>
+                        </div>
+                        <button
+                            id="toggleUnderlineButton"
+                            data-tooltip-target="tooltip-underline"
+                            type="button"
+                            class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                            data-plugin-control="control-3"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-width="2"
+                                    d="M6 19h12M8 5v9a4 4 0 0 0 8 0V5M6 5h4m4 0h4"
+                                ></path>
+                            </svg>
+                            <span class="sr-only">Underline</span>
+                        </button>
+                        <div
+                            id="tooltip-underline"
+                            role="tooltip"
+                            class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                        >
+                            Toggle underline
+                            <div
+                                class="tooltip-arrow"
+                                data-popper-arrow=""
+                            ></div>
+                        </div>
+                        <button
+                            id="toggleStrikeButton"
+                            data-tooltip-target="tooltip-strike"
+                            type="button"
+                            class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                            data-plugin-control="control-4"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M7 6.2V5h12v1.2M7 19h6m.2-14-1.677 6.523M9.6 19l1.029-4M5 5l6.523 6.523M19 19l-7.477-7.477"
+                                ></path>
+                            </svg>
+                            <span class="sr-only">Strike</span>
+                        </button>
+                        <div
+                            id="tooltip-strike"
+                            role="tooltip"
+                            class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                        >
+                            Toggle strike
+                            <div
+                                class="tooltip-arrow"
+                                data-popper-arrow=""
+                            ></div>
+                        </div>
+                        <button
+                            id="toggleSubscriptButton"
+                            data-tooltip-target="tooltip-subscript"
+                            type="button"
+                            class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                            data-plugin-control="control-5"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M20 20h-4v-.5c1.0989-1.0329 3.75-2.5 3.75-3.5v-1.0001c0-.5523-.4477-.9999-1-.9999H17c-.5522 0-1 .4477-1 1M4.00004 4l9.12206 11.3932m0-11.3932L4 15.3932"
+                                ></path>
+                            </svg>
+                            <span class="sr-only">Subscript</span>
+                        </button>
+                        <div
+                            id="tooltip-subscript"
+                            role="tooltip"
+                            class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                        >
+                            Toggle subscript
+                            <div
+                                class="tooltip-arrow"
+                                data-popper-arrow=""
+                            ></div>
+                        </div>
+                        <button
+                            id="toggleSuperscriptButton"
+                            data-tooltip-target="tooltip-superscript"
+                            type="button"
+                            class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                            data-plugin-control="control-6"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M20 10h-4v-.5C17.0989 8.46711 19.75 7 19.75 6V4.99989c0-.55228-.4477-.99989-1-.99989H17c-.5523 0-1 .44772-1 1M4 7.30341l9.1221 11.39319m0-11.39319L4 18.6966"
+                                ></path>
+                            </svg>
+                            <span class="sr-only">Superscript</span>
+                        </button>
+                        <div
+                            id="tooltip-superscript"
+                            role="tooltip"
+                            class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                        >
+                            Toggle superscript
+                            <div
+                                class="tooltip-arrow"
+                                data-popper-arrow=""
+                            ></div>
+                        </div>
+                        <button
+                            id="toggleHighlightButton"
+                            data-tooltip-target="tooltip-highlight"
+                            type="button"
+                            class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                            data-plugin-control="control-7"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-width="2"
+                                    d="M9 20H5.5c-.27614 0-.5-.2239-.5-.5v-3c0-.2761.22386-.5.5-.5h13c.2761 0 .5.2239.5.5v3c0 .2761-.2239.5-.5.5H18m-6-1 1.42 1.8933c.04.0534.12.0534.16 0L15 19m-7-6 3.9072-9.76789c.0335-.08381.1521-.08381.1856 0L16 13m-8 0H7m1 0h1.5m6.5 0h-1.5m1.5 0h1m-7-3.00001h4"
+                                ></path>
+                            </svg>
+                            <span class="sr-only">Highlight</span>
+                        </button>
+                        <div
+                            id="tooltip-highlight"
+                            role="tooltip"
+                            class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                        >
+                            Toggle highlight
+                            <div
+                                class="tooltip-arrow"
+                                data-popper-arrow=""
+                            ></div>
+                        </div>
+                        <button
+                            id="toggleCodeButton"
+                            type="button"
+                            data-tooltip-target="tooltip-code"
+                            class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                            data-plugin-control="control-8"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="m8 8-4 4 4 4m8 0 4-4-4-4m-2-3-4 14"
+                                ></path>
+                            </svg>
+                            <span class="sr-only">Code</span>
+                        </button>
+                        <div
+                            id="tooltip-code"
+                            role="tooltip"
+                            class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                        >
+                            Format code
+                            <div
+                                class="tooltip-arrow"
+                                data-popper-arrow=""
+                            ></div>
+                        </div>
+                        <button
+                            id="toggleTextSizeButton"
+                            data-dropdown-toggle="textSizeDropdown"
+                            type="button"
+                            data-tooltip-target="tooltip-text-size"
+                            class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                            data-plugin-control="control-9"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M3 6.2V5h11v1.2M8 5v14m-3 0h6m2-6.8V11h8v1.2M17 11v8m-1.5 0h3"
+                                ></path>
+                            </svg>
+                            <span class="sr-only">Text size</span>
+                        </button>
+                        <div
+                            id="tooltip-text-size"
+                            role="tooltip"
+                            class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                        >
+                            Text size
+                            <div
+                                class="tooltip-arrow"
+                                data-popper-arrow=""
+                            ></div>
+                        </div>
+                        <div
+                            id="textSizeDropdown"
+                            class="z-10 hidden bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-72"
+                        >
+                            <ul
+                                class="p-2 space-y-1 text-sm text-body font-medium"
+                                aria-labelledby="toggleTextSizeButton"
+                            >
+                                <li>
+                                    <button
+                                        data-text-size="16px"
+                                        type="button"
+                                        class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded text-sm"
+                                        data-plugin-control="control-10"
+                                    >
+                                        16px (Default)
+                                    </button>
+                                </li>
+                                <li>
+                                    <button
+                                        data-text-size="12px"
+                                        type="button"
+                                        class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded text-xs"
+                                        data-plugin-control="control-11"
+                                    >
+                                        12px (Tiny)
+                                    </button>
+                                </li>
+                                <li>
+                                    <button
+                                        data-text-size="14px"
+                                        type="button"
+                                        class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded text-sm"
+                                        data-plugin-control="control-12"
+                                    >
+                                        14px (Small)
+                                    </button>
+                                </li>
+                                <li>
+                                    <button
+                                        data-text-size="18px"
+                                        type="button"
+                                        class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded text-lg"
+                                        data-plugin-control="control-13"
+                                    >
+                                        18px (Lead)
+                                    </button>
+                                </li>
+                                <li>
+                                    <button
+                                        data-text-size="24px"
+                                        type="button"
+                                        class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded text-2xl"
+                                        data-plugin-control="control-14"
+                                    >
+                                        24px (Large)
+                                    </button>
+                                </li>
+                                <li>
+                                    <button
+                                        data-text-size="36px"
+                                        type="button"
+                                        class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded text-4xl"
+                                        data-plugin-control="control-15"
+                                    >
+                                        36px (Huge)
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                        <button
+                            id="toggleTextColorButton"
+                            data-dropdown-toggle="textColorDropdown"
+                            type="button"
+                            data-tooltip-target="tooltip-text-color"
+                            class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                            data-plugin-control="control-16"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-width="2"
+                                    d="m6.08169 15.9817 1.57292-4m-1.57292 4h-1.1m1.1 0h1.65m-.07708-4 2.72499-6.92967c.0368-.09379.1673-.09379.2042 0l2.725 6.92967m-5.65419 0h-.00607m.00607 0h5.65419m0 0 .6169 1.569m5.1104 4.453c0 1.1025-.8543 1.9963-1.908 1.9963s-1.908-.8938-1.908-1.9963c0-1.1026 1.908-4.1275 1.908-4.1275s1.908 3.0249 1.908 4.1275Z"
+                                ></path>
+                            </svg>
+                            <span class="sr-only">Text color</span>
+                        </button>
+                        <div
+                            id="tooltip-text-color"
+                            role="tooltip"
+                            class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                        >
+                            Text color
+                            <div
+                                class="tooltip-arrow"
+                                data-popper-arrow=""
+                            ></div>
+                        </div>
+                        <div
+                            id="textColorDropdown"
+                            class="z-10 hidden w-48 rounded-sm bg-neutral-primary-soft p-2 shadow-sm"
+                        >
+                            <div
+                                class="grid grid-cols-6 gap-2 group mb-3 items-center p-1.5 rounded hover:bg-neutral-tertiary"
+                            >
+                                <input
+                                    type="color"
+                                    id="color"
+                                    value="#e66465"
+                                    class="border-default-medium border bg-neutral-tertiary rounded p-px px-1 w-full h-8 col-span-3"
+                                    data-plugin-control="control-17"
+                                />
+                                <label
+                                    for="color"
+                                    class="text-body text-xs font-medium col-span-3 group-hover:text-heading"
+                                    >Pick a color</label
+                                >
+                            </div>
+                            <div class="grid grid-cols-6 gap-1 mb-3">
+                                <button
+                                    type="button"
+                                    data-hex-color="#1A56DB"
+                                    style="background-color: #1a56db"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-18"
+                                >
+                                    <span class="sr-only">Blue</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#0E9F6E"
+                                    style="background-color: #0e9f6e"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-19"
+                                >
+                                    <span class="sr-only">Green</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#FACA15"
+                                    style="background-color: #faca15"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-20"
+                                >
+                                    <span class="sr-only">Yellow</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#F05252"
+                                    style="background-color: #f05252"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-21"
+                                >
+                                    <span class="sr-only">Red</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#FF8A4C"
+                                    style="background-color: #ff8a4c"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-22"
+                                >
+                                    <span class="sr-only">Orange</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#0694A2"
+                                    style="background-color: #0694a2"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-23"
+                                >
+                                    <span class="sr-only">Teal</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#B4C6FC"
+                                    style="background-color: #b4c6fc"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-24"
+                                >
+                                    <span class="sr-only">Light indigo</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#8DA2FB"
+                                    style="background-color: #8da2fb"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-25"
+                                >
+                                    <span class="sr-only">Indigo</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#5145CD"
+                                    style="background-color: #5145cd"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-26"
+                                >
+                                    <span class="sr-only">Purple</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#771D1D"
+                                    style="background-color: #771d1d"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-27"
+                                >
+                                    <span class="sr-only">Brown</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#FCD9BD"
+                                    style="background-color: #fcd9bd"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-28"
+                                >
+                                    <span class="sr-only">Light orange</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#99154B"
+                                    style="background-color: #99154b"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-29"
+                                >
+                                    <span class="sr-only">Bordo</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#7E3AF2"
+                                    style="background-color: #7e3af2"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-30"
+                                >
+                                    <span class="sr-only">Dark Purple</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#CABFFD"
+                                    style="background-color: #cabffd"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-31"
+                                >
+                                    <span class="sr-only">Light</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#D61F69"
+                                    style="background-color: #d61f69"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-32"
+                                >
+                                    <span class="sr-only">Dark Pink</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#F8B4D9"
+                                    style="background-color: #f8b4d9"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-33"
+                                >
+                                    <span class="sr-only">Pink</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#F6C196"
+                                    style="background-color: #f6c196"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-34"
+                                >
+                                    <span class="sr-only">Cream</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#A4CAFE"
+                                    style="background-color: #a4cafe"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-35"
+                                >
+                                    <span class="sr-only">Light Blue</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#5145CD"
+                                    style="background-color: #5145cd"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-36"
+                                >
+                                    <span class="sr-only">Dark Blue</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#B43403"
+                                    style="background-color: #b43403"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-37"
+                                >
+                                    <span class="sr-only">Orange Brown</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#FCE96A"
+                                    style="background-color: #fce96a"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-38"
+                                >
+                                    <span class="sr-only">Light Yellow</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#1E429F"
+                                    style="background-color: #1e429f"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-39"
+                                >
+                                    <span class="sr-only">Navy Blue</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#768FFD"
+                                    style="background-color: #768ffd"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-40"
+                                >
+                                    <span class="sr-only">Light Purple</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#BCF0DA"
+                                    style="background-color: #bcf0da"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-41"
+                                >
+                                    <span class="sr-only">Light Green</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#EBF5FF"
+                                    style="background-color: #ebf5ff"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-42"
+                                >
+                                    <span class="sr-only">Sky Blue</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#16BDCA"
+                                    style="background-color: #16bdca"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-43"
+                                >
+                                    <span class="sr-only">Cyan</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#E74694"
+                                    style="background-color: #e74694"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-44"
+                                >
+                                    <span class="sr-only">Pink</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#83B0ED"
+                                    style="background-color: #83b0ed"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-45"
+                                >
+                                    <span class="sr-only">Darker Sky Blue</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#03543F"
+                                    style="background-color: #03543f"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-46"
+                                >
+                                    <span class="sr-only">Forest Green</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#111928"
+                                    style="background-color: #111928"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-47"
+                                >
+                                    <span class="sr-only">Black</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#4B5563"
+                                    style="background-color: #4b5563"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-48"
+                                >
+                                    <span class="sr-only">Stone</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#6B7280"
+                                    style="background-color: #6b7280"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-49"
+                                >
+                                    <span class="sr-only">Gray</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#D1D5DB"
+                                    style="background-color: #d1d5db"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-50"
+                                >
+                                    <span class="sr-only">Light Gray</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#F3F4F6"
+                                    style="background-color: #f3f4f6"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-51"
+                                >
+                                    <span class="sr-only">Cloud Gray</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#F3F4F6"
+                                    style="background-color: #f3f4f6"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-52"
+                                >
+                                    <span class="sr-only">Cloud Gray</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-hex-color="#F9FAFB"
+                                    style="background-color: #f9fafb"
+                                    class="w-6 h-6 rounded-md"
+                                    data-plugin-control="control-53"
+                                >
+                                    <span class="sr-only">Heaven Gray</span>
+                                </button>
+                            </div>
+                            <button
+                                type="button"
+                                id="reset-color"
+                                class="text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-xs px-3 py-1.5 focus:outline-none w-full"
+                                data-plugin-control="control-54"
+                            >
+                                Reset color
+                            </button>
+                        </div>
+                        <button
+                            id="toggleFontFamilyButton"
+                            data-dropdown-toggle="fontFamilyDropdown"
+                            type="button"
+                            data-tooltip-target="tooltip-font-family"
+                            class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                            data-plugin-control="control-55"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="m10.6 19 4.298-10.93a.11.11 0 0 1 .204 0L19.4 19m-8.8 0H9.5m1.1 0h1.65m7.15 0h-1.65m1.65 0h1.1m-7.7-3.985h4.4M3.021 16l1.567-3.985m0 0L7.32 5.07a.11.11 0 0 1 .205 0l2.503 6.945h-5.44Z"
+                                ></path>
+                            </svg>
+                            <span class="sr-only">Font family</span>
+                        </button>
+                        <div
+                            id="tooltip-font-family"
+                            role="tooltip"
+                            class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                        >
+                            Font Family
+                            <div
+                                class="tooltip-arrow"
+                                data-popper-arrow=""
+                            ></div>
+                        </div>
+                        <div
+                            id="fontFamilyDropdown"
+                            class="z-10 hidden bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-48"
+                        >
+                            <ul
+                                class="p-2 space-y-1 text-sm text-body font-medium"
+                                aria-labelledby="toggleFontFamilyButton"
+                            >
+                                <li>
+                                    <button
+                                        data-font-family="Inter, ui-sans-serif"
+                                        type="button"
+                                        class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded text-sm"
+                                        data-plugin-control="control-56"
+                                    >
+                                        Default
+                                    </button>
+                                </li>
+                                <li>
+                                    <button
+                                        data-font-family="Arial, sans-serif"
+                                        type="button"
+                                        class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded text-sm"
+                                        style="font-family: Arial, sans-serif"
+                                        data-plugin-control="control-57"
+                                    >
+                                        Arial
+                                    </button>
+                                </li>
+                                <li>
+                                    <button
+                                        data-font-family="'Courier New', monospace"
+                                        type="button"
+                                        class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded text-sm"
+                                        style="
+                                            font-family: 'Courier New',
+                                                monospace;
+                                        "
+                                        data-plugin-control="control-58"
+                                    >
+                                        Courier New
+                                    </button>
+                                </li>
+                                <li>
+                                    <button
+                                        data-font-family="Georgia, serif"
+                                        type="button"
+                                        class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded text-sm"
+                                        style="font-family: Georgia, serif"
+                                        data-plugin-control="control-59"
+                                    >
+                                        Georgia
+                                    </button>
+                                </li>
+                                <li>
+                                    <button
+                                        data-font-family="'Lucida Sans Unicode', sans-serif"
+                                        type="button"
+                                        class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded text-sm"
+                                        style="
+                                            font-family: 'Lucida Sans Unicode',
+                                                sans-serif;
+                                        "
+                                        data-plugin-control="control-60"
+                                    >
+                                        Lucida Sans Unicode
+                                    </button>
+                                </li>
+                                <li>
+                                    <button
+                                        data-font-family="Tahoma, sans-serif"
+                                        type="button"
+                                        class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded text-sm"
+                                        style="font-family: Tahoma, sans-serif"
+                                        data-plugin-control="control-61"
+                                    >
+                                        Tahoma
+                                    </button>
+                                </li>
+                                <li>
+                                    <button
+                                        data-font-family="'Times New Roman', serif;"
+                                        type="button"
+                                        class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded text-sm"
+                                        style="
+                                            font-family: 'Times New Roman',
+                                                serif;
+                                        "
+                                        data-plugin-control="control-62"
+                                    >
+                                        Times New Roman
+                                    </button>
+                                </li>
+                                <li>
+                                    <button
+                                        data-font-family="'Trebuchet MS', sans-serif"
+                                        type="button"
+                                        class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded text-sm"
+                                        style="
+                                            font-family: 'Trebuchet MS',
+                                                sans-serif;
+                                        "
+                                        data-plugin-control="control-63"
+                                    >
+                                        Trebuchet MS
+                                    </button>
+                                </li>
+                                <li>
+                                    <button
+                                        data-font-family="Verdana, sans-serif"
+                                        type="button"
+                                        class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded text-sm"
+                                        style="font-family: Verdana, sans-serif"
+                                        data-plugin-control="control-64"
+                                    >
+                                        Verdana
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="p-3 rounded-b-base bg-neutral-primary">
+                <label for="wysiwyg-text-example" class="sr-only"
+                    >Write comment</label
+                >
+                <div
+                    id="wysiwyg-text-example"
+                    class="block w-full px-0 text-sm text-body bg-neutral-primary border-0 focus:ring-0"
+                ></div>
+            </div>
+        </div></div
+></flowbite-editor>

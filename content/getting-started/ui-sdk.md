@@ -478,6 +478,72 @@ The following component pages include UI SDK integrations:
                 </th>
                 <td class="px-6 py-4">Read playback information, play and pause videos, seek, and change audio settings and playback speed</td>
             </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "plugins/wysiwyg" >}}" class="text-fg-brand hover:underline">WYSIWYG</a>
+                </th>
+                <td class="px-6 py-4">Read and edit text, apply formatting, and use editor toolbar controls</td>
+            </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "plugins/charts" >}}" class="text-fg-brand hover:underline">Charts</a>
+                </th>
+                <td class="px-6 py-4">Read chart data, toggle series, and select bars or pie and donut segments</td>
+            </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "plugins/datatables" >}}" class="text-fg-brand hover:underline">Datatables</a>
+                </th>
+                <td class="px-6 py-4">Read rows, search, filter, sort, change pages, and select supported rows</td>
+            </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "typography/headings" >}}" class="text-fg-brand hover:underline">Headings</a>
+                </th>
+                <td class="px-6 py-4">Read semantic content and descriptions, and activate available links or buttons</td>
+            </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "typography/paragraphs" >}}" class="text-fg-brand hover:underline">Paragraphs</a>
+                </th>
+                <td class="px-6 py-4">Read semantic content and descriptions, and activate available links or buttons</td>
+            </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "typography/blockquote" >}}" class="text-fg-brand hover:underline">Blockquote</a>
+                </th>
+                <td class="px-6 py-4">Read semantic content and descriptions, and activate available links or buttons</td>
+            </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "typography/images" >}}" class="text-fg-brand hover:underline">Images</a>
+                </th>
+                <td class="px-6 py-4">Read semantic content and descriptions, and activate available links or buttons</td>
+            </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "typography/lists" >}}" class="text-fg-brand hover:underline">Lists</a>
+                </th>
+                <td class="px-6 py-4">Read semantic content and descriptions, and activate available links or buttons</td>
+            </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "typography/links" >}}" class="text-fg-brand hover:underline">Links</a>
+                </th>
+                <td class="px-6 py-4">Read semantic content and descriptions, and activate available links or buttons</td>
+            </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "typography/text" >}}" class="text-fg-brand hover:underline">Text</a>
+                </th>
+                <td class="px-6 py-4">Read semantic content and descriptions, and activate available links or buttons</td>
+            </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "typography/hr" >}}" class="text-fg-brand hover:underline">Horizontal rules</a>
+                </th>
+                <td class="px-6 py-4">Read semantic content and descriptions, and activate available links or buttons</td>
+            </tr>
         </tbody>
     </table>
 </div>

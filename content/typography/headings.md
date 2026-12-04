@@ -19,7 +19,7 @@ At least one unique H1 tag should be available for each page on your website wit
 
 Use this example of a H1 heading in the context of a paragraph and CTA button for landing pages.
 
-{{< example class="text-center py-16" github="typography/headings.md" show_dark=true >}}
+{{< example class="text-center py-16" github="typography/headings.md" show_dark=true agentic="typography/headings/default-heading" agentic_label="headings: Default heading" >}}
 <h1 class="mb-4 text-4xl font-bold tracking-tight text-heading md:text-5xl lg:text-6xl">We invest in the world’s potential</h1>
 <p class="mb-6 text-lg font-normal text-body lg:text-xl sm:px-16 xl:px-48">Here at Flowbite we focus on markets where technology, innovation, and capital can unlock long-term value and drive economic growth.</p>
 <a href="#" class="inline-flex items-center text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-base px-5 py-3 focus:outline-none">Learn more</a>
@@ -29,7 +29,7 @@ Use this example of a H1 heading in the context of a paragraph and CTA button fo
 
 Use this example of a second-level H2 heading as the main subtitle for each section of your web page.
 
-{{< example class="py-16" github="typography/headings.md" show_dark=true >}}
+{{< example class="py-16" github="typography/headings.md" show_dark=true agentic="typography/headings/second-level-heading" agentic_label="headings: Second-level heading" >}}
 <h2 class="text-4xl font-bold">Payments tool for companies</h2>
 <p class="my-4 text-lg text-body">Start developing with an open-source library of over 450+ UI components, sections, and pages built with the utility classes from Tailwind CSS and designed in Figma.</p>
 <p class="mb-4 text-lg font-normal text-body">Deliver great service experiences fast - without the complexity of traditional ITSM solutions. Accelerate critical development work, eliminate toil, and deploy changes with ease.</p>
@@ -43,7 +43,7 @@ Use this example of a second-level H2 heading as the main subtitle for each sect
 
 Use this example to highlight a certain portion of the heading text with a different color.
 
-{{< example class="py-16" github="typography/headings.md" show_dark=true >}}
+{{< example class="py-16" github="typography/headings.md" show_dark=true agentic="typography/headings/highlighted-heading" agentic_label="headings: Highlighted heading" >}}
 <h1 class="mb-4 text-4xl font-bold tracking-tight text-heading md:text-5xl lg:text-6xl">Get back to growth with <span class="text-fg-brand">the world's #1</span> CRM.</h1>
 <p class="text-lg font-normal text-body lg:text-xl">Here at Flowbite we focus on markets where technology, innovation, and capital can unlock long-term value and drive economic growth.</p>
 {{< /example >}}
@@ -52,7 +52,7 @@ Use this example to highlight a certain portion of the heading text with a diffe
 
 This example can be used to mark one part of the heading text with a solid background for highlighting.
 
-{{< example class="py-16" github="typography/headings.md" show_dark=true >}}
+{{< example class="py-16" github="typography/headings.md" show_dark=true agentic="typography/headings/heading-mark" agentic_label="headings: Heading mark" >}}
 <h1 class="mb-4 text-4xl font-bold tracking-tight text-heading md:text-5xl lg:text-6xl">Regain <mark class="px-2 pb-0.5 text-white bg-brand rounded-base">control</mark> over your days</h1>
 <p class="text-lg font-normal text-body lg:text-xl">Here at Flowbite we focus on markets where technology, innovation, and capital can unlock long-term value and drive economic growth.</p>
 {{< /example >}}
@@ -61,7 +61,7 @@ This example can be used to mark one part of the heading text with a solid backg
 
 Use this example to highlight a portion of the heading text by using a gradient style.
 
-{{< example class="py-16" github="typography/headings.md" show_dark=true >}}
+{{< example class="py-16" github="typography/headings.md" show_dark=true agentic="typography/headings/heading-gradient" agentic_label="headings: Heading gradient" >}}
 <h1 class="mb-4 text-3xl font-bold text-heading md:text-5xl lg:text-6xl"><span class="text-transparent bg-clip-text bg-gradient-to-r to-emerald-600 from-sky-400">Better Data</span> Scalable AI.</h1>
 <p class="text-lg font-normal text-body lg:text-xl">Here at Flowbite we focus on markets where technology, innovation, and capital can unlock long-term value and drive economic growth.</p>
 {{< /example >}}
@@ -70,7 +70,7 @@ Use this example to highlight a portion of the heading text by using a gradient 
 
 Get started with this example to underline an important part of the heading component using the offset feature from Tailwind CSS.
 
-{{< example class="py-16" github="typography/headings.md" show_dark=true >}}
+{{< example class="py-16" github="typography/headings.md" show_dark=true agentic="typography/headings/heading-underline" agentic_label="headings: Heading underline" >}}
 <h1 class="mb-4 text-4xl font-bold tracking-tight text-heading md:text-5xl lg:text-6xl">We invest in the <span class="underline underline-offset-3 decoration-8 decoration-brand">world’s potential</span></h1>
 <p class="text-lg font-normal text-body lg:text-xl">Here at Flowbite we focus on markets where technology, innovation, and capital can unlock long-term value and drive economic growth.</p>
 {{< /example >}}
@@ -79,7 +79,7 @@ Get started with this example to underline an important part of the heading comp
 
 Get started with this example to position a breadcrumb component above the H1 heading component.
 
-{{< example class="py-8" github="typography/headings.md" show_dark=true >}}
+{{< example class="py-8" github="typography/headings.md" show_dark=true agentic="typography/headings/breadcrumb-context" agentic_label="headings: Breadcrumb context" >}}
 <nav class="flex mb-2.5" aria-label="Breadcrumb">
   <ol class="inline-flex items-center space-x-1 md:space-x-2 rtl:space-x-reverse">
     <li class="inline-flex items-center">
@@ -109,7 +109,7 @@ Get started with this example to position a breadcrumb component above the H1 he
 
 Use this example to show a badge component inside the heading text element as a secondary indicator.
 
-{{< example github="typography/headings.md" show_dark=true >}}
+{{< example github="typography/headings.md" show_dark=true agentic="typography/headings/badge-context" agentic_label="headings: Badge context" >}}
 <h1 class="text-heading flex items-center text-5xl font-bold tracking-tight">Flowbite <span class="inline-flex ms-3 px-2 py-1 ring-1 ring-inset ring-brand-subtle text-fg-brand-strong text-sm font-medium rounded bg-brand-softer">PRO</span></h1>
 {{< /example >}}
 
@@ -117,7 +117,7 @@ Use this example to show a badge component inside the heading text element as a 
 
 This example can be used to add a secondary text inside the main heading component.
 
-{{< example github="typography/headings.md" show_dark=true >}}
+{{< example github="typography/headings.md" show_dark=true agentic="typography/headings/secondary-text" agentic_label="headings: Secondary text" >}}
 <h1 class="text-5xl font-bold text-heading">Flowbite<small class="ms-2 font-medium text-body">This is secondary text</small></h1>
 {{< /example >}}
 
@@ -129,7 +129,7 @@ The heading component has six levels of importance starting from H1 which has to
 
 Use the H1 tag as the most important text element to indicate the title of your web page.
 
-{{< example github="typography/headings.md" show_dark=true >}}
+{{< example github="typography/headings.md" show_dark=true agentic="typography/headings/heading-one-h1" agentic_label="headings: Heading one (H1)" >}}
 <h1 class="text-5xl font-bold text-heading">Heading 1</h1>
 {{< /example >}}
 
@@ -137,7 +137,7 @@ Use the H1 tag as the most important text element to indicate the title of your 
 
 The H2 tag can be used as subtitles of the page's sections.
 
-{{< example github="typography/headings.md" show_dark=true >}}
+{{< example github="typography/headings.md" show_dark=true agentic="typography/headings/heading-two-h2" agentic_label="headings: Heading two (H2)" >}}
 <h2 class="text-4xl font-bold text-heading">Heading 2</h2>
 {{< /example >}}
 
@@ -145,7 +145,7 @@ The H2 tag can be used as subtitles of the page's sections.
 
 Use the H3 tags inside sections that already have a H2 available.
 
-{{< example github="typography/headings.md" show_dark=true >}}
+{{< example github="typography/headings.md" show_dark=true agentic="typography/headings/heading-three-h3" agentic_label="headings: Heading three (H3)" >}}
 <h3 class="text-3xl font-bold text-heading">Heading 3</h3>
 {{< /example >}}
 
@@ -153,7 +153,7 @@ Use the H3 tags inside sections that already have a H2 available.
 
 The H4 can be generally used after H2 and H3 tags are already present and you need a more in-depth hierarchy.
 
-{{< example github="typography/headings.md" show_dark=true >}}
+{{< example github="typography/headings.md" show_dark=true agentic="typography/headings/heading-four-h4" agentic_label="headings: Heading four (H4)" >}}
 <h4 class="text-2xl font-bold text-heading">Heading 4</h4>
 {{< /example >}}
 
@@ -161,7 +161,7 @@ The H4 can be generally used after H2 and H3 tags are already present and you ne
 
 The H5 tag is most often used in longer articles with other heading already available or in sidebars.
 
-{{< example github="typography/headings.md" show_dark=true >}}
+{{< example github="typography/headings.md" show_dark=true agentic="typography/headings/heading-five-h5" agentic_label="headings: Heading five (H5)" >}}
 <h5 class="text-xl font-bold text-heading">Heading 5</h5>
 {{< /example >}}
 
@@ -169,6 +169,22 @@ The H5 tag is most often used in longer articles with other heading already avai
 
 Using the H6 tag is quite rare because it means that you've already used all heading from H1 to H5, but you can still use it if you have a very complex article with lots of headings.
 
-{{< example github="typography/headings.md" show_dark=true >}}
+{{< example github="typography/headings.md" show_dark=true agentic="typography/headings/heading-six-h6" agentic_label="headings: Heading six (H6)" >}}
 <h6 class="text-lg font-bold text-heading">Heading 6</h6>
 {{< /example >}}
+
+## UI SDK integration
+
+Use [UI SDK](https://ui-sdk.dev/) with Flowbite to allow AI agents to read heading levels, section titles, and related links.
+
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The examples include a `flowbite-typography` adapter built with `definePrimitive` and `createParts`. Keep the wrapper labeled and preserve the native heading, paragraph, list, and image elements.
+
+Connect `snapshot`, `query`, and `act` to your agent’s tools. Read `value.blocks` for the content in document order and `value.images` for image descriptions. Use `activate(id)` with an enabled link or button from `value.links`. Set link destinations for your application and listen for the cancelable `action` event. The interaction source is available through `event.detail.source`.

@@ -30,7 +30,7 @@ export function initiateAgentPreview(element) {
         !['tables', 'timeline'].includes(markup.dataset.agenticComponent) &&
         Boolean(
             markup.content.querySelector(
-                'flowbite-alert, flowbite-dismissible-alert, ui-avatar, flowbite-badge, flowbite-dismissible-badge, ui-button, flowbite-banner, [data-bottom-navigation], flowbite-breadcrumb, flowbite-card, ui-carousel, flowbite-chat-bubble, flowbite-clipboard, flowbite-datepicker, flowbite-device-mockup, ui-input, ui-drawer, flowbite-dropdown, flowbite-footer, flowbite-form, flowbite-gallery-image, flowbite-indicator, flowbite-jumbotron, flowbite-kbd, flowbite-list-group, flowbite-mega-menu, flowbite-modal, flowbite-navbar, ui-pagination, flowbite-popover, ui-progress, flowbite-rating, flowbite-sidebar, flowbite-skeleton, flowbite-speed-dial'
+                'flowbite-alert, flowbite-dismissible-alert, ui-avatar, flowbite-badge, flowbite-dismissible-badge, ui-button, flowbite-banner, [data-bottom-navigation], flowbite-breadcrumb, flowbite-card, ui-carousel, flowbite-chat-bubble, flowbite-clipboard, flowbite-datepicker, flowbite-device-mockup, ui-input, ui-drawer, flowbite-dropdown, flowbite-footer, flowbite-form, flowbite-gallery-image, flowbite-indicator, flowbite-jumbotron, flowbite-kbd, flowbite-list-group, flowbite-mega-menu, flowbite-modal, flowbite-navbar, ui-pagination, flowbite-popover, ui-progress, flowbite-rating, flowbite-sidebar, flowbite-skeleton, flowbite-speed-dial, flowbite-typography, flowbite-editor, flowbite-chart, flowbite-datatable'
             )
         );
     iframe.dataset.agenticPreview = 'true';
@@ -58,7 +58,11 @@ export function initiateAgentPreview(element) {
     wrapper.dataset.agenticComponent = markup.dataset.agenticComponent;
     // These examples carry the original flex/grid/spacing classes in their
     // copied field group so they also work outside the documentation frame.
-    if (wrapper.querySelector('[data-form-controls-layout]'))
+    if (
+        wrapper.querySelector(
+            '[data-form-controls-layout], [data-typography-layout], [data-plugin-layout]'
+        )
+    )
         wrapper.removeAttribute('class');
     // The standard examples open popups for browsing. Prepare the isolated
     // agentic preview closed so its first interaction demonstrates opening,
@@ -72,6 +76,11 @@ export function initiateAgentPreview(element) {
     const layer = document.createElement('style');
     layer.textContent = '@layer ui-sdk;';
     document.head.prepend(layer);
+    if (markup.dataset.pluginRuntime) {
+        const plugin = document.createElement('script');
+        plugin.src = markup.dataset.pluginRuntime;
+        document.body.append(plugin);
+    }
     const runtime = document.createElement('script');
     runtime.src = markup.dataset.agenticRuntime;
     document.body.append(runtime);
@@ -209,6 +218,9 @@ export function initiateAgentPreview(element) {
         };
         const resize = new ResizeObserver(updateHeight);
         resize.observe(preview.getElementById('exampleWrapper'));
+        frame.contentWindow?.docsPluginReady
+            ?.then(updateHeight)
+            .catch(() => {});
         frame.addEventListener('docs:resize', updateHeight);
         updateHeight();
         const onResize = updateHeight;
@@ -280,6 +292,8 @@ export function initiateAgentPreview(element) {
                         throw new Error('The preview assets could not load.');
                     }
                     applyAppearance(preview);
+                    await incoming.contentWindow.docsPluginReady;
+                    await incoming.contentWindow.agenticPreviewReady;
                     if (markup.dataset.agenticComponent === 'qr-code') {
                         syncQRCodePreview(
                             preview,

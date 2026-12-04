@@ -15,6 +15,9 @@ COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-naviga
 
 FORMS = ['input-field', 'file-input', 'search-input', 'number-input', 'phone-input', 'select', 'textarea', 'timepicker', 'checkbox', 'radio', 'toggle', 'range', 'floating-label']
 
+TYPOGRAPHY = ['headings', 'paragraphs', 'blockquote', 'images', 'lists', 'links', 'text', 'hr']
+PLUGINS = ['wysiwyg', 'charts', 'datatables']
+
 class PageText(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -76,7 +79,7 @@ def check_output(project, output):
             assert code.strip() in parser.blocks, (slug, 'Incomplete code block', code[:60])
         markdown = (output / f'getting-started/{slug}/index.md').read_text()
         assert not re.search(r'\{\{[<%]', markdown), slug
-    for route in [f'components/{slug}' for slug in COMPONENTS] + [f'forms/{slug}' for slug in FORMS]:
+    for route in [f'components/{slug}' for slug in COMPONENTS] + [f'forms/{slug}' for slug in FORMS] + [f'typography/{slug}' for slug in TYPOGRAPHY] + [f'plugins/{slug}' for slug in PLUGINS]:
         slug = route.rsplit('/', 1)[-1]
         html = (output / f'{route}/index.html').read_text()
         assert not re.search(r'\{\{(?:<|&lt;)|(?:>|&gt;)\}\}|\ufffd', html), slug
@@ -95,7 +98,7 @@ def check_output(project, output):
         integration = re.sub(r'\{\{< code .*?\{\{< /code >\}\}', '', integration, flags=re.S)
         for paragraph in integration.strip().split('\n\n'):
             expected = re.sub(r'\[([^]]+)\]\([^)]*\)', r'\1', paragraph).replace('`', '')
-            assert normalize_text(expected) in text, (slug, 'Damaged integration paragraph', expected[:80])
+            assert normalize_text(expected) in text, (slug, 'Damaged integration paragraph', expected[:80], text[text.find('Select the UI SDK'):text.find('Select the UI SDK') + 240])
     sdk = (output / 'getting-started/ui-sdk/index.html').read_text()
     assert 'Introduction\n' in sdk
     assert 'to set up Tailwind CSS and Flowbite before continuing.' in sdk
@@ -827,6 +830,8 @@ def main():
             routes += [Path(f'components/{slug}/index.html') for slug in COMPONENTS]
             routes.append(Path('components/forms/index.html'))
             routes += [Path(f'forms/{slug}/index.html') for slug in FORMS]
+            routes += [Path(f'typography/{slug}/index.html') for slug in TYPOGRAPHY]
+            routes += [Path(f'plugins/{slug}/index.html') for slug in PLUGINS]
             routes.append(Path('plugins/datepicker/index.html'))
             routes += [Path(f'getting-started/{slug}/index.html') for slug in ['ui-sdk', 'mcp-ui', 'react', 'changelog']]
 
@@ -873,7 +878,7 @@ def main():
                 # by Hugo. Appending text cannot detect stale shortcode offsets.
                 for replacement in ['UI SDK (agentic code) tab', 'UI SDK tab']:
                     offset = len(log.read_text())
-                    for route in [f'components/{slug}' for slug in COMPONENTS] + [f'forms/{slug}' for slug in FORMS]:
+                    for route in [f'components/{slug}' for slug in COMPONENTS] + [f'forms/{slug}' for slug in FORMS] + [f'typography/{slug}' for slug in TYPOGRAPHY] + [f'plugins/{slug}' for slug in PLUGINS]:
                         target = project / f'content/{route}.md'
                         original = 'UI SDK tab' if 'agentic code' in replacement else 'UI SDK (agentic code) tab'
                         target.write_text(target.read_text().replace(original, replacement))

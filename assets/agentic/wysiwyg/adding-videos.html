@@ -1,0 +1,228 @@
+<flowbite-editor
+    class="contents"
+    aria-label="Adding videos"
+    data-plugin-example="wysiwyg/adding-videos"
+    ><div data-plugin-layout="" class="flex justify-center bg-neutral-primary">
+        <div
+            class="w-full bg-neutral-secondary-medium border border-default-medium rounded-base"
+        >
+            <div class="p-2 border-b border-default-medium">
+                <div class="flex items-center gap-2">
+                    <div
+                        class="flex items-center space-x-1 rtl:space-x-reverse flex-wrap"
+                    >
+                        <button
+                            id="addVideoButton"
+                            type="button"
+                            data-tooltip-target="tooltip-video"
+                            class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                            data-plugin-control="control-1"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M14 6H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1Zm7 11-6-2V9l6-2v10Z"
+                                ></path>
+                            </svg>
+                            <span class="sr-only">Add video</span>
+                        </button>
+                        <div
+                            id="tooltip-video"
+                            role="tooltip"
+                            class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                        >
+                            Add video
+                            <div
+                                class="tooltip-arrow"
+                                data-popper-arrow=""
+                            ></div>
+                        </div>
+                        <button
+                            type="button"
+                            data-tooltip-target="tooltip-advanced-video"
+                            data-modal-target="advanced-video-modal"
+                            data-modal-toggle="advanced-video-modal"
+                            class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                            data-plugin-control="control-2"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M10 3v4a1 1 0 0 1-1 1H5m14-4v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7.914a1 1 0 0 1 .293-.707l3.914-3.914A1 1 0 0 1 9.914 3H18a1 1 0 0 1 1 1ZM9 12h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Zm5.697 2.395v-.733l1.269-1.219v2.984l-1.268-1.032Z"
+                                ></path>
+                            </svg>
+                            <span class="sr-only">Insert advanced video</span>
+                        </button>
+                        <div
+                            id="tooltip-advanced-video"
+                            role="tooltip"
+                            class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                        >
+                            Video with settings
+                            <div
+                                class="tooltip-arrow"
+                                data-popper-arrow=""
+                            ></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="p-3 rounded-b-base bg-neutral-primary">
+                <label for="wysiwyg-video-example" class="sr-only"
+                    >Publish post</label
+                >
+                <div
+                    id="wysiwyg-video-example"
+                    class="block w-full px-0 text-sm text-body bg-neutral-primary border-0 focus:ring-0"
+                ></div>
+            </div>
+        </div>
+
+        <!-- Main modal -->
+        <div
+            id="advanced-video-modal"
+            tabindex="-1"
+            aria-hidden="true"
+            class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full"
+        >
+            <div class="relative p-4 w-full max-w-sm max-h-full">
+                <!-- Modal content -->
+                <div
+                    class="relative bg-neutral-primary-soft border border-default rounded-base shadow-sm p-4 md:p-6"
+                >
+                    <!-- Modal header -->
+                    <div
+                        class="flex items-center justify-between border-b border-default pb-4 md:pb-5"
+                    >
+                        <h3 class="text-lg font-medium text-heading">
+                            Insert advanced video
+                        </h3>
+                        <button
+                            type="button"
+                            class="text-body bg-transparent hover:bg-neutral-tertiary hover:text-heading rounded-base text-sm w-9 h-9 ms-auto inline-flex justify-center items-center"
+                            data-modal-hide="advanced-video-modal"
+                            data-plugin-control="control-3"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M6 18 17.94 6M18 18 6.06 6"
+                                ></path>
+                            </svg>
+                            <span class="sr-only">Close modal</span>
+                        </button>
+                    </div>
+                    <!-- Modal body -->
+                    <form id="advancedVideoForm" action="#">
+                        <div class="grid gap-4 grid-cols-2 py-4 md:py-6">
+                            <div class="col-span-2">
+                                <label
+                                    for="video-url"
+                                    class="block mb-2.5 text-sm font-medium text-heading"
+                                    >Youtube URL</label
+                                >
+                                <input
+                                    type="text"
+                                    name="video-url"
+                                    id="video-url"
+                                    class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                                    placeholder="https://www.youtube.com/watch?v=KaLxCiilHns"
+                                    required=""
+                                    data-plugin-control="control-4"
+                                />
+                            </div>
+                            <div class="col-span-2 md:col-span-1">
+                                <label
+                                    for="video-width"
+                                    class="block mb-2.5 text-sm font-medium text-heading"
+                                    >Video width</label
+                                >
+                                <input
+                                    type="text"
+                                    name="video-width"
+                                    id="video-width"
+                                    class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                                    placeholder=""
+                                    required=""
+                                    data-plugin-control="control-5"
+                                />
+                            </div>
+                            <div class="col-span-2 md:col-span-1">
+                                <label
+                                    for="video-height"
+                                    class="block mb-2.5 text-sm font-medium text-heading"
+                                    >Video height</label
+                                >
+                                <input
+                                    type="text"
+                                    name="video-height"
+                                    id="video-height"
+                                    class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                                    placeholder=""
+                                    required=""
+                                    data-plugin-control="control-6"
+                                />
+                            </div>
+                        </div>
+                        <button
+                            type="submit"
+                            class="w-full inline-flex items-center justify-center text-white bg-brand hover:bg-brand-strong box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none"
+                            data-plugin-control="control-7"
+                        >
+                            <svg
+                                class="w-4 h-4 me-1.5 -ms-0.5"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M5 12h14m-7 7V5"
+                                ></path>
+                            </svg>
+                            Add video
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div></flowbite-editor
+>

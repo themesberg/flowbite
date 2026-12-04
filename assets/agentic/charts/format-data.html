@@ -1,0 +1,148 @@
+<flowbite-chart
+    class="contents"
+    aria-label="Format data"
+    data-plugin-example="charts/format-data"
+    ><div data-plugin-layout="" class="flex justify-center bg-neutral-primary">
+        <div
+            class="max-w-sm w-full bg-neutral-primary-soft border border-default rounded-base shadow-xs p-4 md:p-6"
+        >
+            <div class="flex justify-between">
+                <div>
+                    <h5 class="text-2xl font-bold text-heading">$12,423</h5>
+                    <p class="text-body">Sales this week</p>
+                </div>
+                <div
+                    class="flex items-center px-2.5 py-0.5 font-medium text-fg-success text-center"
+                >
+                    <svg
+                        class="w-5 h-5"
+                        aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M12 6v13m0-13 4 4m-4-4-4 4"
+                        ></path>
+                    </svg>
+                    12%
+                </div>
+            </div>
+            <div id="main-chart" class="py-4 md:py-6"></div>
+            <div
+                class="grid grid-cols-1 items-center border-light border-t justify-between"
+            >
+                <div class="flex justify-between items-center pt-4 md:pt-6">
+                    <!-- Button -->
+                    <button
+                        id="dropdownLastDays14Button"
+                        data-dropdown-toggle="LastDays14dropdown"
+                        data-dropdown-placement="bottom"
+                        class="text-sm font-medium text-body hover:text-heading text-center inline-flex items-center"
+                        type="button"
+                        data-plugin-control="control-1"
+                    >
+                        Last 7 days
+                        <svg
+                            class="w-4 h-4 ms-1.5"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="m19 9-7 7-7-7"
+                            ></path>
+                        </svg>
+                    </button>
+                    <!-- Dropdown menu -->
+                    <div
+                        id="LastDays14dropdown"
+                        class="z-10 hidden bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-44"
+                    >
+                        <ul
+                            class="p-2 text-sm text-body font-medium"
+                            aria-labelledby="dropdownLastDays14Button"
+                        >
+                            <li>
+                                <a
+                                    href="#"
+                                    class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"
+                                    data-plugin-control="control-2"
+                                    >Yesterday</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="#"
+                                    class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"
+                                    data-plugin-control="control-3"
+                                    >Today</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="#"
+                                    class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"
+                                    data-plugin-control="control-4"
+                                    >Last 7 days</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="#"
+                                    class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"
+                                    data-plugin-control="control-5"
+                                    >Last 30 days</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="#"
+                                    class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"
+                                    data-plugin-control="control-6"
+                                    >Last 90 days</a
+                                >
+                            </li>
+                        </ul>
+                    </div>
+                    <a
+                        href="#"
+                        class="inline-flex items-center text-fg-brand bg-transparent box-border border border-transparent hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-base text-sm px-3 py-2 focus:outline-none"
+                        data-plugin-control="control-7"
+                    >
+                        Progress report
+                        <svg
+                            class="w-4 h-4 ms-1.5 -me-0.5 rtl:rotate-180"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M19 12H5m14 0-4 4m4-4-4-4"
+                            ></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div></div
+></flowbite-chart>

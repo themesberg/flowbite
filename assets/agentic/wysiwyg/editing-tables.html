@@ -1,0 +1,780 @@
+<flowbite-editor
+    class="contents"
+    aria-label="Editing tables"
+    data-plugin-example="wysiwyg/editing-tables"
+    ><div data-plugin-layout="" class="flex justify-center bg-neutral-primary">
+        <div
+            class="w-full bg-neutral-secondary-medium border border-default-medium rounded-base"
+        >
+            <div class="p-2 border-b border-default-medium">
+                <div class="flex items-center gap-2">
+                    <div
+                        class="flex items-center space-x-1 rtl:space-x-reverse flex-wrap"
+                    >
+                        <button
+                            id="addTableButton"
+                            type="button"
+                            data-tooltip-target="tooltip-table"
+                            class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                            data-plugin-control="control-1"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M3 15v3c0 .5523.44772 1 1 1h10.5M3 15v-4m0 4h11M3 11V6c0-.55228.44772-1 1-1h16c.5523 0 1 .44772 1 1v5M3 11h18m0 0v1M8 11v8m4-8v8m4-8v2m1 4h2m0 0h2m-2 0v2m0-2v-2"
+                                ></path>
+                            </svg>
+                            <span class="sr-only">Add table</span>
+                        </button>
+                        <div
+                            id="tooltip-table"
+                            role="tooltip"
+                            class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                        >
+                            Add table
+                            <div
+                                class="tooltip-arrow"
+                                data-popper-arrow=""
+                            ></div>
+                        </div>
+                        <button
+                            id="deleteTableButton"
+                            type="button"
+                            data-tooltip-target="tooltip-delete-table"
+                            class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                            data-plugin-control="control-2"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M3 15.5v3c0 .5523.44772 1 1 1h10.5M3 15.5v-4m0 4h11m-11-4v-5c0-.55228.44772-1 1-1h16c.5523 0 1 .44772 1 1v5m-18 0h18m0 0v1m-13-1v8m4-8v8m4-8v2m1.8956 5.9528 1.5047-1.5047m0 0 1.5048-1.5048m-1.5048 1.5048 1.4605 1.4604m-1.4605-1.4604-1.4604-1.4605"
+                                ></path>
+                            </svg>
+                            <span class="sr-only">Delete table</span>
+                        </button>
+                        <div
+                            id="tooltip-delete-table"
+                            role="tooltip"
+                            class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                        >
+                            Delete table
+                            <div
+                                class="tooltip-arrow"
+                                data-popper-arrow=""
+                            ></div>
+                        </div>
+                        <div class="px-1">
+                            <span
+                                class="block w-px h-4 bg-neutral-quaternary"
+                            ></span>
+                        </div>
+                        <button
+                            id="addColumnBeforeButton"
+                            type="button"
+                            data-tooltip-target="tooltip-add-column-before"
+                            class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                            data-plugin-control="control-3"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M15 5.5v14m-8-7h2m0 0h2m-2 0v2m0-2v-2m12 1h-6m6 4h-6m-11 4h16c.5523 0 1-.4477 1-1v-12c0-.55228-.4477-1-1-1H4c-.55228 0-1 .44772-1 1v12c0 .5523.44772 1 1 1Z"
+                                ></path>
+                            </svg>
+                            <span class="sr-only">Add column before</span>
+                        </button>
+                        <div
+                            id="tooltip-add-column-before"
+                            role="tooltip"
+                            class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                        >
+                            Add column before
+                            <div
+                                class="tooltip-arrow"
+                                data-popper-arrow=""
+                            ></div>
+                        </div>
+                        <button
+                            id="addColumnAfterButton"
+                            type="button"
+                            data-tooltip-target="tooltip-add-column-after"
+                            class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                            data-plugin-control="control-4"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M9 5.5v14m8-7h-2m0 0h-2m2 0v2m0-2v-2m-12 1h6m-6 4h6m11 4H4c-.55228 0-1-.4477-1-1v-12c0-.55228.44772-1 1-1h16c.5523 0 1 .44772 1 1v12c0 .5523-.4477 1-1 1Z"
+                                ></path>
+                            </svg>
+                            <span class="sr-only">Add column after</span>
+                        </button>
+                        <div
+                            id="tooltip-add-column-after"
+                            role="tooltip"
+                            class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                        >
+                            Add column after
+                            <div
+                                class="tooltip-arrow"
+                                data-popper-arrow=""
+                            ></div>
+                        </div>
+                        <button
+                            id="removeColumnButton"
+                            type="button"
+                            data-tooltip-target="tooltip-remove-column"
+                            class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                            data-plugin-control="control-5"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M9 5.5v14m-6-8h6m-6 4h6m4.5061-1.4939L15.0123 12.5m0 0 1.5061-1.5061M15.0123 12.5l1.5061 1.5061M15.0123 12.5l-1.5062-1.5061M20 19.5H4c-.55228 0-1-.4477-1-1v-12c0-.55228.44772-1 1-1h16c.5523 0 1 .44772 1 1v12c0 .5523-.4477 1-1 1Z"
+                                ></path>
+                            </svg>
+                            <span class="sr-only">Remove column</span>
+                        </button>
+                        <div
+                            id="tooltip-remove-column"
+                            role="tooltip"
+                            class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                        >
+                            Remove column
+                            <div
+                                class="tooltip-arrow"
+                                data-popper-arrow=""
+                            ></div>
+                        </div>
+                        <div class="px-1">
+                            <span
+                                class="block w-px h-4 bg-neutral-quaternary"
+                            ></span>
+                        </div>
+                        <button
+                            id="addRowBeforeButton"
+                            type="button"
+                            data-tooltip-target="tooltip-add-row-before"
+                            class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                            data-plugin-control="control-6"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M3 15.5v3c0 .5523.44772 1 1 1h16c.5523 0 1-.4477 1-1v-3m-18 0v-9c0-.55228.44772-1 1-1h16c.5523 0 1 .44772 1 1v9m-18 0h18m-13 0v4m4-4v4m4-4v4m-6-9h2m0 0h2m-2 0v2m0-2v-2"
+                                ></path>
+                            </svg>
+                            <span class="sr-only">Add row before</span>
+                        </button>
+                        <div
+                            id="tooltip-add-row-before"
+                            role="tooltip"
+                            class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                        >
+                            Add row before
+                            <div
+                                class="tooltip-arrow"
+                                data-popper-arrow=""
+                            ></div>
+                        </div>
+                        <button
+                            id="addRowAfterButton"
+                            type="button"
+                            data-tooltip-target="tooltip-add-row-after"
+                            class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                            data-plugin-control="control-7"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M3 9.5v-3c0-.55228.44772-1 1-1h16c.5523 0 1 .44771 1 1v3m-18 0v9c0 .5523.44772 1 1 1h16c.5523 0 1-.4477 1-1v-9m-18 0h18m-13 0v-4m4 4v-4m4 4v-4m-6 9h2m0 0h2m-2 0v-2m0 2v2"
+                                ></path>
+                            </svg>
+                            <span class="sr-only">Add row after</span>
+                        </button>
+                        <div
+                            id="tooltip-add-row-after"
+                            role="tooltip"
+                            class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                        >
+                            Add row after
+                            <div
+                                class="tooltip-arrow"
+                                data-popper-arrow=""
+                            ></div>
+                        </div>
+                        <button
+                            id="removeRowButton"
+                            type="button"
+                            data-tooltip-target="tooltip-remove-row"
+                            class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                            data-plugin-control="control-8"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M3 15.5v3c0 .5523.44772 1 1 1h16c.5523 0 1-.4477 1-1v-3m-18 0v-9c0-.55228.44772-1 1-1h16c.5523 0 1 .44772 1 1v9m-18 0h18m-13 0v4m4-4v4m4-4v4m-5.5061-7.4939L12 10.5m0 0 1.5061-1.50614M12 10.5l1.5061 1.5061M12 10.5l-1.5061-1.50614"
+                                ></path>
+                            </svg>
+                            <span class="sr-only">Remove row</span>
+                        </button>
+                        <div
+                            id="tooltip-remove-row"
+                            role="tooltip"
+                            class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                        >
+                            Remove row
+                            <div
+                                class="tooltip-arrow"
+                                data-popper-arrow=""
+                            ></div>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="flex items-center space-x-1 rtl:space-x-reverse flex-wrap"
+                >
+                    <button
+                        id="mergeCellsButton"
+                        type="button"
+                        data-tooltip-target="tooltip-merge-cells"
+                        class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                        data-plugin-control="control-9"
+                    >
+                        <svg
+                            class="w-5 h-5"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M10 18.5v2H4v-16h6v2m4 12v2h6v-16h-6v2m-6.49543 8.4954L10 12.5m0 0-2.49543-2.4954M10 12.5H4.05191m12.50199 2.5539L14 12.5m0 0 2.5539-2.55392M14 12.5h5.8319"
+                            ></path>
+                        </svg>
+                        <span class="sr-only">Merge cells</span>
+                    </button>
+                    <div
+                        id="tooltip-merge-cells"
+                        role="tooltip"
+                        class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                    >
+                        Merge cells
+                        <div class="tooltip-arrow" data-popper-arrow=""></div>
+                    </div>
+                    <button
+                        id="splitCellsButton"
+                        type="button"
+                        data-tooltip-target="tooltip-split-cells"
+                        class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                        data-plugin-control="control-10"
+                    >
+                        <svg
+                            class="h-5 w-5"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M4 18.5v2h6v-16H4v2m16 12v2h-6v-16h6v2M6.49545 14.9954 4.00003 12.5m0 0 2.49542-2.4954M4.00003 12.5h5.94809m7.49798 2.5539L20 12.5m0 0-2.5539-2.55392M20 12.5h-5.8319"
+                            ></path>
+                        </svg>
+                        <span class="sr-only">Split cells</span>
+                    </button>
+                    <div
+                        id="tooltip-split-cells"
+                        role="tooltip"
+                        class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                    >
+                        Split cells
+                        <div class="tooltip-arrow" data-popper-arrow=""></div>
+                    </div>
+                    <button
+                        id="mergeOrSplitButton"
+                        type="button"
+                        data-tooltip-target="tooltip-merge-or-split"
+                        class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                        data-plugin-control="control-11"
+                    >
+                        <svg
+                            class="w-5 h-5"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M18.5045 14.9954 21 12.5m0 0-2.4955-2.4954M21 12.5h-5.9481m-9.49798 2.5539L3 12.5m0 0 2.55392-2.55392M3 12.5h5.83192m.16807 7v-14H15v14H8.99999Z"
+                            ></path>
+                        </svg>
+                        <span class="sr-only">Merge or split</span>
+                    </button>
+                    <div
+                        id="tooltip-merge-or-split"
+                        role="tooltip"
+                        class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                    >
+                        Merge or split
+                        <div class="tooltip-arrow" data-popper-arrow=""></div>
+                    </div>
+                    <div class="px-1">
+                        <span
+                            class="block w-px h-4 bg-neutral-quaternary"
+                        ></span>
+                    </div>
+                    <button
+                        id="toggleHeaderColumnButton"
+                        type="button"
+                        data-tooltip-target="tooltip-toggle-header-column"
+                        class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                        data-plugin-control="control-12"
+                    >
+                        <svg
+                            class="w-5 h-5"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M15 5.5v14m6-8h-6m6 4h-6m-9-3h1.99093M4 19.5h16c.5523 0 1-.4477 1-1v-12c0-.55228-.4477-1-1-1H4c-.55228 0-1 .44772-1 1v12c0 .5523.44772 1 1 1Zm8-7c0 1.1046-.8954 2-2 2-1.10457 0-2-.8954-2-2s.89543-2 2-2c1.1046 0 2 .8954 2 2Z"
+                            ></path>
+                        </svg>
+                        <span class="sr-only">Toggle header column</span>
+                    </button>
+                    <div
+                        id="tooltip-toggle-header-column"
+                        role="tooltip"
+                        class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                    >
+                        Toggle header column
+                        <div class="tooltip-arrow" data-popper-arrow=""></div>
+                    </div>
+                    <button
+                        id="toggleHeaderRowButton"
+                        type="button"
+                        data-tooltip-target="tooltip-toggle-header-row"
+                        class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                        data-plugin-control="control-13"
+                    >
+                        <svg
+                            class="w-5 h-5"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M3 15.5v3c0 .5523.44772 1 1 1h16c.5523 0 1-.4477 1-1v-3m-18 0v-9c0-.55228.44772-1 1-1h16c.5523 0 1 .44772 1 1v9m-18 0h18m-13 0v4m4-4v4m4-4v4m-7-9h1.9909M15 10.5c0 1.1046-.8954 2-2 2s-2-.8954-2-2c0-1.10457.8954-2 2-2s2 .89543 2 2Z"
+                            ></path>
+                        </svg>
+                        <span class="sr-only">Toggle header row</span>
+                    </button>
+                    <div
+                        id="tooltip-toggle-header-row"
+                        role="tooltip"
+                        class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                    >
+                        Toggle header row
+                        <div class="tooltip-arrow" data-popper-arrow=""></div>
+                    </div>
+                    <button
+                        id="toggleHeaderCellButton"
+                        type="button"
+                        data-tooltip-target="tooltip-toggle-header-cell"
+                        class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                        data-plugin-control="control-14"
+                    >
+                        <svg
+                            class="w-5 h-5"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M3 15.5v3c0 .5523.44772 1 1 1h16c.5523 0 1-.4477 1-1v-3m-18 0v-9c0-.55228.44772-1 1-1h16c.5523 0 1 .44772 1 1v9m-18 0h18m-13 0v4m4-4v4m4-4v4m-7-9h1.9909M15 10.5c0 1.1046-.8954 2-2 2s-2-.8954-2-2c0-1.10457.8954-2 2-2s2 .89543 2 2Z"
+                            ></path>
+                        </svg>
+                        <span class="sr-only">Toggle header cell</span>
+                    </button>
+                    <div
+                        id="tooltip-toggle-header-cell"
+                        role="tooltip"
+                        class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                    >
+                        Toggle header cell
+                        <div class="tooltip-arrow" data-popper-arrow=""></div>
+                    </div>
+                    <button
+                        data-modal-toggle="cell-attribute-modal"
+                        data-modal-target="cell-attribute-modal"
+                        type="button"
+                        data-tooltip-target="tooltip-add-cell-attribute"
+                        class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                        data-plugin-control="control-15"
+                    >
+                        <svg
+                            class="w-5 h-5"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M3 15.5v3c0 .5523.44772 1 1 1h8v-8m-9 4v-4m0 4h9m-9-4v-5c0-.55228.44772-1 1-1h16c.5523 0 1 .44772 1 1v4m-18 1h11m6.25 5c0 1.2426-1.0073 2.25-2.25 2.25m2.25-2.25c0-1.2426-1.0073-2.25-2.25-2.25m2.25 2.25H21m-3 2.25c-1.2426 0-2.25-1.0074-2.25-2.25M18 18.75v.75m-2.25-3c0-1.2426 1.0074-2.25 2.25-2.25m-2.25 2.25H15m3-2.25v-.75m-1.591 1.409-.5303-.5303m4.2426 4.2426-.5303-.5303m-3.182 0-.5303.5303m4.2426-4.2426-.5303.5303"
+                            ></path>
+                        </svg>
+                        <span class="sr-only">Add cell attribute</span>
+                    </button>
+                    <div
+                        id="tooltip-add-cell-attribute"
+                        role="tooltip"
+                        class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                    >
+                        Add cell attribute
+                        <div class="tooltip-arrow" data-popper-arrow=""></div>
+                    </div>
+                    <div class="px-1">
+                        <span class="block w-px h-4 bg-neutral-tertiary"></span>
+                    </div>
+                    <button
+                        id="fixTablesButton"
+                        type="button"
+                        data-tooltip-target="tooltip-fix-tables"
+                        class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                        data-plugin-control="control-16"
+                    >
+                        <svg
+                            class="w-5 h-5"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M3 15.5v3c0 .5523.44772 1 1 1h4v-4m-5 0v-4m0 4h5m-5-4v-5c0-.55228.44772-1 1-1h16c.5523 0 1 .44772 1 1v1.98935M3 11.5h5v4m9.4708 4.1718-.8696-1.4388-2.8164-.235-2.573-4.2573 1.4873-2.8362 1.4441 2.3893c.3865.6396 1.2183.8447 1.8579.4582.6396-.3866.8447-1.2184.4582-1.858l-1.444-2.38925h3.1353l2.6101 4.27715-1.0713 2.5847.8695 1.4388"
+                            ></path>
+                        </svg>
+                        <span class="sr-only">Fix tables</span>
+                    </button>
+                    <div
+                        id="tooltip-fix-tables"
+                        role="tooltip"
+                        class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                    >
+                        Fix tables
+                        <div class="tooltip-arrow" data-popper-arrow=""></div>
+                    </div>
+                    <button
+                        id="previousCellButton"
+                        type="button"
+                        data-tooltip-target="tooltip-previous-cell"
+                        class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                        data-plugin-control="control-17"
+                    >
+                        <svg
+                            class="w-5 h-5"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M3 15.5v3c0 .5523.44772 1 1 1h9.5M3 15.5v-4m0 4h9m-9-4v-5c0-.55228.44772-1 1-1h16c.5523 0 1 .44772 1 1v5H3Zm5 0v8m4-8v8m5.9001-1.0999L16 16.5m0 0 1.9001-1.9001M16 16.5h5"
+                            ></path>
+                        </svg>
+                        <span class="sr-only">Previous cell</span>
+                    </button>
+                    <div
+                        id="tooltip-previous-cell"
+                        role="tooltip"
+                        class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                    >
+                        Previous cell
+                        <div class="tooltip-arrow" data-popper-arrow=""></div>
+                    </div>
+                    <button
+                        id="nextCellButton"
+                        type="button"
+                        data-tooltip-target="tooltip-next-cell"
+                        class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                        data-plugin-control="control-18"
+                    >
+                        <svg
+                            class="w-5 h-5"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M3 15.5v3c0 .5523.44772 1 1 1h9.5M3 15.5v-4m0 4h9m-9-4v-5c0-.55228.44772-1 1-1h16c.5523 0 1 .44772 1 1v5H3Zm5 0v8m4-8v8m7.0999-1.0999L21 16.5m0 0-1.9001-1.9001M21 16.5h-5"
+                            ></path>
+                        </svg>
+                        <span class="sr-only">Next cell</span>
+                    </button>
+                    <div
+                        id="tooltip-next-cell"
+                        role="tooltip"
+                        class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                    >
+                        Next cell
+                        <div class="tooltip-arrow" data-popper-arrow=""></div>
+                    </div>
+                </div>
+            </div>
+            <div class="p-3 rounded-b-base bg-neutral-primary">
+                <label for="wysiwyg-tables-example" class="sr-only"
+                    >Publish post</label
+                >
+                <div
+                    id="wysiwyg-tables-example"
+                    class="block w-full px-0 text-sm text-body bg-neutral-primary border-0 focus:ring-0"
+                ></div>
+            </div>
+        </div>
+
+        <!-- Main modal -->
+        <div
+            id="cell-attribute-modal"
+            tabindex="-1"
+            aria-hidden="true"
+            class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full"
+        >
+            <div class="relative p-4 w-full max-w-sm max-h-full">
+                <!-- Modal content -->
+                <div
+                    class="relative bg-neutral-primary-soft border border-default rounded-base shadow-sm p-4 md:p-6"
+                >
+                    <!-- Modal header -->
+                    <div
+                        class="flex items-center justify-between border-b border-default pb-4"
+                    >
+                        <h3 class="text-lg font-medium text-heading">
+                            Add cell attribute
+                        </h3>
+                        <button
+                            type="button"
+                            class="text-body bg-transparent hover:bg-neutral-tertiary hover:text-heading rounded-base text-sm w-9 h-9 ms-auto inline-flex justify-center items-center"
+                            data-modal-hide="cell-attribute-modal"
+                            data-plugin-control="control-19"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M6 18 17.94 6M18 18 6.06 6"
+                                ></path>
+                            </svg>
+                            <span class="sr-only">Close modal</span>
+                        </button>
+                    </div>
+                    <!-- Modal body -->
+                    <form id="addCellAttributeForm" action="#">
+                        <div class="grid gap-4 grid-cols-2 py-4 md:py-6">
+                            <div class="col-span-2">
+                                <label
+                                    for="attribute-name"
+                                    class="block mb-2.5 text-sm font-medium text-heading"
+                                    >Attribute name</label
+                                >
+                                <input
+                                    type="text"
+                                    name="attribute-name"
+                                    id="attribute-name"
+                                    class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                                    placeholder="backgroundColor"
+                                    required=""
+                                    data-plugin-control="control-20"
+                                />
+                            </div>
+                            <div class="col-span-2">
+                                <label
+                                    for="attribute-value"
+                                    class="block mb-2.5 text-sm font-medium text-heading"
+                                    >Attribute value</label
+                                >
+                                <input
+                                    type="text"
+                                    name="attribute-value"
+                                    id="attribute-value"
+                                    class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                                    placeholder="#F1FF3F"
+                                    required=""
+                                    data-plugin-control="control-21"
+                                />
+                            </div>
+                        </div>
+                        <button
+                            type="submit"
+                            class="w-full inline-flex items-center justify-center text-white bg-brand hover:bg-brand-strong box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none"
+                            data-plugin-control="control-22"
+                        >
+                            <svg
+                                class="w-4 h-4 me-1.5 -ms-0.5"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M5 12h14m-7 7V5"
+                                ></path>
+                            </svg>
+                            Set attribute
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div></flowbite-editor
+>

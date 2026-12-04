@@ -33,7 +33,7 @@
         {{- if not $source -}}{{- errorf "Missing agentic example: %s" . -}}{{- end -}}
         {{- $label := partial "markdown/attribute.html" (dict "Name" "agentic_label" "Markup" $opening) -}}
         {{- $value := partial "markdown/attribute.html" (dict "Name" "agentic_value" "Markup" $opening) -}}
-        {{- $code := partial "agentic/code.html" (dict "Component" $component "Markup" $source.Content "Label" $label "Value" $value) -}}
+        {{- $code := partial "agentic/code.html" (dict "Component" $component "Example" $agentic "Markup" $source.Content "Label" $label "Value" $value) -}}
         {{- $replacement = printf "%s\nUI SDK:\n%s" $replacement (partial "markdown/code-fence.html" (dict "Code" $code "Language" "html")) -}}
       {{- end -}}
     {{- end -}}

@@ -1,0 +1,477 @@
+<flowbite-datatable
+    class="contents"
+    aria-label="Filtering data"
+    data-plugin-example="datatables/filtering-data"
+    ><div data-plugin-layout="" class="flex justify-center bg-neutral-primary">
+        <table id="filter-table">
+            <thead>
+                <tr>
+                    <th>
+                        <span class="flex items-center">
+                            Name
+                            <svg
+                                class="w-4 h-4 ms-1"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="m8 15 4 4 4-4m0-6-4-4-4 4"
+                                ></path>
+                            </svg>
+                        </span>
+                    </th>
+                    <th>
+                        <span class="flex items-center">
+                            Category
+                            <svg
+                                class="w-4 h-4 ms-1"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="m8 15 4 4 4-4m0-6-4-4-4 4"
+                                ></path>
+                            </svg>
+                        </span>
+                    </th>
+                    <th>
+                        <span class="flex items-center">
+                            Brand
+                            <svg
+                                class="w-4 h-4 ms-1"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="m8 15 4 4 4-4m0-6-4-4-4 4"
+                                ></path>
+                            </svg>
+                        </span>
+                    </th>
+                    <th>
+                        <span class="flex items-center">
+                            Price
+                            <svg
+                                class="w-4 h-4 ms-1"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="m8 15 4 4 4-4m0-6-4-4-4 4"
+                                ></path>
+                            </svg>
+                        </span>
+                    </th>
+                    <th>
+                        <span class="flex items-center">
+                            Stock
+                            <svg
+                                class="w-4 h-4 ms-1"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="m8 15 4 4 4-4m0-6-4-4-4 4"
+                                ></path>
+                            </svg>
+                        </span>
+                    </th>
+                    <th>
+                        <span class="flex items-center">
+                            Total Sales
+                            <svg
+                                class="w-4 h-4 ms-1"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="m8 15 4 4 4-4m0-6-4-4-4 4"
+                                ></path>
+                            </svg>
+                        </span>
+                    </th>
+                    <th>
+                        <span class="flex items-center">
+                            Status
+                            <svg
+                                class="w-4 h-4 ms-1"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="m8 15 4 4 4-4m0-6-4-4-4 4"
+                                ></path>
+                            </svg>
+                        </span>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="font-medium text-heading whitespace-nowrap">
+                        Apple iMac
+                    </td>
+                    <td>Computers</td>
+                    <td>Apple</td>
+                    <td>$1,299</td>
+                    <td>50</td>
+                    <td>200</td>
+                    <td>In Stock</td>
+                </tr>
+                <tr>
+                    <td class="font-medium text-heading whitespace-nowrap">
+                        Apple iPhone
+                    </td>
+                    <td>Mobile Phones</td>
+                    <td>Apple</td>
+                    <td>$999</td>
+                    <td>120</td>
+                    <td>300</td>
+                    <td>In Stock</td>
+                </tr>
+                <tr>
+                    <td class="font-medium text-heading whitespace-nowrap">
+                        Samsung Galaxy
+                    </td>
+                    <td>Mobile Phones</td>
+                    <td>Samsung</td>
+                    <td>$899</td>
+                    <td>80</td>
+                    <td>150</td>
+                    <td>In Stock</td>
+                </tr>
+                <tr>
+                    <td class="font-medium text-heading whitespace-nowrap">
+                        Dell XPS 13
+                    </td>
+                    <td>Computers</td>
+                    <td>Dell</td>
+                    <td>$1,099</td>
+                    <td>30</td>
+                    <td>120</td>
+                    <td>In Stock</td>
+                </tr>
+                <tr>
+                    <td class="font-medium text-heading whitespace-nowrap">
+                        HP Spectre x360
+                    </td>
+                    <td>Computers</td>
+                    <td>HP</td>
+                    <td>$1,299</td>
+                    <td>25</td>
+                    <td>80</td>
+                    <td>In Stock</td>
+                </tr>
+                <tr>
+                    <td class="font-medium text-heading whitespace-nowrap">
+                        Google Pixel 6
+                    </td>
+                    <td>Mobile Phones</td>
+                    <td>Google</td>
+                    <td>$799</td>
+                    <td>100</td>
+                    <td>200</td>
+                    <td>In Stock</td>
+                </tr>
+                <tr>
+                    <td class="font-medium text-heading whitespace-nowrap">
+                        Sony WH-1000XM4
+                    </td>
+                    <td>Headphones</td>
+                    <td>Sony</td>
+                    <td>$349</td>
+                    <td>60</td>
+                    <td>150</td>
+                    <td>In Stock</td>
+                </tr>
+                <tr>
+                    <td class="font-medium text-heading whitespace-nowrap">
+                        Apple AirPods Pro
+                    </td>
+                    <td>Headphones</td>
+                    <td>Apple</td>
+                    <td>$249</td>
+                    <td>200</td>
+                    <td>300</td>
+                    <td>In Stock</td>
+                </tr>
+                <tr>
+                    <td class="font-medium text-heading whitespace-nowrap">
+                        Asus ROG Zephyrus
+                    </td>
+                    <td>Computers</td>
+                    <td>Asus</td>
+                    <td>$1,899</td>
+                    <td>15</td>
+                    <td>50</td>
+                    <td>In Stock</td>
+                </tr>
+                <tr>
+                    <td class="font-medium text-heading whitespace-nowrap">
+                        Microsoft Surface Pro 7
+                    </td>
+                    <td>Computers</td>
+                    <td>Microsoft</td>
+                    <td>$899</td>
+                    <td>40</td>
+                    <td>100</td>
+                    <td>In Stock</td>
+                </tr>
+                <tr>
+                    <td class="font-medium text-heading whitespace-nowrap">
+                        Samsung QLED TV
+                    </td>
+                    <td>Televisions</td>
+                    <td>Samsung</td>
+                    <td>$1,299</td>
+                    <td>25</td>
+                    <td>70</td>
+                    <td>In Stock</td>
+                </tr>
+                <tr>
+                    <td class="font-medium text-heading whitespace-nowrap">
+                        LG OLED TV
+                    </td>
+                    <td>Televisions</td>
+                    <td>LG</td>
+                    <td>$1,499</td>
+                    <td>20</td>
+                    <td>50</td>
+                    <td>In Stock</td>
+                </tr>
+                <tr>
+                    <td class="font-medium text-heading whitespace-nowrap">
+                        Canon EOS R5
+                    </td>
+                    <td>Cameras</td>
+                    <td>Canon</td>
+                    <td>$3,899</td>
+                    <td>10</td>
+                    <td>30</td>
+                    <td>In Stock</td>
+                </tr>
+                <tr>
+                    <td class="font-medium text-heading whitespace-nowrap">
+                        Nikon Z7 II
+                    </td>
+                    <td>Cameras</td>
+                    <td>Nikon</td>
+                    <td>$3,299</td>
+                    <td>8</td>
+                    <td>25</td>
+                    <td>In Stock</td>
+                </tr>
+                <tr>
+                    <td class="font-medium text-heading whitespace-nowrap">
+                        Apple Watch Series 7
+                    </td>
+                    <td>Wearables</td>
+                    <td>Apple</td>
+                    <td>$399</td>
+                    <td>150</td>
+                    <td>500</td>
+                    <td>In Stock</td>
+                </tr>
+                <tr>
+                    <td class="font-medium text-heading whitespace-nowrap">
+                        Fitbit Charge 5
+                    </td>
+                    <td>Wearables</td>
+                    <td>Fitbit</td>
+                    <td>$179</td>
+                    <td>100</td>
+                    <td>250</td>
+                    <td>In Stock</td>
+                </tr>
+                <tr>
+                    <td class="font-medium text-heading whitespace-nowrap">
+                        Dyson V11 Vacuum
+                    </td>
+                    <td>Home Appliances</td>
+                    <td>Dyson</td>
+                    <td>$599</td>
+                    <td>30</td>
+                    <td>90</td>
+                    <td>In Stock</td>
+                </tr>
+                <tr>
+                    <td class="font-medium text-heading whitespace-nowrap">
+                        iRobot Roomba i7+
+                    </td>
+                    <td>Home Appliances</td>
+                    <td>iRobot</td>
+                    <td>$799</td>
+                    <td>20</td>
+                    <td>70</td>
+                    <td>In Stock</td>
+                </tr>
+                <tr>
+                    <td class="font-medium text-heading whitespace-nowrap">
+                        Bose SoundLink Revolve
+                    </td>
+                    <td>Speakers</td>
+                    <td>Bose</td>
+                    <td>$199</td>
+                    <td>80</td>
+                    <td>200</td>
+                    <td>In Stock</td>
+                </tr>
+                <tr>
+                    <td class="font-medium text-heading whitespace-nowrap">
+                        Sonos One
+                    </td>
+                    <td>Speakers</td>
+                    <td>Sonos</td>
+                    <td>$219</td>
+                    <td>60</td>
+                    <td>180</td>
+                    <td>In Stock</td>
+                </tr>
+                <tr>
+                    <td class="font-medium text-heading whitespace-nowrap">
+                        Apple iPad Pro
+                    </td>
+                    <td>Tablets</td>
+                    <td>Apple</td>
+                    <td>$1,099</td>
+                    <td>50</td>
+                    <td>150</td>
+                    <td>In Stock</td>
+                </tr>
+                <tr>
+                    <td class="font-medium text-heading whitespace-nowrap">
+                        Samsung Galaxy Tab S7
+                    </td>
+                    <td>Tablets</td>
+                    <td>Samsung</td>
+                    <td>$649</td>
+                    <td>70</td>
+                    <td>130</td>
+                    <td>In Stock</td>
+                </tr>
+                <tr>
+                    <td class="font-medium text-heading whitespace-nowrap">
+                        Amazon Echo Dot
+                    </td>
+                    <td>Smart Home</td>
+                    <td>Amazon</td>
+                    <td>$49</td>
+                    <td>300</td>
+                    <td>800</td>
+                    <td>In Stock</td>
+                </tr>
+                <tr>
+                    <td class="font-medium text-heading whitespace-nowrap">
+                        Google Nest Hub
+                    </td>
+                    <td>Smart Home</td>
+                    <td>Google</td>
+                    <td>$89</td>
+                    <td>150</td>
+                    <td>400</td>
+                    <td>In Stock</td>
+                </tr>
+                <tr>
+                    <td class="font-medium text-heading whitespace-nowrap">
+                        PlayStation 5
+                    </td>
+                    <td>Gaming Consoles</td>
+                    <td>Sony</td>
+                    <td>$499</td>
+                    <td>10</td>
+                    <td>500</td>
+                    <td>Out of Stock</td>
+                </tr>
+                <tr>
+                    <td class="font-medium text-heading whitespace-nowrap">
+                        Xbox Series X
+                    </td>
+                    <td>Gaming Consoles</td>
+                    <td>Microsoft</td>
+                    <td>$499</td>
+                    <td>15</td>
+                    <td>450</td>
+                    <td>Out of Stock</td>
+                </tr>
+                <tr>
+                    <td class="font-medium text-heading whitespace-nowrap">
+                        Nintendo Switch
+                    </td>
+                    <td>Gaming Consoles</td>
+                    <td>Nintendo</td>
+                    <td>$299</td>
+                    <td>40</td>
+                    <td>600</td>
+                    <td>In Stock</td>
+                </tr>
+                <tr>
+                    <td class="font-medium text-heading whitespace-nowrap">
+                        Apple MacBook Pro
+                    </td>
+                    <td>Computers</td>
+                    <td>Apple</td>
+                    <td>$1,299</td>
+                    <td>20</td>
+                    <td>100</td>
+                    <td>In Stock</td>
+                </tr>
+            </tbody>
+        </table>
+    </div></flowbite-datatable
+>

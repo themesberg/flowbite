@@ -42,6 +42,7 @@ import { createTabsSimulation } from './docs-agent-tabs';
 import { createTimelineSimulation } from './docs-agent-timeline';
 import { createToastSimulation } from './docs-agent-toast';
 import { createTooltipSimulation } from './docs-agent-tooltips';
+import { createPluginSimulation } from './docs-agent-plugins';
 import { createTypographySimulation } from './docs-agent-typography';
 import { createQRCodeSimulation } from './docs-agent-qr-code';
 import { createVideoSimulation } from './docs-agent-video';
@@ -50,7 +51,15 @@ export { createHighlighter } from './docs-agent-highlight';
 
 const wrapper = document.getElementById('exampleWrapper');
 if (wrapper) {
-    if (wrapper.querySelector('[data-form-controls-layout]')) {
+    if (
+        ['wysiwyg', 'charts', 'datatables'].includes(
+            wrapper.dataset.agenticComponent
+        )
+    ) {
+        window.agenticPreviewReady = createPluginSimulation(wrapper);
+        window.simulateAgent = async (signal) =>
+            (await window.agenticPreviewReady)(signal);
+    } else if (wrapper.querySelector('[data-form-controls-layout]')) {
         window.simulateAgent = createFormControlsSimulation(wrapper);
     } else if (wrapper.dataset.agenticComponent === 'video') {
         window.simulateAgent = createVideoSimulation(wrapper);

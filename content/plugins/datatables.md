@@ -45,7 +45,7 @@ Make sure that in addition to the HTML markup you also copy the JavaScript code 
 
 Use this example to show table data with default sorting and pagination functionalities.
 
-{{< example class="flex justify-center bg-neutral-primary" github="plugins/datatables.md" show_dark=true datatables=true disable_init_js=true javascript=`
+{{< example agentic="datatables/default-datatable" agentic_label="Default datatable" class="flex justify-center bg-neutral-primary" github="plugins/datatables.md" show_dark=true datatables=true disable_init_js=true javascript=`
 if (document.getElementById("default-table") && typeof simpleDatatables.DataTable !== 'undefined') {
     const dataTable = new simpleDatatables.DataTable("#default-table", {
         searchable: false,
@@ -225,7 +225,7 @@ if (document.getElementById("default-table") && typeof simpleDatatables.DataTabl
 
 Set the `searchable` option to `true` to enable the search functionality for all table data.
 
-{{< example class="flex justify-center bg-neutral-primary" github="plugins/datatables.md" show_dark=true datatables=true disable_init_js=true javascript=`
+{{< example agentic="datatables/table-search" agentic_label="Table search" class="flex justify-center bg-neutral-primary" github="plugins/datatables.md" show_dark=true datatables=true disable_init_js=true javascript=`
 if (document.getElementById("search-table") && typeof simpleDatatables.DataTable !== 'undefined') {
     const dataTable = new simpleDatatables.DataTable("#search-table", {
         searchable: true,
@@ -448,7 +448,7 @@ if (document.getElementById("search-table") && typeof simpleDatatables.DataTable
 
 To enable filtering data based on a search query for each column you need to copy the custom code from the JavaScript tab and the HTML structure of the table. Enabling search for each individual data column is an advanced way of letting users browse complex data.
 
-{{< example class="flex justify-center bg-neutral-primary" github="plugins/datatables.md" show_dark=true datatables=true disable_init_js=true javascript=`
+{{< example agentic="datatables/filtering-data" agentic_label="Filtering data" class="flex justify-center bg-neutral-primary" github="plugins/datatables.md" show_dark=true datatables=true disable_init_js=true javascript=`
 if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable !== 'undefined') {
     const dataTable = new simpleDatatables.DataTable("#filter-table", {
         tableRender: (_data, table, type) => {
@@ -803,7 +803,7 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
 
 By setting the value `sortable` to `true` you'll enable all data rows from the datatable to be sortable by clicking on the table column heading. You can also disable it by setting the same option to `false`.
 
-{{< example class="flex justify-center bg-neutral-primary" github="plugins/datatables.md" show_dark=true datatables=true disable_init_js=true javascript=`
+{{< example agentic="datatables/sorting-data" agentic_label="Sorting data" class="flex justify-center bg-neutral-primary" github="plugins/datatables.md" show_dark=true datatables=true disable_init_js=true javascript=`
 if (document.getElementById("sorting-table") && typeof simpleDatatables.DataTable !== 'undefined') {
     const dataTable = new simpleDatatables.DataTable("#sorting-table", {
         searchable: false,
@@ -980,7 +980,7 @@ Pagination is enabled by default for all datatables from Flowbite, however, you 
 
 You can also set the `perPageSelect` option to set the selection options of the table.
 
-{{< example class="flex justify-center bg-neutral-primary" github="plugins/datatables.md" show_dark=true datatables=true disable_init_js=true javascript=`
+{{< example agentic="datatables/table-pagination" agentic_label="Table pagination" class="flex justify-center bg-neutral-primary" github="plugins/datatables.md" show_dark=true datatables=true disable_init_js=true javascript=`
 if (document.getElementById("pagination-table") && typeof simpleDatatables.DataTable !== 'undefined') {
     const dataTable = new simpleDatatables.DataTable("#pagination-table", {
         paging: true,
@@ -1220,7 +1220,7 @@ Use this example to enable the selection of rows by clicking anywhere one of the
 
 Use the `datatable.selectrow` event to write your own code and get the data from the selected table row.
 
-{{< example class="flex justify-center bg-neutral-primary" github="plugins/datatables.md" show_dark=true datatables=true disable_init_js=true javascript=`
+{{< example agentic="datatables/selecting-rows" agentic_label="Selecting rows" class="flex justify-center bg-neutral-primary" github="plugins/datatables.md" show_dark=true datatables=true disable_init_js=true javascript=`
 if (document.getElementById("selection-table") && typeof simpleDatatables.DataTable !== 'undefined') {
 
     let multiSelect = true;
@@ -1458,7 +1458,7 @@ if (document.getElementById("selection-table") && typeof simpleDatatables.DataTa
 
 If you want to enable the export of the table data, you can use the `simpleDatatables.exportCSV` function to export the data as a CSV file. The option is also available for TXT, JSON, and SQL formats.
 
-{{< example class="dark:bg-gray-900" github="plugins/datatables.md" show_dark=true datatables=true disable_init_js=true javascript=`
+{{< example agentic="datatables/export-files" agentic_label="Export files" class="dark:bg-gray-900" github="plugins/datatables.md" show_dark=true datatables=true disable_init_js=true javascript=`
 if (document.getElementById("export-table") && typeof simpleDatatables.DataTable !== 'undefined') {
 
     const exportCustomCSV = function(dataTable, userOptions = {}) {
@@ -1765,6 +1765,25 @@ if (document.getElementById("export-table") && typeof simpleDatatables.DataTable
     </tbody>
 </table>
 {{< /example >}}
+
+
+## UI SDK integration
+
+Use [UI SDK](https://ui-sdk.dev/) with Flowbite to allow AI agents to read table rows, search and filter data, sort columns, change pages, and select supported rows. The integration connects to the existing simple-datatables instance and keeps its controls and styling.
+
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. Keep the plugin packages from the getting started section installed alongside UI SDK.
+
+The examples include a `flowbite-datatable` adapter built with `definePrimitive` and `createParts`. Initialize the table with the included simple-datatables configuration, then pass the instance to `host.api.connect(dataTable)`.
+
+Connect `snapshot`, `query`, and `act` to your agent’s tools. Read the columns, rows, visible row indexes, and pagination state from `value`. Use `search(text)`, `filter(column, text)`, `sort(column, direction)`, `setPage(page)`, and `setPerPage(count)` to work with the data. Use `selectRow(index, selected)` when the table supports row selection. Choose indexes and supported controls from a fresh snapshot, and listen for the cancelable `action` event to handle agent interactions.
 
 ## JavaScript behaviour
 

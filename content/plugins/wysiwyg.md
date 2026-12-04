@@ -61,7 +61,7 @@ Now you're ready to use the examples below by copying the HTML markup and the Ja
 
 Use this example of a WYSIWYG text editor to enable basic typography styling and formatting, adding lists, links, images, videos, code blocks, aligning text, blockquotes, setting headers and paragraphs and more.
 
-{{< example class="flex justify-center bg-neutral-primary" github="plugins/wysiwyg.md" show_dark=true wysiwyg=true script_module=true  disable_init_js=true javascript=`
+{{< example agentic="wysiwyg/default-text-editor" agentic_label="Default text editor" class="flex justify-center bg-neutral-primary" github="plugins/wysiwyg.md" show_dark=true wysiwyg=true script_module=true  disable_init_js=true javascript=`
 import { Editor } from 'https://esm.sh/@tiptap/core@2.6.6';
 import StarterKit from 'https://esm.sh/@tiptap/starter-kit@2.6.6';
 import Highlight from 'https://esm.sh/@tiptap/extension-highlight@2.6.6';
@@ -684,7 +684,7 @@ We recommend later checking the Tip Tap library for a proper update to prevent t
 
 Use this example of a WYSIWYG text editor to enable typography styling, formatting and marking such as underline, bold, italic, strikethrough, code, highlight and also selecting text size, color, font family and more using the utility classes from Tailwind CSS.
 
-{{< example class="flex justify-center bg-neutral-primary" github="plugins/wysiwyg.md" show_dark=true wysiwyg=true script_module=true  disable_init_js=true javascript=`
+{{< example agentic="wysiwyg/text-formatting" agentic_label="Text formatting" class="flex justify-center bg-neutral-primary" github="plugins/wysiwyg.md" show_dark=true wysiwyg=true script_module=true  disable_init_js=true javascript=`
 import { Editor } from 'https://esm.sh/@tiptap/core@2.6.6';
 import StarterKit from 'https://esm.sh/@tiptap/starter-kit@2.6.6';
 import Highlight from 'https://esm.sh/@tiptap/extension-highlight@2.6.6';
@@ -1048,7 +1048,7 @@ window.addEventListener('load', function() {
 
 Enable text alignment to the left, center, right, and justify for the content inside of the WYSIWYG component.
 
-{{< example class="flex justify-center bg-neutral-primary" github="plugins/wysiwyg.md" show_dark=true wysiwyg=true script_module=true  disable_init_js=true javascript=`
+{{< example agentic="wysiwyg/text-alignment" agentic_label="Text alignment" class="flex justify-center bg-neutral-primary" github="plugins/wysiwyg.md" show_dark=true wysiwyg=true script_module=true  disable_init_js=true javascript=`
 import { Editor } from 'https://esm.sh/@tiptap/core@2.6.6';
 import StarterKit from 'https://esm.sh/@tiptap/starter-kit@2.6.6';
 import Highlight from 'https://esm.sh/@tiptap/extension-highlight@2.6.6';
@@ -1157,7 +1157,7 @@ window.addEventListener('load', function() {
 
 Use this example to create typography elements like bullet lists, ordered lists, blockquotes, horizontal rules, paragraphs, headings, code blocks based on Tailwind CSS utility classees and the Flowbite API.
 
-{{< example class="flex justify-center bg-neutral-primary" github="plugins/wysiwyg.md" show_dark=true wysiwyg=true script_module=true  disable_init_js=true javascript=`
+{{< example agentic="wysiwyg/typography-elements" agentic_label="Typography elements" class="flex justify-center bg-neutral-primary" github="plugins/wysiwyg.md" show_dark=true wysiwyg=true script_module=true  disable_init_js=true javascript=`
 import { Editor } from 'https://esm.sh/@tiptap/core@2.6.6';
 import StarterKit from 'https://esm.sh/@tiptap/starter-kit@2.6.6';
 
@@ -1357,7 +1357,7 @@ window.addEventListener('load', function() {
 
 Use this example to add and remove anchor links for the content inside of the WYSIWYG text editor.
 
-{{< example class="flex justify-center bg-neutral-primary" github="plugins/wysiwyg.md" show_dark=true wysiwyg=true script_module=true  disable_init_js=true javascript=`
+{{< example agentic="wysiwyg/configuring-links" agentic_label="Configuring links" class="flex justify-center bg-neutral-primary" github="plugins/wysiwyg.md" show_dark=true wysiwyg=true script_module=true  disable_init_js=true javascript=`
 import { Editor } from 'https://esm.sh/@tiptap/core@2.6.6';
 import StarterKit from 'https://esm.sh/@tiptap/starter-kit@2.6.6';
 import Link from 'https://esm.sh/@tiptap/extension-link@2.6.6';
@@ -1433,7 +1433,7 @@ window.addEventListener('load', function() {
 
 Use this example to learn how to add images inside of the WYSIWYG text editor and configure settings such as the image URL, image alt attribute which is important for SEO and accessibility and the image title.
 
-{{< example class="flex justify-center bg-neutral-primary" github="plugins/wysiwyg.md" show_dark=true wysiwyg=true script_module=true  disable_init_js=true javascript=`
+{{< example agentic="wysiwyg/using-images" agentic_label="Using images" class="flex justify-center bg-neutral-primary" github="plugins/wysiwyg.md" show_dark=true wysiwyg=true script_module=true  disable_init_js=true javascript=`
 import { Editor } from 'https://esm.sh/@tiptap/core@2.6.6';
 import StarterKit from 'https://esm.sh/@tiptap/starter-kit@2.6.6';
 import Image from 'https://esm.sh/@tiptap/extension-image@2.6.6';
@@ -1470,9 +1470,9 @@ window.addEventListener('load', function() {
 
         e.preventDefault();
         
-        const imageUrl = document.getElementById('URL').value;
-        const imageAlt = document.getElementById('alt').value;
-        const imageTitle = document.getElementById('title').value;
+        const imageUrl = document.getElementById('image-url').value;
+        const imageAlt = document.getElementById('image-alt').value;
+        const imageTitle = document.getElementById('image-title').value;
 
         if (imageUrl) {
             editor.chain().focus().setImage({ src: imageUrl, alt: imageAlt ? imageAlt : '', title: imageTitle ? imageTitle: '' }).run();
@@ -1534,7 +1534,7 @@ window.addEventListener('load', function() {
                 </button>
             </div>
             <!-- Modal body -->
-            <form action="#">
+            <form id="advancedImageForm" action="#">
                 <div class="grid gap-4 grid-cols-2 py-4 md:py-6">
                     <div class="col-span-2">
                         <label for="image-url" class="block mb-2.5 text-sm font-medium text-heading">Image URL</label>
@@ -1563,7 +1563,7 @@ window.addEventListener('load', function() {
 
 Use this example to embed videos inside the WYSIWYG text editor based on a YouTube URL source and set the width and height of the video by using the Flowbite modal component API.
 
-{{< example class="flex justify-center bg-neutral-primary" github="plugins/wysiwyg.md" show_dark=true wysiwyg=true script_module=true  disable_init_js=true javascript=`
+{{< example agentic="wysiwyg/adding-videos" agentic_label="Adding videos" class="flex justify-center bg-neutral-primary" github="plugins/wysiwyg.md" show_dark=true wysiwyg=true script_module=true  disable_init_js=true javascript=`
 import { Editor } from 'https://esm.sh/@tiptap/core@2.6.6';
 import StarterKit from 'https://esm.sh/@tiptap/starter-kit@2.6.6';
 import YouTube from 'https://esm.sh/@tiptap/extension-youtube@2.6.6';
@@ -1604,9 +1604,9 @@ window.addEventListener('load', function() {
 
         e.preventDefault();
         
-        const videoUrl = document.getElementById('URL').value;
-        const videoWidth = document.getElementById('width').value;
-        const videoHeight = document.getElementById('height').value;
+        const videoUrl = document.getElementById('video-url').value;
+        const videoWidth = document.getElementById('video-width').value;
+        const videoHeight = document.getElementById('video-height').value;
 
         if (videoUrl) {
             editor.commands.setYoutubeVideo({ src: videoUrl, width: videoWidth ? videoWidth : 640, height: videoHeight ? videoHeight: 480 });
@@ -1663,7 +1663,7 @@ window.addEventListener('load', function() {
                 </button>
             </div>
             <!-- Modal body -->
-            <form action="#">
+            <form id="advancedVideoForm" action="#">
                 <div class="grid gap-4 grid-cols-2 py-4 md:py-6">
                     <div class="col-span-2">
                         <label for="video-url" class="block mb-2.5 text-sm font-medium text-heading">Youtube URL</label>
@@ -1692,7 +1692,7 @@ window.addEventListener('load', function() {
 
 Use this example to edit table data inside the WYSIWYG text editor by adding and removing table column, rows, and cells and use other features to navigate through the table data for a convenient editing process.
 
-{{< example class="flex justify-center bg-neutral-primary" github="plugins/wysiwyg.md" show_dark=true wysiwyg=true script_module=true  disable_init_js=true javascript=`
+{{< example agentic="wysiwyg/editing-tables" agentic_label="Editing tables" class="flex justify-center bg-neutral-primary" github="plugins/wysiwyg.md" show_dark=true wysiwyg=true script_module=true  disable_init_js=true javascript=`
 import { Editor } from 'https://esm.sh/@tiptap/core@2.6.6';
 import StarterKit from 'https://esm.sh/@tiptap/starter-kit@2.6.6';
 import Table from 'https://esm.sh/@tiptap/extension-table@2.6.6';
@@ -2073,7 +2073,7 @@ window.addEventListener('load', function() {
                 </button>
             </div>
             <!-- Modal body -->
-            <form action="#">
+            <form id="addCellAttributeForm" action="#">
                 <div class="grid gap-4 grid-cols-2 py-4 md:py-6">
                     <div class="col-span-2">
                         <label for="attribute-name" class="block mb-2.5 text-sm font-medium text-heading">Attribute name</label>
@@ -2098,7 +2098,7 @@ window.addEventListener('load', function() {
 
 Use the history functionality from the WYSIWYG text editor component to integrate undo and redo actions.
 
-{{< example class="flex justify-center bg-neutral-primary" github="plugins/wysiwyg.md" show_dark=true wysiwyg=true script_module=true  disable_init_js=true javascript=`
+{{< example agentic="wysiwyg/undo-and-redo" agentic_label="Undo and redo" class="flex justify-center bg-neutral-primary" github="plugins/wysiwyg.md" show_dark=true wysiwyg=true script_module=true  disable_init_js=true javascript=`
 import { Editor } from 'https://esm.sh/@tiptap/core@2.6.6';
 import StarterKit from 'https://esm.sh/@tiptap/starter-kit@2.6.6';
 
@@ -2168,7 +2168,7 @@ window.addEventListener('load', function() {
 
 Use the `editor.getJSON()` and the `editor.getHTML()` functions to export the text content inside of the WYSIWYG text editor in JSON or raw HTML format to persist into your database or API structure.
 
-{{< example class="flex justify-center bg-neutral-primary" github="plugins/wysiwyg.md" show_dark=true wysiwyg=true script_module=true  disable_init_js=true javascript=`
+{{< example agentic="wysiwyg/exporting-data" agentic_label="Exporting data" class="flex justify-center bg-neutral-primary" github="plugins/wysiwyg.md" show_dark=true wysiwyg=true script_module=true  disable_init_js=true javascript=`
 import { Editor } from 'https://esm.sh/@tiptap/core@2.6.6';
 import StarterKit from 'https://esm.sh/@tiptap/starter-kit@2.6.6';
 
@@ -2209,7 +2209,7 @@ window.addEventListener('load', function() {
 
         // basically just use editor.getJSON(); to get the raw json
 
-        sourceCode.innerHTML = JSON.stringify(editor.getJSON(), null, 2)
+        sourceCodeWrapper.innerHTML = JSON.stringify(editor.getJSON(), null, 2)
             .replace(/&/g, "&amp;")
             .replace(/</g, "&lt;")
             .replace(/>/g, "&gt;");
@@ -2375,3 +2375,21 @@ Examples from this page have functional elements so you can check the JavaScript
 ## License
 
 Resources from this page are licensed under the MIT License, including the Flowbite examples and Tip Tap.
+
+## UI SDK integration
+
+Use [UI SDK](https://ui-sdk.dev/) with Flowbite to allow AI agents to read editor content, select text, apply formatting, and use toolbar controls. The integration connects to the existing Tiptap editor and keeps its extensions, history, and styling.
+
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. Keep the plugin packages from the getting started section installed alongside UI SDK.
+
+The examples include a `flowbite-editor` adapter built with `definePrimitive` and `createParts`. Initialize the editor with the included Tiptap extensions, then pass the instance to `host.api.connect(editor)`. Use the same version of Tiptap for the core package, StarterKit, and its extensions.
+
+Connect `snapshot`, `query`, and `act` to your agent’s tools. Read the editor’s text, HTML, document, selection, and available commands from `value`. Use `selectText(from, to)` and `insertText(text)` to edit plain text, or `format(command, options)` to apply a command supported by the installed extensions. Listen for the cancelable `action` event to handle requested agent actions in your application.

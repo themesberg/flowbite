@@ -1,0 +1,230 @@
+<flowbite-editor
+    class="contents"
+    aria-label="Using images"
+    data-plugin-example="wysiwyg/using-images"
+    ><div data-plugin-layout="" class="flex justify-center bg-neutral-primary">
+        <div
+            class="w-full bg-neutral-secondary-medium border border-default-medium rounded-base"
+        >
+            <div class="p-2 border-b border-default-medium">
+                <div class="flex items-center gap-2">
+                    <div
+                        class="flex items-center space-x-1 rtl:space-x-reverse flex-wrap"
+                    >
+                        <button
+                            id="addImageButton"
+                            type="button"
+                            data-tooltip-target="tooltip-image"
+                            class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                            data-plugin-control="control-1"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    fill-rule="evenodd"
+                                    d="M13 10a1 1 0 0 1 1-1h.01a1 1 0 1 1 0 2H14a1 1 0 0 1-1-1Z"
+                                    clip-rule="evenodd"
+                                ></path>
+                                <path
+                                    fill-rule="evenodd"
+                                    d="M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12c0 .556-.227 1.06-.593 1.422A.999.999 0 0 1 20.5 20H4a2.002 2.002 0 0 1-2-2V6Zm6.892 12 3.833-5.356-3.99-4.322a1 1 0 0 0-1.549.097L4 12.879V6h16v9.95l-3.257-3.619a1 1 0 0 0-1.557.088L11.2 18H8.892Z"
+                                    clip-rule="evenodd"
+                                ></path>
+                            </svg>
+                            <span class="sr-only">Add image</span>
+                        </button>
+                        <div
+                            id="tooltip-image"
+                            role="tooltip"
+                            class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                        >
+                            Add image
+                            <div
+                                class="tooltip-arrow"
+                                data-popper-arrow=""
+                            ></div>
+                        </div>
+                        <button
+                            type="button"
+                            data-tooltip-target="tooltip-advanced-image"
+                            data-modal-target="advanced-image-modal"
+                            data-modal-toggle="advanced-image-modal"
+                            class="p-1.5 text-body rounded-sm cursor-pointer hover:text-heading hover:bg-neutral-quaternary"
+                            data-plugin-control="control-2"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    fill-rule="evenodd"
+                                    d="M9 2.221V7H4.221a2 2 0 0 1 .365-.5L8.5 2.586A2 2 0 0 1 9 2.22ZM11 2v5a2 2 0 0 1-2 2H4v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2h-7Zm.394 9.553a1 1 0 0 0-1.817.062l-2.5 6A1 1 0 0 0 8 19h8a1 1 0 0 0 .894-1.447l-2-4A1 1 0 0 0 13.2 13.4l-.53.706-1.276-2.553ZM13 9.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Z"
+                                    clip-rule="evenodd"
+                                ></path>
+                            </svg>
+                            <span class="sr-only">Insert advanced image</span>
+                        </button>
+                        <div
+                            id="tooltip-advanced-image"
+                            role="tooltip"
+                            class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark-strong rounded-base shadow-xs opacity-0 tooltip"
+                        >
+                            Image with settings
+                            <div
+                                class="tooltip-arrow"
+                                data-popper-arrow=""
+                            ></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="p-3 rounded-b-base bg-neutral-primary">
+                <label for="wysiwyg-images-example" class="sr-only"
+                    >Publish post</label
+                >
+                <div
+                    id="wysiwyg-images-example"
+                    class="block w-full px-0 text-sm text-body bg-neutral-primary border-0 focus:ring-0"
+                ></div>
+            </div>
+        </div>
+
+        <!-- Main modal -->
+        <div
+            id="advanced-image-modal"
+            tabindex="-1"
+            aria-hidden="true"
+            class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full"
+        >
+            <div class="relative p-4 w-full max-w-sm max-h-full">
+                <!-- Modal content -->
+                <div
+                    class="relative bg-neutral-primary-soft border border-default rounded-base shadow-sm p-4 md:p-6"
+                >
+                    <!-- Modal header -->
+                    <div
+                        class="flex items-center justify-between border-b border-default pb-4 md:pb-5"
+                    >
+                        <h3 class="text-lg font-medium text-heading">
+                            Insert advanced image
+                        </h3>
+                        <button
+                            type="button"
+                            class="text-body bg-transparent hover:bg-neutral-tertiary hover:text-heading rounded-base text-sm w-9 h-9 ms-auto inline-flex justify-center items-center"
+                            data-modal-hide="advanced-image-modal"
+                            data-plugin-control="control-3"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M6 18 17.94 6M18 18 6.06 6"
+                                ></path>
+                            </svg>
+                            <span class="sr-only">Close modal</span>
+                        </button>
+                    </div>
+                    <!-- Modal body -->
+                    <form id="advancedImageForm" action="#">
+                        <div class="grid gap-4 grid-cols-2 py-4 md:py-6">
+                            <div class="col-span-2">
+                                <label
+                                    for="image-url"
+                                    class="block mb-2.5 text-sm font-medium text-heading"
+                                    >Image URL</label
+                                >
+                                <input
+                                    type="text"
+                                    name="image-url"
+                                    id="image-url"
+                                    class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                                    placeholder="https://placehold.co/600x400"
+                                    required=""
+                                    data-plugin-control="control-4"
+                                />
+                            </div>
+                            <div class="col-span-2">
+                                <label
+                                    for="image-alt"
+                                    class="block mb-2.5 text-sm font-medium text-heading"
+                                    >Image alt</label
+                                >
+                                <input
+                                    type="text"
+                                    name="image-alt"
+                                    id="image-alt"
+                                    class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                                    placeholder=""
+                                    required=""
+                                    data-plugin-control="control-5"
+                                />
+                            </div>
+                            <div class="col-span-2">
+                                <label
+                                    for="image-title"
+                                    class="block mb-2.5 text-sm font-medium text-heading"
+                                    >Image title</label
+                                >
+                                <input
+                                    type="text"
+                                    name="image-title"
+                                    id="image-title"
+                                    class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                                    placeholder=""
+                                    required=""
+                                    data-plugin-control="control-6"
+                                />
+                            </div>
+                        </div>
+                        <button
+                            type="submit"
+                            class="w-full inline-flex items-center justify-center text-white bg-brand hover:bg-brand-strong box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none"
+                            data-plugin-control="control-7"
+                        >
+                            <svg
+                                class="w-4 h-4 me-1.5 -ms-0.5"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M5 12h14m-7 7V5"
+                                ></path>
+                            </svg>
+                            Add image
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div></flowbite-editor
+>

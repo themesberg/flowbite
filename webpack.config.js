@@ -15,6 +15,9 @@ module.exports = {
         'flowbite.phoenix': path.resolve(__dirname, 'src/index.phoenix.ts'),
         'flowbite.phoenix.min': path.resolve(__dirname, 'src/index.phoenix.ts'),
         docs: path.resolve(__dirname, 'src/docs.js'),
+        'docs-wysiwyg.min': path.resolve(__dirname, 'src/docs-wysiwyg.js'),
+        'docs-charts.min': path.resolve(__dirname, 'src/docs-charts.js'),
+        'docs-datatables.min': path.resolve(__dirname, 'src/docs-datatables.js'),
         'docs-ui-sdk.min': {
             import: path.resolve(__dirname, 'src/docs-ui-sdk.js'),
             library: { name: 'FlowbiteUISDK', type: 'umd' },

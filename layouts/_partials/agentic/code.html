@@ -1353,4 +1353,35 @@ const tools = {
 // your application. Call event.preventDefault() to cancel a change.
 </script>` (.Label | jsonify) -}}
 {{- end -}}
+{{- if in (slice "wysiwyg" "charts" "datatables") .Component -}}
+  {{- $tag := index (dict "wysiwyg" "editor" "charts" "chart" "datatables" "datatable") .Component -}}
+  {{- $adapter := (resources.Get (printf "agentic/%s/%s.js" .Component $tag)).Content -}}
+  {{- $setup := (resources.Get (printf "agentic/%s.js" .Example)).Content -}}
+  {{- $dependencies := index (dict "wysiwyg" "flowbite @tiptap/core@2.6.6 @tiptap/pm@2.6.6 @tiptap/starter-kit@2.6.6 and the @tiptap extensions imported below (version 2.6.6)" "charts" "flowbite apexcharts@3.46.0" "datatables" "flowbite simple-datatables@9.0.4") .Component -}}
+  {{- $script = printf `<script type="module">
+// Also install: %s
+%s
+
+%s
+
+import { createAgent } from '@ui-sdk/web/agent';
+
+// Keep the original plugin configuration and connect its instance to UI SDK.
+const host = document.querySelector('flowbite-%s[data-plugin-example="%s"]');
+const instance = await initializeFlowbitePlugin();
+host.api.connect(instance);
+
+const agent = createAgent();
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+// const [component] = await tools.query({ kind: 'flowbite-%s' });
+// Read component.value for current content, available controls, and state.
+// Connect tools.snapshot, tools.query, and tools.act to your agent.
+// Listen for action on the host. event.detail.source identifies the interaction;
+// call event.preventDefault() to cancel a requested agent action.
+</script>` $dependencies (trim $adapter "\n") (trim $setup "\n") $tag .Example $tag -}}
+{{- end -}}
 {{- return (printf "<!-- Install: npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17 -->\n<!-- Add @layer ui-sdk; before @import \"tailwindcss\"; in your CSS entry file. -->\n<!-- Bundle the module imports below with your JavaScript build tool. -->\n\n%s\n\n%s" (trim .Markup "\n") $script) -}}

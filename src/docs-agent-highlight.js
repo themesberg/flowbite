@@ -30,6 +30,7 @@ export function createHighlighter() {
     document.body.append(overlay);
 
     let target = null;
+    let cursorPoint = null;
     let animationFrame = 0;
     const topLayer = typeof overlay.showPopover === 'function';
     if (topLayer) overlay.setAttribute('popover', 'manual');
@@ -62,6 +63,13 @@ export function createHighlighter() {
             return;
         }
         const bounds = target.getBoundingClientRect();
+        // Charts can point at an exact data value while keeping the selection
+        // outline around its series. Other components retain their placement.
+        const point = cursorPoint?.();
+        cursor.style.insetInlineStart = point ? 'auto' : '';
+        cursor.style.insetInlineEnd = point ? 'auto' : '';
+        cursor.style.left = point ? `${point.x - bounds.left - 3}px` : '';
+        cursor.style.top = point ? `${point.y - bounds.top - 2}px` : '';
         Object.assign(overlay.style, {
             left: `${bounds.left}px`,
             top: `${bounds.top}px`,
@@ -144,9 +152,13 @@ export function createHighlighter() {
         animationFrame = requestAnimationFrame(position);
     }
 
-    function select(element, { cursorPlacement = 'top-left' } = {}) {
+    function select(
+        element,
+        { cursorPlacement = 'top-left', cursorPoint: point = null } = {}
+    ) {
         cancelAnimationFrame(animationFrame);
         target = element;
+        cursorPoint = point;
         overlay.dataset.cursorPlacement = cursorPlacement;
         overlay.hidden = false;
         raise();

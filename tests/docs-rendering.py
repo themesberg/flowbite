@@ -11,7 +11,7 @@ import time
 from urllib.request import urlopen
 
 
-COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns', 'footer', 'forms', 'gallery', 'indicators', 'jumbotron', 'kbd', 'list-group', 'mega-menu', 'modal', 'navbar', 'pagination', 'popover']
+COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns', 'footer', 'forms', 'gallery', 'indicators', 'jumbotron', 'kbd', 'list-group', 'mega-menu', 'modal', 'navbar', 'pagination', 'popover', 'progress']
 
 
 class PageText(HTMLParser):
@@ -241,6 +241,21 @@ def check_output(project, output):
     source = (project / 'content/components/mega-menu.md').read_text()
     for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
         assert markup.strip() in parser.blocks, 'Incomplete vanilla mega menu markup'
+
+    progress = (output / 'components/progress/index.html').read_text()
+    assert progress.count('data-agentic-component="progress"') == 5
+    assert progress.count('>UI SDK</button>') == 5
+    markdown = (output / 'components/progress/index.md').read_text()
+    for example in (project / 'assets/agentic/progress').glob('*.html'):
+        assert example.read_text().strip() in markdown, example.name
+    for integration in ['@ui-sdk/web/progress', 'ui-progress-indicator', 'ui-progress-value', "kind: 'progress'"]:
+        assert integration in markdown, integration
+    assert 'initAccordions' not in markdown
+    parser = CodeBlocks()
+    parser.feed(progress)
+    source = (project / 'content/components/progress.md').read_text()
+    for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
+        assert markup.strip() in parser.blocks, 'Incomplete vanilla progress markup'
 
     popover = (output / 'components/popover/index.html').read_text()
     assert popover.count('data-agentic-component="popover"') == 12

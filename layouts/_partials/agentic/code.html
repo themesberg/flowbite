@@ -478,6 +478,29 @@ const tools = {
 // receive changes from people and agents through event.detail.source.
 </script>` $imports -}}
 {{- end -}}
+{{- if eq .Component "progress" -}}
+  {{- $script = `<script type="module">
+import '@ui-sdk/web/progress';
+import { createAgent } from '@ui-sdk/web/agent';
+
+const agent = createAgent();
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+};
+
+// Read task progress by its accessible name:
+// const progress = await tools.query({ kind: 'progress' });
+// console.log(progress);
+// Progress is read-only: the application supplies the value.
+// Update it when your upload, export, or background task reports progress:
+// const bar = document.querySelector('ui-progress');
+// bar.setAttribute('value', '75');
+// The fill, visible percentage, and accessibility attributes stay in sync.
+// bar.removeAttribute('value'); // Unknown progress (indeterminate).
+// Set min and max for a range other than 0–100.
+</script>` -}}
+{{- end -}}
 {{- if eq .Component "popover" -}}
   {{- $adapter := (resources.Get "agentic/popover/popover.js").Content -}}
   {{- if in .Markup "<flowbite-dropdown" -}}

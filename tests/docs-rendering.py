@@ -11,7 +11,7 @@ import time
 from urllib.request import urlopen
 
 
-COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns', 'footer', 'forms', 'gallery', 'indicators', 'jumbotron', 'kbd', 'list-group', 'mega-menu', 'modal', 'navbar', 'pagination', 'popover', 'progress', 'rating', 'sidebar', 'skeleton', 'speed-dial', 'spinner', 'stepper']
+COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns', 'footer', 'forms', 'gallery', 'indicators', 'jumbotron', 'kbd', 'list-group', 'mega-menu', 'modal', 'navbar', 'pagination', 'popover', 'progress', 'rating', 'sidebar', 'skeleton', 'speed-dial', 'spinner', 'stepper', 'tables']
 
 
 class PageText(HTMLParser):
@@ -271,6 +271,21 @@ def check_output(project, output):
     source = (project / 'content/components/speed-dial.md').read_text()
     for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
         assert markup.strip() in parser.blocks, 'Incomplete vanilla speed dial markup'
+
+    tables = (output / 'components/tables/index.html').read_text()
+    assert tables.count('data-agentic-component="tables"') == 21
+    assert tables.count('>UI SDK</button>') == 21
+    markdown = (output / 'components/tables/index.md').read_text()
+    for example in (project / 'assets/agentic/tables').glob('*.html'):
+        assert example.read_text().strip() in markdown, example.name
+    for integration in ['flowbiteTable', 'data-table-row', "kind: 'flowbite-table'", 'setSelected', 'setQuantity', 'closeEditor']:
+        assert integration in markdown, integration
+    assert 'initAccordions' not in markdown
+    parser = CodeBlocks()
+    parser.feed(tables)
+    source = (project / 'content/components/tables.md').read_text()
+    for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
+        assert markup.strip() in parser.blocks, 'Incomplete vanilla table markup'
 
     stepper = (output / 'components/stepper/index.html').read_text()
     assert stepper.count('data-agentic-component="stepper"') == 7

@@ -16,11 +16,13 @@ export function initiateAgentPreview(element) {
     const markup = element.querySelector('template[data-agentic-markup]');
     let iframe = element.querySelector('.iframe-code');
     if (!button || !markup || !iframe) return;
-    const keepHeight = Boolean(
-        markup.content.querySelector(
-            'flowbite-alert, flowbite-dismissible-alert, ui-avatar, flowbite-badge, flowbite-dismissible-badge, ui-button, flowbite-banner, [data-bottom-navigation], flowbite-breadcrumb, flowbite-card, ui-carousel, flowbite-chat-bubble, flowbite-clipboard, flowbite-datepicker, flowbite-device-mockup, ui-input, ui-drawer, flowbite-dropdown, flowbite-footer, flowbite-form, flowbite-gallery-image, flowbite-indicator, flowbite-jumbotron, flowbite-kbd, flowbite-list-group, flowbite-mega-menu, flowbite-modal, flowbite-navbar, ui-pagination, flowbite-popover, ui-progress, flowbite-rating, flowbite-sidebar, flowbite-skeleton, flowbite-speed-dial'
-        )
-    );
+    const keepHeight =
+        markup.dataset.agenticComponent !== 'tables' &&
+        Boolean(
+            markup.content.querySelector(
+                'flowbite-alert, flowbite-dismissible-alert, ui-avatar, flowbite-badge, flowbite-dismissible-badge, ui-button, flowbite-banner, [data-bottom-navigation], flowbite-breadcrumb, flowbite-card, ui-carousel, flowbite-chat-bubble, flowbite-clipboard, flowbite-datepicker, flowbite-device-mockup, ui-input, ui-drawer, flowbite-dropdown, flowbite-footer, flowbite-form, flowbite-gallery-image, flowbite-indicator, flowbite-jumbotron, flowbite-kbd, flowbite-list-group, flowbite-mega-menu, flowbite-modal, flowbite-navbar, ui-pagination, flowbite-popover, ui-progress, flowbite-rating, flowbite-sidebar, flowbite-skeleton, flowbite-speed-dial'
+            )
+        );
     iframe.dataset.agenticPreview = 'true';
     const stage = iframe.parentElement;
     stage.classList.add('docs-agent-preview-stage');
@@ -105,6 +107,27 @@ export function initiateAgentPreview(element) {
         }
         if (markup.dataset.agenticComponent === 'gallery') {
             reserveGalleryPreviewSpace(preview);
+        }
+        if (markup.dataset.agenticComponent === 'tables') {
+            // The modal example reserves a minimum frame height. Distribute
+            // that extra room equally around the table in either runtime.
+            preview.body.style.paddingTop = '';
+            preview.body.style.paddingBottom = '';
+            const padding = getComputedStyle(preview.body);
+            const top = parseFloat(padding.paddingTop);
+            const bottom = parseFloat(padding.paddingBottom);
+            const extra = Math.max(
+                0,
+                ((parseFloat(preview.body.style.height) || 0) -
+                    preview
+                        .getElementById('exampleWrapper')
+                        .getBoundingClientRect().height -
+                    top -
+                    bottom) /
+                    2
+            );
+            preview.body.style.paddingTop = `${top + extra}px`;
+            preview.body.style.paddingBottom = `${bottom + extra}px`;
         }
         const bodyStyle = getComputedStyle(preview.body);
         const contentHeight =

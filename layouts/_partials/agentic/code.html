@@ -536,6 +536,54 @@ const tools = {
 // attributes so Flowbite's automatic initializers do not bind twice.
 </script>` (trim $adapter "\n") -}}
 {{- end -}}
+{{- if eq .Component "tables" -}}
+  {{- $adapter := (resources.Get "agentic/tables/table.js").Content -}}
+  {{- if in .Markup "<flowbite-dropdown" -}}
+    {{- $dropdown := (resources.Get "agentic/dropdowns/adapter.js").Content -}}
+    {{- $dropdown = replace $dropdown "import { createChange, definePrimitive, dispatch } from '@ui-sdk/core';" "import { createChange } from '@ui-sdk/core';" -}}
+    {{- $dropdown = replace $dropdown "import { createParts } from '@ui-sdk/web';" "" -}}
+    {{- $adapter = printf "%s\n%s" $adapter $dropdown -}}
+  {{- end -}}
+  {{- if in .Markup "<flowbite-form" -}}
+    {{- $form := (resources.Get "agentic/forms/adapter.js").Content -}}
+    {{- $form = replace $form "import { definePrimitive, dispatch } from '@ui-sdk/core';" "" -}}
+    {{- $form = replace $form "import { createParts } from '@ui-sdk/web';" "" -}}
+    {{- $adapter = printf "%s\n%s" $adapter $form -}}
+  {{- end -}}
+  {{- $script = printf `<script type="module">
+// Requires Flowbite: npm install flowbite
+%s
+
+import { createAgent } from '@ui-sdk/web/agent';
+
+const agent = createAgent();
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+// const tables = await tools.query({ kind: 'flowbite-table' });
+// Choose a table by its accessible name. value contains columns, visible rows,
+// selected row IDs, caption, footer, search text, and available control IDs.
+// Each row includes its stable value, label, selection state, and cell values.
+// Use the actions advertised by that table's snapshot:
+// setSelected(rowId, true), setAllSelected(true), setQuery('Apple'),
+// sort('price', 'ascending'), setQuantity(rowId, 2), or activate(actionId).
+// await tools.act({ steps: [{ ref: tables[0].ref, action: 'activate', args: [actionId] }] });
+// Search and sorting operate on rows currently loaded in the native table.
+// Connect row actions and pagination links to your application's data source.
+// The action event provides value.row, value.value (control ID), and value.href.
+// selectionchange, querychange, sortchange, quantitychange, action, and
+// openchange are cancelable; event.detail.source identifies agent interactions.
+// Keep data-table-row IDs stable when replacing or reordering data.
+// Call the flowbite-table element's api.sync() after programmatic field writes.
+// For menus, query kind: 'flowbite-dropdown', setOpen(true), then press(label).
+// For the editor, activate the row's Edit action, query kind: 'flowbite-form',
+// and use setValue(fieldId, value) or press('Update user'). Handle form submission
+// in your application, then call closeEditor() on the table.
+</script>` (trim $adapter "\n") -}}
+{{- end -}}
 {{- if eq .Component "stepper" -}}
   {{- $adapter := (resources.Get "agentic/stepper/stepper.js").Content -}}
   {{- $formUsage := "" -}}

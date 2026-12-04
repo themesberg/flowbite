@@ -302,6 +302,7 @@ for (const component of [
     'speed-dial',
     'spinner',
     'stepper',
+    'tables',
 ]) {
     test(`${component}: keep the current preview visible until all assets and layout are ready`, async () => {
         const view = fixture(component);

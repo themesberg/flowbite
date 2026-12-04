@@ -19,7 +19,7 @@ Get started with multiple variants and styles of these table components built wi
 
 Use the following example of a responsive table component to show multiple rows and columns of text data.
 
-{{< example github="components/tables.md" class="overflow-hidden" show_dark=true >}}
+{{< example github="components/tables.md" class="overflow-hidden" show_dark=true agentic="tables/default" agentic_component="tables" agentic_label="Default table" >}}
 
 <div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
     <table class="w-full text-sm text-left rtl:text-right text-body">
@@ -107,7 +107,7 @@ Accentuate certain elements inside the table such as the rows, columns or data c
 
 Use this example to increase the readability of the data sets by alternating the background color of every second table row.
 
-{{< example github="components/tables.md" class="overflow-hidden" show_dark=true >}}
+{{< example github="components/tables.md" class="overflow-hidden" show_dark=true agentic="tables/striped-rows" agentic_component="tables" agentic_label="Striped rows" >}}
 
 <div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
     <table class="w-full text-sm text-left rtl:text-right text-body">
@@ -225,7 +225,7 @@ Use this example to increase the readability of the data sets by alternating the
 
 Use this example to increase the readability of the table cells by alternating the background color of every second table column.
 
-{{< example github="components/tables.md" class="overflow-hidden" show_dark=true >}}
+{{< example github="components/tables.md" class="overflow-hidden" show_dark=true agentic="tables/striped-columns" agentic_component="tables" agentic_label="Striped columns" >}}
 
 <div class="relative overflow-x-auto bg-neutral-primary shadow-xs rounded-base border border-default">
     <table class="w-full text-sm text-left rtl:text-right text-body">
@@ -325,7 +325,7 @@ Use this example to increase the readability of the table cells by alternating t
 
 Use the `hover:{bg-*}` utility class from Tailwind CSS to change the background color of a data row when hovering over the element with the cursor.
 
-{{< example github="components/tables.md" class="overflow-hidden" show_dark=true >}}
+{{< example github="components/tables.md" class="overflow-hidden" show_dark=true agentic="tables/hover" agentic_component="tables" agentic_label="Hover state" >}}
 
 <div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
     <table class="w-full text-sm text-left rtl:text-right text-body">
@@ -413,7 +413,7 @@ Use the following examples of table layouts to show the head, foot or caption of
 
 This example can be used to show the head of the table component with sortable icons.
 
-{{< example github="components/tables.md" class="overflow-hidden" show_dark=true >}}
+{{< example github="components/tables.md" class="overflow-hidden" show_dark=true agentic="tables/sortable" agentic_component="tables" agentic_label="Table head (sortable)" >}}
 
 <div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
     <table class="w-full text-sm text-left rtl:text-right text-body">
@@ -512,7 +512,7 @@ This example can be used to show the head of the table component with sortable i
 
 Use this example where the `<tfoot>` HTML element can be used in conjunction with the head and caption of the table component.
 
-{{< example github="components/tables.md" class="overflow-hidden" show_dark=true >}}
+{{< example github="components/tables.md" class="overflow-hidden" show_dark=true agentic="tables/footer" agentic_component="tables" agentic_label="Table foot" >}}
 
 <div class="relative overflow-x-auto">
     <table class="w-full text-sm text-left rtl:text-right text-body">
@@ -579,7 +579,7 @@ Use this example where the `<tfoot>` HTML element can be used in conjunction wit
 
 Improve accessibility by using a caption inside the table as a heading to better describe what the table is about for screen readers.
 
-{{< example github="components/tables.md" class="overflow-hidden" show_dark=true >}}
+{{< example github="components/tables.md" class="overflow-hidden" show_dark=true agentic="tables/caption" agentic_component="tables" agentic_label="Table caption" >}}
 
 <div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
     <table class="w-full text-sm text-left rtl:text-right text-body">
@@ -671,7 +671,7 @@ Get started with the following table styles and choose the one that best fits yo
 
 Use this example of a table component without any border between the table cells.
 
-{{< example github="components/tables.md" class="overflow-hidden" show_dark=true >}}
+{{< example github="components/tables.md" class="overflow-hidden" show_dark=true agentic="tables/borderless" agentic_component="tables" agentic_label="Without border" >}}
 
 <div class="relative overflow-x-auto">
     <table class="w-full text-sm text-left rtl:text-right text-body">
@@ -743,7 +743,7 @@ Use this example of a table component without any border between the table cells
 
 Use this example to apply a shadow-sm border to the table component.
 
-{{< example github="components/tables.md" class="pb-4 overflow-hidden" show_dark=true >}}
+{{< example github="components/tables.md" class="pb-4 overflow-hidden" show_dark=true agentic="tables/shadow" agentic_component="tables" agentic_label="Table with shadow" >}}
 
 <div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
     <table class="w-full text-sm text-left rtl:text-right text-body">
@@ -827,7 +827,7 @@ Use this example to apply a shadow-sm border to the table component.
 
 Use this example where we apply `overflow-x-auto` to enable horizontal scrolling if the content inside the table overflows that maximum width.
 
-{{< example github="components/tables.md" class="overflow-hidden" show_dark=true >}}
+{{< example github="components/tables.md" class="overflow-hidden" show_dark=true agentic="tables/overflow" agentic_component="tables" agentic_label="Overflow scrolling" >}}
 
 <div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
     <table class="w-full text-sm text-left rtl:text-right text-body">
@@ -1205,7 +1205,7 @@ Use this example where we apply `overflow-x-auto` to enable horizontal scrolling
 
 Use this example to show a search bar that can be used to query through data inside the table component.
 
-{{< example github="components/tables.md" class="overflow-hidden" show_dark=true >}}
+{{< example github="components/tables.md" class="overflow-hidden" show_dark=true agentic="tables/search" agentic_component="tables" agentic_label="Table search" >}}
 
 <div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
     <div class="p-4">
@@ -1395,7 +1395,7 @@ Use this example to show a search bar that can be used to query through data ins
 
 Use this example with a filter bar to select certain data sets inside the table based on the options that you've selected.
 
-{{< example github="components/tables.md" class="overflow-hidden" show_dark=true >}}
+{{< example github="components/tables.md" class="overflow-hidden" show_dark=true agentic="tables/filter" agentic_component="tables" agentic_label="Table filter" >}}
 
 <div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
     <div class="p-4 flex items-center justify-between space-x-4">
@@ -1603,7 +1603,7 @@ Use this example with a filter bar to select certain data sets inside the table 
 
 Paginate the table data when using larger data sets based on any given amount of results per page.
 
-{{< example github="components/tables.md" class="overflow-hidden" show_dark=true >}}
+{{< example github="components/tables.md" class="overflow-hidden" show_dark=true agentic="tables/pagination" agentic_component="tables" agentic_label="Table pagination" >}}
 
 <div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
     <table class="w-full text-sm text-left rtl:text-right text-body">
@@ -1898,7 +1898,7 @@ Paginate the table data when using larger data sets based on any given amount of
 
 Checkboxes can be used inside table data rows to select multiple data sets and apply a bulk action.
 
-{{< example github="components/tables.md" class="overflow-hidden" show_dark=true >}}
+{{< example github="components/tables.md" class="overflow-hidden" show_dark=true agentic="tables/selection" agentic_component="tables" agentic_label="Checkbox selection" >}}
 
 <div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
     <table class="w-full text-sm text-left rtl:text-right text-body">
@@ -2079,7 +2079,7 @@ Checkboxes can be used inside table data rows to select multiple data sets and a
 
 Use this example of a table where we show a data set of users and showing a profile picture, name, email, online status, and more.
 
-{{< example github="components/tables.md" class="overflow-hidden" show_dark=true >}}
+{{< example github="components/tables.md" class="overflow-hidden" show_dark=true agentic="tables/users" agentic_component="tables" agentic_label="Table with users" >}}
 
 <div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
     <div class="flex items-center justify-between flex-column flex-wrap md:flex-row space-y-4 md:space-y-0 p-4">
@@ -2277,7 +2277,7 @@ Use this example of a table where we show a data set of users and showing a prof
 
 Get started with this example to show a list of products inside the table and show a preview image, product name, quantity selector, price and actions tab.
 
-{{< example github="components/tables.md" class="overflow-hidden" show_dark=true >}}
+{{< example github="components/tables.md" class="overflow-hidden" show_dark=true agentic="tables/products" agentic_component="tables" agentic_label="Table with products" >}}
 
 <div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
     <table class="w-full text-sm text-left rtl:text-right text-body">
@@ -2398,7 +2398,7 @@ Get started with this example to show a list of products inside the table and sh
 
 Use this example to show a modal with a form where you can edit table data by clicking on one of the rows.
 
-{{< example github="components/tables.md" class="overflow-hidden" show_dark=true iframeHeight="640" >}}
+{{< example github="components/tables.md" class="overflow-hidden" show_dark=true iframeHeight="640" agentic="tables/modal" agentic_component="tables" agentic_label="Table with modal" >}}
 <div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
     <div class="flex items-center justify-between flex-column md:flex-row flex-wrap space-y-4 md:space-y-0 p-4">
         <div>
@@ -2636,7 +2636,7 @@ Use this example to show a modal with a form where you can edit table data by cl
                     <button type="submit" class="inline-flex items-center  text-white bg-brand hover:bg-brand-strong box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
                         Update user
                     </button>
-                    <button data-modal-hide="crud-modal" type="button" class="text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Cancel</button>
+                    <button data-modal-hide="editUserModal" type="button" class="text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Cancel</button>
                 </div>
             </form>
         </div>
@@ -2649,7 +2649,7 @@ Use this example to show a modal with a form where you can edit table data by cl
 
 Apply any color to the table element by using the `bg-{color}` and `text-{color}` color class variants from Tailwind CSS.
 
-{{< example github="components/tables.md" class="overflow-hidden" show_dark=true >}}
+{{< example github="components/tables.md" class="overflow-hidden" show_dark=true agentic="tables/colors" agentic_component="tables" agentic_label="Table colors" >}}
 
 <div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
     <table class="w-full text-sm text-left rtl:text-right text-fg-brand-subtle">
@@ -2767,7 +2767,7 @@ Apply any color to the table element by using the `bg-{color}` and `text-{color}
 
 Use this example to apply a different color to every second row inside the table.
 
-{{< example github="components/tables.md" class="overflow-hidden" show_dark=true >}}
+{{< example github="components/tables.md" class="overflow-hidden" show_dark=true agentic="tables/striped-rows-color" agentic_component="tables" agentic_label="Striped rows color" >}}
 
 <div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
     <table class="w-full text-sm text-left rtl:text-right text-fg-brand-subtle">
@@ -2885,7 +2885,7 @@ Use this example to apply a different color to every second row inside the table
 
 Use this example to apply a different color to every second column inside a colored table.
 
-{{< example github="components/tables.md" class="overflow-hidden" show_dark=true >}}
+{{< example github="components/tables.md" class="overflow-hidden" show_dark=true agentic="tables/striped-columns-color" agentic_component="tables" agentic_label="Striped columns color" >}}
 
 <div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
     <table class="w-full text-sm text-left rtl:text-right text-fg-brand-subtle">
@@ -3003,7 +3003,7 @@ Use this example to apply a different color to every second column inside a colo
 
 Use this example to apply a different color to every second row inside the table with a colored background.
 
-{{< example github="components/tables.md" class="overflow-hidden" show_dark=true >}}
+{{< example github="components/tables.md" class="overflow-hidden" show_dark=true agentic="tables/hover-color" agentic_component="tables" agentic_label="Hover state (colored)" >}}
 
 <div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
     <table class="w-full text-sm text-left rtl:text-right text-fg-brand-subtle">
@@ -3116,6 +3116,28 @@ Use this example to apply a different color to every second row inside the table
     </table>
 </div>
 {{< /example >}}
+
+## UI SDK integration
+
+Use UI SDK with Flowbite to make table data and controls available to AI agents. Agents can read column headings, row values, captions, and totals. Interactive examples also support row selection, search, sorting, quantity inputs, dropdown menus, and editing forms.
+
+Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The examples include a `flowbite-table` adapter built with `definePrimitive` and `createParts`. It preserves the native table, headings, cells, controls, and Flowbite classes. Dropdowns and the editing modal use Flowbite's positioning and dialog behavior.
+
+Give each table an accessible name using `aria-label`. Use stable `data-table-row` values to identify records and `data-table-column` values for columns. Each row exposes its label, cell values, and selection state. Captions, footer totals, search text, and available actions are included in the table's `value`.
+
+Connect `snapshot`, `query`, and `act` to your agent's tools. The feature attributes on `flowbite-table` enable the actions supported by each example. Use `setSelected` or `setAllSelected` for checkboxes, `setQuery` for search, `sort` for sortable columns, and `setQuantity` for product quantities. Search and sorting operate on the rows loaded in the table. Use `activate` with a control ID from the snapshot for row actions and pagination links.
+
+Listen for `selectionchange`, `querychange`, `sortchange`, `quantitychange`, and `action` to connect these controls to your application. Events include the interaction source and can be canceled with `preventDefault()`. Connect pagination and business actions to your data source, then update the table's rows and navigation. Call `api.sync()` after changing native input values programmatically.
+
+For dropdown menus, query `flowbite-dropdown` and use `setOpen` and `press`. The editing example opens the selected user's details in a modal and exposes its fields through `flowbite-form`. Use `setValue` with field IDs from the form snapshot, then handle the native submit event to save changes. Use `closeEditor` on the table to close the dialog.
 
 ## More examples
 

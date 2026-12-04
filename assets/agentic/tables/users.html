@@ -1,0 +1,190 @@
+<flowbite-table class="contents" aria-label="Table with users" selectable="" actionable="" searchable=""><div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default" aria-label="Table with users">
+    <div class="flex items-center justify-between flex-column flex-wrap md:flex-row space-y-4 md:space-y-0 p-4">
+        <div>
+        <flowbite-dropdown class="contents" aria-label="Table bulk actions"><button id="dropdownDefaultButton" class="inline-flex items-center justify-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-3 py-2 focus:outline-none" type="button">
+            Action
+            <svg class="w-4 h-4 ms-1.5 -me-0.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"></path></svg>
+        </button><flowbite-dropdown-content class="contents"><div id="dropdown" class="z-10 hidden bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-32">
+            <ul class="p-2 text-sm text-body font-medium" aria-labelledby="dropdownDefaultButton">
+            <li>
+                <a href="#" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded" id="table-users-menu-0" aria-label="Reward">Reward</a>
+            </li>
+            <li>
+                <a href="#" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded" id="table-users-menu-1" aria-label="Promote">Promote</a>
+            </li>
+            <li>
+                <a href="#" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded" id="table-users-menu-2" aria-label="Archive">Archive</a>
+            </li>
+            <li>
+                <a href="#" class="inline-flex items-center w-full p-2 text-fg-danger hover:bg-neutral-tertiary-medium rounded" id="table-users-menu-3" aria-label="Delete">Delete</a>
+            </li>
+            </ul>
+        </div></flowbite-dropdown-content></flowbite-dropdown>
+        <!-- Dropdown menu -->
+        
+        </div>
+        <label for="input-group-1" class="sr-only">Search</label>
+        <div class="relative">
+            <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                <svg class="w-4 h-4 text-body" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"></path></svg>
+            </div>
+            <input type="text" id="input-group-1" class="block w-full max-w-96 ps-9 pe-3 py-2 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body" placeholder="Search" data-table-search="" aria-label="Search users">
+        </div>
+    </div>
+    <table class="w-full text-sm text-left rtl:text-right text-body" aria-label="Table with users">
+        <thead class="text-sm text-body bg-neutral-secondary-medium border-b border-t border-default-medium">
+            <tr>
+                <th scope="col" class="p-4" data-table-column="selection" aria-label="Selection">
+                    <div class="flex items-center">
+                        <input id="table-checkbox-45" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft" data-table-select-all="" aria-label="Select all visible rows">
+                        <label for="table-checkbox-45" class="sr-only">Table checkbox</label>
+                    </div>
+                </th>
+                <th scope="col" class="px-6 py-3 font-medium" data-table-column="name" aria-label="Name">
+                    Name
+                </th>
+                <th scope="col" class="px-6 py-3 font-medium" data-table-column="position" aria-label="Position">
+                    Position
+                </th>
+                <th scope="col" class="px-6 py-3 font-medium" data-table-column="status" aria-label="Status">
+                    Status
+                </th>
+                <th scope="col" class="px-6 py-3 font-medium" data-table-column="action" aria-label="Action">
+                    Action
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium" data-table-row="neil-sims-1" aria-label="Neil Sims">
+                <td class="w-4 p-4" data-table-cell="selection">
+                    <div class="flex items-center">
+                        <input id="table-checkbox-46" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft" data-table-select="" aria-label="Select Neil Sims">
+                        <label for="table-checkbox-46" class="sr-only">Table checkbox</label>
+                    </div>
+                </td>
+                <th scope="row" class="flex items-center px-6 py-4 text-heading whitespace-nowrap" data-table-label="" data-table-cell="name">
+                    <img class="w-10 h-10 rounded-full" src="/docs/images/people/profile-picture-1.jpg" alt="Jese image">
+                    <div class="ps-3">
+                        <div class="text-base font-semibold">Neil Sims</div>
+                        <div class="font-normal text-body">neil.sims@flowbite.com</div>
+                    </div>  
+                </th>
+                <td class="px-6 py-4" data-table-cell="position">
+                    React Developer
+                </td>
+                <td class="px-6 py-4" data-table-cell="status">
+                    <div class="flex items-center">
+                        <div class="h-2.5 w-2.5 rounded-full bg-success me-2"></div> Online
+                    </div>
+                </td>
+                <td class="px-6 py-4" data-table-cell="action">
+                    <a href="#" class="font-medium text-fg-brand hover:underline" data-table-action="edit-user-neil-sims-1-0" aria-label="Edit user Neil Sims">Edit user</a>
+                </td>
+            </tr>
+            <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium" data-table-row="bonnie-green-2" aria-label="Bonnie Green">
+                <td class="w-4 p-4" data-table-cell="selection">
+                    <div class="flex items-center">
+                        <input id="table-checkbox-47" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft" data-table-select="" aria-label="Select Bonnie Green">
+                        <label for="table-checkbox-47" class="sr-only">Table checkbox</label>
+                    </div>
+                </td>
+                <th scope="row" class="flex items-center px-6 py-4 font-medium text-heading whitespace-nowrap" data-table-label="" data-table-cell="name">
+                    <img class="w-10 h-10 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Jese image">
+                    <div class="ps-3">
+                        <div class="text-base font-semibold">Bonnie Green</div>
+                        <div class="font-normal text-body">bonnie@flowbite.com</div>
+                    </div>
+                </th>
+                <td class="px-6 py-4" data-table-cell="position">
+                    Designer
+                </td>
+                <td class="px-6 py-4" data-table-cell="status">
+                    <div class="flex items-center">
+                        <div class="h-2.5 w-2.5 rounded-full bg-danger me-2"></div> Online
+                    </div>
+                </td>
+                <td class="px-6 py-4" data-table-cell="action">
+                    <a href="#" class="font-medium text-fg-brand hover:underline" data-table-action="edit-user-bonnie-green-2-0" aria-label="Edit user Bonnie Green">Edit user</a>
+                </td>
+            </tr>
+            <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium" data-table-row="jese-leos-3" aria-label="Jese Leos">
+                <td class="w-4 p-4" data-table-cell="selection">
+                    <div class="flex items-center">
+                        <input id="table-checkbox-48" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft" data-table-select="" aria-label="Select Jese Leos">
+                        <label for="table-checkbox-48" class="sr-only">Table checkbox</label>
+                    </div>
+                </td>
+                <th scope="row" class="flex items-center px-6 py-4 font-medium text-heading whitespace-nowrap" data-table-label="" data-table-cell="name">
+                    <img class="w-10 h-10 rounded-full" src="/docs/images/people/profile-picture-2.jpg" alt="Jese image">
+                    <div class="ps-3">
+                        <div class="text-base font-semibold">Jese Leos</div>
+                        <div class="font-normal text-body">jese@flowbite.com</div>
+                    </div>
+                </th>
+                <td class="px-6 py-4" data-table-cell="position">
+                    Vue JS Developer
+                </td>
+                <td class="px-6 py-4" data-table-cell="status">
+                    <div class="flex items-center">
+                        <div class="h-2.5 w-2.5 rounded-full bg-success me-2"></div> Online
+                    </div>
+                </td>
+                <td class="px-6 py-4" data-table-cell="action">
+                    <a href="#" class="font-medium text-fg-brand hover:underline" data-table-action="edit-user-jese-leos-3-0" aria-label="Edit user Jese Leos">Edit user</a>
+                </td>
+            </tr>
+            <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium" data-table-row="thomas-lean-4" aria-label="Thomas Lean">
+                <td class="w-4 p-4" data-table-cell="selection">
+                    <div class="flex items-center">
+                        <input id="table-checkbox-49" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft" data-table-select="" aria-label="Select Thomas Lean">
+                        <label for="table-checkbox-49" class="sr-only">Table checkbox</label>
+                    </div>
+                </td>
+                <th scope="row" class="flex items-center px-6 py-4 font-medium text-heading whitespace-nowrap" data-table-label="" data-table-cell="name">
+                    <img class="w-10 h-10 rounded-full" src="/docs/images/people/profile-picture-5.jpg" alt="Jese image">
+                    <div class="ps-3">
+                        <div class="text-base font-semibold">Thomas Lean</div>
+                        <div class="font-normal text-body">thames@flowbite.com</div>
+                    </div>
+                </th>
+                <td class="px-6 py-4" data-table-cell="position">
+                    UI/UX Engineer
+                </td>
+                <td class="px-6 py-4" data-table-cell="status">
+                    <div class="flex items-center">
+                        <div class="h-2.5 w-2.5 rounded-full bg-success me-2"></div> Online
+                    </div>
+                </td>
+                <td class="px-6 py-4" data-table-cell="action">
+                    <a href="#" class="font-medium text-fg-brand hover:underline" data-table-action="edit-user-thomas-lean-4-0" aria-label="Edit user Thomas Lean">Edit user</a>
+                </td>
+            </tr>
+            <tr class="bg-neutral-primary-soft hover:bg-neutral-secondary-medium" data-table-row="leslie-livingston-5" aria-label="Leslie Livingston">
+                <td class="w-4 p-4" data-table-cell="selection">
+                    <div class="flex items-center">
+                        <input id="table-checkbox-50" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft" data-table-select="" aria-label="Select Leslie Livingston">
+                        <label for="table-checkbox-50" class="sr-only">Table checkbox</label>
+                    </div>
+                </td>
+                <th scope="row" class="flex items-center px-6 py-4 font-medium text-heading whitespace-nowrap" data-table-label="" data-table-cell="name">
+                    <img class="w-10 h-10 rounded-full" src="/docs/images/people/profile-picture-4.jpg" alt="Jese image">
+                    <div class="ps-3">
+                        <div class="text-base font-semibold">Leslie Livingston</div>
+                        <div class="font-normal text-body">leslie@flowbite.com</div>
+                    </div>
+                </th>
+                <td class="px-6 py-4" data-table-cell="position">
+                    SEO Specialist
+                </td>
+                <td class="px-6 py-4" data-table-cell="status">
+                    <div class="flex items-center">
+                        <div class="h-2.5 w-2.5 rounded-full bg-danger me-2"></div> Offline
+                    </div>
+                </td>
+                <td class="px-6 py-4" data-table-cell="action">
+                    <a href="#" class="font-medium text-fg-brand hover:underline" data-table-action="edit-user-leslie-livingston-5-0" aria-label="Edit user Leslie Livingston">Edit user</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div></flowbite-table>

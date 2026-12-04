@@ -297,6 +297,7 @@ for (const component of [
     'progress',
     'rating',
     'sidebar',
+    'skeleton',
 ]) {
     test(`${component}: keep the current preview visible until all assets and layout are ready`, async () => {
         const view = fixture(component);
@@ -409,25 +410,43 @@ test('banner backgrounds and their animation phase survive runtime switches', as
     );
 });
 
-test('indicator loading animations preserve their phase across both runtime switches', async () => {
-    const view = fixture('indicators');
-    view.original.contentDocument.wrapper.animations[0].currentTime = 750;
-    view.select('agentic');
-    const incoming = view.frames[1];
-    incoming.load();
-    await flush();
-    await view.tick();
-    await view.tick();
-    assert.equal(incoming.contentDocument.wrapper.animations[0].currentTime, 750);
-    incoming.contentDocument.wrapper.animations[0].currentTime = 950;
-    view.select('html');
-    const vanilla = view.frames[1];
-    vanilla.load({ runtime: false });
-    await flush();
-    await view.tick();
-    await view.tick();
-    assert.equal(vanilla.contentDocument.wrapper.animations[0].currentTime, 950);
-});
+for (const component of ['indicators', 'skeleton']) {
+    test(`${component}: loading and nested pulse phases survive both runtime switches`, async () => {
+        const view = fixture(component);
+        view.original.contentDocument.wrapper.animations = [
+            { currentTime: 750 },
+            { currentTime: 1250 },
+        ];
+        view.select('agentic');
+        const incoming = view.frames[1];
+        incoming.load();
+        incoming.contentDocument.wrapper.animations.push({ currentTime: 0 });
+        await flush();
+        await view.tick();
+        await view.tick();
+        assert.deepEqual(
+            incoming.contentDocument.wrapper.animations.map(
+                (animation) => animation.currentTime
+            ),
+            [750, 1250]
+        );
+        incoming.contentDocument.wrapper.animations[0].currentTime = 950;
+        incoming.contentDocument.wrapper.animations[1].currentTime = 1450;
+        view.select('html');
+        const vanilla = view.frames[1];
+        vanilla.load({ runtime: false });
+        vanilla.contentDocument.wrapper.animations.push({ currentTime: 0 });
+        await flush();
+        await view.tick();
+        await view.tick();
+        assert.deepEqual(
+            vanilla.contentDocument.wrapper.animations.map(
+                (animation) => animation.currentTime
+            ),
+            [950, 1450]
+        );
+    });
+}
 
 test('forms stay inside the documentation preview', () => {
     const view = fixture('banner');
@@ -544,6 +563,7 @@ test('static examples retain their height during dismissal; accordions can expan
         'progress',
         'rating',
         'sidebar',
+        'skeleton',
         'accordion',
     ]) {
         const view = fixture(component);

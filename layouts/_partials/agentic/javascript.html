@@ -56,6 +56,8 @@
       {{- $calls = printf "%s\ninitDismisses();" $calls -}}
     {{- end -}}
     {{- $javascriptCode = printf "// Install Flowbite: npm install flowbite\nimport { %s } from 'flowbite';\n\n// Initialize after the HTML has been added to the page.\n%s" $initializers $calls -}}
+  {{- else if eq .Component "skeleton" -}}
+    {{- $javascriptCode = "// These skeletons use HTML and Tailwind CSS.\n// No JavaScript initialization is required.\n// Replace the placeholder with your content when loading finishes." -}}
   {{- else if eq .Component "rating" -}}
     {{- $javascriptCode = "// These ratings use HTML and Tailwind CSS.\n// No JavaScript initialization is required.\n// Set review link destinations and connect feedback buttons to your application." -}}
   {{- else if eq .Component "progress" -}}

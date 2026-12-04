@@ -508,6 +508,29 @@ const tools = {
 // Keep the SDK attributes so native Flowbite initializers do not bind twice.
 </script>` (trim $adapter "\n") -}}
 {{- end -}}
+{{- if eq .Component "skeleton" -}}
+  {{- $adapter := (resources.Get "agentic/skeleton/skeleton.js").Content -}}
+  {{- $script = printf `<script type="module">
+%s
+
+import { createAgent } from '@ui-sdk/web/agent';
+
+const agent = createAgent();
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+};
+
+// Read loading regions by their accessible names:
+// const skeletons = await tools.query({ kind: 'flowbite-skeleton' });
+// console.log(skeletons.map(({ label, value }) => ({ label, ...value })));
+// value contains loading: true and the current loading message.
+// Skeletons are read-only; your application manages the request.
+// Keep data-skeleton-message on the screen-reader text when updating it.
+// Replace the entire flowbite-skeleton with your content when it is ready.
+// The removed skeleton will no longer appear in fresh snapshots.
+</script>` (trim $adapter "\n") -}}
+{{- end -}}
 {{- if eq .Component "rating" -}}
   {{- $adapter := (resources.Get "agentic/rating/rating.js").Content -}}
   {{- $imports := trim $adapter "\n" -}}

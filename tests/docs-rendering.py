@@ -11,7 +11,7 @@ import time
 from urllib.request import urlopen
 
 
-COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns', 'footer', 'forms', 'gallery', 'indicators', 'jumbotron', 'kbd', 'list-group', 'mega-menu', 'modal', 'navbar', 'pagination', 'popover', 'progress', 'rating', 'sidebar']
+COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns', 'footer', 'forms', 'gallery', 'indicators', 'jumbotron', 'kbd', 'list-group', 'mega-menu', 'modal', 'navbar', 'pagination', 'popover', 'progress', 'rating', 'sidebar', 'skeleton']
 
 
 class PageText(HTMLParser):
@@ -256,6 +256,21 @@ def check_output(project, output):
     source = (project / 'content/components/sidebar.md').read_text()
     for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
         assert markup.strip() in parser.blocks, 'Incomplete vanilla sidebar markup'
+
+    skeleton = (output / 'components/skeleton/index.html').read_text()
+    assert skeleton.count('data-agentic-component="skeleton"') == 8
+    assert skeleton.count('>UI SDK</button>') == 8
+    markdown = (output / 'components/skeleton/index.md').read_text()
+    for example in (project / 'assets/agentic/skeleton').glob('*.html'):
+        assert example.read_text().strip() in markdown, example.name
+    for integration in ['flowbiteSkeleton', 'data-skeleton-message', "kind: 'flowbite-skeleton'", 'loading: true']:
+        assert integration in markdown, integration
+    assert 'initAccordions' not in markdown
+    parser = CodeBlocks()
+    parser.feed(skeleton)
+    source = (project / 'content/components/skeleton.md').read_text()
+    for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
+        assert markup.strip() in parser.blocks, 'Incomplete vanilla skeleton markup'
 
     rating = (output / 'components/rating/index.html').read_text()
     assert rating.count('data-agentic-component="rating"') == 8

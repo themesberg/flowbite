@@ -17,7 +17,7 @@ export function initiateAgentPreview(element) {
     if (!button || !markup || !iframe) return;
     const keepHeight = Boolean(
         markup.content.querySelector(
-            'flowbite-alert, flowbite-dismissible-alert, ui-avatar, flowbite-badge, flowbite-dismissible-badge, ui-button, flowbite-banner, [data-bottom-navigation], flowbite-breadcrumb, flowbite-card, ui-carousel, flowbite-chat-bubble, flowbite-clipboard, flowbite-datepicker, flowbite-device-mockup, ui-input, ui-drawer, flowbite-dropdown, flowbite-footer, flowbite-form, flowbite-gallery-image, flowbite-indicator, flowbite-jumbotron, flowbite-kbd, flowbite-list-group, flowbite-mega-menu, flowbite-modal, flowbite-navbar, ui-pagination, flowbite-popover, ui-progress, flowbite-rating, flowbite-sidebar'
+            'flowbite-alert, flowbite-dismissible-alert, ui-avatar, flowbite-badge, flowbite-dismissible-badge, ui-button, flowbite-banner, [data-bottom-navigation], flowbite-breadcrumb, flowbite-card, ui-carousel, flowbite-chat-bubble, flowbite-clipboard, flowbite-datepicker, flowbite-device-mockup, ui-input, ui-drawer, flowbite-dropdown, flowbite-footer, flowbite-form, flowbite-gallery-image, flowbite-indicator, flowbite-jumbotron, flowbite-kbd, flowbite-list-group, flowbite-mega-menu, flowbite-modal, flowbite-navbar, ui-pagination, flowbite-popover, ui-progress, flowbite-rating, flowbite-sidebar, flowbite-skeleton'
         )
     );
     iframe.dataset.agenticPreview = 'true';
@@ -241,10 +241,11 @@ export function initiateAgentPreview(element) {
                     const previous = iframe;
                     // Preserve loading/spinner phases and background skeletons
                     // when replacing the iframe so they don't visibly restart.
-                    const animatedRoot =
-                        markup.dataset.agenticComponent === 'indicators'
-                            ? '#exampleWrapper'
-                            : '[data-preview-placeholder]';
+                    const animatedRoot = ['indicators', 'skeleton'].includes(
+                        markup.dataset.agenticComponent
+                    )
+                        ? '#exampleWrapper'
+                        : '[data-preview-placeholder]';
                     const animations = previous.contentDocument
                         .querySelector(animatedRoot)
                         ?.getAnimations?.({ subtree: true });

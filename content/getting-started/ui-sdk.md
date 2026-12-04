@@ -322,11 +322,17 @@ The following component pages include UI SDK integrations:
                 </th>
                 <td class="px-6 py-4">Read scores, reviews, and category breakdowns, follow review links, and use feedback buttons</td>
             </tr>
-            <tr class="bg-neutral-primary">
+            <tr class="border-b bg-neutral-primary border-default">
                 <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
                     <a href="{{< ref "components/sidebar" >}}" class="text-fg-brand hover:underline">Sidebar</a>
                 </th>
                 <td class="px-6 py-4">Open navigation, expand nested menus, select links, use the user menu, and dismiss notices</td>
+            </tr>
+            <tr class="bg-neutral-primary">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "components/skeleton" >}}" class="text-fg-brand hover:underline">Skeleton</a>
+                </th>
+                <td class="px-6 py-4">Identify loading regions and read their current loading messages</td>
             </tr>
         </tbody>
     </table>

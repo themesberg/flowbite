@@ -17,7 +17,7 @@ The sidebar component can be used as a complementary element relative to the nav
 
 Use this example to show a responsive list of menu items inside the sidebar with icons and labels.
 
-{{< example github="components/sidebar.md" bodyClass="!p-0" iframeHeight="600" iframeMaxHeight="640" show_dark=true >}}
+{{< example github="components/sidebar.md" bodyClass="!p-0" iframeHeight="600" iframeMaxHeight="640" show_dark=true agentic="sidebar/default" agentic_component="sidebar" agentic_label="Default sidebar" >}}
 <button data-drawer-target="default-sidebar" data-drawer-toggle="default-sidebar" aria-controls="default-sidebar" type="button" class="text-heading bg-transparent box-border border border-transparent hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-base ms-3 mt-3 text-sm p-2 focus:outline-none inline-flex sm:hidden">
    <span class="sr-only">Open sidebar</span>
    <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
@@ -155,7 +155,7 @@ Use this example to show a responsive list of menu items inside the sidebar with
 
 Use this sidebar example to create multi-level menu items by applying the `data-collapse-toggle="id"` data attribute from Flowbite and toggle the second-level menu item.
 
-{{< example github="components/sidebar.md" bodyClass="!p-0" iframeHeight="640" iframeMaxHeight="640" show_dark=true >}}
+{{< example github="components/sidebar.md" bodyClass="!p-0" iframeHeight="640" iframeMaxHeight="640" show_dark=true agentic="sidebar/multi-level" agentic_component="sidebar" agentic_label="Multi-level sidebar" >}}
 <button data-drawer-target="sidebar-multi-level-sidebar" data-drawer-toggle="sidebar-multi-level-sidebar" aria-controls="sidebar-multi-level-sidebar" type="button" class="text-heading bg-transparent box-border border border-transparent hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-base ms-3 mt-3 text-sm p-2 focus:outline-none inline-flex sm:hidden">
    <span class="sr-only">Open sidebar</span>
    <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
@@ -307,7 +307,7 @@ Use this sidebar example to create multi-level menu items by applying the `data-
 
 Separate the content inside the sidebar component by applying a border separator between the two menus.
 
-{{< example github="components/sidebar.md" bodyClass="!p-0" iframeHeight="640" iframeMaxHeight="640" show_dark=true >}}
+{{< example github="components/sidebar.md" bodyClass="!p-0" iframeHeight="640" iframeMaxHeight="640" show_dark=true agentic="sidebar/separator" agentic_component="sidebar" agentic_label="Sidebar with separators" >}}
 <button  data-drawer-target="separator-sidebar" data-drawer-toggle="separator-sidebar" aria-controls="separator-sidebar" type="button" class="text-heading bg-transparent box-border border border-transparent hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-base ms-3 mt-3 text-sm p-2 focus:outline-none inline-flex sm:hidden">
    <span class="sr-only">Open sidebar</span>
    <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
@@ -479,7 +479,7 @@ Separate the content inside the sidebar component by applying a border separator
 
 Use this example to add a CTA button inside the sidebar component and encourage your users to visit the dedicated page.
 
-{{< example github="components/sidebar.md" bodyClass="!p-0" iframeHeight="640" iframeMaxHeight="640" show_dark=true >}}
+{{< example github="components/sidebar.md" bodyClass="!p-0" iframeHeight="640" iframeMaxHeight="640" show_dark=true agentic="sidebar/cta" agentic_component="sidebar" agentic_label="Sidebar with CTA" >}}
 
 <button data-drawer-target="cta-button-sidebar" data-drawer-toggle="cta-button-sidebar" aria-controls="cta-button-sidebar" type="button" class="text-heading bg-transparent box-border border border-transparent hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-base ms-3 mt-3 text-sm p-2 focus:outline-none inline-flex sm:hidden">
    <span class="sr-only">Open sidebar</span>
@@ -651,7 +651,7 @@ Use this example to add a CTA button inside the sidebar component and encourage 
 
 Show the logo of your brand and link back to the homepage from the top part of the sidebar.
 
-{{< example github="components/sidebar.md" bodyClass="!p-0" iframeHeight="640" iframeMaxHeight="640" show_dark=true >}}
+{{< example github="components/sidebar.md" bodyClass="!p-0" iframeHeight="640" iframeMaxHeight="640" show_dark=true agentic="sidebar/logo" agentic_component="sidebar" agentic_label="Sidebar with logo" >}}
 <button data-drawer-target="logo-sidebar" data-drawer-toggle="logo-sidebar" aria-controls="logo-sidebar" type="button" class="text-heading bg-transparent box-border border border-transparent hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-base ms-3 mt-3 text-sm p-2 focus:outline-none inline-flex sm:hidden">
    <span class="sr-only">Open sidebar</span>
    <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
@@ -789,7 +789,7 @@ Show the logo of your brand and link back to the homepage from the top part of t
 
 Use this example to show a navbar together with a sidebar layout for your web application.
 
-{{< example github="components/sidebar.md" bodyClass="!p-0" iframeHeight="640" iframeMaxHeight="640" show_dark=true >}}
+{{< example github="components/sidebar.md" bodyClass="!p-0" iframeHeight="640" iframeMaxHeight="640" show_dark=true agentic="sidebar/navbar" agentic_component="sidebar" agentic_label="Sidebar with navbar" >}}
 
 <nav class="fixed top-0 z-50 w-full bg-neutral-primary-soft border-b border-default">
   <div class="px-3 py-3 lg:px-5 lg:pl-3">
@@ -974,7 +974,7 @@ Use this example to show a navbar together with a sidebar layout for your web ap
 
 Use this example to show the navigation as an off-canvas drawer component when clicking on an element.
 
-{{< example github="components/sidebar.md" show_dark=true iframeHeight="640" iframeMaxHeight="640" skeletonPlaceholders=true >}}
+{{< example github="components/sidebar.md" show_dark=true iframeHeight="640" iframeMaxHeight="640" skeletonPlaceholders=true agentic="sidebar/off-canvas" agentic_component="sidebar" agentic_label="Off-canvas navigation" >}}
 
 <!-- drawer init and show -->
 <div class="text-center">
@@ -1057,6 +1057,26 @@ Use this example to show the navigation as an off-canvas drawer component when c
    </div>
 </div>
 {{< /example >}}
+
+## UI SDK integration
+
+Use UI SDK with Flowbite to make sidebar navigation available to AI agents. Agents can open the sidebar, expand nested menus, select navigation links, use the user menu, and dismiss sidebar notices.
+
+Use the Agentic preview button in each example to simulate these actions. Select the UI SDK tab to copy the markup and JavaScript for the integration. The HTML and JavaScript tabs contain the standard Flowbite version.
+
+Install the following packages in a project with a JavaScript bundler:
+
+{{< code lang="bash" >}}
+npm install @ui-sdk/web@0.1.0-beta.17 @ui-sdk/core@0.1.0-beta.17
+{{< /code >}}
+
+Add `@layer ui-sdk;` before the Tailwind import in your CSS entry file. The examples include a `flowbite-sidebar` adapter built with `definePrimitive` and `createParts`. It uses Flowbite's `Drawer` and `Dropdown` classes to keep the existing styles and positioning. Use the SDK attributes shown in the example so a single instance manages each component.
+
+Set `persistent-at` to the media query for your desktop layout. The sidebar stays visible above this breakpoint and opens as a drawer below it. Omit this attribute for an off-canvas sidebar at every screen size. Give the sidebar and its menus accessible names, and use unique `data-sidebar-item` values for their links and buttons.
+
+Connect `snapshot`, `query`, and `act` to your agent's tools. The sidebar exposes `setOpen`, `setMenuOpen`, `activate`, and `dismiss` actions. Its `value` contains the open state, menu IDs, navigation items, and notices. Set link destinations and keep `aria-current` in sync with your application's route.
+
+Listen for `openchange`, `menuchange`, `action`, and `dismiss` events to connect application behavior. The event's `detail.source` identifies interactions from people and agents. Call `preventDefault()` to cancel an action.
 
 ## More examples
 

@@ -11,7 +11,7 @@ import time
 from urllib.request import urlopen
 
 
-COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns', 'footer', 'forms', 'gallery', 'indicators', 'jumbotron', 'kbd', 'list-group', 'mega-menu', 'modal', 'navbar', 'pagination', 'popover', 'progress', 'rating']
+COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns', 'footer', 'forms', 'gallery', 'indicators', 'jumbotron', 'kbd', 'list-group', 'mega-menu', 'modal', 'navbar', 'pagination', 'popover', 'progress', 'rating', 'sidebar']
 
 
 class PageText(HTMLParser):
@@ -241,6 +241,21 @@ def check_output(project, output):
     source = (project / 'content/components/mega-menu.md').read_text()
     for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
         assert markup.strip() in parser.blocks, 'Incomplete vanilla mega menu markup'
+
+    sidebar = (output / 'components/sidebar/index.html').read_text()
+    assert sidebar.count('data-agentic-component="sidebar"') == 7
+    assert sidebar.count('>UI SDK</button>') == 7
+    markdown = (output / 'components/sidebar/index.md').read_text()
+    for example in (project / 'assets/agentic/sidebar').glob('*.html'):
+        assert example.read_text().strip() in markdown, example.name
+    for integration in ['flowbiteSidebar', 'setMenuOpen', 'initDrawers', 'initCollapses', 'initDropdowns', 'initDismisses']:
+        assert integration in markdown, integration
+    assert 'initAccordions' not in markdown
+    parser = CodeBlocks()
+    parser.feed(sidebar)
+    source = (project / 'content/components/sidebar.md').read_text()
+    for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
+        assert markup.strip() in parser.blocks, 'Incomplete vanilla sidebar markup'
 
     rating = (output / 'components/rating/index.html').read_text()
     assert rating.count('data-agentic-component="rating"') == 8

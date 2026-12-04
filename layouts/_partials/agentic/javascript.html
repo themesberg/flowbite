@@ -40,6 +40,22 @@
     {{- end -}}
   {{- else if eq .Component "modal" -}}
     {{- $javascriptCode = "// Install Flowbite: npm install flowbite\nimport { initModals } from 'flowbite';\n\n// Initialize after the HTML has been added to the page.\ninitModals();\n\n// Connect forms and modal actions to your application." -}}
+  {{- else if eq .Component "sidebar" -}}
+    {{- $initializers := "initDrawers" -}}
+    {{- $calls := "initDrawers();" -}}
+    {{- if in .Markup "data-collapse-toggle" -}}
+      {{- $initializers = printf "%s, initCollapses" $initializers -}}
+      {{- $calls = printf "%s\ninitCollapses();" $calls -}}
+    {{- end -}}
+    {{- if in .Markup "data-dropdown-toggle" -}}
+      {{- $initializers = printf "%s, initDropdowns" $initializers -}}
+      {{- $calls = printf "%s\ninitDropdowns();" $calls -}}
+    {{- end -}}
+    {{- if in .Markup "data-dismiss-target" -}}
+      {{- $initializers = printf "%s, initDismisses" $initializers -}}
+      {{- $calls = printf "%s\ninitDismisses();" $calls -}}
+    {{- end -}}
+    {{- $javascriptCode = printf "// Install Flowbite: npm install flowbite\nimport { %s } from 'flowbite';\n\n// Initialize after the HTML has been added to the page.\n%s" $initializers $calls -}}
   {{- else if eq .Component "rating" -}}
     {{- $javascriptCode = "// These ratings use HTML and Tailwind CSS.\n// No JavaScript initialization is required.\n// Set review link destinations and connect feedback buttons to your application." -}}
   {{- else if eq .Component "progress" -}}

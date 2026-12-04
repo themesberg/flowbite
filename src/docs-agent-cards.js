@@ -200,10 +200,6 @@ export function createCardSimulation(wrapper) {
                             control.querySelectorAll('ui-menu-item')
                         );
                         items.forEach((item) => ownedFocus.add(item));
-                        if (control.api.isOpen()) {
-                            await act(label, kind, 'setOpen', [false]);
-                            await pause(200, signal);
-                        }
                         const opened = await act(label, kind, 'setOpen', [
                             true,
                         ]);

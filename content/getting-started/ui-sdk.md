@@ -226,11 +226,17 @@ The following component pages include UI SDK integrations and an Agentic preview
                 </th>
                 <td class="px-6 py-4">Read device names and screen descriptions</td>
             </tr>
-            <tr class="bg-neutral-primary">
+            <tr class="border-b bg-neutral-primary border-default">
                 <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
                     <a href="{{< ref "components/drawer" >}}" class="text-fg-brand hover:underline">Drawer</a>
                 </th>
                 <td class="px-6 py-4">Open and close drawers, use navigation, fill forms, and expand the swipeable edge</td>
+            </tr>
+            <tr class="bg-neutral-primary">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">
+                    <a href="{{< ref "components/dropdowns" >}}" class="text-fg-brand hover:underline">Dropdown</a>
+                </th>
+                <td class="px-6 py-4">Open menus, select items, change options, search users, and select date ranges</td>
             </tr>
         </tbody>
     </table>
@@ -238,7 +244,7 @@ The following component pages include UI SDK integrations and an Agentic preview
 
 Use Agentic preview to simulate the interactions. Select the UI SDK tab to copy the integration for an example. The HTML and JavaScript tabs contain the standard Flowbite version.
 
-Some examples include a custom adapter built with `definePrimitive` and `createParts`. Copy that adapter along with the markup and imports. Use the UI SDK markup shown for each example when converting an existing component. The datepicker adapter keeps Flowbite’s data attributes and connects to the built-in calendar, preserving its styles and behavior. Other examples replace the Flowbite behavior attributes with UI SDK components so one runtime manages the component’s state.
+Some examples include a custom adapter built with `definePrimitive` and `createParts`. Copy that adapter along with the markup and imports. Use the UI SDK markup shown for each example when converting an existing component. The datepicker and dropdown adapters connect to Flowbite's components, preserving their styles and behavior. Follow each example's attributes so one instance manages the component's state.
 
 ## Open-source community
 

@@ -38,6 +38,18 @@
     {{- else -}}
       {{- $javascriptCode = "// Install Flowbite: npm install flowbite\nimport { initDatepickers } from 'flowbite';\n\n// Initialize after the HTML has been added to the page.\ninitDatepickers();" -}}
     {{- end -}}
+  {{- else if eq .Component "dropdowns" -}}
+    {{- $initializers := "initDropdowns" -}}
+    {{- $calls := "initDropdowns();" -}}
+    {{- if in .Markup "data-collapse-toggle" -}}
+      {{- $initializers = printf "%s, initCollapses" $initializers -}}
+      {{- $calls = printf "%s\ninitCollapses();" $calls -}}
+    {{- end -}}
+    {{- if in .Markup "date-rangepicker" -}}
+      {{- $initializers = printf "%s, initDatepickers" $initializers -}}
+      {{- $calls = printf "%s\ninitDatepickers();" $calls -}}
+    {{- end -}}
+    {{- $javascriptCode = printf "// Install Flowbite: npm install flowbite\nimport { %s } from 'flowbite';\n\n// Initialize after the HTML has been added to the page.\n%s" $initializers $calls -}}
   {{- else if eq .Component "drawer" -}}
     {{- $initializers := "initDrawers" -}}
     {{- $calls := "initDrawers();" -}}

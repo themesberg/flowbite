@@ -34,9 +34,6 @@ export function createDatepickerSimulation(wrapper) {
     const label = (time ? picker.querySelector('input') : picker).getAttribute(
         'aria-label'
     );
-    // Match the vanilla documentation's initially open single-date examples.
-    // This runs while the replacement iframe is still being prepared.
-    if (popup && !range) calendars[0].show();
     return async (signal) => {
         if (signal.aborted) return;
         const selection = createHighlighter();
@@ -164,7 +161,7 @@ export function createDatepickerSimulation(wrapper) {
                 await pause(1000, signal);
                 return;
             }
-            if (popup && !picker.api.isOpen()) await act('setOpen', [true]);
+            if (popup) await act('setOpen', [true]);
             const calendar = calendars[0];
             const panel = calendar.pickerElement;
             const next = panel.querySelector('.next-btn');

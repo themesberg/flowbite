@@ -69,10 +69,6 @@ export function createAvatarSimulation(wrapper) {
                 );
                 if (!control?.actions.includes('setOpen')) continue;
                 popups.set(popup, popup.api.isOpen());
-                if (popups.get(popup)) {
-                    await act(control, 'setOpen', [false]);
-                    await pause(300, signal);
-                }
                 select(popup.querySelector('button'));
                 await pause(300, signal);
                 await act(control, 'setOpen', [true]);

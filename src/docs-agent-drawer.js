@@ -154,27 +154,10 @@ export function createDrawerSimulation(wrapper) {
         };
         signal.addEventListener('abort', restore, { once: true });
         try {
-            // Show a full close/open cycle even when the example starts open.
-            if (drawer.api.isOpen()) {
-                await read('drawer', label);
-                await highlight(content);
-                if (handle) {
-                    await highlight(handle);
-                    await act('drawer', label, 'setSnapPoint', ['60px']);
-                } else {
-                    await highlight(close);
-                    await act('drawer', label, 'setOpen', [false]);
-                }
-                selection.clear();
-                await pause(650, signal);
-            }
-            await highlight(handle || trigger);
-            if (handle && drawer.api.isOpen()) {
+            await highlight(drawer.api.isOpen() && handle ? handle : trigger);
+            await act('drawer', label, 'setOpen', [true]);
+            if (handle) {
                 await act('drawer', label, 'setSnapPoint', ['content']);
-            } else {
-                await act('drawer', label, 'setOpen', [true]);
-                if (handle)
-                    await act('drawer', label, 'setSnapPoint', ['content']);
             }
             selection.clear();
             await pause(650, signal);

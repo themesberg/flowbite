@@ -1,5 +1,6 @@
 import { selectCodeTab } from './docs-code-tabs';
 import { reserveCardPanelHeight } from './docs-card-preview-layout';
+import { reserveDropdownPreviewSpace } from './docs-dropdown-preview-layout';
 import {
     captureCarouselPreview,
     prepareCarouselPreview,
@@ -12,7 +13,7 @@ export function initiateAgentPreview(element) {
     if (!button || !markup || !iframe) return;
     const keepHeight = Boolean(
         markup.content.querySelector(
-            'flowbite-alert, flowbite-dismissible-alert, ui-avatar, flowbite-badge, flowbite-dismissible-badge, ui-button, flowbite-banner, [data-bottom-navigation], flowbite-breadcrumb, flowbite-card, ui-carousel, flowbite-chat-bubble, flowbite-clipboard, flowbite-datepicker, flowbite-device-mockup, ui-input, ui-drawer'
+            'flowbite-alert, flowbite-dismissible-alert, ui-avatar, flowbite-badge, flowbite-dismissible-badge, ui-button, flowbite-banner, [data-bottom-navigation], flowbite-breadcrumb, flowbite-card, ui-carousel, flowbite-chat-bubble, flowbite-clipboard, flowbite-datepicker, flowbite-device-mockup, ui-input, ui-drawer, flowbite-dropdown'
         )
     );
     iframe.dataset.agenticPreview = 'true';
@@ -38,15 +39,14 @@ export function initiateAgentPreview(element) {
     const placeholder = wrapper.querySelector('[data-preview-placeholder]');
     wrapper.innerHTML = markup.innerHTML;
     wrapper.dataset.agenticComponent = markup.dataset.agenticComponent;
-    if (markup.dataset.agenticComponent === 'drawer') {
-        // The vanilla examples open on load. Upgrade the incoming drawer in
-        // that state so switching tabs never replays its opening animation.
-        wrapper.querySelectorAll('ui-drawer').forEach((drawer) => {
-            drawer.setAttribute('default-open', '');
-            if (drawer.hasAttribute('snap-points'))
-                drawer.setAttribute('default-snap-point', 'content');
-        });
-    }
+    // The standard examples open popups for browsing. Prepare the isolated
+    // agentic preview closed so its first interaction demonstrates opening,
+    // without showing a close/reset animation or changing the copied markup.
+    wrapper
+        .querySelectorAll(
+            'flowbite-dropdown, ui-menu, ui-tooltip, ui-popover, ui-dialog, ui-drawer'
+        )
+        .forEach((popup) => popup.removeAttribute('default-open'));
     if (placeholder) wrapper.append(placeholder);
     const layer = document.createElement('style');
     layer.textContent = '@layer ui-sdk;';
@@ -83,6 +83,10 @@ export function initiateAgentPreview(element) {
 
     const sizeFrame = (frame) => {
         const preview = frame.contentDocument;
+        const dropdownHeight =
+            markup.dataset.agenticComponent === 'dropdowns'
+                ? reserveDropdownPreviewSpace(preview)
+                : undefined;
         if (markup.dataset.agenticComponent === 'card') {
             reserveCardPanelHeight(preview);
         }
@@ -93,12 +97,15 @@ export function initiateAgentPreview(element) {
             parseFloat(bodyStyle.paddingTop) +
             parseFloat(bodyStyle.paddingBottom);
         // Honor examples that reserve room for absolutely positioned menus.
-        let height = Math.max(
-            contentHeight,
-            parseFloat(preview.body.style.height) || 0
-        );
+        let height =
+            dropdownHeight ??
+            Math.max(contentHeight, parseFloat(preview.body.style.height) || 0);
         const width = frame.getBoundingClientRect().width;
-        if (keepHeight && Math.abs(width - reservedWidth) <= 1) {
+        if (
+            dropdownHeight === undefined &&
+            keepHeight &&
+            Math.abs(width - reservedWidth) <= 1
+        ) {
             // Reserve space while switching runtimes and restoring the preview.
             height = Math.max(reservedHeight, height);
         }

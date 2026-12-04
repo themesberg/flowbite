@@ -139,14 +139,6 @@ export function createChatBubbleSimulation(wrapper) {
                     menu.querySelectorAll('ui-menu-item').forEach((item) =>
                         ownedFocus.add(item)
                     );
-                    if (menu.api.isOpen()) {
-                        await act(
-                            menu.getAttribute('aria-label'),
-                            'menu',
-                            'setOpen',
-                            [false]
-                        );
-                    }
                 }
                 await read(
                     bubble.getAttribute('aria-label'),

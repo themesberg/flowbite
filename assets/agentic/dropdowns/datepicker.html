@@ -1,0 +1,109 @@
+<flowbite-dropdown
+    class="inline-flex"
+    aria-label="Datepicker dropdown"
+    ignore-click-outside-class="datepicker"
+    ><button
+        id="dateRangeButton"
+        type="button"
+        class="text-fg-brand inline-flex items-center font-medium hover:underline"
+    >
+        31 Nov
+        <p class="ms-1">- 31 Dev</p>
+        <svg
+            class="ms-1.5 h-5 w-5"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            fill="none"
+            viewBox="0 0 24 24"
+        >
+            <path
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="m19 9-7 7-7-7"
+            ></path>
+        </svg></button
+    ><flowbite-dropdown-content class="contents"
+        ><div
+            id="dateRangeDropdown"
+            class="bg-neutral-primary-soft border-default rounded-base z-10 hidden w-96 border shadow-sm"
+            aria-label="Datepicker dropdown"
+        >
+            <div class="p-3" aria-labelledby="dateRangeButton">
+                <flowbite-datepicker
+                    class="contents"
+                    aria-label="Dropdown date range"
+                    ><div
+                        id="date-range-picker"
+                        date-rangepicker=""
+                        class="flex items-center"
+                    >
+                        <div class="relative">
+                            <div
+                                class="start-0 ps-3 pointer-events-none absolute inset-y-0 flex items-center"
+                            >
+                                <svg
+                                    class="text-body h-4 w-4"
+                                    aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke="currentColor"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M4 10h16m-8-3V4M7 7V4m10 3V4M5 20h14a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Zm3-7h.01v.01H8V13Zm4 0h.01v.01H12V13Zm4 0h.01v.01H16V13Zm-8 4h.01v.01H8V17Zm4 0h.01v.01H12V17Zm4 0h.01v.01H16V17Z"
+                                    ></path>
+                                </svg>
+                            </div>
+                            <input
+                                id="datepicker-range-start"
+                                name="start"
+                                type="text"
+                                class="ps-9 pe-3 bg-neutral-secondary-medium border-default-medium text-heading rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body block w-full border py-2.5 py-2.5 px-3 text-sm"
+                                placeholder="Date start"
+                                aria-label="Date start"
+                            />
+                        </div>
+                        <span class="text-body mx-4">to</span>
+                        <div class="relative">
+                            <div
+                                class="start-0 ps-3 pointer-events-none absolute inset-y-0 flex items-center"
+                            >
+                                <svg
+                                    class="text-body h-4 w-4"
+                                    aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke="currentColor"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M4 10h16m-8-3V4M7 7V4m10 3V4M5 20h14a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Zm3-7h.01v.01H8V13Zm4 0h.01v.01H12V13Zm4 0h.01v.01H16V13Zm-8 4h.01v.01H8V17Zm4 0h.01v.01H12V17Zm4 0h.01v.01H16V17Z"
+                                    ></path>
+                                </svg>
+                            </div>
+                            <input
+                                id="datepicker-range-end"
+                                name="end"
+                                type="text"
+                                class="ps-9 pe-3 bg-neutral-secondary-medium border-default-medium text-heading rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body block w-full border py-2.5 py-2.5 px-3 text-sm"
+                                placeholder="Date end"
+                                aria-label="Date end"
+                            />
+                        </div></div
+                ></flowbite-datepicker>
+            </div></div></flowbite-dropdown-content
+></flowbite-dropdown>

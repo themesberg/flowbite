@@ -224,6 +224,7 @@ function fixture(component = 'badge', { placeholder = false } = {}) {
         clearTimeout: (callback) => timers.delete(callback),
         selectCodeTab: (_, type) => select(type),
         reserveCardPanelHeight: () => undefined,
+        reserveDropdownPreviewSpace: () => undefined,
         captureCarouselPreview: () => ({ page: 3, playing: true, resume() {} }),
         prepareCarouselPreview: () => undefined,
     });
@@ -271,6 +272,7 @@ for (const component of [
     'datepicker',
     'device-mockups',
     'drawer',
+    'dropdowns',
 ]) {
     test(`${component}: keep the current preview visible until all assets and layout are ready`, async () => {
         const view = fixture(component);
@@ -482,6 +484,7 @@ test('static examples retain their height during dismissal; accordions can expan
         'datepicker',
         'device-mockups',
         'drawer',
+        'dropdowns',
         'accordion',
     ]) {
         const view = fixture(component);

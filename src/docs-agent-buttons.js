@@ -125,10 +125,6 @@ export function createButtonSimulation(wrapper) {
                         control.querySelectorAll('ui-menu-item')
                     );
                     items.forEach((item) => ownedFocus.add(item));
-                    if (control.api.isOpen()) {
-                        await act(label, 'menu', 'setOpen', [false]);
-                        await pause(250, signal);
-                    }
                     const opened = await act(label, 'menu', 'setOpen', [true]);
                     await pause(450, signal);
                     if (signal.aborted) break;

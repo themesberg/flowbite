@@ -15,12 +15,15 @@ import { createClipboardSimulation } from './docs-agent-clipboard';
 import { createDatepickerSimulation } from './docs-agent-datepicker';
 import { createDeviceMockupSimulation } from './docs-agent-device-mockups';
 import { createDrawerSimulation } from './docs-agent-drawer';
+import { createDropdownSimulation } from './docs-agent-dropdowns';
 export { createAgent } from '@ui-sdk/web/agent';
 export { createHighlighter } from './docs-agent-highlight';
 
 const wrapper = document.getElementById('exampleWrapper');
 if (wrapper) {
-    if (wrapper.dataset.agenticComponent === 'drawer') {
+    if (wrapper.dataset.agenticComponent === 'dropdowns') {
+        window.simulateAgent = createDropdownSimulation(wrapper);
+    } else if (wrapper.dataset.agenticComponent === 'drawer') {
         window.simulateAgent = createDrawerSimulation(wrapper);
     } else if (wrapper.dataset.agenticComponent === 'device-mockups') {
         window.simulateAgent = createDeviceMockupSimulation(wrapper);

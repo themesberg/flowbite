@@ -11,7 +11,7 @@ import time
 from urllib.request import urlopen
 
 
-COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer']
+COMPONENTS = ['accordion', 'alerts', 'avatar', 'badge', 'banner', 'bottom-navigation', 'breadcrumb', 'buttons', 'button-group', 'card', 'carousel', 'chat-bubble', 'clipboard', 'datepicker', 'device-mockups', 'drawer', 'dropdowns']
 
 
 class PageText(HTMLParser):
@@ -113,6 +113,21 @@ def check_output(project, output):
     assert '>Latest</span>' in changelog
     for version in versions:
         assert f'>{version}</a>' in changelog, version
+
+    dropdowns = (output / 'components/dropdowns/index.html').read_text()
+    assert dropdowns.count('data-agentic-component="dropdowns"') == 27
+    assert dropdowns.count('>UI SDK</button>') == 27
+    parser = CodeBlocks()
+    parser.feed(dropdowns)
+    source = (project / 'content/components/dropdowns.md').read_text()
+    for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
+        assert markup.strip() in parser.blocks, 'Incomplete vanilla dropdown markup'
+    markdown = (output / 'components/dropdowns/index.md').read_text()
+    for example in (project / 'assets/agentic/dropdowns').glob('*.html'):
+        assert example.read_text().strip() in markdown, example.name
+    for integration in ['flowbiteDropdown', 'flowbiteDatepicker', 'initDropdownNavigation', 'initDropdowns', 'initDatepickers', 'initCollapses']:
+        assert integration in markdown, integration
+    assert 'initAccordions' not in markdown
 
     navigation = (output / 'components/bottom-navigation/index.html').read_text()
     assert navigation.count('data-agentic-markup') == 8

@@ -89,10 +89,6 @@ export function createBreadcrumbSimulation(wrapper) {
                     if (!target?.getClientRects().length) continue;
                     if (control.matches('ui-menu')) {
                         const label = control.getAttribute('aria-label');
-                        if (control.api.isOpen()) {
-                            await act(label, 'menu', 'setOpen', [false]);
-                            await pause(300, signal);
-                        }
                         if (signal.aborted) break;
                         selectControl(target);
                         await pause(500, signal);

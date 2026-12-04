@@ -407,6 +407,44 @@ const tools = {
 // Listen for valuechange to receive the selection and event.detail.source.
 </script>` $setup $actions (.Label | jsonify) -}}
 {{- end -}}
+{{- if eq .Component "dropdowns" -}}
+  {{- $adapter := (resources.Get "agentic/dropdowns/adapter.js").Content -}}
+  {{- if in .Markup "<flowbite-datepicker" -}}
+    {{- $datepicker := (resources.Get "agentic/datepicker/adapter.js").Content -}}
+    {{- $datepicker = replace $datepicker "import { createChange, definePrimitive } from '@ui-sdk/core';\n" "" -}}
+    {{- $datepicker = replace $datepicker "import { createParts } from '@ui-sdk/web';\n" "" -}}
+    {{- $adapter = printf "%s\n%s" $adapter $datepicker -}}
+  {{- end -}}
+  {{- $setup := "" -}}
+  {{- if in .Markup "data-dropdown-navigation-toggle" -}}
+    {{- $setup = "initDropdownNavigation();\n" -}}
+  {{- end -}}
+  {{- $script = printf `<script type="module">
+// Requires Flowbite: npm install flowbite
+%s
+import { createAgent } from '@ui-sdk/web/agent';
+
+%sconst agent = createAgent();
+const tools = {
+  snapshot: () => agent.snapshot(),
+  query: (options) => agent.query(options),
+  act: (request) => agent.act(request),
+};
+
+// Open a dropdown using its accessible label:
+// const dropdown = (await tools.snapshot()).find(item => item.component === 'flowbite-dropdown');
+// await tools.act({ steps: [{ ref: dropdown.ref, action: 'setOpen', args: [true] }] });
+// Read a fresh snapshot for dropdown.items: each item has a label and a
+// value containing its control ID. dropdown.value holds field values.
+// Use labels for press and control IDs for field actions.
+// press(itemLabel) selects a link or action. setChecked(itemId, true) updates
+// a checkbox, radio, or switch. setText(itemId, text) fills a text field.
+// Nested dropdowns have their own snapshot entries and setOpen action.
+// Listen for action, openchange, and valuechange on flowbite-dropdown.
+// event.detail.source identifies people and agents; preventDefault cancels.
+// Set link destinations and connect events to your application.
+</script>` (trim $adapter "\n") $setup -}}
+{{- end -}}
 {{- if eq .Component "drawer" -}}
   {{- $imports := "import '@ui-sdk/web/drawer';\nimport '@ui-sdk/web/button';\n" -}}
   {{- range slice "input" "textarea" "collapsible" -}}

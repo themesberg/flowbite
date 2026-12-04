@@ -243,6 +243,16 @@ try {
                         ),
                     'SDK examples ready'
                 );
+                cards.forEach((card, index) => {
+                    const drawer = doc(card).querySelector('ui-drawer');
+                    assert(
+                        !drawer.api.isOpen(),
+                        'Agentic drawer starts closed: ' + index
+                    );
+                    drawer.api.setOpen(true);
+                    if (drawer.hasAttribute('snap-points'))
+                        drawer.api.setSnapPoint('content');
+                });
                 await delay(1000);
                 const geometry = cards.map((card, index) => {
                     const panel = doc(card).querySelector('ui-drawer-content');
@@ -276,7 +286,10 @@ try {
                         'Original drawer geometry: ' + row.index
                     );
                 }
-                return 'All 13 desktop drawers and form fields retain their original geometry.';
+                cards.forEach((card) =>
+                    doc(card).querySelector('ui-drawer').api.setOpen(false)
+                );
+                return 'All 13 agentic drawers start closed and retain their original open geometry.';
             }),
             null,
             2
@@ -355,8 +368,8 @@ try {
                     const page = doc(card);
                     const drawer = page.querySelector('ui-drawer');
                     assert(
-                        drawer.api.isOpen(),
-                        'Drawer restored open: ' + index
+                        !drawer.api.isOpen(),
+                        'Drawer restored closed: ' + index
                     );
                     assert(
                         !page.querySelector('.docs-agent-highlight'),
@@ -391,6 +404,15 @@ try {
                         ),
                         'Actual SDK drawer actions: ' + index
                     );
+                    const first = events[index].find(
+                        (event) =>
+                            event.component === 'ui-drawer' &&
+                            event.source === 'agent'
+                    );
+                    assert(
+                        first?.type === 'openchange' && first.value === true,
+                        'First drawer action opens it: ' + index
+                    );
                     return {
                         index,
                         agentActions: events[index].filter(
@@ -412,6 +434,9 @@ try {
             const page = doc(card);
             const field = page.querySelector('ui-input');
             const textarea = page.querySelector('ui-textarea');
+            // Starting from a manually opened drawer must preserve the draft
+            // and must not add a close/reopen cycle before interacting.
+            page.querySelector('ui-drawer').api.setOpen(true);
             field.api.setValue('Draft email');
             textarea.api.setValue('Keep this message');
             card.querySelector('.toggle-agents').click();
@@ -569,6 +594,16 @@ try {
                                 ),
                             'mobile SDK ready'
                         );
+                        cards.forEach((card, index) => {
+                            const drawer = doc(card).querySelector('ui-drawer');
+                            assert(
+                                !drawer.api.isOpen(),
+                                'Mobile agentic drawer starts closed: ' + index
+                            );
+                            drawer.api.setOpen(true);
+                            if (drawer.hasAttribute('snap-points'))
+                                drawer.api.setSnapPoint('content');
+                        });
                         await delay(600);
                         cards.forEach((card, index) => {
                             const page = doc(card);

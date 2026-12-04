@@ -1,0 +1,144 @@
+<nav class="bg-neutral-primary border-default">
+    <div
+        class="mx-auto flex max-w-screen-xl flex-wrap items-center justify-between px-4 py-2.5"
+    >
+        <a href="#" class="flex items-center space-x-3 rtl:space-x-reverse">
+            <img src="/docs/images/logo.svg" class="h-8" alt="Flowbite Logo" />
+            <span
+                class="text-headings self-center whitespace-nowrap text-xl font-semibold"
+                >Flowbite</span
+            >
+        </a>
+        <ui-button class="contents"
+            ><button
+                type="button"
+                class="ms-3 ms-3 text-heading bg-neutral-primary hover:bg-neutral-secondary-medium focus:ring-neutral-tertiary rounded-base box-border inline-flex inline-flex h-10 h-10 w-10 w-10 items-center items-center justify-center justify-center border border-transparent p-2 p-2 font-medium leading-5 focus:outline-none focus:ring-4 md:hidden"
+                aria-controls="navbar-dropdown"
+                aria-expanded="false"
+                data-dropdown-navigation-toggle="navbar-dropdown"
+                aria-label="Toggle dropdown navigation"
+            >
+                <span class="sr-only">Open main menu</span>
+                <svg
+                    class="h-6 w-6"
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-width="2"
+                        d="M5 7h14M5 12h14M5 17h14"
+                    ></path>
+                </svg></button
+        ></ui-button>
+        <div class="hidden w-full md:block md:w-auto" id="navbar-dropdown">
+            <ul
+                class="border-default rounded-base bg-neutral-secondary-soft md:bg-neutral-primary mt-4 flex flex-col space-y-1 border p-4 font-medium md:mt-0 md:flex-row md:space-x-8 md:border-0 md:text-sm md:rtl:space-x-reverse"
+            >
+                <li>
+                    <a
+                        href="#"
+                        class="bg-brand md:text-fg-brand md:text-fg-brand block rounded py-2 px-3 text-white md:bg-transparent md:p-0 md:dark:bg-transparent"
+                        aria-current="page"
+                        >Home</a
+                    >
+                </li>
+                <li>
+                    <flowbite-dropdown
+                        class="block"
+                        aria-label="Navbar dropdown"
+                        ><button
+                            id="dropdownNavbarLink"
+                            class="text-body hover:bg-neutral-tertiary-medium md:hover:text-fg-brand flex w-full items-center justify-between rounded py-2 px-3 md:w-auto md:border-0 md:p-0 md:hover:bg-transparent md:dark:hover:bg-transparent"
+                        >
+                            Dropdown
+                            <svg
+                                class="ms-1.5 h-4 w-4"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="m19 9-7 7-7-7"
+                                ></path>
+                            </svg></button
+                        ><flowbite-dropdown-content class="contents"
+                            ><div
+                                id="dropdownNavbar"
+                                class="bg-neutral-primary-medium border-default-medium rounded-base z-10 hidden w-44 border shadow-lg"
+                                aria-label="Navbar dropdown"
+                            >
+                                <ul
+                                    class="text-body p-2 text-sm font-medium"
+                                    aria-labelledby="dropdownLargeButton"
+                                >
+                                    <li>
+                                        <a
+                                            href="#"
+                                            class="hover:bg-neutral-tertiary-medium hover:text-heading inline-flex w-full items-center rounded p-2"
+                                            id="dropdownNavbar-control-1"
+                                            aria-label="Dashboard"
+                                            >Dashboard</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a
+                                            href="#"
+                                            class="hover:bg-neutral-tertiary-medium hover:text-heading inline-flex w-full items-center rounded p-2"
+                                            id="dropdownNavbar-control-2"
+                                            aria-label="Settings"
+                                            >Settings</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a
+                                            href="#"
+                                            class="hover:bg-neutral-tertiary-medium hover:text-heading inline-flex w-full items-center rounded p-2"
+                                            id="dropdownNavbar-control-3"
+                                            aria-label="Earnings"
+                                            >Earnings</a
+                                        >
+                                    </li>
+                                </ul>
+                            </div></flowbite-dropdown-content
+                        ></flowbite-dropdown
+                    >
+                    <!-- Dropdown menu -->
+                </li>
+                <li>
+                    <a
+                        href="#"
+                        class="text-body hover:bg-neutral-tertiary md:hover:text-fg-brand block rounded py-2 px-3 md:border-0 md:p-0 md:hover:bg-transparent md:dark:hover:bg-transparent"
+                        >Services</a
+                    >
+                </li>
+                <li>
+                    <a
+                        href="#"
+                        class="text-body hover:bg-neutral-tertiary md:hover:text-fg-brand block rounded py-2 px-3 md:border-0 md:p-0 md:hover:bg-transparent md:dark:hover:bg-transparent"
+                        >Pricing</a
+                    >
+                </li>
+                <li>
+                    <a
+                        href="#"
+                        class="text-body hover:bg-neutral-tertiary md:hover:text-fg-brand block rounded py-2 px-3 md:border-0 md:p-0 md:hover:bg-transparent md:dark:hover:bg-transparent"
+                        >Contact</a
+                    >
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

@@ -246,6 +246,7 @@ class Carousel implements CarouselInterface {
      */
     cycle() {
         if (typeof window !== 'undefined') {
+            this.pause();
             this._intervalInstance = window.setInterval(() => {
                 this.next();
             }, this._intervalDuration);
@@ -257,6 +258,7 @@ class Carousel implements CarouselInterface {
      */
     pause() {
         clearInterval(this._intervalInstance);
+        this._intervalInstance = null;
     }
 
     /**

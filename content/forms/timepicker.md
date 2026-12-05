@@ -227,7 +227,7 @@ This is an advanced example that you can use to show the details of an event and
 
 {{< example github="components/timepicker.md" show_dark=true agentic="timepicker/inline-timepicker-buttons" agentic_label="timepicker: Inline timepicker buttons" >}}
 <h2 class="text-xl text-heading font-semibold mb-2">Digital Transformation</h2>
-<div class="flex items-center space-x-4 rtl:space-x-reverse mb-3">
+<div class="flex items-center space-x-4 mb-3">
    <div class="flex items-center">
       <svg class="w-5 h-5 text-body me-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 10h16m-8-3V4M7 7V4m10 3V4M5 20h14a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Zm3-7h.01v.01H8V13Zm4 0h.01v.01H12V13Zm4 0h.01v.01H16V13Zm-8 4h.01v.01H8V17Zm4 0h.01v.01H12V17Zm4 0h.01v.01H16V17Z"/></svg>
       <span class="text-heading text-base font-medium">30.06.2024</span>
@@ -240,10 +240,10 @@ This is an advanced example that you can use to show the details of an event and
       <span class="text-heading text-base font-medium">California, USA</span>
    </div>
 </div>
-<div class="flex items-start space-x-2 rtl:space-x-reverse mb-5">
+<div class="flex items-start space-x-2 mb-5">
    <div>
       <div class="text-base font-normal text-body mb-2">Participants</div>
-      <div class="flex -space-x-2 rtl:space-x-reverse">
+      <div class="flex -space-x-2">
          <img class="w-8 h-8 border border-buffer rounded-full" src="/docs/images/people/profile-picture-5.jpg" alt="">
          <img class="w-8 h-8 border border-buffer rounded-full" src="/docs/images/people/profile-picture-2.jpg" alt="">
          <img class="w-8 h-8 border border-buffer rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="">
@@ -259,7 +259,7 @@ This is an advanced example that you can use to show the details of an event and
       <span class="text-heading text-base font-medium block">Web conference</span>
    </div>
 </div>
-<div class="pt-5 border-t border-default flex sm:flex-row flex-col sm:space-x-5 rtl:space-x-reverse">
+<div class="pt-5 border-t border-default flex sm:flex-row flex-col sm:space-x-5">
    <div inline-datepicker datepicker-buttons datepicker-autoselect-today class="mx-auto sm:mx-0"></div>
    <div class="sm:ms-7 sm:ps-5 sm:border-s border-default w-full sm:max-w-[15rem] mt-5 sm:mt-0">
       <h3 class="text-heading text-base font-medium mb-3 text-center">Wednesday 30 June 2024</h3>

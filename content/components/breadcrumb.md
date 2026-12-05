@@ -22,7 +22,7 @@ Use the following breadcrumb example to show the hierarchical structure of pages
 {{< example class="flex justify-center" github="components/breadcrumb.md" show_dark=true id="breadcrumb-default-example" agentic="breadcrumb/default" agentic_label="Default breadcrumb" >}}
 
 <nav class="flex" aria-label="Breadcrumb">
-  <ol class="inline-flex items-center space-x-1 md:space-x-2 rtl:space-x-reverse">
+  <ol class="inline-flex items-center space-x-1 md:space-x-2">
     <li class="inline-flex items-center">
       <a href="#" class="inline-flex items-center text-sm font-medium text-body hover:text-fg-brand">
         <svg class="w-4 h-4 me-1.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m4 12 8-8 8 8M6 10.5V19a1 1 0 0 0 1 1h3v-3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3h3a1 1 0 0 0 1-1v-8.5"/></svg>
@@ -53,7 +53,7 @@ You can alternatively also use the breadcrumb components with a solid background
 
 <!-- Breadcrumb -->
 <nav class="flex p-3 bg-neutral-secondary-medium border border-default-medium rounded-base" aria-label="Breadcrumb">
-<ol class="inline-flex items-center space-x-1 md:space-x-2 rtl:space-x-reverse">
+<ol class="inline-flex items-center space-x-1 md:space-x-2">
     <li class="inline-flex items-center">
       <a href="#" class="inline-flex items-center text-sm font-medium text-body hover:text-fg-brand">
         <svg class="w-4 h-4 me-1.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m4 12 8-8 8 8M6 10.5V19a1 1 0 0 0 1 1h3v-3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3h3a1 1 0 0 0 1-1v-8.5"/></svg>
@@ -84,7 +84,7 @@ Use this example to show a list of items such as the branches from GitHub and a 
 
 <!-- Breadcrumb -->
 <nav class="flex-warp md:flex justify-between" aria-label="Breadcrumb">
-  <ol class="inline-flex items-center mb-3 space-x-2.5 md:space-x-2 rtl:space-x-reverse sm:mb-0">
+  <ol class="inline-flex items-center mb-3 space-x-2.5 md:space-x-2 sm:mb-0">
     <li>
       <div class="flex items-center">
         <a href="#" class="text-sm font-medium text-body hover:text-fg-brand">flowbite.com</a>
@@ -191,7 +191,7 @@ Use a button with dropdown as the current page in a breadcrumb component.
 {{< example class="flex justify-center py-40" github="components/breadcrumb.md" show_dark=true id="breadcrumb-button-example" agentic="breadcrumb/button" agentic_label="Database breadcrumb" >}}
 
 <nav class="flex" aria-label="Breadcrumb">
-  <ol class="inline-flex items-center space-x-1 md:space-x-2 rtl:space-x-reverse">
+  <ol class="inline-flex items-center space-x-1 md:space-x-2">
     <li class="inline-flex items-center">
       <a href="#" class="inline-flex items-center text-sm font-medium text-body hover:text-fg-brand">
         <svg class="w-4 h-4 me-1.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m4 12 8-8 8 8M6 10.5V19a1 1 0 0 0 1 1h3v-3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3h3a1 1 0 0 0 1-1v-8.5"/></svg>
@@ -248,7 +248,7 @@ Use this example to navigate between pages with a button group component next to
       <svg class="w-4 h-4 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7"/></svg>
     </button>
   </div>
-  <ol class="inline-flex items-center space-x-1 md:space-x-2 rtl:space-x-reverse">
+  <ol class="inline-flex items-center space-x-1 md:space-x-2">
     <li class="inline-flex items-center">
       <a href="#" class="inline-flex items-center text-sm font-medium text-body hover:text-fg-brand">
         <svg class="w-4 h-4 me-1.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m4 12 8-8 8 8M6 10.5V19a1 1 0 0 0 1 1h3v-3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3h3a1 1 0 0 0 1-1v-8.5"/></svg>

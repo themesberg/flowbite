@@ -44,6 +44,7 @@ export function initiateDocsAiTools(root = document) {
         const label = section.querySelector('[data-docs-copy-label]');
         const icon = section.querySelector('[data-docs-copy-icon]');
         const copiedIcon = section.querySelector('[data-docs-copied-icon]');
+        const copyingIcon = section.querySelector('[data-docs-copying-icon]');
         const status = section.querySelector('[data-docs-copy-status]');
         const error = section.querySelector('[data-docs-copy-error]');
         let markdown;
@@ -54,8 +55,9 @@ export function initiateDocsAiTools(root = document) {
             clearTimeout(resetTimer);
             button.disabled = true;
             button.setAttribute('aria-busy', 'true');
-            label.textContent = 'Copying…';
-            icon.classList.remove('hidden');
+            label.textContent = 'Copying';
+            icon.classList.add('hidden');
+            copyingIcon?.classList.remove('hidden');
             copiedIcon.classList.add('hidden');
             error.classList.add('hidden');
             status.textContent = '';
@@ -75,10 +77,12 @@ export function initiateDocsAiTools(root = document) {
                 }, 2000);
             } catch {
                 label.textContent = 'Copy as markdown';
+                icon.classList.remove('hidden');
                 error.classList.remove('hidden');
                 status.textContent =
                     'Could not copy. Open the Markdown file to copy it.';
             } finally {
+                copyingIcon?.classList.add('hidden');
                 button.disabled = false;
                 button.removeAttribute('aria-busy');
             }

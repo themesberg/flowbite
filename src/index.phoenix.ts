@@ -34,7 +34,7 @@ const liveViewLoadEvents = new Events('phx:page-loading-stop', [
 ]);
 liveViewLoadEvents.init();
 
-const regularViewLoadEvents = new Events('load', [
+const regularViewLoadEvents = new Events('DOMContentLoaded', [
     initAccordions,
     initCollapses,
     initCarousels,

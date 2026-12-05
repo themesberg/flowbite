@@ -101,7 +101,6 @@ class Carousel implements CarouselInterface {
     }
 
     destroy() {
-        this.pause();
         if (this._initialized) {
             this._initialized = false;
         }

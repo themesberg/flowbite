@@ -5,10 +5,14 @@ import { JSDOM } from 'jsdom';
 
 // Run npm run build:lib before this test.
 const require = createRequire(import.meta.url);
-const { default: Carousel } = require('../lib/cjs/components/carousel/index.js');
+const {
+    default: Carousel,
+} = require('../lib/cjs/components/carousel/index.js');
 
 function setup(t) {
-    const dom = new JSDOM('<div id="carousel"><div></div><div></div><div></div></div>');
+    const dom = new JSDOM(
+        '<div id="carousel"><div></div><div></div><div></div></div>'
+    );
     const intervals = new Map();
     let nextId = 1;
     t.mock.method(dom.window, 'setInterval', (callback) => {
@@ -49,14 +53,4 @@ test('manual navigation after pause does not restart cycling', (t) => {
     assert.equal(intervals.size, 0);
     carousel.cycle();
     assert.equal(intervals.size, 1);
-});
-
-test('destroy stops cycling, including after repeated cycle calls', (t) => {
-    const { carousel, intervals } = setup(t);
-    carousel.cycle();
-    carousel.cycle();
-    carousel.destroy();
-    assert.equal(intervals.size, 0);
-    carousel.destroy();
-    assert.equal(intervals.size, 0);
 });

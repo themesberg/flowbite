@@ -24,7 +24,7 @@ Use this example to show a simple chat bubble with a text message, user profile 
 <div class="flex items-start gap-2.5">
    <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Jese image">
    <div class="flex flex-col w-full max-w-[320px] leading-1.5 p-4 bg-neutral-secondary-soft rounded-e-base rounded-es-base">
-      <div class="flex items-center space-x-1.5 rtl:space-x-reverse">
+      <div class="flex items-center space-x-1.5">
          <span class="text-sm font-semibold text-heading">Bonnie Green</span>
          <span class="text-sm text-body">11:46</span>
       </div>
@@ -64,11 +64,11 @@ This example can be used to show a voice note message with control buttons and a
 <div class="flex items-start gap-2.5">
    <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Jese image">
    <div class="flex flex-col gap-2.5 w-full max-w-[320px] leading-1.5 p-4 bg-neutral-secondary-soft rounded-e-base rounded-es-base">
-      <div class="flex items-center space-x-1.5 rtl:space-x-reverse">
+      <div class="flex items-center space-x-1.5">
          <span class="text-sm font-semibold text-heading">Bonnie Green</span>
          <span class="text-sm text-body">11:46</span>
       </div>
-      <div class="flex items-center space-x-1.5 rtl:space-x-reverse">
+      <div class="flex items-center space-x-1.5">
          <button class="inline-flex self-center items-center text-body hover:text-heading" type="button">
             <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
          </button>
@@ -140,7 +140,7 @@ Use this example to send a file attachment inside a chat bubble with the ability
    <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Bonnie Green image">
    <div class="flex flex-col gap-1">
       <div class="flex flex-col w-full max-w-[326px] leading-1.5 p-4 bg-neutral-secondary-soft rounded-e-base rounded-es-base">
-         <div class="flex items-center space-x-1.5 rtl:space-x-reverse">
+         <div class="flex items-center space-x-1.5">
             <span class="text-sm font-semibold text-heading">Bonnie Green</span>
             <span class="text-sm text-body">11:46</span>
          </div>
@@ -219,7 +219,7 @@ This example can be used to show an image attachment with a download button when
    <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Bonnie Green image">
    <div class="flex flex-col gap-1">
       <div class="flex flex-col w-full max-w-[326px] leading-1.5 p-4 bg-neutral-secondary-soft rounded-e-base rounded-es-base">
-         <div class="flex items-center space-x-1.5 rtl:space-x-reverse mb-2">
+         <div class="flex items-center space-x-1.5 mb-2">
             <span class="text-sm font-semibold text-heading">Bonnie Green</span>
             <span class="text-sm text-body">11:46</span>
          </div>
@@ -273,7 +273,7 @@ Use this example to show an image gallery based on a grid layout with the abilit
    <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Bonnie Green image">
    <div class="flex flex-col gap-1">
       <div class="flex flex-col w-full max-w-[326px] leading-1.5 p-4 bg-neutral-secondary-soft rounded-e-base rounded-es-base">
-         <div class="flex items-center space-x-1.5 rtl:space-x-reverse mb-2">
+         <div class="flex items-center space-x-1.5 mb-2">
             <span class="text-sm font-semibold text-heading">Bonnie Green</span>
             <span class="text-sm text-body">11:46</span>
          </div>
@@ -368,7 +368,7 @@ Use this example to show a OG preview of the URL that is being shared inside the
 <div class="flex items-start gap-2.5">
    <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Jese image">
    <div class="flex flex-col w-full max-w-[320px] leading-1.5 p-4 bg-neutral-secondary-soft rounded-e-base rounded-es-base">
-      <div class="flex items-center space-x-1.5 rtl:space-x-reverse">
+      <div class="flex items-center space-x-1.5">
          <span class="text-sm font-semibold text-heading">Bonnie Green</span>
          <span class="text-sm text-body">11:46</span>
       </div>
@@ -414,7 +414,7 @@ Use this example to show a text message with the user profile and timestamp outs
 <div class="flex items-start gap-2.5">
    <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Jese image">
    <div class="flex flex-col gap-1 w-full max-w-[320px]">
-      <div class="flex items-center space-x-1.5 rtl:space-x-reverse">
+      <div class="flex items-center space-x-1.5">
          <span class="text-sm font-semibold text-heading">Bonnie Green</span>
          <span class="text-sm text-body">11:46</span>
       </div>
@@ -456,12 +456,12 @@ This example can be used to show a voice note with the user profile and timestam
 <div class="flex items-start gap-2.5">
     <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Jese image">
     <div class="flex flex-col gap-1">
-        <div class="flex items-center space-x-1.5 rtl:space-x-reverse">
+        <div class="flex items-center space-x-1.5">
             <span class="text-sm font-semibold text-heading">Bonnie Green</span>
             <span class="text-sm text-body">11:46</span>
         </div>
         <div class="flex flex-col w-full max-w-[320px] leading-1.5 p-4 bg-neutral-secondary-soft rounded-e-base rounded-es-base">
-            <div class="flex items-center space-x-1.5 rtl:space-x-reverse">
+            <div class="flex items-center space-x-1.5">
                <button class="inline-flex self-center items-center text-body hover:text-heading" type="button">
                   <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
                </button>
@@ -533,7 +533,7 @@ Use this example to show a file attachment with the user profile and timestamp o
 <div class="flex items-start gap-2.5">
    <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Jese image">
    <div class="flex flex-col gap-1">
-      <div class="flex items-center space-x-1.5 rtl:space-x-reverse">
+      <div class="flex items-center space-x-1.5">
          <span class="text-sm font-semibold text-heading">Bonnie Green</span>
          <span class="text-sm text-body">11:46</span>
       </div>
@@ -612,7 +612,7 @@ This example can be used to send an image attachment with the user profile outsi
 <div class="flex items-start gap-2.5">
    <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Jese image">
    <div class="flex flex-col gap-1">
-      <div class="flex items-center space-x-1.5 rtl:space-x-reverse">
+      <div class="flex items-center space-x-1.5">
          <span class="text-sm font-semibold text-heading">Bonnie Green</span>
          <span class="text-sm text-body">11:46</span>
       </div>
@@ -666,7 +666,7 @@ Use this example to show an image gallery with the user profile and timestamp ou
 <div class="flex items-start gap-2.5">
    <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Jese image">
    <div class="flex flex-col gap-1">
-      <div class="flex items-center space-x-1.5 rtl:space-x-reverse">
+      <div class="flex items-center space-x-1.5">
          <span class="text-sm font-semibold text-heading">Bonnie Green</span>
          <span class="text-sm text-body">11:46</span>
       </div>
@@ -762,7 +762,7 @@ Use this example to show a URL preview with the user profile and timestamp outsi
 <div class="flex items-start gap-2.5">
    <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Jese image">
    <div class="flex flex-col gap-1 w-full max-w-[320px]">
-      <div class="flex items-center space-x-1.5 rtl:space-x-reverse">
+      <div class="flex items-center space-x-1.5">
          <span class="text-sm font-semibold text-heading">Bonnie Green</span>
          <span class="text-sm text-body">11:46</span>
       </div>
@@ -810,7 +810,7 @@ Use this example to show a text message with the user profile and timestamp with
 <div class="flex items-start gap-2.5">
     <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Jese image">
     <div class="flex flex-col w-full max-w-[320px] leading-1.5">
-        <div class="flex items-center space-x-1.5 rtl:space-x-reverse">
+        <div class="flex items-center space-x-1.5">
             <span class="text-sm font-semibold text-heading">Bonnie Green</span>
             <span class="text-sm text-body">11:46</span>
         </div>
@@ -828,12 +828,12 @@ This example can be used to show a voice note with a transparent background.
 <div class="flex items-start gap-2.5">
     <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Jese image">
     <div class="flex flex-col gap-1">
-        <div class="flex items-center space-x-1.5 rtl:space-x-reverse">
+        <div class="flex items-center space-x-1.5">
             <span class="text-sm font-semibold text-heading">Bonnie Green</span>
             <span class="text-sm text-body">11:46</span>
         </div>
         <div class="flex flex-col w-full max-w-[320px] leading-1.5 py-2 rounded-e-base rounded-es-base">
-            <div class="flex items-center space-x-1.5 rtl:space-x-reverse">
+            <div class="flex items-center space-x-1.5">
                <button class="inline-flex self-center items-center text-body hover:text-heading" type="button">
                   <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
                </button>
@@ -883,7 +883,7 @@ Use this example to show a file attachment and a download button with a transpar
 <div class="flex items-start gap-2.5">
    <img class="h-8 w-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Jese image" />
    <div class="flex flex-col gap-2.5">
-      <div class="flex items-center space-x-1.5 rtl:space-x-reverse">
+      <div class="flex items-center space-x-1.5">
          <span class="text-sm font-semibold text-heading">Bonnie Green</span>
          <span class="text-sm text-body">11:46</span>
       </div>
@@ -940,7 +940,7 @@ This example can be used to show an image and a download button with a transpare
 <div class="flex items-start gap-2.5">
    <img class="h-8 w-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Jese image" />
    <div class="flex flex-col gap-2.5">
-      <div class="flex items-center space-x-1.5 rtl:space-x-reverse">
+      <div class="flex items-center space-x-1.5">
          <span class="text-sm font-semibold text-heading">Bonnie Green</span>
          <span class="text-sm text-body">11:46</span>
       </div>
@@ -972,7 +972,7 @@ Use this example to show an image gallery with a transparent background as a cha
 <div class="flex items-start gap-2.5">
    <img class="h-8 w-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Jese image" />
    <div class="flex flex-col gap-2.5">
-      <div class="flex items-center space-x-1.5 rtl:space-x-reverse">
+      <div class="flex items-center space-x-1.5">
          <span class="text-sm font-semibold text-heading">Bonnie Green</span>
          <span class="text-sm text-body">11:46</span>
       </div>
@@ -1046,7 +1046,7 @@ This example can be used to show a URL preview with a transparent background.
 <div class="flex items-start gap-2.5">
     <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Jese image">
     <div class="flex flex-col w-full max-w-[320px] leading-1.5">
-        <div class="flex items-center space-x-1.5 rtl:space-x-reverse">
+        <div class="flex items-center space-x-1.5">
             <span class="text-sm font-semibold text-heading">Bonnie Green</span>
             <span class="text-sm text-body">11:46</span>
         </div>

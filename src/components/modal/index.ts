@@ -26,6 +26,8 @@ class Modal implements ModalInterface {
     _isHidden: boolean;
     _backdropEl: HTMLElement | null;
     _clickOutsideEventListener: EventListenerOrEventListenerObject;
+    _mousedownEventListener: EventListenerOrEventListenerObject;
+    _mousedownTarget: EventTarget | null = null;
     _keydownEventListener: EventListenerOrEventListenerObject;
     _eventListenerInstances: EventListenerInstance[] = [];
     _initialized: boolean;
@@ -98,8 +100,19 @@ class Modal implements ModalInterface {
 
     _setupModalCloseEventListeners() {
         if (this._options.backdrop === 'dynamic') {
+            this._mousedownTarget = null;
+            this._mousedownEventListener = (ev: MouseEvent) => {
+                this._mousedownTarget = ev.target;
+            };
+            this._targetEl.addEventListener(
+                'mousedown',
+                this._mousedownEventListener,
+                true
+            );
             this._clickOutsideEventListener = (ev: MouseEvent) => {
-                this._handleOutsideClick(ev.target);
+                if (ev.detail === 0 || ev.target === this._mousedownTarget) {
+                    this._handleOutsideClick(ev.target);
+                }
             };
             this._targetEl.addEventListener(
                 'click',
@@ -122,6 +135,12 @@ class Modal implements ModalInterface {
 
     _removeModalCloseEventListeners() {
         if (this._options.backdrop === 'dynamic') {
+            this._targetEl.removeEventListener(
+                'mousedown',
+                this._mousedownEventListener,
+                true
+            );
+            this._mousedownTarget = null;
             this._targetEl.removeEventListener(
                 'click',
                 this._clickOutsideEventListener,

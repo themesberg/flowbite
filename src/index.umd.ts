@@ -18,7 +18,7 @@ import Datepicker, { initDatepickers } from './components/datepicker';
 import './components/index';
 import Events from './dom/events';
 
-const events = new Events('load', [
+const events = new Events('DOMContentLoaded', [
     initAccordions,
     initCollapses,
     initCarousels,

@@ -209,7 +209,7 @@ Basically, the `initFlowbite()` function parses your DOM for all of the data att
 
 Since version `2.0.0`, the Flowbite JS API also provides a way to globally access all of the instances even if they were created via the data attributes interface. This allows you to programmatically handle the components while also giving you the possibility to use the recommended and quick way of accessing the data attributes interface and UI component examples.
 
-After the window has loaded and the UI components from Flowbite have been initialised (either via CDN or the `initFlowbite()` function) you can use the following global object and methods to get access to the object instances:
+Flowbite initializes data-attribute components when the DOM is ready, without waiting for images to load. After the components have been initialised (either via CDN or the `initFlowbite()` function) you can use the following global object and methods to get access to the object instances:
 
 {{< code lang="javascript" icon="file" file="app.js" >}}
 window.addEventListener('load', function() {

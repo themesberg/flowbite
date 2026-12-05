@@ -10,7 +10,22 @@ class Events {
     init() {
         this._eventFunctions.forEach((eventFunction) => {
             if (typeof window !== 'undefined') {
-                window.addEventListener(this._eventType, eventFunction);
+                if (this._eventType === 'DOMContentLoaded') {
+                    if (window.document.readyState !== 'loading') {
+                        eventFunction.call(
+                            window,
+                            new window.Event(this._eventType)
+                        );
+                    } else {
+                        window.addEventListener(
+                            this._eventType,
+                            eventFunction,
+                            { once: true }
+                        );
+                    }
+                } else {
+                    window.addEventListener(this._eventType, eventFunction);
+                }
             }
         });
     }

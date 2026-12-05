@@ -190,6 +190,7 @@ class Modal implements ModalInterface {
         if (this.isHidden()) {
             this._targetEl.classList.add('flex');
             this._targetEl.classList.remove('hidden');
+            this._targetEl.scrollTop = 0;
             this._targetEl.setAttribute('aria-modal', 'true');
             this._targetEl.setAttribute('role', 'dialog');
             this._targetEl.removeAttribute('aria-hidden');

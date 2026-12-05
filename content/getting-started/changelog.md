@@ -16,6 +16,22 @@ nextLink: getting-started/ui-sdk/
 
 Follow the latest releases, improvements, and fixes for the Flowbite library.
 
+### v5.0.0
+
+- added optional [UI SDK integrations]({{< ref "getting-started/ui-sdk" >}}) for components, forms, plugins, and typography so AI agents can read content and interact with controls
+- added an Agentic preview button and a separate UI SDK code tab alongside the HTML and JavaScript examples
+- moved the datepicker engine into Flowbite and removed the separate `flowbite-datepicker` dependency while keeping the existing markup, styles, and options
+- added `DatepickerEngine` and `DateRangePicker` exports, bundled datepicker locales, and fixed date range selection and show/hide methods
+- added scoped datepicker initialization and reuse of existing instances when initialized again
+- fixed the internal datepicker's CommonJS and ES module builds and TypeScript declarations
+- added Light, Dark, and System color modes to the docs, with System selected by default
+- improved documentation navigation with collapsible sidebar categories, integration logos, scrollable contents, and a release timeline
+- added Markdown exports and AI tools for documentation pages
+- moved documentation images into the repository and added version navigation for the v3 and v4 archives
+- upgraded the documentation build to Hugo 0.171.0 and fixed shortcode rendering during live rebuilds
+
+UI SDK is installed separately for the agentic integrations. Projects using Flowbite's standard HTML and JavaScript do not need to install it.
+
 ### v4.0.2
 
 - small bug fixes and imports

@@ -29,7 +29,7 @@ npm run build
 
 The build produces `_gh_pages/`, with documentation and assets under `_gh_pages/docs/`. All five documentation themes are built. Component markup, JavaScript, and dependencies come from v4; its existing external datepicker is pinned to 2.0.0. The archive is marked private to prevent accidental npm publication.
 
-The snapshot’s lockfile still has 4.0.1 metadata. Preparation aligns it with its v4.0.2 package and declares the Octokit dependency already present in the release lockfile. Hugo compatibility changes are limited to configuration and the renamed data accessor. Absolute documentation links point to the archive, and GitHub example links point to the frozen source commit.
+The snapshot’s lockfile still has 4.0.1 metadata. Preparation aligns it with its v4.0.2 package and declares the Octokit dependency already present in the release lockfile. Hugo compatibility changes are limited to configuration and the renamed data accessor. Absolute documentation links point to the archive, and GitHub example links point to the frozen source commit. Stylesheets and scripts use `/docs/` paths on the current host so Vercel previews work before the custom domain is connected.
 
 To preview the archive alongside v5, run:
 
@@ -43,12 +43,12 @@ From the main repository, run `node --test tests/docs-versions.mjs` to verify th
 
 ## Host on Vercel
 
-Create a separate repository/project from the generated folder and assign `v4.flowbite.com` when ready. The included `vercel.json` selects Hugo, pins its version, runs `npm ci` and `npm run build`, and publishes `_gh_pages`. The domain root redirects to the introduction. Existing `/docs/` paths, assets, and canonical URLs remain on `v4.flowbite.com`; marketing links still point to `flowbite.com`.
+Create a separate repository/project from the generated folder and assign `v4.flowbite.com` when ready. The included `vercel.json` selects Hugo, pins its version, runs `npm ci` and `npm run build`, and publishes `_gh_pages`. The domain root redirects to the introduction. Existing `/docs/` paths and assets remain on `v4.flowbite.com`. Canonical tags point to the matching `https://flowbite.com/docs/` URLs, including redirect pages. Marketing links still point to `flowbite.com`.
 
 This preparation does not create a remote repository, deploy a site, or change DNS. Vercel's file settings are documented in [Project configuration](https://vercel.com/docs/project-configuration/vercel-json).
 
 ## Version navigation
 
-`params.docs_version` controls the navbar badge independently of the npm package version. The development docs show v5.0, and the archive shows v4.0.2. The shared `docs-versions` partial reads `data/docs_versions.json`, which records the page paths from the pre-UI SDK v4.0.2 snapshot and the existing v3 archive. Version links retain the current page when available and otherwise point to the destination's introduction. Links work without JavaScript and when opened in a new tab.
+`params.docs_version` controls the navbar badge independently of the npm package version. The current docs show v5.0.0, and the archive shows v4.0.2. The shared `docs-versions` partial reads `data/docs_versions.json`, which records the page paths from the pre-UI SDK v4.0.2 snapshot and the existing v3 archive. Version links retain the current page when available and otherwise point to the destination's introduction. Links work without JavaScript and when opened in a new tab.
 
-Do not rebuild the v4 archive from `main` or copy the v5 library bundles into it. Update its pinned source only for an intentional v4 maintenance release. Prepare the eventual v5 npm version bump separately from this docs-hosting change.
+Do not rebuild the v4 archive from `main` or copy the v5 library bundles into it. Update its pinned source only for an intentional v4 maintenance release. The v5 package version and documentation version are maintained in the main repository; they do not change the frozen v4 snapshot.

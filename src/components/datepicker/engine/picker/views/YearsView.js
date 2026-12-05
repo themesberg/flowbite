@@ -4,7 +4,7 @@ import {parseHTML} from '../../utils/dom.js';
 import View from './View.js';
 
 function toTitleCase(word) {
-  return [...word].reduce((str, ch, ix) => str += ix ? ch : ch.toUpperCase(), '');
+  return word.charAt(0).toUpperCase() + word.slice(1);
 }
 
 // Class representing the years and decades view elements

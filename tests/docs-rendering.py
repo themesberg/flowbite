@@ -65,6 +65,7 @@ class ButtonGroups(HTMLParser):
 
 
 def check_output(project, output):
+    version = re.search(r'^\s*current_version:\s*(\S+)', (project / 'config.yml').read_text(), re.M).group(1)
     for path in output.rglob('index.md'):
         assert not re.search(r'\{\{[<%]', path.read_text()), path
     for slug in ['ui-sdk', 'mcp-ui', 'react']:
@@ -75,7 +76,7 @@ def check_output(project, output):
         parser.feed(html)
         for code in re.findall(r'\{\{< code .*?>\}\}(.*?)\{\{< /code >\}\}', source, re.S):
             code = code.replace('{{< param homepage >}}', 'https://flowbite.com')
-            code = code.replace('{{< current_version >}}', '4.0.2')
+            code = code.replace('{{< current_version >}}', version)
             assert code.strip() in parser.blocks, (slug, 'Incomplete code block', code[:60])
         markdown = (output / f'getting-started/{slug}/index.md').read_text()
         assert not re.search(r'\{\{[<%]', markdown), slug
@@ -88,7 +89,7 @@ def check_output(project, output):
         parser.feed(html)
         for code in re.findall(r'\{\{< code .*?>\}\}(.*?)\{\{< /code >\}\}', source, re.S):
             code = code.replace('{{< param homepage >}}', 'https://flowbite.com')
-            code = code.replace('{{< current_version >}}', '4.0.2')
+            code = code.replace('{{< current_version >}}', version)
             assert code.strip() in parser.blocks, (slug, 'Incomplete code block', code[:60])
         assert 'Add <code>@layer ui-sdk;</code> before the Tailwind import' in html, slug
         visible = PageText()

@@ -62,6 +62,11 @@ const updateDocs = (directory) => {
             );
             if (directory.startsWith('layouts')) {
                 content = content.replace(/\$?\.Site\.Data\b/g, 'hugo.Data');
+                // Load assets from the current host, including Vercel previews.
+                content = content.replace(
+                    /\{\{ \.Site\.BaseURL \}\}(main\.css|flowbite\.min\.js|docs\.js)/g,
+                    '{{ "$1" | relURL }}'
+                );
                 content = content.replaceAll(
                     '{{ partial "navbar" }}',
                     '{{ partial "navbar" . }}'
@@ -70,6 +75,16 @@ const updateDocs = (directory) => {
                 content = content.replaceAll(
                     'github.com/themesberg/flowbite/tree/main/',
                     `github.com/themesberg/flowbite/tree/${source}/`
+                );
+                // Serve the frozen archive here while identifying the main
+                // documentation URL as canonical, including alias pages.
+                content = content.replace(
+                    '<link rel="canonical" href="{{ .Permalink }}">',
+                    '<link rel="canonical" href="{{ printf "https://flowbite.com%s" .RelPermalink }}">'
+                );
+                content = content.replace(
+                    '<link rel="canonical" href="{{ . }}">',
+                    '<link rel="canonical" href="{{ replace . "https://v4.flowbite.com" "https://flowbite.com" }}">'
                 );
             }
             write(file, content);

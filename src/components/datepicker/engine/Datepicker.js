@@ -10,6 +10,8 @@ import {triggerDatepickerEvent} from './events/functions.js';
 import {onKeydown, onFocus, onMousedown, onClickInput, onPaste} from './events/inputFieldListeners.js';
 import {onClickOutside} from './events/otherListeners.js';
 
+/** @typedef {import('./DateRangePicker.js').default} DateRangePicker */
+
 function stringifyDates(dates, config) {
   return dates
     .map(dt => formatDate(dt, config.format, config.locale))
@@ -316,7 +318,7 @@ export default class Datepicker {
 
   /**
    * Destroy the Datepicker instance
-   * @return {Detepicker} - the instance destroyed
+   * @return {Datepicker} - the instance destroyed
    */
   destroy() {
     this.hide();

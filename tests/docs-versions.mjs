@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -116,7 +116,7 @@ test('v5 and v4 render correct version links and fallbacks without client JavaSc
     const menu = (html) =>
         html.match(/<div id="dropdownFlowbiteVersion"[^]*?<\/div>/)?.[0];
     const latest = page(latestOutput, 'components/accordion');
-    assert.match(latest, /aria-label="Documentation version: v5\.0"/);
+    assert.match(latest, /aria-label="Documentation version: v5\.0\.0"/);
     assert.match(
         menu(latest),
         /href="https:\/\/v4\.flowbite\.com\/docs\/components\/accordion\/"/
@@ -125,7 +125,7 @@ test('v5 and v4 render correct version links and fallbacks without client JavaSc
         menu(latest),
         /href="https:\/\/v3\.flowbite\.com\/docs\/components\/accordion\/"/
     );
-    assert.doesNotMatch(menu(latest), />v5\.0<|%!s|%25!s/);
+    assert.doesNotMatch(menu(latest), />v5\.0\.0<|%!s|%25!s/);
 
     const sdk = page(latestOutput, 'getting-started/ui-sdk');
     assert.match(
@@ -141,11 +141,17 @@ test('v5 and v4 render correct version links and fallbacks without client JavaSc
     assert.match(previous, /aria-label="Documentation version: v4\.0\.2"/);
     assert.match(
         previous,
-        /rel="canonical" href="https:\/\/v4\.flowbite\.com\/docs\/components\/accordion\/"/
+        /rel="canonical" href="https:\/\/flowbite\.com\/docs\/components\/accordion\/"/
     );
     assert.match(
         previous,
-        /href="https:\/\/v4\.flowbite\.com\/docs\/main\.css/
+        /href="\/docs\/main\.css/
+    );
+    assert.match(previous, /src="\/docs\/flowbite\.min\.js/);
+    assert.match(previous, /src="\/docs\/docs\.js/);
+    assert.doesNotMatch(
+        previous,
+        /https:\/\/v4\.flowbite\.com\/docs\/(?:main\.css|flowbite\.min\.js|docs\.js)/
     );
     assert.match(
         menu(previous),
@@ -157,5 +163,42 @@ test('v5 and v4 render correct version links and fallbacks without client JavaSc
     assert.match(
         menu(mcp),
         /href="https:\/\/v3\.flowbite\.com\/docs\/getting-started\/introduction\/"/
+    );
+
+    let canonicalCount = 0;
+    const checkCanonicals = (directory) => {
+        for (const entry of readdirSync(directory, { withFileTypes: true })) {
+            const file = join(directory, entry.name);
+            if (entry.isDirectory()) checkCanonicals(file);
+            else if (file.endsWith('.html')) {
+                const html = readFileSync(file, 'utf8');
+                for (const [, url] of html.matchAll(
+                    /<link rel="canonical" href="([^"]+)"/g
+                )) {
+                    assert.equal(
+                        new URL(url).origin,
+                        'https://flowbite.com',
+                        file
+                    );
+                    assert.ok(new URL(url).pathname.startsWith('/docs/'), file);
+                    canonicalCount++;
+                }
+                // Alias redirects must still take readers into the v4 archive.
+                for (const [, url] of html.matchAll(
+                    /http-equiv="refresh" content="0; url=([^"]+)"/g
+                )) {
+                    assert.equal(
+                        new URL(url).origin,
+                        'https://v4.flowbite.com',
+                        file
+                    );
+                }
+            }
+        }
+    };
+    checkCanonicals(join(archive, '_gh_pages'));
+    assert.ok(
+        canonicalCount > 100,
+        'Check every archived page and root redirect'
     );
 });

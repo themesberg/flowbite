@@ -1919,7 +1919,7 @@ The sorting feature is useful when you want to sort the table rows based on a sp
 Check out some of the common methods that you can use to interact with the DataTable instance.
 
 {{< code lang="javascript" file="datatables.js" icon="file" >}}
-// programatically search the table where the "term" variable is the query string
+// programmatically search the table where the "term" variable is the query string
 dataTable.search(term, columns);
 
 // add a new table row data to the table (considering you have four columns)

@@ -72,7 +72,7 @@ Here's an example of a modified CSS file that sets a custom set of colors and fo
 }
 {{< /code >}}
 
-These variables will now create a new color pallette called `brand` that can be used as your main brand color and the fonts that will now use `Inter` by default.
+These variables will now create a new color palette called `brand` that can be used as your main brand color and the fonts that will now use `Inter` by default.
 
 ## Flowbite Plugin
 
@@ -158,7 +158,7 @@ Use the `spacing-{name}` variable namespace to set spacing values to utility cla
 
 ### Breakpoints
 
-You can customize the breakpoints at which the reponsive mobile-first utility classes are being targeted using the `--breakpoint-{size}` variable namespaces in your main CSS file:
+You can customize the breakpoints at which the responsive mobile-first utility classes are being targeted using the `--breakpoint-{size}` variable namespaces in your main CSS file:
 
 {{< code lang="css" file="main.css" icon="file" >}}
 /* input.css file */

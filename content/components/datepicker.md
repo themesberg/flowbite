@@ -436,7 +436,7 @@ Use the following methods of the Datepicker object to programmatically manipulat
                   <code class="text-fg-brand">getDate()</code>
               </td>
               <td class="px-6 py-4">
-                  Use this method to get the currenctly select date from the datepicker.
+                  Use this method to get the currently select date from the datepicker.
               </td>
           </tr>
           <tr class="border-b bg-neutral-primary border-default">
@@ -452,7 +452,7 @@ Use the following methods of the Datepicker object to programmatically manipulat
                   <code class="text-fg-brand">show()</code>
               </td>
               <td class="px-6 py-4">
-                  Use this function to programatically show the datepicker component.
+                  Use this function to programmatically show the datepicker component.
               </td>
           </tr>
           <tr class="border-b bg-neutral-primary border-default">
@@ -460,7 +460,7 @@ Use the following methods of the Datepicker object to programmatically manipulat
                   <code class="text-fg-brand">hide()</code>
               </td>
               <td class="px-6 py-4">
-                  Use this function to programatically hide the datepicker component.
+                  Use this function to programmatically hide the datepicker component.
               </td>
           </tr>
           <tr class="border-b bg-neutral-primary border-default">
@@ -544,10 +544,10 @@ datepicker.getDate();
 // set the date (or dates if date range picker)
 datepicker.setDate('05/31/2024');
 
-// programatically show the datepicker
+// programmatically show the datepicker
 datepicker.show();
 
-// programatically hide the datepicker
+// programmatically hide the datepicker
 datepicker.hide();
 
 // access the built-in calendar instance for additional options and methods
@@ -622,10 +622,10 @@ datepicker.getDate();
 // set the date (or dates if date range picker)
 datepicker.setDate('05/31/2024');
 
-// programatically show the datepicker
+// programmatically show the datepicker
 datepicker.show();
 
-// programatically hide the datepicker
+// programmatically hide the datepicker
 datepicker.hide();
 
 // access the built-in calendar instance for additional options and methods

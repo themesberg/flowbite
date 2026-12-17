@@ -397,8 +397,7 @@ window.addEventListener('load', function() {
                 </div>
                 <div id="textColorDropdown" class="z-10 hidden w-48 rounded-sm bg-neutral-primary-soft p-2 shadow-sm">
                     <div class="grid grid-cols-6 gap-2 group mb-3 items-center p-1.5 rounded hover:bg-neutral-tertiary">
-                        <input type="color" id="color" value="#e66465" class="border-default-medium
-                         border bg-neutral-tertiary rounded p-px px-1 w-full h-8 col-span-3" />
+                        <input type="color" id="color" value="#e66465" class="border-default-medium border bg-neutral-tertiary rounded p-px px-1 w-full h-8 col-span-3 focus:ring-4 focus:ring-brand-medium focus:outline-hidden" />
                         <label for="color" class="text-body text-xs font-medium col-span-3 group-hover:text-heading">Pick a color</label>
                     </div>
                     <div class="grid grid-cols-6 gap-1 mb-3">
@@ -942,8 +941,7 @@ window.addEventListener('load', function() {
                 </div>
                 <div id="textColorDropdown" class="z-10 hidden w-48 rounded-sm bg-neutral-primary-soft p-2 shadow-sm">
                     <div class="grid grid-cols-6 gap-2 group mb-3 items-center p-1.5 rounded hover:bg-neutral-tertiary">
-                        <input type="color" id="color" value="#e66465" class="border-default-medium
-                         border bg-neutral-tertiary rounded p-px px-1 w-full h-8 col-span-3" />
+                        <input type="color" id="color" value="#e66465" class="border-default-medium border bg-neutral-tertiary rounded p-px px-1 w-full h-8 col-span-3 focus:ring-4 focus:ring-brand-medium focus:outline-hidden" />
                         <label for="color" class="text-body text-xs font-medium col-span-3 group-hover:text-heading">Pick a color</label>
                     </div>
                     <div class="grid grid-cols-6 gap-1 mb-3">
@@ -1538,15 +1536,15 @@ window.addEventListener('load', function() {
                 <div class="grid gap-4 grid-cols-2 py-4 md:py-6">
                     <div class="col-span-2">
                         <label for="image-url" class="block mb-2.5 text-sm font-medium text-heading">Image URL</label>
-                        <input type="text" name="image-url" id="image-url" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="https://placehold.co/600x400" required="">
+                        <input type="text" name="image-url" id="image-url" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="https://placehold.co/600x400" required="">
                     </div>
                     <div class="col-span-2">
                         <label for="image-alt" class="block mb-2.5 text-sm font-medium text-heading">Image alt</label>
-                        <input type="text" name="image-alt" id="image-alt" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="" required="">
+                        <input type="text" name="image-alt" id="image-alt" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="" required="">
                     </div>
                    <div class="col-span-2">
                         <label for="image-title" class="block mb-2.5 text-sm font-medium text-heading">Image title</label>
-                        <input type="text" name="image-title" id="image-title" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="" required="">
+                        <input type="text" name="image-title" id="image-title" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="" required="">
                     </div>
                 </div>
                 <button type="submit" class="w-full inline-flex items-center justify-center text-white bg-brand hover:bg-brand-strong box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
@@ -1667,15 +1665,15 @@ window.addEventListener('load', function() {
                 <div class="grid gap-4 grid-cols-2 py-4 md:py-6">
                     <div class="col-span-2">
                         <label for="video-url" class="block mb-2.5 text-sm font-medium text-heading">Youtube URL</label>
-                        <input type="text" name="video-url" id="video-url" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="https://www.youtube.com/watch?v=KaLxCiilHns" required="">
+                        <input type="text" name="video-url" id="video-url" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="https://www.youtube.com/watch?v=KaLxCiilHns" required="">
                     </div>
                     <div class="col-span-2 md:col-span-1">
                         <label for="video-width" class="block mb-2.5 text-sm font-medium text-heading">Video width</label>
-                        <input type="text" name="video-width" id="video-width" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="" required="">
+                        <input type="text" name="video-width" id="video-width" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="" required="">
                     </div>
                    <div class="col-span-2 md:col-span-1">
                         <label for="video-height" class="block mb-2.5 text-sm font-medium text-heading">Video height</label>
-                        <input type="text" name="video-height" id="video-height" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="" required="">
+                        <input type="text" name="video-height" id="video-height" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="" required="">
                     </div>
                 </div>
                 <button type="submit" class="w-full inline-flex items-center justify-center text-white bg-brand hover:bg-brand-strong box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
@@ -2077,11 +2075,11 @@ window.addEventListener('load', function() {
                 <div class="grid gap-4 grid-cols-2 py-4 md:py-6">
                     <div class="col-span-2">
                         <label for="attribute-name" class="block mb-2.5 text-sm font-medium text-heading">Attribute name</label>
-                        <input type="text" name="attribute-name" id="attribute-name" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="backgroundColor" required="">
+                        <input type="text" name="attribute-name" id="attribute-name" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="backgroundColor" required="">
                     </div>
                     <div class="col-span-2">
                         <label for="attribute-value" class="block mb-2.5 text-sm font-medium text-heading">Attribute value</label>
-                        <input type="text" name="attribute-value" id="attribute-value" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="#F1FF3F" required="">
+                        <input type="text" name="attribute-value" id="attribute-value" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="#F1FF3F" required="">
                     </div>
                 </div>
                 <button type="submit" class="w-full inline-flex items-center justify-center text-white bg-brand hover:bg-brand-strong box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">

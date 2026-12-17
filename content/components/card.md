@@ -179,15 +179,15 @@ Use this card example where you can add form input elements that can be used for
         <h5 class="text-xl font-semibold text-heading mb-6">Sign in to our platform</h5>
         <div class="mb-4">
             <label for="email" class="block mb-2.5 text-sm font-medium text-heading">Your email</label>
-            <input type="email" id="email" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="example@company.com" required />
+            <input type="email" id="email" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="example@company.com" required />
         </div>
         <div>
             <label for="password" class="block mb-2.5 text-sm font-medium text-heading">Your password</label>
-            <input type="password" id="password" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="•••••••••" required />
+            <input type="password" id="password" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="•••••••••" required />
         </div>
         <div class="flex items-start my-6">
             <div class="flex items-center">
-                <input id="checkbox-remember" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                <input id="checkbox-remember" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                 <label for="checkbox-remember" class="ms-2 text-sm font-medium text-heading">Remember me</label>
             </div>
             <a href="#" class="ms-auto text-sm font-medium text-fg-brand hover:underline">Lost Password?</a>
@@ -339,7 +339,7 @@ Use this example of a card component to show tabs that span the full width of th
 <div class="w-full bg-neutral-primary border border-default rounded-base shadow-xs">
     <div class="sm:hidden">
         <label for="tabs" class="sr-only">Select tab</label>
-        <select id="tabs" class="bg-neutral-secondary-soft border-0 border-b border-default text-heading text-sm rounded-t-base focus:ring-brand block w-full p-2.5">
+        <select id="tabs" class="bg-neutral-secondary-soft border-0 border-b border-default text-heading text-sm rounded-t-base focus:ring-4 focus:ring-brand-medium block w-full p-2.5">
             <option>Statistics</option>
             <option>Services</option>
             <option>FAQ</option>

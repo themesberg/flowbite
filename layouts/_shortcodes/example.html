@@ -27,6 +27,11 @@
   {{- $agenticCode = partial "agentic/code.html" (dict "Component" $agenticComponent "Example" $agentic "Markup" $agenticMarkup "Label" (.Get "agentic_label") "Value" (.Get "agentic_value")) -}}
 {{- end -}}
 {{- $input := .Inner -}}
+{{- /* Use local, theme-aware logos in previews. Keep the original URLs in the snippets. */ -}}
+{{- $logoPattern := `src="(?:https://flowbite\.com)?/docs/images/logo\.svg"` -}}
+{{- $previewLogo := `data-flowbite-logo src="/docs/images/logo.svg"` -}}
+{{- $preview := replaceRE $logoPattern $previewLogo $input -}}
+{{- $agenticPreview := replaceRE $logoPattern $previewLogo $agenticMarkup -}}
 {{- $nativePlugin := in (slice "wysiwyg" "charts" "datatables") $agenticComponent -}}
 {{- $pluginRuntime := printf "docs-%s.min.js" $agenticComponent | relURL -}}
 {{- $iframeHeight := .Get "iframeHeight" | default false -}}
@@ -50,27 +55,34 @@
 {{- $charts := .Get "charts" | default false -}}
 {{- $datatables := .Get "datatables" | default false -}}
 
-<div class="my-8 code-example rounded-b-base">
+<div class="my-8 code-example rounded-b-base"{{ if eq $show_preview true }} data-preview-initial{{ end }}>
   {{ if $agentic }}
-  <template data-agentic-markup data-agentic-component="{{ $agenticComponent }}"{{ if $nativePlugin }} data-plugin-runtime="{{ $pluginRuntime }}"{{ end }} data-agentic-runtime="{{ "docs-ui-sdk.min.js" | relURL }}">{{ $agenticMarkup | safeHTML }}</template>
+  <template data-agentic-markup data-agentic-component="{{ $agenticComponent }}"{{ if $nativePlugin }} data-plugin-runtime="{{ $pluginRuntime }}"{{ end }} data-agentic-runtime="{{ "docs-ui-sdk.min.js" | relURL }}">{{ $agenticPreview | safeHTML }}</template>
   {{ end }}
   
   {{- if eq $show_preview true -}}
   
-  <div class="w-full p-4 border border-default bg-neutral-secondary-soft rounded-t-base">
-    <div class="grid grid-cols-2 items-center gap-3 sm:grid-cols-3">
-      <div>
-        {{ if $agentic }}
-        <button id="{{ $id }}-agents-toggle" type="button" aria-pressed="false" title="Simulate agent interactions" class="toggle-agents inline-flex shrink-0 items-center justify-center gap-2 h-9 px-3 text-xs font-medium text-body bg-neutral-primary-medium border border-default-medium rounded-base focus:outline-none hover:bg-neutral-secondary-strong hover:border-default-strong hover:text-heading aria-pressed:bg-neutral-secondary-strong aria-pressed:border-default-strong aria-pressed:text-heading focus:z-10 focus:ring-2 focus:ring-neutral-tertiary">
-          <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v4M9 3h6M4 11H2v5h2m16-5h2v5h-2M9 16h6M8 11v1m8-1v1"/>
-            <rect x="4" y="7" width="16" height="13" rx="3" stroke="currentColor" stroke-width="2"/>
-          </svg>
-          Agentic preview
-        </button>
-        {{ end }}
+  <div data-preview-skeleton role="status" aria-label="Loading example" class="absolute inset-0 flex-col gap-4 rounded-base border border-default bg-neutral-primary-soft p-4">
+    <div class="flex items-center justify-between gap-6">
+      <div class="h-9 w-44 rounded-base bg-neutral-tertiary"></div>
+      <div class="hidden gap-2 sm:flex">
+        {{- range seq 3 }}<div class="size-9 rounded-base bg-neutral-tertiary"></div>{{ end -}}
       </div>
-      <div class="items-center justify-center hidden col-span-1 space-x-2 sm:flex">
+      <div class="h-9 w-44 rounded-base bg-neutral-tertiary"></div>
+    </div>
+    <div class="flex-1 rounded-base bg-neutral-tertiary"></div>
+    {{- if eq $show_markup true }}
+    <div class="space-y-3 py-1">
+      <div class="h-4 w-2/5 rounded-base bg-neutral-quaternary"></div>
+      <div class="h-3 w-4/5 rounded-base bg-neutral-tertiary"></div>
+      <div class="h-3 w-3/5 rounded-base bg-neutral-tertiary"></div>
+    </div>
+    {{- end }}
+  </div>
+  <div class="w-full p-3 sm:p-4 border border-default bg-neutral-secondary-soft rounded-t-base">
+    <div class="docs-preview-toolbar">
+      <div data-example-ai class="relative inline-flex min-w-0 justify-self-start rounded-base shadow-xs"></div>
+      <div class="docs-preview-devices items-center justify-center gap-2">
         <button {{ if $id }} data-tooltip-target="{{ $id }}-full-screen-tooltip"{{ end }} class="toggle-full-view flex items-center justify-center w-9 h-9 text-xs font-medium text-body bg-neutral-primary-medium border border-default-medium rounded-base focus:outline-none hover:bg-neutral-secondary-strong hover:border-default-strong hover:text-heading focus:z-10 focus:ring-2 focus:ring-neutral-tertiary"><span class="sr-only">Toggle full view</span>
           <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v5m-3 0h6M4 11h16M5 15h14a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1Z"/>
@@ -105,8 +117,8 @@
         </div>
       {{ end }}
       </div>
-      <div class="flex justify-end col-span-1">
-        <button {{ if $id }} data-tooltip-target="{{ $id }}-toggle-rtl"{{ end }} data-toggle-direction="ltr" type="button" class="toggle-rtl mr-2 flex items-center justify-center w-9 h-9 text-xs font-medium text-body bg-neutral-primary-medium border border-default-medium rounded-base focus:outline-none hover:bg-neutral-secondary-strong hover:border-default-strong hover:text-heading focus:z-10 focus:ring-2 focus:ring-neutral-tertiary">
+      <div class="flex justify-end gap-2">
+        <button {{ if $id }} data-tooltip-target="{{ $id }}-toggle-rtl"{{ end }} data-toggle-direction="ltr" type="button" class="toggle-rtl flex items-center justify-center w-9 h-9 text-xs font-medium text-body bg-neutral-primary-medium border border-default-medium rounded-base focus:outline-none hover:bg-neutral-secondary-strong hover:border-default-strong hover:text-heading focus:z-10 focus:ring-2 focus:ring-neutral-tertiary">
           RTL
         </button> 
         <div id="{{ $id }}-toggle-rtl" role="tooltip" class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark rounded-lg shadow-xs opacity-0 tooltip">
@@ -128,16 +140,25 @@
               <span class="tooltip-text">Toggle dark mode</span>
               <div class="tooltip-arrow" data-popper-arrow></div>
           </div>
-          {{ end }}
+          {{- end }}
         {{- end -}}
+        {{ if $agentic }}
+        <button id="{{ $id }}-agents-toggle" type="button" aria-pressed="false" title="Simulate agent interactions" class="toggle-agents inline-flex shrink-0 items-center justify-center gap-2 h-9 px-3 text-xs font-medium text-body bg-neutral-primary-medium border border-default-medium rounded-base focus:outline-none hover:bg-neutral-secondary-strong hover:border-default-strong hover:text-heading aria-pressed:bg-neutral-secondary-strong aria-pressed:border-default-strong aria-pressed:text-heading focus:z-10 focus:ring-2 focus:ring-neutral-tertiary">
+          <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v4M9 3h6M4 11H2v5h2m16-5h2v5h-2M9 16h6M8 11v1m8-1v1"/>
+            <rect x="4" y="7" width="16" height="13" rx="3" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <span>Agentic preview</span>
+        </button>
+        {{- end }}
       </div>
     </div>
   </div>
 
-  <div class="code-preview-wrapper">
+  <div class="code-preview-wrapper"{{ with $iframeHeight }} style="--preview-height: {{ sub (int .) 40 }}px"{{ end }}>
     <div{{ with .Get "id" }} id="{{ . }}"{{ end }} class="flex p-0 bg-neutral-primary border-default code-preview border-x dark:bg-linear-to-t from-0% from-brand/8 to-[8rem] to-primary">
-      <div class="w-full bg-cover bg-no-repeat bg-center dark:bg-[image:var(--squares-pattern-dark-url)] bg-[image:var(--squares-pattern-light-url)]">
-        <iframe {{ if $id }}title="{{ replace $id "-" " "}}"{{ end }} class="w-full h-0 mx-auto bg-neutral-primary iframe-code" {{ if $iframeMaxHeight }}style='max-height: {{  sub (int $iframeMaxHeight) 40 }}px'{{ end }} srcdoc="<!DOCTYPE html><html lang='en' data-theme='modern'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'>{{ if eq $runtime "ui-sdk" }}<style>@layer ui-sdk;</style>{{ end }}<link rel='stylesheet' id='theme' href='{{ .Site.BaseURL }}main.css?v={{ .Site.Params.current_version }}'></head><body {{ if $iframeHeight }}style='height: {{  sub (int $iframeHeight) 40 }}px'{{ end }} class='{{ if $agentic }}px-5 py-10{{ else }}p-5{{ end }} bg-neutral-primary antialiased {{ if $bodyClass }}{{ $bodyClass }}{{ end }}'><div id='exampleWrapper'{{ if $nativePlugin }} data-plugin-example='{{ $agentic }}'{{ end }} class='{{ if $class }}{{ $class }}{{ end }}'>{{- $input | safeHTMLAttr -}}{{ if $skeletonPlaceholders }}{{ $skeletonPlaceholdersMarkup }}{{ end }}</div>{{ if $nativePlugin }}<script src='{{ $pluginRuntime }}'></script>{{ else }}{{ if eq $runtime "ui-sdk" }}<script src='{{ "docs-ui-sdk.min.js" | relURL }}'></script>{{ else }}<script src='{{ .Site.BaseURL }}flowbite.min.js'></script>{{ end }}{{ if $charts }}<script src='https://cdn.jsdelivr.net/npm/apexcharts@3.46.0/dist/apexcharts.min.js'></script>{{ end }}{{ if $datatables }}<script src='https://cdn.jsdelivr.net/npm/simple-datatables@9.0.4'></script>{{ end }}<script>window.onload = function () { const anchorTags = document.querySelectorAll('a'); anchorTags.forEach(function(a){a.addEventListener('click', function(ev){ev.preventDefault();})}); {{ if not $disable_init_js }} const dropdownEl = document.querySelector('[data-dropdown-toggle]'); if (dropdownEl) {dropdownEl.click();} const modalEl = document.querySelector('[data-modal-toggle]'); if(modalEl) {modalEl.click(); } {{ if $initDatepicker }} const datepickerEl = document.querySelector('[datepicker]'); if (datepickerEl) { datepickerEl.focus({preventScroll: true}); } {{ end }} const dateRangePickerEl = document.querySelector('[data-rangepicker] input'); if (dateRangePickerEl) { dateRangePickerEl.focus(); } const drawerEl = document.querySelector('[data-drawer-show]'); if (drawerEl) { drawerEl.click(); } {{ end }} }</script>{{ if $wysiwyg }}<script type='importmap'>{{ $wysiwyg_json_fix | safeHTML }}</script>{{ end }}{{ if $javascript }} <script defer {{ if $script_module }}type='module'{{ end }}>
+      <div class="relative w-full bg-cover bg-no-repeat bg-center dark:bg-[image:var(--squares-pattern-dark-url)] bg-[image:var(--squares-pattern-light-url)]">
+        <iframe {{ if $id }}title="{{ replace $id "-" " "}}"{{ end }} class="w-full h-0 mx-auto bg-neutral-primary iframe-code" {{ if $iframeMaxHeight }}style='max-height: {{  sub (int $iframeMaxHeight) 40 }}px'{{ end }} srcdoc="<!DOCTYPE html><html lang='en' data-theme='modern'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'>{{ if eq $runtime "ui-sdk" }}<style>@layer ui-sdk;</style>{{ end }}<link rel='stylesheet' id='theme' href='{{ "main.css" | relURL }}?v={{ .Site.Params.current_version }}'></head><body {{ if $iframeHeight }}style='height: {{  sub (int $iframeHeight) 40 }}px'{{ end }} class='{{ if $agentic }}px-5 py-10{{ else }}p-5{{ end }} bg-neutral-primary antialiased {{ if $bodyClass }}{{ $bodyClass }}{{ end }}'><div id='exampleWrapper'{{ if $nativePlugin }} data-plugin-example='{{ $agentic }}'{{ end }} class='{{ if $class }}{{ $class }}{{ end }}'>{{- $preview | safeHTMLAttr -}}{{ if $skeletonPlaceholders }}{{ $skeletonPlaceholdersMarkup }}{{ end }}</div>{{ if $nativePlugin }}<script src='{{ $pluginRuntime }}'></script>{{ else }}{{ if eq $runtime "ui-sdk" }}<script src='{{ "docs-ui-sdk.min.js" | relURL }}'></script>{{ else }}<script src='{{ "flowbite.min.js" | relURL }}'></script>{{ end }}{{ if $charts }}<script src='https://cdn.jsdelivr.net/npm/apexcharts@3.46.0/dist/apexcharts.min.js'></script>{{ end }}{{ if $datatables }}<script src='https://cdn.jsdelivr.net/npm/simple-datatables@9.0.4'></script>{{ end }}<script>window.onload = function () { const anchorTags = document.querySelectorAll('a'); anchorTags.forEach(function(a){a.addEventListener('click', function(ev){ev.preventDefault();})}); {{ if not $disable_init_js }} const dropdownEl = document.querySelector('[data-dropdown-toggle]'); if (dropdownEl) {dropdownEl.click();} const modalEl = document.querySelector('[data-modal-toggle]'); if(modalEl) {modalEl.click(); } {{ if $initDatepicker }} const datepickerEl = document.querySelector('[datepicker]'); if (datepickerEl) { datepickerEl.focus({preventScroll: true}); } {{ end }} const dateRangePickerEl = document.querySelector('[data-rangepicker] input'); if (dateRangePickerEl) { dateRangePickerEl.focus(); } const drawerEl = document.querySelector('[data-drawer-show]'); if (drawerEl) { drawerEl.click(); } {{ end }} }</script>{{ if $wysiwyg }}<script type='importmap'>{{ $wysiwyg_json_fix | safeHTML }}</script>{{ end }}{{ if $javascript }} <script defer {{ if $script_module }}type='module'{{ end }}>
   {{ if $loadJavascriptListener }}
   window.addEventListener('load', function() {
     const checkForDataLoaded = function() {
@@ -153,13 +174,13 @@
   {{ $javascript }}
   {{ end }}
 </script>{{ end }}{{ end }}</body></html>" frameborder="0"></iframe>
-        <div class="flex items-center justify-center w-full p-5 bg-neutral-primary" data-component-loader>
+        <div hidden class="absolute inset-0 z-10 grid place-items-center bg-neutral-primary/85" data-component-loader>
           <div role="status">
-            <svg aria-hidden="true" class="w-8 h-8 mr-2 text-gray-200 animate-spin dark:text-gray-600 fill-brand" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg aria-hidden="true" class="size-8 text-neutral-quaternary motion-safe:animate-spin fill-brand" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/>
                 <path d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z" fill="currentFill"/>
             </svg>
-            <span class="sr-only">Loading...</span>
+            <span class="sr-only">Loading preview</span>
         </div>
       </div>
       </div>

@@ -103,10 +103,10 @@ def check_output(project, output):
     sdk = (output / 'getting-started/ui-sdk/index.html').read_text()
     assert 'Introduction\n' in sdk
     assert 'to set up Tailwind CSS and Flowbite before continuing.' in sdk
-    for component in COMPONENTS:
-        assert re.search(rf'href="https?://[^"/]+/docs/components/{component}/" class="text-fg-brand hover:underline"', sdk), component
-    for slug in FORMS:
-        assert re.search(rf'href="https?://[^"/]+/docs/forms/{slug}/" class="text-fg-brand hover:underline"', sdk), slug
+    for section, slugs in [('components', COMPONENTS), ('forms', FORMS)]:
+        for slug in slugs:
+            path = f'/docs/{section}/{slug}/'
+            assert re.search(rf'href="(?:http://(?:localhost|127\.0\.0\.1):1416)?{path}" class="text-fg-brand hover:underline"', sdk), slug
     mcp = (output / 'getting-started/mcp-ui/index.html').read_text()
     for text in ['Install dependencies using NPM', 'Run a local development server',
                  'This command will run', 'Web component', 'Finally, register the widget',
@@ -125,6 +125,12 @@ def check_output(project, output):
     dropdowns = (output / 'components/dropdowns/index.html').read_text()
     assert dropdowns.count('data-agentic-component="dropdowns"') == 27
     assert dropdowns.count('>UI SDK</button>') == 27
+    assert dropdowns.count('id="example-ai-actions"') == 1
+    assert re.findall(r'data-ai-action="([^"]+)"', dropdowns) == ['claude', 'codex', 'antigravity', 'grok-bot', 'copy']
+    for marker in ('data-preview-initial', 'data-preview-skeleton', 'data-component-loader', 'data-example-ai'):
+        assert dropdowns.count(marker) == 27, marker
+    for card in dropdowns.split('data-preview-initial')[1:]:
+        assert card.index('data-example-ai') < card.index('docs-preview-devices') < card.index('data-toggle-dark') < card.index('toggle-agents')
     parser = CodeBlocks()
     parser.feed(dropdowns)
     source = (project / 'content/components/dropdowns.md').read_text()
@@ -140,6 +146,12 @@ def check_output(project, output):
     footer = (output / 'components/footer/index.html').read_text()
     assert footer.count('data-agentic-component="footer"') == 5
     assert footer.count('>UI SDK</button>') == 5
+    for component, count in [('footer', 2), ('navbar', 12)]:
+        page = (output / f'components/{component}/index.html').read_text()
+        # Both the iframe's escaped srcdoc and the UI SDK template use local logos.
+        assert page.count('data-flowbite-logo src=&#34;/docs/images/logo.svg&#34;') == count
+        assert page.count('data-flowbite-logo src="/docs/images/logo.svg"') == count
+        assert 'data-flowbite-logo' not in (output / f'components/{component}/index.md').read_text()
     markdown = (output / 'components/footer/index.md').read_text()
     for example in (project / 'assets/agentic/footer').glob('*.html'):
         assert example.read_text().strip() in markdown, example.name

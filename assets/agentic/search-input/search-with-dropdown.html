@@ -6,16 +6,16 @@
         data-form-enhanced=""
     >
         <form class="max-w-2xl mx-auto">
-            <div class="flex shadow-xs rounded-base -space-x-0.5">
+            <div class="flex shadow-xs rounded-base -space-x-px">
                 <label
                     for="search-input-search-with-dropdown-search-dropdown"
                     class="block mb-2.5 text-sm font-medium text-heading sr-only"
-                    >Your Email</label
+                    >Search products</label
                 >
                 <button
                     id="search-input-search-with-dropdown-dropdown-button"
                     type="button"
-                    class="inline-flex items-center shrink-0 z-10 text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-s-base text-sm px-4 py-2.5 focus:outline-none"
+                    class="inline-flex items-center shrink-0 focus:z-10 text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-s-base text-sm px-4 py-2.5 focus:outline-none"
                     data-form-dropdown-toggle="search-input-search-with-dropdown-dropdown"
                 >
                     <svg
@@ -56,7 +56,7 @@
                 </button>
                 <div
                     id="search-input-search-with-dropdown-dropdown"
-                    class="z-10 hidden bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-44"
+                    class="z-20 hidden bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-44"
                 >
                     <ul
                         class="p-2 text-sm text-body font-medium"
@@ -103,7 +103,7 @@
                 <input
                     type="search"
                     id="search-input-search-with-dropdown-search-dropdown"
-                    class="px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm focus:ring-brand focus:border-brand block w-full placeholder:text-body"
+                    class="min-w-0 focus:z-10 px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm focus:ring-4 focus:ring-brand-medium block w-full placeholder:text-body"
                     placeholder="Search for products"
                     required=""
                     name="search-dropdown"

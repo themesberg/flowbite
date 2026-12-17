@@ -1,0 +1,2 @@
+{{- /* Apply only to rendered anchors. Code samples and absolute SEO URLs stay intact. */ -}}
+{{- . | replaceRE `(?i)(<a\b[^>]*?\shref=["'])https?://(?:www\.)?flowbite\.com(?:/+|([?#"']))` "${1}/${2}" | safeHTML -}}

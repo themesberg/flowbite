@@ -22,7 +22,7 @@ Get started with a simple file input component to let users upload one single fi
 
 {{< example github="forms/file-input.md" show_dark=true agentic="file-input/file-upload-example" agentic_label="file input: File upload example" >}}
 <label class="block mb-2.5 text-sm font-medium text-heading" for="file_input">Upload file</label>
-<input class="cursor-pointer bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full shadow-xs placeholder:text-body" id="file_input" type="file">
+<input class="cursor-pointer bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium focus:outline-hidden block w-full shadow-xs placeholder:text-body" id="file_input" type="file">
 {{< /example >}}
 
 ## Helper text
@@ -31,7 +31,7 @@ Add a descriptive helper text to inform users the allowed extensions and sizes o
 
 {{< example github="forms/file-input.md" show_dark=true agentic="file-input/helper-text" agentic_label="file input: Helper text" >}}
 <label class="block mb-2.5 text-sm font-medium text-heading" for="file_input">Upload file</label>
-<input class="cursor-pointer bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full shadow-xs placeholder:text-body" aria-describedby="file_input_help" id="file_input" type="file">
+<input class="cursor-pointer bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium focus:outline-hidden block w-full shadow-xs placeholder:text-body" aria-describedby="file_input_help" id="file_input" type="file">
 <p class="mt-1 text-sm text-gray-500 dark:text-gray-300" id="file_input_help">SVG, PNG, JPG or GIF (MAX. 800x400px).</p>
 {{< /example >}}
 
@@ -41,7 +41,7 @@ Apply the `multiple` attribute to the file input component to allow more files t
 
 {{< example github="forms/file-input.md" show_dark=true agentic="file-input/multiple-files" agentic_label="file input: Multiple files" >}}
 <label class="block mb-2.5 text-sm font-medium text-heading" for="multiple_files">Upload multiple files</label>
-<input class="cursor-pointer bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full shadow-xs placeholder:text-body" id="multiple_files" type="file" multiple>
+<input class="cursor-pointer bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium focus:outline-hidden block w-full shadow-xs placeholder:text-body" id="multiple_files" type="file" multiple>
 {{< /example >}}
 
 ## Sizes
@@ -50,11 +50,11 @@ Choose from the small, default, and large file input sizing options.
 
 {{< example class="space-y-6" github="forms/file-input.md" show_dark=true agentic="file-input/sizes" agentic_label="file input: Sizes" >}}
 <label class="block mb-2.5 text-sm font-medium text-heading" for="small_size">Base file input</label>
-<input class="cursor-pointer bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full shadow-xs placeholder:text-body" id="small_size" type="file">
+<input class="cursor-pointer bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium focus:outline-hidden block w-full shadow-xs placeholder:text-body" id="small_size" type="file">
 
 
 <label class="block mb-2.5 text-sm font-medium text-heading" for="large_size">Large file input</label>
-<input class="cursor-pointer bg-neutral-secondary-medium border border-default-medium text-heading text-lg rounded-base focus:ring-brand focus:border-brand block w-full shadow-xs placeholder:text-body" id="large_size" type="file">
+<input class="cursor-pointer bg-neutral-secondary-medium border border-default-medium text-heading text-lg rounded-base focus:ring-4 focus:ring-brand-medium focus:outline-hidden block w-full shadow-xs placeholder:text-body" id="large_size" type="file">
 {{< /example >}}
 
 ## Dropzone

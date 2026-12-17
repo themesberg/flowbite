@@ -1,7 +1,7 @@
 (function installTypeUIInsights(isSensitivePath) {
   if (window.enableTypeUIInsights || isSensitivePath(window.location.pathname)) return
 
-  var consentGranted = true
+  var consentGranted = false
   var loading = false
   var trackers = [
     {
@@ -44,7 +44,7 @@
     script.onload = function () {
       loading = false
       var instance = window.TypeUIInsights
-      if (!instance || instance === previousInstance) {
+      if (!canTrack() || !instance || instance === previousInstance) {
         tracker.failed = true
         loadNextTracker()
         return
@@ -114,7 +114,6 @@
         accepted = true
       }
     })
-    window.enableTypeUIInsights()
     return accepted
   }
 
@@ -129,7 +128,6 @@
         accepted = true
       }
     })
-    window.enableTypeUIInsights()
     return accepted
   }
 

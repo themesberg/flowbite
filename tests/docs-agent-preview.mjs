@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import vm from 'node:vm';
+import { applyPreviewTheme } from '../src/docs-preview-theme.js';
 
 const formPages = [
     'file-input',
@@ -197,7 +198,7 @@ function fixture(component = 'badge', { placeholder = false } = {}) {
     const original = new Frame();
     stage.append(original);
     const button = new Element();
-    const loader = new Element();
+    const loading = [];
     const darkButton = new Element();
     darkButton.dataset.toggleDark = 'light';
     const rtlButton = new Element();
@@ -230,7 +231,6 @@ function fixture(component = 'badge', { placeholder = false } = {}) {
             'template[data-agentic-markup]': markup,
             '.toggle-dark-state-example': darkButton,
             '.toggle-rtl': rtlButton,
-            '[data-component-loader]': loader,
         }[selector]);
     const context = vm.createContext({
         window: {
@@ -258,6 +258,7 @@ function fixture(component = 'badge', { placeholder = false } = {}) {
         },
         clearTimeout: (callback) => timers.delete(callback),
         selectCodeTab: (_, type) => select(type),
+        applyPreviewTheme,
         reserveCardPanelHeight: () => undefined,
         reserveDropdownPreviewSpace: () => undefined,
         reserveFormControlsSpace: () => undefined,
@@ -280,8 +281,9 @@ function fixture(component = 'badge', { placeholder = false } = {}) {
             .replace('export function', 'function'),
         context
     );
-    const controls = context.initiateAgentPreview(card);
+    const controls = context.initiateAgentPreview(card, (value) => loading.push(value));
     return {
+        loading,
         original,
         frames,
         button,
@@ -371,6 +373,7 @@ for (const component of [
         await flush();
         await view.tick();
         assert.ok(view.original.isConnected, 'image decode still pending');
+        assert.deepEqual(view.loading, [true]);
         image.resolve();
         await flush();
         await view.tick();
@@ -390,6 +393,7 @@ for (const component of [
         view.click();
         await flush();
         assert.equal(view.frames.length, 1, 'replaying never reloads');
+        assert.deepEqual(view.loading, [true, false]);
         assert.equal(view.simulations.length, 2);
     });
 }
@@ -402,6 +406,7 @@ test('switching back or requesting another preview cancels a stale load', async 
     stale.load({ fonts: fonts.promise });
     view.select('html');
     assert.equal(stale.isConnected, false);
+    assert.deepEqual(view.loading, [true, false]);
     assert.equal(view.frames.length, 1);
     assert.equal(view.button.getAttribute('aria-pressed'), 'false');
     view.click();
@@ -517,6 +522,7 @@ test('failed or timed-out assets preserve the visible preview and allow retry', 
         await flush();
         assert.equal(view.frames.length, 1);
         assert.equal(view.frames[0], view.original);
+        assert.deepEqual(view.loading, [true, false]);
         assert.equal(view.button.getAttribute('aria-pressed'), 'false');
         assert.equal(view.timers.size, 0);
         view.click();

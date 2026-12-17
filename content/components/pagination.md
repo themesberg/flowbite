@@ -329,7 +329,7 @@ Use this example of a pagination component with a dropdown to select the number 
   </ul>
   <form class="w-32 mx-auto">
     <label for="countries" class="sr-only">Select an option</label>
-    <select id="countries" class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm leading-4 rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body">
+    <select id="countries" class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm leading-4 rounded-base focus:ring-4 focus:ring-brand-medium shadow-xs placeholder:text-body">
       <option selected>10 per page</option>
       <option value="25">25 per page</option>
       <option value="50">50 per page</option>
@@ -373,7 +373,7 @@ Use this pagination component with an input field to navigate through pages dire
   <form class="mx-auto">
     <div class="flex items-center space-x-2">
         <label for="visitors" class="text-sm font-medium text-body shrink-0">Go to</label>
-        <input type="text" id="visitors" class="bg-neutral-secondary-medium w-10 border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block px-2.5 py-2 shadow-xs placeholder:text-body" placeholder="99" required />
+        <input type="text" id="visitors" class="bg-neutral-secondary-medium w-10 border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block px-2.5 py-2 shadow-xs placeholder:text-body" placeholder="99" required />
         <span class="text-sm font-medium text-body">page</span>
     </div>
   </form>
@@ -391,7 +391,7 @@ This example can be used to introduce the page number inside the input field and
   <form class="mx-auto flex items-center space-x-3">
     <div class="flex items-center space-x-2">
         <label for="visitors" class="text-sm font-medium text-heading shrink-0">Go to</label>
-        <input type="text" id="visitors" class="bg-neutral-secondary-medium w-10 border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block px-2.5 py-2 shadow-xs placeholder:text-body" placeholder="99" />
+        <input type="text" id="visitors" class="bg-neutral-secondary-medium w-10 border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block px-2.5 py-2 shadow-xs placeholder:text-body" placeholder="99" />
         <span class="text-sm font-medium text-heading">page</span>
     </div>
     <button type="submit" class="text-white bg-brand hover:bg-brand-strong box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-3 py-2 focus:outline-none">Go</button>
@@ -409,7 +409,7 @@ This example can be used to select the number of pages and navigate using the le
 <nav aria-label="Page navigation example">
   <form class="mx-auto flex items-center space-x-3">
     <label for="countries" class="sr-only">Select an option</label>
-    <select id="countries" class="block w-16 px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm leading-4 rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body">
+    <select id="countries" class="block w-16 px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm leading-4 rounded-base focus:ring-4 focus:ring-brand-medium shadow-xs placeholder:text-body">
       <option selected>03</option>
       <option value="4">04</option>
       <option value="5">05</option>
@@ -419,7 +419,7 @@ This example can be used to select the number of pages and navigate using the le
       <option value="9">09</option>
       <option value="10">10</option>
     </select>
-    <input type="text" id="visitors" class="bg-disabled w-28 border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block px-2.5 py-2 shadow-xs placeholder:text-fg-disabled" placeholder="of 99 pages" disabled/>
+    <input type="text" id="visitors" class="bg-disabled w-28 border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block px-2.5 py-2 shadow-xs placeholder:text-fg-disabled" placeholder="of 99 pages" disabled/>
     <div class="inline-flex rounded-base shadow-xs -space-x-px" role="group">
       <button data-tooltip-target="tooltip-previous" type="button" class="inline-flex items-center justify-center text-body bg-neutral-secondary-medium rounded-s-base box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-3 focus:ring-neutral-tertiary leading-5 w-9 h-9 focus:outline-none">
         <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 19-7-7 7-7"/></svg>

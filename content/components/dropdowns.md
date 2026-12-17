@@ -195,7 +195,7 @@ Use this example to show extra information outside of the list of menu items ins
         </a>
         <label class="inline-flex items-center cursor-pointer ms-auto">
           <input type="checkbox" value="" class="sr-only peer">
-          <div class="relative w-9 h-5 bg-neutral-quaternary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-brand-soft dark:peer-focus:ring-brand-soft rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-buffer after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand"></div>
+          <div class="relative w-9 h-5 bg-neutral-quaternary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-brand-medium rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-buffer after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand"></div>
           <span class="ms-3 text-sm font-medium text-heading sr-only">Toggle me</span>
         </label>
       </li>
@@ -277,19 +277,19 @@ Add multiple checkbox elements inside your dropdown menu to enable more advanced
     <ul class="p-4 text-sm text-body font-medium space-y-4" aria-labelledby="dropdownCheckboxButton">
       <li>
         <div class="flex items-center">
-          <input id="dropdown-checkbox" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+          <input id="dropdown-checkbox" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
           <label for="dropdown-checkbox" class="ms-2 text-sm font-medium text-heading">Default checkbox</label>
         </div>
       </li>
       <li>
         <div class="flex items-center">
-          <input checked id="dropdown-checkbox-2" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+          <input checked id="dropdown-checkbox-2" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
           <label for="dropdown-checkbox-2" class="ms-2 text-sm font-medium text-heading">Checked state</label>
         </div>
       </li>
       <li>
         <div class="flex items-center">
-          <input id="dropdown-checkbox-3" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+          <input id="dropdown-checkbox-3" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
           <label for="dropdown-checkbox-3" class="ms-2 text-sm font-medium text-heading">Default checkbox</label>
         </div>
       </li>
@@ -312,19 +312,19 @@ Use this example to update the background color of a menu item when using a list
     <ul class="p-2 text-sm text-body font-medium" aria-labelledby="dropdownBgHoverButton">
       <li>
         <div class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
-          <input id="dropdown-checkbox-4" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+          <input id="dropdown-checkbox-4" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
           <label for="dropdown-checkbox-4" class="ms-2 text-sm font-medium text-heading">Default checkbox</label>
         </div>
       </li>
       <li>
         <div class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
-          <input checked id="dropdown-checkbox-5" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+          <input checked id="dropdown-checkbox-5" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
           <label for="dropdown-checkbox-5" class="ms-2 text-sm font-medium text-heading">Checked state</label>
         </div>
       </li>
       <li>
         <div class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
-          <input id="dropdown-checkbox-6" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+          <input id="dropdown-checkbox-6" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
           <label for="dropdown-checkbox-6" class="ms-2 text-sm font-medium text-heading">Default checkbox</label>
         </div>
       </li>
@@ -347,7 +347,7 @@ Add an extra helper text to each checkbox element inside the dropdown menu list 
       <li>
         <div class="inline-flex items-start w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
           <div class="flex items-center h-5">
-            <input id="dropdown-checkbox-7" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+            <input id="dropdown-checkbox-7" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
           </div>
           <div class="ms-2 text-sm">
               <label for="dropdown-checkbox-7" class="font-medium text-heading select-none">
@@ -360,7 +360,7 @@ Add an extra helper text to each checkbox element inside the dropdown menu list 
       <li>
         <div class="inline-flex items-start w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
           <div class="flex items-center h-5">
-            <input id="dropdown-checkbox-8" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+            <input id="dropdown-checkbox-8" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
           </div>
           <div class="ms-2 text-sm">
               <label for="dropdown-checkbox-8" class="font-medium text-heading select-none">
@@ -373,7 +373,7 @@ Add an extra helper text to each checkbox element inside the dropdown menu list 
       <li>
         <div class="inline-flex items-start w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
           <div class="flex items-center h-5">
-            <input id="dropdown-checkbox-9" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+            <input id="dropdown-checkbox-9" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
           </div>
           <div class="ms-2 text-sm">
               <label for="dropdown-checkbox-9" class="font-medium text-heading select-none">
@@ -402,19 +402,19 @@ Enable more advanced interaction with your users by adding radio input elements 
     <ul class="p-3 text-sm text-body font-medium space-y-3" aria-labelledby="dropdownRadioButton">
       <li>
         <div class="inline-flex items-center">
-          <input id="dropdown-radio-1" type="radio" value="" name="default-radio" class="w-4 h-4 text-neutral-primary border-default-strong bg-neutral-secondary-strong rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+          <input id="dropdown-radio-1" type="radio" value="" name="default-radio" class="w-4 h-4 text-neutral-primary border-default-strong bg-neutral-secondary-strong rounded-full checked:border-brand focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none">
           <label for="dropdown-radio-1" class="select-none ms-2 text-sm font-medium text-heading">Default radio</label>
         </div>
       </li>
       <li>
         <div class="inline-flex items-center">
-          <input id="dropdown-radio-2" type="radio" value="" name="default-radio" class="w-4 h-4 text-neutral-primary border-default-strong bg-neutral-secondary-strong rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+          <input id="dropdown-radio-2" type="radio" value="" name="default-radio" class="w-4 h-4 text-neutral-primary border-default-strong bg-neutral-secondary-strong rounded-full checked:border-brand focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none">
           <label for="dropdown-radio-2" class="select-none ms-2 text-sm font-medium text-heading">Checked radio</label>
         </div>
       </li>
       <li>
         <div class="inline-flex items-center">
-          <input id="dropdown-radio-3" type="radio" value="" name="default-radio" class="w-4 h-4 text-neutral-primary border-default-strong bg-neutral-secondary-strong rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+          <input id="dropdown-radio-3" type="radio" value="" name="default-radio" class="w-4 h-4 text-neutral-primary border-default-strong bg-neutral-secondary-strong rounded-full checked:border-brand focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none">
           <label for="dropdown-radio-3" class="select-none ms-2 text-sm font-medium text-heading">Default radio</label>
         </div>
       </li>
@@ -437,19 +437,19 @@ Use this example to update the background color when hovering over a menu item w
     <ul class="p-2 text-sm text-body font-medium" aria-labelledby="dropdownRadioBgHoverButton">
       <li>
         <div class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
-          <input id="dropdown-radio-4" type="radio" value="" name="default-radio" class="w-4 h-4 text-neutral-primary border-default-strong bg-neutral-secondary-strong rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+          <input id="dropdown-radio-4" type="radio" value="" name="default-radio" class="w-4 h-4 text-neutral-primary border-default-strong bg-neutral-secondary-strong rounded-full checked:border-brand focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none">
           <label for="dropdown-radio-4" class="select-none ms-2 text-sm font-medium text-heading">Default radio</label>
         </div>
       </li>
       <li>
         <div class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
-          <input id="dropdown-radio-5" type="radio" value="" name="default-radio" class="w-4 h-4 text-neutral-primary border-default-strong bg-neutral-secondary-strong rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none" checked>
+          <input id="dropdown-radio-5" type="radio" value="" name="default-radio" class="w-4 h-4 text-neutral-primary border-default-strong bg-neutral-secondary-strong rounded-full checked:border-brand focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none" checked>
           <label for="dropdown-radio-5" class="select-none ms-2 text-sm font-medium text-heading">Checked radio</label>
         </div>
       </li>
       <li>
         <div class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
-          <input id="dropdown-radio-6" type="radio" value="" name="default-radio" class="w-4 h-4 text-neutral-primary border-default-strong bg-neutral-secondary-strong rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+          <input id="dropdown-radio-6" type="radio" value="" name="default-radio" class="w-4 h-4 text-neutral-primary border-default-strong bg-neutral-secondary-strong rounded-full checked:border-brand focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none">
           <label for="dropdown-radio-6" class="select-none ms-2 text-sm font-medium text-heading">Default radio</label>
         </div>
       </li>
@@ -474,7 +474,7 @@ This example can be used to add an extra helper text inside of each radio elemen
       <li>
         <div class="flex p-2 w-full hover:bg-neutral-tertiary-medium hover:text-heading rounded">
           <div class="flex items-center h-5">
-              <input id="helper-radio-4" name="helper-radio" type="radio" value="" class="w-4 h-4 text-neutral-primary border-default-strong bg-neutral-secondary-strong rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+              <input id="helper-radio-4" name="helper-radio" type="radio" value="" class="w-4 h-4 text-neutral-primary border-default-strong bg-neutral-secondary-strong rounded-full checked:border-brand focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none">
           </div>
           <div class="ms-2 text-sm">
               <label for="helper-radio-4" class="font-medium text-heading">
@@ -487,7 +487,7 @@ This example can be used to add an extra helper text inside of each radio elemen
       <li>
         <div class="flex p-2 w-full hover:bg-neutral-tertiary-medium hover:text-heading rounded">
           <div class="flex items-center h-5">
-              <input id="helper-radio-5" name="helper-radio" type="radio" value="" class="w-4 h-4 text-neutral-primary border-default-strong bg-neutral-secondary-strong rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+              <input id="helper-radio-5" name="helper-radio" type="radio" value="" class="w-4 h-4 text-neutral-primary border-default-strong bg-neutral-secondary-strong rounded-full checked:border-brand focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none">
           </div>
           <div class="ms-2 text-sm">
               <label for="helper-radio-5" class="font-medium text-heading">
@@ -500,7 +500,7 @@ This example can be used to add an extra helper text inside of each radio elemen
       <li>
         <div class="flex p-2 w-full hover:bg-neutral-tertiary-medium hover:text-heading rounded">
           <div class="flex items-center h-5">
-              <input id="helper-radio-6" name="helper-radio" type="radio" value="" class="w-4 h-4 text-neutral-primary border-default-strong bg-neutral-secondary-strong rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+              <input id="helper-radio-6" name="helper-radio" type="radio" value="" class="w-4 h-4 text-neutral-primary border-default-strong bg-neutral-secondary-strong rounded-full checked:border-brand focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none">
           </div>
           <div class="ms-2 text-sm">
               <label for="helper-radio-6" class="font-medium text-heading">
@@ -531,7 +531,7 @@ Show a list of toggle switch elements inside the dropdown menu to enable a yes o
         <div class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
         <label class="inline-flex items-center cursor-pointer">
           <input type="checkbox" value="" class="sr-only peer">
-          <div class="relative w-9 h-5 bg-neutral-quaternary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-brand-soft dark:peer-focus:ring-brand-soft rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-buffer after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand"></div>
+          <div class="relative w-9 h-5 bg-neutral-quaternary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-brand-medium rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-buffer after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand"></div>
           <span class="ms-3 text-sm font-medium text-heading">Enable notifications</span>
         </label>
         </div>
@@ -540,7 +540,7 @@ Show a list of toggle switch elements inside the dropdown menu to enable a yes o
         <div class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
           <label class="inline-flex items-center cursor-pointer">
             <input type="checkbox" value="" class="sr-only peer">
-            <div class="relative w-9 h-5 bg-neutral-quaternary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-brand-soft dark:peer-focus:ring-brand-soft rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-buffer after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand"></div>
+            <div class="relative w-9 h-5 bg-neutral-quaternary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-brand-medium rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-buffer after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand"></div>
             <span class="ms-3 text-sm font-medium text-heading">Enable 2FA authentication</span>
           </label>
         </div>
@@ -549,7 +549,7 @@ Show a list of toggle switch elements inside the dropdown menu to enable a yes o
         <div class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
           <label class="inline-flex items-center cursor-pointer">
             <input type="checkbox" value="" class="sr-only peer">
-            <div class="relative w-9 h-5 bg-neutral-quaternary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-brand-soft dark:peer-focus:ring-brand-soft rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-buffer after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand"></div>
+            <div class="relative w-9 h-5 bg-neutral-quaternary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-brand-medium rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-buffer after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand"></div>
             <span class="ms-3 text-sm font-medium text-heading">Subscribe to newsletter</span>
           </label>
         </div>
@@ -649,7 +649,7 @@ Use this example to show multiple dropdown items in a scrollable container with 
           <img class="w-5 h-5 me-2 rounded-full" src="/docs/images/people/profile-picture-1.jpg" alt="Jese image">
           Jese Leos
         </div>
-        <input id="dropdown-user-1" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+        <input id="dropdown-user-1" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
       </label>
     </li>    
     <li class="w-full flex items-center p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
@@ -658,7 +658,7 @@ Use this example to show multiple dropdown items in a scrollable container with 
           <img class="w-5 h-5 me-2 rounded-full" src="/docs/images/people/profile-picture-2.jpg" alt="Robert image">
           Robert Gough
         </div>
-        <input id="dropdown-user-2" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+        <input id="dropdown-user-2" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
       </label>
     </li>
     <li class="w-full flex items-center p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
@@ -667,7 +667,7 @@ Use this example to show multiple dropdown items in a scrollable container with 
           <img class="w-5 h-5 me-2 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Bonnie image">
           Bonnie Green
         </div>
-        <input id="dropdown-user-3" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+        <input id="dropdown-user-3" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
       </label>
     </li>
     <li class="w-full flex items-center p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
@@ -676,7 +676,7 @@ Use this example to show multiple dropdown items in a scrollable container with 
           <img class="w-5 h-5 me-2 rounded-full" src="/docs/images/people/profile-picture-4.jpg" alt="Leslie image">
           Leslie Livingston
         </div>
-        <input id="dropdown-user-4" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+        <input id="dropdown-user-4" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
       </label>
     </li>
     <li class="w-full flex items-center p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
@@ -685,7 +685,7 @@ Use this example to show multiple dropdown items in a scrollable container with 
           <img class="w-5 h-5 me-2 rounded-full" src="/docs/images/people/profile-picture-5.jpg" alt="Michael image">
           Michael Gough
         </div>
-        <input id="dropdown-user-5" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+        <input id="dropdown-user-5" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
       </label>
     </li>
     <li class="w-full flex items-center p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
@@ -694,7 +694,7 @@ Use this example to show multiple dropdown items in a scrollable container with 
           <img class="w-5 h-5 me-2 rounded-full" src="/docs/images/people/profile-picture-2.jpg" alt="Joseph image">
           Joseph Mcfall
         </div>
-        <input id="dropdown-user-6" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+        <input id="dropdown-user-6" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
       </label>
     </li>
     <li class="w-full flex items-center p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
@@ -703,7 +703,7 @@ Use this example to show multiple dropdown items in a scrollable container with 
           <img class="w-5 h-5 me-2 rounded-full" src="/docs/images/people/profile-picture-4.jpg" alt="Roberta image">
           Roberta Casas
         </div>
-        <input id="dropdown-user-7" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+        <input id="dropdown-user-7" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
       </label>
     </li>
     <li class="w-full flex items-center p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
@@ -712,7 +712,7 @@ Use this example to show multiple dropdown items in a scrollable container with 
           <img class="w-5 h-5 me-2 rounded-full" src="/docs/images/people/profile-picture-1.jpg" alt="Neil image">
           Neil Sims
         </div>
-        <input id="dropdown-user-8" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+        <input id="dropdown-user-8" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
       </label>
     </li>
   </ul>
@@ -739,7 +739,7 @@ Use this example if you want to add a search bar inside the dropdown menu to be 
 <div id="dropdownSearch" class="z-10 hidden bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-54">
   <div class="bg-neutral-primary-medium border-b border-default-medium p-2 rounded-t-base">
     <label for="search" class="sr-only">Search</label>
-    <input type="text" id="search" class="bg-neutral-secondary-strong border border-default-strong text-heading text-sm rounded focus:ring-brand focus:border-brand block w-full px-2.5 py-2 shadow-xs placeholder:text-body" placeholder="Search for users" required />
+    <input type="text" id="search" class="bg-neutral-secondary-strong border border-default-strong text-heading text-sm rounded focus:ring-4 focus:ring-brand-medium block w-full px-2.5 py-2 shadow-xs placeholder:text-body" placeholder="Search for users" required />
   </div>
   <ul class="h-48 p-2 text-sm text-body font-medium overflow-y-auto" aria-labelledby="dropdownSearchButton">
     <li class="w-full flex items-center p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
@@ -748,7 +748,7 @@ Use this example if you want to add a search bar inside the dropdown menu to be 
           <img class="w-5 h-5 me-2 rounded-full" src="/docs/images/people/profile-picture-1.jpg" alt="Jese image">
           Jese Leos
         </div>
-        <input id="dropdown-user-9" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+        <input id="dropdown-user-9" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
       </label>
     </li>    
     <li class="w-full flex items-center p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
@@ -757,7 +757,7 @@ Use this example if you want to add a search bar inside the dropdown menu to be 
           <img class="w-5 h-5 me-2 rounded-full" src="/docs/images/people/profile-picture-2.jpg" alt="Robert image">
           Robert Gough
         </div>
-        <input id="dropdown-user-10" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+        <input id="dropdown-user-10" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
       </label>
     </li>
     <li class="w-full flex items-center p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
@@ -766,7 +766,7 @@ Use this example if you want to add a search bar inside the dropdown menu to be 
           <img class="w-5 h-5 me-2 rounded-full" src="/docs/images/people/profile-picture-3.jpg" alt="Bonnie image">
           Bonnie Green
         </div>
-        <input id="dropdown-user-11" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+        <input id="dropdown-user-11" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
       </label>
     </li>
     <li class="w-full flex items-center p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
@@ -775,7 +775,7 @@ Use this example if you want to add a search bar inside the dropdown menu to be 
           <img class="w-5 h-5 me-2 rounded-full" src="/docs/images/people/profile-picture-4.jpg" alt="Leslie image">
           Leslie Livingston
         </div>
-        <input id="dropdown-user-12" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+        <input id="dropdown-user-12" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
       </label>
     </li>
     <li class="w-full flex items-center p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
@@ -784,7 +784,7 @@ Use this example if you want to add a search bar inside the dropdown menu to be 
           <img class="w-5 h-5 me-2 rounded-full" src="/docs/images/people/profile-picture-5.jpg" alt="Michael image">
           Michael Gough
         </div>
-        <input id="dropdown-user-13" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+        <input id="dropdown-user-13" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
       </label>
     </li>
     <li class="w-full flex items-center p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
@@ -793,7 +793,7 @@ Use this example if you want to add a search bar inside the dropdown menu to be 
           <img class="w-5 h-5 me-2 rounded-full" src="/docs/images/people/profile-picture-2.jpg" alt="Joseph image">
           Joseph Mcfall
         </div>
-        <input id="dropdown-user-14" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+        <input id="dropdown-user-14" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
       </label>
     </li>
     <li class="w-full flex items-center p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
@@ -802,7 +802,7 @@ Use this example if you want to add a search bar inside the dropdown menu to be 
           <img class="w-5 h-5 me-2 rounded-full" src="/docs/images/people/profile-picture-4.jpg" alt="Roberta image">
           Roberta Casas
         </div>
-        <input id="dropdown-user-15" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+        <input id="dropdown-user-15" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
       </label>
     </li>
     <li class="w-full flex items-center p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
@@ -811,7 +811,7 @@ Use this example if you want to add a search bar inside the dropdown menu to be 
           <img class="w-5 h-5 me-2 rounded-full" src="/docs/images/people/profile-picture-1.jpg" alt="Neil image">
           Neil Sims
         </div>
-        <input id="dropdown-user-16" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+        <input id="dropdown-user-16" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
       </label>
     </li>
   </ul>
@@ -1022,7 +1022,7 @@ This example can be used to show a list of menu items and options when a user is
         </a>
         <label class="inline-flex items-center cursor-pointer ms-auto">
           <input type="checkbox" value="" class="sr-only peer">
-          <div class="relative w-9 h-5 bg-neutral-quaternary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-brand-soft dark:peer-focus:ring-brand-soft rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-buffer after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand"></div>
+          <div class="relative w-9 h-5 bg-neutral-quaternary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-brand-medium rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-buffer after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand"></div>
           <span class="ms-3 text-sm font-medium text-heading sr-only">Toggle me</span>
         </label>
       </li>
@@ -1104,7 +1104,7 @@ Use this example to also show the name or email of the user next to the avatar f
         </a>
         <label class="inline-flex items-center cursor-pointer ms-auto">
           <input type="checkbox" value="" class="sr-only peer">
-          <div class="relative w-9 h-5 bg-neutral-quaternary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-brand-soft dark:peer-focus:ring-brand-soft rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-buffer after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand"></div>
+          <div class="relative w-9 h-5 bg-neutral-quaternary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-brand-medium rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-buffer after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand"></div>
           <span class="ms-3 text-sm font-medium text-heading sr-only">Toggle me</span>
         </label>
       </li>
@@ -1197,14 +1197,14 @@ Use this example to show a date range picker inside a dropdown menu. Use the `da
         <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
             <svg class="w-4 h-4 text-body" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 10h16m-8-3V4M7 7V4m10 3V4M5 20h14a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Zm3-7h.01v.01H8V13Zm4 0h.01v.01H12V13Zm4 0h.01v.01H16V13Zm-8 4h.01v.01H8V17Zm4 0h.01v.01H12V17Zm4 0h.01v.01H16V17Z"/></svg>
         </div>
-        <input id="datepicker-range-start" name="start" type="text" class="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="Date start">
+        <input id="datepicker-range-start" name="start" type="text" class="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="Date start">
       </div>
       <span class="mx-4 text-body">to</span>
       <div class="relative">
         <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
             <svg class="w-4 h-4 text-body" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 10h16m-8-3V4M7 7V4m10 3V4M5 20h14a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Zm3-7h.01v.01H8V13Zm4 0h.01v.01H12V13Zm4 0h.01v.01H16V13Zm-8 4h.01v.01H8V17Zm4 0h.01v.01H12V17Zm4 0h.01v.01H16V17Z"/></svg>
         </div>
-        <input id="datepicker-range-end" name="end" type="text" class="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="Date end">
+        <input id="datepicker-range-end" name="end" type="text" class="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="Date end">
       </div>
     </div>
   </div>

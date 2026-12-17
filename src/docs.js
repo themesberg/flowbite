@@ -4,20 +4,23 @@ import docsearch from '@docsearch/js';
 import { codeToHtml } from 'shiki';
 import { createCssVariablesTheme } from 'shiki/core';
 import QRCode from 'qrcode';
-import { Octokit } from 'octokit';
 import {
     getSelectedCode,
     initiateCodeTabs,
     initiateExpandCode,
 } from './docs-code-tabs';
 import { initiateAgentPreview } from './docs-agent-preview';
+import { applyPreviewTheme, themes, withThemeLogo } from './docs-preview-theme';
 import { initiateDocsAiTools } from './docs-ai-tools';
+import { initiateExampleAI } from './docs-example-ai';
 import { initiateColorSchemeMenu } from './docs-color-scheme';
 
 initiateDocsAiTools();
+initiateExampleAI();
 initiateColorSchemeMenu();
 
 const codeBlockElements = document.getElementsByClassName('shiki-code-block');
+const logoTokens = new Map();
 
 const customShikiTheme = createCssVariablesTheme({
     name: 'custom-theme',
@@ -36,11 +39,32 @@ Array.from(codeBlockElements).forEach(async (e) => {
         theme: customShikiTheme,
     });
     e.innerHTML = html;
+    if (code.includes('/docs/images/logo.svg') && e.closest('.code-example')) {
+        // Only update the URL token so highlighting and scroll positions stay intact.
+        const walker = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+            const node = walker.currentNode;
+            if (!node.data.includes('/docs/images/logo.svg')) continue;
+            logoTokens.set(node, node.data);
+            node.data = withThemeLogo(
+                node.data,
+                document.documentElement.dataset.theme
+            );
+        }
+    }
 });
 
 // Algolia docsearch
+function localSearchResults(items) {
+    return items.map((item) => ({
+        ...item,
+        url: item.url.replace(/^https?:\/\/(?:www\.)?flowbite\.com(?:\/+|$)/i, '/'),
+    }));
+}
+
 docsearch({
     container: '#docsearch',
+    transformItems: localSearchResults,
     appId: 'JUWZAHYJQ9',
     indexName: 'flowbite',
     apiKey: '63250f7f96b4ea48c49dbd149aab687c',
@@ -49,6 +73,7 @@ docsearch({
 
 docsearch({
     container: '#docsearch-mobile',
+    transformItems: localSearchResults,
     appId: 'JUWZAHYJQ9',
     indexName: 'flowbite',
     apiKey: '63250f7f96b4ea48c49dbd149aab687c',
@@ -101,7 +126,12 @@ const initiateCopyToClipboard = (element) => {
     var copyIcon = button.getElementsByClassName('copy-icon')[0];
     var copiedIcon = button.getElementsByClassName('copied-icon')[0];
     button.addEventListener('click', function () {
-        copyTextToClipboard(getSelectedCode(element));
+        copyTextToClipboard(
+            withThemeLogo(
+                getSelectedCode(element),
+                document.documentElement.dataset.theme
+            )
+        );
         copyText.innerHTML = 'Copied';
         copyIcon.classList.add('hidden');
         copiedIcon.classList.remove('hidden');
@@ -193,192 +223,109 @@ const updatePreviewThemeToggleButton = (darkModeButtonEl, theme) => {
     }
 };
 
-const initiatePreviewState = (element) => {
-    var codePreviewWrapper = element.getElementsByClassName(
-        'code-preview-wrapper'
-    )[0];
-    var iframeCodeEl = element.getElementsByClassName('iframe-code')[0];
-    var darkModeButton = element.getElementsByClassName(
-        'toggle-dark-state-example'
-    )[0];
-    var fullViewButton = element.getElementsByClassName('toggle-full-view')[0];
-    var tabletViewButton =
-        element.getElementsByClassName('toggle-tablet-view')[0];
-    var mobileViewButton =
-        element.getElementsByClassName('toggle-mobile-view')[0];
-    var RTLButton = element.getElementsByClassName('toggle-rtl')[0];
-    const agentPreview = initiateAgentPreview(element);
+// Each example owns its loader. Changing a setting must not reset the code
+// panel, discard input, or put a skeleton back over the toolbar.
+const initiatePreviewState = (element, iframe) => {
+    const stage = element.querySelector('.code-preview-wrapper');
+    const spinner = element.querySelector('[data-component-loader]');
+    const darkButton = element.querySelector('.toggle-dark-state-example');
+    const rtlButton = element.querySelector('.toggle-rtl');
+    let switching = false;
+    let timer;
+    let reveal;
 
-    if (RTLButton) {
-        RTLButton.addEventListener('click', () => {
-            var RTLstate = RTLButton.getAttribute('data-toggle-direction');
+    const showSpinner = (busy) => {
+        stage.setAttribute('aria-busy', String(busy));
+        spinner.hidden = !busy;
+    };
+    const agent = initiateAgentPreview(element, (loading) => {
+        switching = loading;
+        clearTimeout(reveal);
+        // Cached UI SDK swaps can finish in two frames. Keep those seamless.
+        if (loading) reveal = setTimeout(() => showSpinner(true), 120);
+        else if (!timer) showSpinner(false);
+    });
 
-            if (RTLstate === 'ltr') {
-                RTLButton.setAttribute('data-toggle-direction', 'rtl');
-                if (agentPreview) {
-                    agentPreview.setAppearance({ direction: 'rtl' });
-                } else {
-                    updateiFrameRTL(iframeCodeEl, 'rtl');
-                }
-                RTLButton.textContent = 'LTR';
-                RTLButton.nextElementSibling.querySelector(
-                    '.tooltip-text'
-                ).textContent = 'Toggle LTR mode';
-            }
-
-            if (RTLstate === 'rtl') {
-                RTLButton.setAttribute('data-toggle-direction', 'ltr');
-                if (agentPreview) {
-                    agentPreview.setAppearance({ direction: 'ltr' });
-                } else {
-                    updateiFrameRTL(iframeCodeEl, 'ltr');
-                }
-                RTLButton.textContent = 'RTL';
-                RTLButton.nextElementSibling.querySelector(
-                    '.tooltip-text'
-                ).textContent = 'Toggle RTL mode';
-            }
-        });
-    }
-
-    if (darkModeButton) {
-        darkModeButton.addEventListener('click', function () {
-            const theme = darkModeButton.getAttribute('data-toggle-dark');
-            const inverseTheme = theme === 'dark' ? 'light' : 'dark';
-            if (agentPreview) {
-                updatePreviewThemeToggleButton(darkModeButton, inverseTheme);
-                codePreviewWrapper.classList.remove(theme);
-                codePreviewWrapper.classList.add(inverseTheme);
-                agentPreview.setAppearance({ dark: inverseTheme === 'dark' });
-                return;
-            }
-            const cssTheme = localStorage.getItem('css-theme');
-            const direction = RTLButton.getAttribute('data-toggle-direction');
-
-            iframeCodeEl.contentWindow.location.reload();
-
-            iframeCodeEl.classList.add('opacity-0');
-            codePreviewWrapper.classList.add(inverseTheme);
-            iframeCodeEl.onload = () => {
-                codePreviewWrapper.classList.remove(theme);
-                updateiFrameHeight(iframeCodeEl);
-                updateiFrameDarkMode(iframeCodeEl, inverseTheme);
-                updateiFrameRTL(iframeCodeEl, direction);
-                updateiFrameTheme(iframeCodeEl, cssTheme);
-                updatePreviewThemeToggleButton(darkModeButton, inverseTheme);
-                setiFrameDataLoaded(iframeCodeEl);
-            };
-
-            setTimeout(() => {
-                iframeCodeEl.classList.remove('opacity-0');
-            }, 500);
-        });
-    }
-
-    if (mobileViewButton) {
-        mobileViewButton.addEventListener('click', () => {
-            if (agentPreview) {
-                agentPreview.setWidth('mobile');
-                return;
-            }
-            const theme = darkModeButton.getAttribute('data-toggle-dark');
-            const cssTheme = localStorage.getItem('css-theme');
-            const direction = RTLButton.getAttribute('data-toggle-direction');
-            iframeCodeEl.classList.add('max-w-sm');
-            iframeCodeEl.classList.add('max-w-lg');
-            iframeCodeEl.contentWindow.location.reload();
-            iframeCodeEl.classList.add('opacity-0');
-            iframeCodeEl.onload = () => {
-                updateiFrameHeight(iframeCodeEl);
-                updateiFrameDarkMode(iframeCodeEl, theme);
-                updateiFrameRTL(iframeCodeEl, direction);
-                updateiFrameTheme(iframeCodeEl, cssTheme);
-                setiFrameDataLoaded(iframeCodeEl);
-            };
-            setTimeout(() => {
-                iframeCodeEl.classList.remove('opacity-0');
-            }, 500);
-        });
-    }
-
-    if (tabletViewButton) {
-        tabletViewButton.addEventListener('click', () => {
-            if (agentPreview) {
-                agentPreview.setWidth('tablet');
-                return;
-            }
-            const theme = darkModeButton.getAttribute('data-toggle-dark');
-            const cssTheme = localStorage.getItem('css-theme');
-            const direction = RTLButton.getAttribute('data-toggle-direction');
-            iframeCodeEl.classList.add('max-w-lg');
-            iframeCodeEl.classList.remove('max-w-sm');
-            iframeCodeEl.contentWindow.location.reload();
-            iframeCodeEl.classList.add('opacity-0');
-            iframeCodeEl.onload = () => {
-                updateiFrameHeight(iframeCodeEl);
-                updateiFrameDarkMode(iframeCodeEl, theme);
-                updateiFrameRTL(iframeCodeEl, direction);
-                updateiFrameTheme(iframeCodeEl, cssTheme);
-                setiFrameDataLoaded(iframeCodeEl);
-            };
-            setTimeout(() => {
-                iframeCodeEl.classList.remove('opacity-0');
-            }, 500);
-        });
-    }
-
-    if (fullViewButton) {
-        fullViewButton.addEventListener('click', () => {
-            if (agentPreview) {
-                agentPreview.setWidth('desktop');
-                return;
-            }
-            const theme = darkModeButton.getAttribute('data-toggle-dark');
-            const cssTheme = localStorage.getItem('css-theme');
-            const direction = RTLButton.getAttribute('data-toggle-direction');
-            iframeCodeEl.classList.remove('max-w-sm', 'max-w-lg');
-            iframeCodeEl.contentWindow.location.reload();
-            iframeCodeEl.classList.add('opacity-0');
-            iframeCodeEl.onload = () => {
-                updateiFrameHeight(iframeCodeEl);
-                updateiFrameDarkMode(iframeCodeEl, theme);
-                updateiFrameRTL(iframeCodeEl, direction);
-                updateiFrameTheme(iframeCodeEl, cssTheme);
-                setiFrameDataLoaded(iframeCodeEl);
-            };
-            setTimeout(() => {
-                iframeCodeEl.classList.remove('opacity-0');
-            }, 500);
-        });
-    }
-};
-
-const updateiFrameHeight = (iFrame) => {
-    setTimeout(() => {
-        if (!iFrame.isConnected) return;
-        iFrame
-            .closest('.code-example')
-            .querySelector('[data-component-loader]')
-            ?.classList.add('hidden');
-        if (iFrame.dataset.agenticPreview) {
-            iFrame.dispatchEvent(new Event('docs:resize'));
+    const resize = () => {
+        if (agent) {
+            element
+                .querySelector('.iframe-code')
+                .dispatchEvent(new Event('docs:resize'));
         } else {
-            iFrame.style.height =
-                iFrame.contentWindow.document.body.scrollHeight + 'px';
+            const body = iframe.contentDocument.body;
+            iframe.style.height =
+                Math.ceil(body.getBoundingClientRect().height) + 'px';
         }
-    }, 500);
+    };
+    const changed = () => {
+        if (element.hasAttribute('data-preview-initial')) return;
+        clearTimeout(timer);
+        showSpinner(true);
+        requestAnimationFrame(resize);
+        timer = setTimeout(
+            () => {
+                timer = null;
+                if (!switching) showSpinner(false);
+            },
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                ? 0
+                : 280
+        );
+    };
+    element.addEventListener('docs:appearance', changed);
+    rtlButton?.addEventListener('click', () => {
+        const rtl = rtlButton.dataset.toggleDirection === 'ltr';
+        const direction = rtl ? 'rtl' : 'ltr';
+        rtlButton.dataset.toggleDirection = direction;
+        rtlButton.textContent = rtl ? 'LTR' : 'RTL';
+        rtlButton.nextElementSibling.querySelector(
+            '.tooltip-text'
+        ).textContent = rtl ? 'Toggle LTR mode' : 'Toggle RTL mode';
+        if (agent) agent.setAppearance({ direction });
+        else updateiFrameRTL(iframe, direction);
+        changed();
+    });
+
+    darkButton?.addEventListener('click', () => {
+        const dark = darkButton.dataset.toggleDark !== 'dark';
+        const theme = dark ? 'dark' : 'light';
+        updatePreviewThemeToggleButton(darkButton, theme);
+        stage.classList.toggle('dark', dark);
+        stage.classList.toggle('light', !dark);
+        if (agent) agent.setAppearance({ dark });
+        else updateiFrameDarkMode(iframe, theme);
+        changed();
+    });
+
+    for (const [view, width] of [
+        ['full', 'desktop'],
+        ['tablet', 'tablet'],
+        ['mobile', 'mobile'],
+    ]) {
+        element
+            .querySelector(`.toggle-${view}-view`)
+            ?.addEventListener('click', () => {
+                if (agent) agent.setWidth(width);
+                else {
+                    iframe.classList.toggle('max-w-sm', width === 'mobile');
+                    iframe.classList.toggle('max-w-lg', width === 'tablet');
+                }
+                changed();
+            });
+    }
+    return resize;
 };
 
 const updateiFrameCodeElsDarkMode = (theme) => {
-    var iframeCodeEls = document.querySelectorAll('.iframe-code');
+    const cssTheme = document.documentElement.dataset.theme || 'modern';
+    const iframeCodeEls = document.querySelectorAll('.iframe-code');
     iframeCodeEls.forEach((iframeCodeEl) => {
-        const cssTheme = localStorage.getItem('css-theme');
         if (iframeCodeEl.dataset.agenticPreview) {
             iframeCodeEl.closest('.code-example').dispatchEvent(
                 new CustomEvent('docs:appearance', {
                     detail: {
                         dark: theme === 'dark',
-                        theme: cssTheme || 'modern',
+                        theme: cssTheme,
                     },
                 })
             );
@@ -403,12 +350,7 @@ const updateiFrameTheme = (iframeEl, themeAttribute) => {
             iframeEl.contentDocument &&
             iframeEl.contentDocument.documentElement
         ) {
-            // Keep the default theme when no CSS theme has been saved yet.
-            iframeEl.contentDocument.documentElement.setAttribute(
-                'data-theme',
-                themeAttribute || 'modern'
-            );
-            console.log('Updated iframe theme attribute:', themeAttribute);
+            applyPreviewTheme(iframeEl.contentDocument, themeAttribute);
             return true;
         }
         return false;
@@ -422,65 +364,62 @@ const updateiFrameTheme = (iframeEl, themeAttribute) => {
  * Updates the theme for all iframe elements
  * @param {string} themeAttribute - The theme attribute value to apply
  */
-const updateiFrameThemes = (themeAttribute) => {
-    const iframeCodeEls = document.querySelectorAll('.iframe-code');
-    const theme = window.FlowbiteColorScheme.getState().resolvedTheme;
-
-    iframeCodeEls.forEach((iframeCodeEl) => {
-        if (iframeCodeEl.dataset.agenticPreview) {
-            iframeCodeEl.closest('.code-example').dispatchEvent(
-                new CustomEvent('docs:appearance', {
-                    detail: { theme: themeAttribute },
-                })
+const updateiFrameThemes = (theme) => {
+    document.querySelectorAll('.iframe-code').forEach((frame) => {
+        if (!frame.dataset.agenticPreview) updateiFrameTheme(frame, theme);
+        frame
+            .closest('.code-example')
+            .dispatchEvent(
+                new CustomEvent('docs:appearance', { detail: { theme } })
             );
-            return;
-        }
-        iframeCodeEl.contentWindow.location.reload();
-        iframeCodeEl.classList.add('opacity-0');
+    });
+};
 
-        iframeCodeEl.onload = () => {
-            updateiFrameDarkMode(iframeCodeEl, theme);
-            updateiFrameTheme(iframeCodeEl, themeAttribute);
-            setiFrameDataLoaded(iframeCodeEl);
+const initializeCodeExamples = () => {
+    document.querySelectorAll('.code-example').forEach((card) => {
+        if (card.querySelector('.copy-to-clipboard-button'))
+            initiateCopyToClipboard(card);
+        initiateExpandCode(card);
+        initiateCodeTabs(card);
+        const frame = card.querySelector('.iframe-code');
+        if (!frame) return;
+
+        const reveal = () => {
+            card.removeAttribute('data-preview-initial');
+            card.querySelector('[data-preview-skeleton]')?.remove();
         };
-
-        setTimeout(() => {
-            iframeCodeEl.classList.remove('opacity-0');
-        }, 500);
-    });
-};
-
-const initializeCodeExamples = (theme) => {
-    const codeExampleEls = document.querySelectorAll('.code-example');
-
-    codeExampleEls.forEach((c) => {
-        const iframe = c.querySelector('.iframe-code');
-        updateiFrameHeight(iframe);
-        updateiFrameDarkMode(iframe, theme);
-        initiateCopyToClipboard(c);
-        initiateExpandCode(c);
-        initiateCodeTabs(c);
-
-        if (localStorage.getItem('css-theme')) {
-            const themeObj = themes.find(
-                (t) => t.name === localStorage.getItem('css-theme')
-            );
-            if (themeObj) {
-                updateiFrameTheme(iframe, themeObj.attribute);
-            }
+        // A slow external resource in one example must not block other cards
+        // or prevent readers from accessing its code.
+        const fallback = setTimeout(reveal, 8000);
+        const mount = async () => {
+            const preview = frame.contentDocument;
+            const theme = window.FlowbiteColorScheme.getState().resolvedTheme;
+            const toggle = card.querySelector('.toggle-dark-state-example');
+            if (toggle) updatePreviewThemeToggleButton(toggle, theme);
+            updateiFrameDarkMode(frame, theme);
+            updateiFrameTheme(frame, document.documentElement.dataset.theme);
+            preview.documentElement.setAttribute('data-loaded', 'true');
+            const resize = initiatePreviewState(card, frame);
+            resize();
+            await Promise.allSettled([
+                frame.contentWindow.docsPluginReady,
+                preview.fonts.ready,
+            ]);
+            requestAnimationFrame(() => {
+                resize();
+                clearTimeout(fallback);
+                reveal();
+            });
+        };
+        if (
+            frame.contentDocument?.readyState === 'complete' &&
+            frame.contentDocument.getElementById('exampleWrapper')
+        ) {
+            mount();
+        } else {
+            frame.addEventListener('load', mount, { once: true });
         }
-
-        setiFrameDataLoaded(iframe);
     });
-};
-
-const setiFrameDataLoaded = (iframe) => {
-    if (iframe.contentDocument && iframe.contentDocument.documentElement) {
-        iframe.contentDocument.documentElement.setAttribute(
-            'data-loaded',
-            'true'
-        );
-    }
 };
 
 const updateButtonThemeToggleEls = (theme) => {
@@ -565,17 +504,6 @@ window.addEventListener('load', () => {
         }
     });
 
-    let resolvedTheme = window.FlowbiteColorScheme.getState().resolvedTheme;
-    initializeCodeExamples(resolvedTheme);
-    updateButtonThemeToggleEls(resolvedTheme);
-    window.FlowbiteColorScheme.subscribe(() => {
-        const nextTheme = window.FlowbiteColorScheme.getState().resolvedTheme;
-        if (nextTheme === resolvedTheme) return;
-        resolvedTheme = nextTheme;
-        updateiFrameCodeElsDarkMode(resolvedTheme);
-        updateButtonThemeToggleEls(resolvedTheme);
-    });
-
     // sidebar functionality
     const sidebar = document.getElementById('sidebar');
 
@@ -624,11 +552,6 @@ window.addEventListener('load', () => {
     document.getElementById('currentYear').textContent =
         new Date().getFullYear();
 
-    // copy to clipboard
-    var codeExamples = document.querySelectorAll('.code-example');
-    codeExamples.forEach((c) => {
-        initiatePreviewState(c);
-    });
     // toc menu item activation
     const deactivateMenuEl = (el) => {
         el.classList.remove(
@@ -692,50 +615,39 @@ window.addEventListener('load', () => {
     });
 });
 
-const themes = [
-    {
-        name: 'modern',
-        attribute: 'modern',
-    },
-    {
-        name: 'minimal',
-        attribute: 'minimal',
-    },
-    {
-        name: 'enterprise',
-        attribute: 'enterprise',
-    },
-    {
-        name: 'playful',
-        attribute: 'playful',
-    },
-    {
-        name: 'mono',
-        attribute: 'mono',
-    },
-];
-
 // Function to apply a specific CSS theme by changing the data-theme attribute
 const applyCssTheme = (themeName) => {
-    const themeObj = themes.find((t) => t.name === themeName);
-    if (!themeObj) return;
+    if (!themes.includes(themeName)) return;
 
     // Update main document theme attribute
-    document.documentElement.setAttribute('data-theme', themeObj.attribute);
+    document.documentElement.setAttribute('data-theme', themeName);
+    logoTokens.forEach((original, node) => {
+        node.data = withThemeLogo(original, themeName);
+    });
 
     // Update iframes
-    updateiFrameThemes(themeObj.attribute);
+    updateiFrameThemes(themeName);
 
-    // Save the selected theme to localStorage
-    localStorage.setItem('css-theme', themeName);
+    try {
+        localStorage.setItem('css-theme', themeName);
+    } catch {
+        // The current page still uses the selected theme if storage is blocked.
+    }
 };
 
 // Load saved CSS theme on page load
 window.addEventListener('DOMContentLoaded', () => {
-    const savedCssTheme = localStorage.getItem('css-theme');
-    if (savedCssTheme) {
-        applyCssTheme(savedCssTheme);
-    }
+    // The header has already applied the stored theme, when available.
+    let resolvedTheme = window.FlowbiteColorScheme.getState().resolvedTheme;
+    initializeCodeExamples();
+    updateButtonThemeToggleEls(resolvedTheme);
+    window.FlowbiteColorScheme.subscribe(() => {
+        const nextTheme = window.FlowbiteColorScheme.getState().resolvedTheme;
+        if (nextTheme === resolvedTheme) return;
+        resolvedTheme = nextTheme;
+        updateiFrameCodeElsDarkMode(resolvedTheme);
+        updateButtonThemeToggleEls(resolvedTheme);
+    });
 });
 
 const themeSelectorButtons = document.querySelectorAll('.theme-select-button');
@@ -870,12 +782,6 @@ if (QRCodeEl) {
     });
 }
 
-// get github stars
-
-// GitHub API: https://developer.github.com/v3/repos/#get
-let res = await fetch('https://api.github.com/repos/themesberg/flowbite');
-let json = await res.json();
-
 const formatStarCount = (count) => {
     if (count >= 1000) {
         const thousands = count / 1000;
@@ -886,6 +792,17 @@ const formatStarCount = (count) => {
     return count.toString();
 };
 
-document.getElementById('github_stars').textContent = formatStarCount(
-    json.stargazers_count
-);
+const stars = document.getElementById('github_stars');
+if (stars) {
+    try {
+        const response = await fetch('https://api.github.com/repos/themesberg/flowbite');
+        if (response.ok) {
+            const { stargazers_count } = await response.json();
+            if (Number.isFinite(stargazers_count)) {
+                stars.textContent = formatStarCount(stargazers_count);
+            }
+        }
+    } catch {
+        // Repo stats are optional when GitHub is blocked or unavailable.
+    }
+}

@@ -11,6 +11,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @import "./docs.css";
+@source "../static/scripts/insights-consent.js";
 
 html, :host {
 font-family: var(--font-sans);

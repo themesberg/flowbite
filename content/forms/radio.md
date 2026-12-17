@@ -22,11 +22,11 @@ Use the default example of a radio component with the checked and unchecked stat
 
 {{< example github="forms/radio.md" show_dark=true agentic="radio/radio-example" agentic_label="radio: Radio example" >}}
 <div class="flex items-center mb-4">
-    <input id="default-radio-1" type="radio" value="" name="default-radio" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+    <input id="default-radio-1" type="radio" value="" name="default-radio" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none">
     <label for="default-radio-1" class="select-none ms-2 text-sm font-medium text-heading">Default radio</label>
 </div>
 <div class="flex items-center">
-    <input checked id="default-radio-2" type="radio" value="" name="default-radio" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+    <input checked id="default-radio-2" type="radio" value="" name="default-radio" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none">
     <label for="default-radio-2" class="select-none ms-2 text-sm font-medium text-heading">Checked state</label>
 </div>
 {{< /example >}}
@@ -37,11 +37,11 @@ Apply the `disabled` attribute to the radio component to disallow the selection 
 
 {{< example github="forms/radio.md" show_dark=true agentic="radio/disabled-state" agentic_label="radio: Disabled state" >}}
 <div class="flex items-center mb-4">
-    <input disabled id="disabled-radio-1" type="radio" value="" name="disabled-radio" class="w-4 h-4 text-neutral-primary border-light-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+    <input disabled id="disabled-radio-1" type="radio" value="" name="disabled-radio" class="w-4 h-4 text-neutral-primary border-light-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none">
     <label for="disabled-radio-1" class="select-none ms-2 text-sm font-medium text-fg-disabled">Disabled radio</label>
 </div>
 <div class="flex items-center">
-    <input disabled checked id="disabled-radio-2" type="radio" value="" name="disabled-radio" class="w-4 h-4 text-neutral-primary border-light bg-neutral-secondary-medium rounded-full checked:border-default-medium focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+    <input disabled checked id="disabled-radio-2" type="radio" value="" name="disabled-radio" class="w-4 h-4 text-neutral-primary border-light bg-neutral-secondary-medium rounded-full checked:border-default-medium focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none">
     <label for="disabled-radio-2" class="select-none ms-2 text-sm font-medium text-fg-disabled">Disabled checked</label>
 </div>
 {{< /example >}}
@@ -52,7 +52,7 @@ Use this example if you want to include an anchor tag inside the label of the ra
 
 {{< example github="forms/radio.md" show_dark=true agentic="radio/radio-link" agentic_label="radio: Radio link" >}}
 <div class="flex items-center">
-    <input id="link-radio" type="radio" value="" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+    <input id="link-radio" type="radio" value="" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none">
     <label for="link-radio" class="select-none ms-2 text-sm font-medium text-heading">Radio button with a <a href="#" class="text-fg-brand hover:underline font-medium">link inside</a>.</label>
 </div>
 {{< /example >}}
@@ -64,7 +64,7 @@ Get started with this example if you want to add a secondary text to the label f
 {{< example github="forms/radio.md" show_dark=true agentic="radio/helper-text" agentic_label="radio: Helper text" >}}
 <div class="flex">
     <div class="flex items-center h-5">
-        <input id="helper-radio" aria-describedby="helper-radio-text" type="radio" value="" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+        <input id="helper-radio" aria-describedby="helper-radio-text" type="radio" value="" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none">
     </div>
     <div class="ms-2 text-sm select-none">
         <label for="helper-radio" class="font-medium text-heading mb-1">Free shipping via Flowbite</label>
@@ -79,11 +79,11 @@ Use this example to show a radio input elements inside a card with border.
 
 {{< example class="grid gap-6 md:grid-cols-2" github="forms/radio.md" show_dark=true agentic="radio/bordered" agentic_label="radio: Bordered" >}}
 <div class="flex items-center ps-4 border border-default bg-neutral-primary-soft rounded-base">
-    <input id="bordered-radio-1" type="radio" value="" name="bordered-radio" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+    <input id="bordered-radio-1" type="radio" value="" name="bordered-radio" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none">
     <label for="bordered-radio-1" class="w-full py-4 select-none ms-2 text-sm font-medium text-heading">Default radio</label>
 </div>
 <div class="flex items-center ps-4 border border-default bg-neutral-primary-soft rounded-base">
-    <input checked id="bordered-radio-2" type="radio" value="" name="bordered-radio" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+    <input checked id="bordered-radio-2" type="radio" value="" name="bordered-radio" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none">
     <label for="bordered-radio-2" class="w-full py-4 select-none ms-2 text-sm font-medium text-heading">Checked state</label>
 </div>
 {{< /example >}}
@@ -97,25 +97,25 @@ This example can be used to show a list of radio buttons inside a grouped list.
 <ul class="w-48 bg-neutral-primary-soft border border-default rounded-base">
     <li class="w-full border-b border-default">
         <div class="flex items-center ps-3">
-            <input id="list-radio-license" type="radio" value="" name="list-radio" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+            <input id="list-radio-license" type="radio" value="" name="list-radio" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none">
             <label for="list-radio-license" class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">Driver License </label>
         </div>
     </li>
     <li class="w-full border-b border-default">
         <div class="flex items-center ps-3">
-            <input id="list-radio-id" type="radio" value="" name="list-radio" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+            <input id="list-radio-id" type="radio" value="" name="list-radio" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none">
             <label for="list-radio-id" class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">State ID</label>
         </div>
     </li>
     <li class="w-full border-b border-default">
         <div class="flex items-center ps-3">
-            <input id="list-radio-military" type="radio" value="" name="list-radio" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+            <input id="list-radio-military" type="radio" value="" name="list-radio" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none">
             <label for="list-radio-military" class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">US Military</label>
         </div>
     </li>
     <li class="w-full border-b border-default">
         <div class="flex items-center ps-3">
-            <input id="list-radio-passport" type="radio" value="" name="list-radio" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+            <input id="list-radio-passport" type="radio" value="" name="list-radio" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none">
             <label for="list-radio-passport" class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">US Passport</label>
         </div>
     </li>
@@ -131,25 +131,25 @@ Use this example to group up radio button components inside a list.
 <ul class="items-center w-full text-sm font-medium text-heading bg-neutral-primary-soft border border-default rounded-lg sm:flex">
     <li class="w-full border-b border-default sm:border-b-0 sm:border-r">
         <div class="flex items-center ps-3">
-            <input id="horizontal-list-radio-license" type="radio" value="" name="list-radio" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+            <input id="horizontal-list-radio-license" type="radio" value="" name="list-radio" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none">
             <label for="horizontal-list-radio-license" class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">Driver License </label>
         </div>
     </li>
     <li class="w-full border-b border-default sm:border-b-0 sm:border-r">
         <div class="flex items-center ps-3">
-            <input id="horizontal-list-radio-id" type="radio" value="" name="list-radio" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+            <input id="horizontal-list-radio-id" type="radio" value="" name="list-radio" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none">
             <label for="horizontal-list-radio-id" class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">State ID</label>
         </div>
     </li>
     <li class="w-full border-b border-default sm:border-b-0 sm:border-r">
         <div class="flex items-center ps-3">
-            <input id="horizontal-list-radio-military" type="radio" value="" name="list-radio" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+            <input id="horizontal-list-radio-military" type="radio" value="" name="list-radio" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none">
             <label for="horizontal-list-radio-military" class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">US Military</label>
         </div>
     </li>
     <li class="w-full">
         <div class="flex items-center ps-3">
-            <input id="horizontal-list-radio-passport" type="radio" value="" name="list-radio" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+            <input id="horizontal-list-radio-passport" type="radio" value="" name="list-radio" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none">
             <label for="horizontal-list-radio-passport" class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">US Passport</label>
         </div>
     </li>
@@ -176,7 +176,7 @@ Here's an example of a list group that you can use right away.
       <li>
         <div class="flex p-2 w-full hover:bg-neutral-tertiary-medium hover:text-heading rounded">
           <div class="flex items-center h-5">
-              <input id="helper-radio-4" name="helper-radio" type="radio" value="" class="w-4 h-4 text-neutral-primary border-default-strong bg-neutral-secondary-strong rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+              <input id="helper-radio-4" name="helper-radio" type="radio" value="" class="w-4 h-4 text-neutral-primary border-default-strong bg-neutral-secondary-strong rounded-full checked:border-brand focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none">
           </div>
           <div class="ms-2 text-sm">
               <label for="helper-radio-4" class="select-none font-medium text-heading">
@@ -189,7 +189,7 @@ Here's an example of a list group that you can use right away.
       <li>
         <div class="flex p-2 w-full hover:bg-neutral-tertiary-medium hover:text-heading rounded">
           <div class="flex items-center h-5">
-              <input id="helper-radio-5" name="helper-radio" type="radio" value="" class="w-4 h-4 text-neutral-primary border-default-strong bg-neutral-secondary-strong rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+              <input id="helper-radio-5" name="helper-radio" type="radio" value="" class="w-4 h-4 text-neutral-primary border-default-strong bg-neutral-secondary-strong rounded-full checked:border-brand focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none">
           </div>
           <div class="ms-2 text-sm">
               <label for="helper-radio-5" class="select-none font-medium text-heading">
@@ -202,7 +202,7 @@ Here's an example of a list group that you can use right away.
       <li>
         <div class="flex p-2 w-full hover:bg-neutral-tertiary-medium hover:text-heading rounded">
           <div class="flex items-center h-5">
-              <input id="helper-radio-6" name="helper-radio" type="radio" value="" class="w-4 h-4 text-neutral-primary border-default-strong bg-neutral-secondary-strong rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+              <input id="helper-radio-6" name="helper-radio" type="radio" value="" class="w-4 h-4 text-neutral-primary border-default-strong bg-neutral-secondary-strong rounded-full checked:border-brand focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none">
           </div>
           <div class="ms-2 text-sm">
               <label for="helper-radio-6" class="select-none font-medium text-heading">
@@ -223,19 +223,19 @@ Use the `flex` class for a wrapper element to horizontally align the radio eleme
 {{< example github="forms/radio.md" show_dark=true agentic="radio/inline-layout" agentic_label="radio: Inline layout" >}}
 <div class="flex">
     <div class="flex items-center me-4">
-        <input id="inline-radio" type="radio" value="" name="inline-radio-group" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+        <input id="inline-radio" type="radio" value="" name="inline-radio-group" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none">
         <label for="inline-radio" class="select-none ms-2 text-sm font-medium text-heading">Inline 1</label>
     </div>
     <div class="flex items-center me-4">
-        <input id="inline-2-radio" type="radio" value="" name="inline-radio-group" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+        <input id="inline-2-radio" type="radio" value="" name="inline-radio-group" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none">
         <label for="inline-2-radio" class="select-none ms-2 text-sm font-medium text-heading">Inline 2</label>
     </div>
     <div class="flex items-center me-4">
-        <input checked id="inline-checked-radio" type="radio" value="" name="inline-radio-group" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+        <input checked id="inline-checked-radio" type="radio" value="" name="inline-radio-group" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none">
         <label for="inline-checked-radio" class="select-none ms-2 text-sm font-medium text-heading">Inline checked</label>
     </div>
     <div class="flex items-center">
-        <input disabled id="inline-disabled-radio" type="radio" value="" name="inline-radio-group" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+        <input disabled id="inline-disabled-radio" type="radio" value="" name="inline-radio-group" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-4 focus:ring-brand-medium focus:outline-none border border-default appearance-none">
         <label for="inline-disabled-radio" class="select-none ms-2 text-sm font-medium text-fg-disabled">Inline disabled</label>
     </div>
 </div>

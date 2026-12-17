@@ -292,6 +292,90 @@
 	right: 0;
 }
 
+/* Example cards use the available column width, including beside both sidebars. */
+.code-example {
+    container-type: inline-size;
+    position: relative;
+}
+
+[data-preview-skeleton] {
+    display: none;
+}
+
+@media (scripting: enabled) {
+    [data-preview-initial] > [data-preview-skeleton] {
+        @apply flex motion-safe:animate-pulse;
+    }
+
+    [data-preview-initial] > :not([data-preview-skeleton]) {
+        visibility: hidden;
+    }
+
+    [data-preview-initial] .code-preview-wrapper {
+        min-height: var(--preview-height, 10rem);
+    }
+}
+
+.docs-preview-toolbar {
+    @apply grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2;
+}
+
+.docs-preview-devices {
+    display: none;
+}
+
+@container (min-width: 35rem) {
+    .docs-preview-toolbar {
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+
+    .docs-preview-devices {
+        display: flex;
+    }
+}
+
+@container (width < 29rem) or (35rem <= width < 42rem) {
+    .docs-preview-toolbar .toggle-agents {
+        @apply w-9 px-0;
+    }
+
+    .docs-preview-toolbar .toggle-agents span {
+        @apply sr-only;
+    }
+}
+
+[data-example-ai] {
+    max-width: 100%;
+}
+
+[data-example-ai] > button {
+    @apply inline-flex h-9 items-center justify-center gap-2 border border-default-medium bg-neutral-primary-medium text-xs font-medium text-heading hover:bg-neutral-secondary-strong hover:border-default-strong focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-brand;
+}
+
+[data-example-ai] > [data-ai-toggle] {
+    border-inline-start-width: 0;
+}
+
+[data-ai-primary] > span {
+    @apply truncate;
+}
+
+@container (width < 20.5rem) {
+    [data-ai-primary] .ai-action-detail {
+        @apply sr-only;
+    }
+}
+
+@container (width < 24rem) {
+    [data-example-ai] > [data-ai-primary] {
+        @apply gap-1 px-1.5;
+    }
+}
+
+[data-example-ai] [role=menuitem] {
+    @apply flex w-full items-center gap-2.5 rounded-base px-2.5 py-2 text-start text-sm font-medium text-body hover:bg-neutral-tertiary hover:text-heading focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand;
+}
+
 /* Agent action previews */
 
 .docs-agent-preview-stage {
@@ -456,6 +540,11 @@
 	@apply shadow-none bg-neutral-primary-medium;
 }
 
+/* Keep the outline inside the clipped search dialog, around the entire field. */
+.DocSearch-Form:focus-within {
+	@apply inset-ring-4 inset-ring-brand-medium;
+}
+
 .DocSearch-Input {
 	@apply text-sm text-body shadow-none dark:text-white focus:shadow-none focus:ring-0 bg-neutral-primary-medium;
 }
@@ -578,6 +667,13 @@
         padding-top: calc(var(--docs-sidebar-label-gap, 2.625rem) - var(--docs-sidebar-label-inset, 0.375rem));
     }
 }
+/* Keep the navbar menus separate from dropdown examples in the docs. */
+#color-scheme-menu > button + button,
+#select-theme > ul > li + li,
+#dropdownFlowbiteVersion > ul > li + li {
+    margin-block-start: 0.25rem;
+}
+
 [data-color-scheme-icon] {
     display: none;
 }

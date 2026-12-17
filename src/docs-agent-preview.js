@@ -1,4 +1,5 @@
 import { selectCodeTab } from './docs-code-tabs';
+import { applyPreviewTheme } from './docs-preview-theme';
 import { reserveCardPanelHeight } from './docs-card-preview-layout';
 import { reserveDropdownPreviewSpace } from './docs-dropdown-preview-layout';
 import { reserveFormControlsSpace } from './docs-form-controls-layout';
@@ -21,7 +22,7 @@ import {
     prepareCarouselPreview,
 } from './docs-carousel-preview-state';
 
-export function initiateAgentPreview(element) {
+export function initiateAgentPreview(element, setLoading = () => {}) {
     const button = element.querySelector('.toggle-agents');
     const markup = element.querySelector('template[data-agentic-markup]');
     let iframe = element.querySelector('.iframe-code');
@@ -105,7 +106,7 @@ export function initiateAgentPreview(element) {
     const applyAppearance = (preview) => {
         const html = preview?.documentElement;
         if (!html) return;
-        html.setAttribute('data-theme', appearance.theme);
+        applyPreviewTheme(preview, appearance.theme);
         html.classList.toggle('dark', appearance.dark);
         html.style.colorScheme = appearance.dark ? 'dark' : 'light';
         html.setAttribute('dir', appearance.direction);
@@ -201,9 +202,6 @@ export function initiateAgentPreview(element) {
             );
         }
         preview.documentElement.setAttribute('data-loaded', 'true');
-        element
-            .querySelector('[data-component-loader]')
-            ?.classList.add('hidden');
         const preventNavigation = (event) => {
             if (event.target.closest('a')) event.preventDefault();
         };
@@ -241,6 +239,7 @@ export function initiateAgentPreview(element) {
         pending.frame.remove();
         pending.resolve(false);
         pending = null;
+        setLoading(false);
     };
 
     const nextFrame = () =>
@@ -268,6 +267,7 @@ export function initiateAgentPreview(element) {
             request.carousel = captureCarouselPreview(iframe);
         }
         pending = request;
+        setLoading(true);
         ready = new Promise((resolve) => {
             request.resolve = resolve;
         });
@@ -365,6 +365,7 @@ export function initiateAgentPreview(element) {
                     previous.remove();
                     clearTimeout(request.timeout);
                     pending = null;
+                    setLoading(false);
                     request.resolve(true);
                 } catch (error) {
                     if (pending === request) {

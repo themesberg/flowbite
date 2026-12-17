@@ -1,0 +1,34 @@
+{{- /* Each toolbar reuses this template. The IDs match the Blocks preference. */ -}}
+<template id="example-ai-actions">
+  <button type="button" data-ai-primary class="min-w-0 rounded-s-base px-2 sm:px-3"></button>
+  <button type="button" data-ai-toggle aria-expanded="false" aria-haspopup="menu" aria-label="More AI options" class="w-8 shrink-0 rounded-e-base">
+    <svg aria-hidden="true" class="size-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 16 16">
+      <path d="m3 6 5 5 5-5" />
+    </svg>
+  </button>
+  <div role="menu" aria-label="AI options" hidden class="absolute start-0 top-full z-30 mt-2 w-56 space-y-1 rounded-base border border-default bg-neutral-primary-medium p-1.5 shadow-lg">
+    {{- range slice (slice "claude" "Claude") (slice "codex" "Codex") (slice "antigravity" "Antigravity") (slice "grok-bot" "Grok Bot") }}
+      {{- $id := index . 0 }}
+      <button type="button" role="menuitem" tabindex="-1" data-ai-action="{{ $id }}">
+        {{- with resources.Get (printf "icons/ai-tools/%s.svg" $id) }}
+          <img alt="" width="16" height="16" class="shrink-0{{ if eq $id "grok-bot" }} dark:invert{{ end }}" src="{{ .RelPermalink }}" />
+        {{- end }}
+        <span><span class="ai-action-detail">Open with </span>{{ index . 1 }}</span>
+      </button>
+    {{- end }}
+    <div role="separator" class="-mx-1.5 h-px bg-default-medium"></div>
+    <button type="button" role="menuitem" tabindex="-1" data-ai-action="copy">
+      <svg aria-hidden="true" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M9 8V4h11v13h-3M4 8h11v13H4z" />
+      </svg>
+      <span>Copy<span class="ai-action-detail"> AI prompt</span></span>
+    </button>
+  </div>
+  <template data-ai-copied>
+    <svg aria-hidden="true" class="size-4 shrink-0 text-fg-success" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24">
+      <path d="m5 12 4 4L19 6" />
+    </svg>
+    <span><span class="ai-action-detail">Prompt </span>copied</span>
+  </template>
+  <span class="sr-only" role="status"></span>
+</template>

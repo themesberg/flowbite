@@ -322,8 +322,10 @@ test('global color changes update vanilla and agentic previews without reloads o
     vm.runInNewContext(
         docs.slice(start, end) + "\nupdateiFrameCodeElsDarkMode('dark');",
         {
-            document: { querySelectorAll: () => [vanilla, agentic] },
-            localStorage: { getItem: () => 'minimal' },
+            document: {
+                documentElement: { dataset: { theme: 'minimal' } },
+                querySelectorAll: () => [vanilla, agentic],
+            },
             updateiFrameDarkMode: (iframe, theme) =>
                 updates.push([iframe, theme]),
             updateiFrameTheme: (iframe, theme) =>

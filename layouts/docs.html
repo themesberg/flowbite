@@ -385,12 +385,13 @@
             <p class="text-lg text-body">{{ .Page.Params.Description | markdownify }}</p>
           </div>
 
-          <div id="mainContent" class="lg:px-8 xl:pb-24 py-8 lg:pb-16">
+          {{ if .HasShortcode "example" }}{{ partial "example-ai.html" . }}
+          {{ end }}<div id="mainContent" class="lg:px-8 xl:pb-24 py-8 lg:pb-16">
 
             {{ if .Params.release_timeline }}
-              {{ partial "release-timeline.html" . }}
+              {{ partial "release-timeline.html" . | partial "internal-links.html" }}
             {{ else }}
-              {{ .Content }}
+              {{ .Content | partial "internal-links.html" }}
             {{ end }}
 
             <aside class="flex mt-8 mb-8 font-medium leading-6" aria-label="Previous and next page navigation">
@@ -438,7 +439,7 @@
                               </div>
                               <input
                                   id="member_email"
-                                  class="formkit-input bg-neutral-secondary-medium border ps-9 border-default-medium text-heading text-sm leading-none rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                                  class="formkit-input bg-neutral-secondary-medium border ps-9 border-default-medium text-heading text-sm leading-none rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
                                   name="email_address"
                                   aria-label="Email Address"
                                   placeholder="Your email address..."

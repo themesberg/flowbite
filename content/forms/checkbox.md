@@ -22,11 +22,11 @@ Use this default example of a checkbox element in a checked and unchecked state.
 
 {{< example github="forms/checkbox.md" show_dark=true agentic="checkbox/checkbox-example" agentic_label="checkbox: Checkbox example" >}}
 <div class="flex items-center mb-4">
-    <input id="default-checkbox" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+    <input id="default-checkbox" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
     <label for="default-checkbox" class="select-none ms-2 text-sm font-medium text-heading">Default checkbox</label>
 </div>
 <div class="flex items-center">
-    <input checked id="checked-checkbox" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+    <input checked id="checked-checkbox" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
     <label for="checked-checkbox" class="select-none ms-2 text-sm font-medium text-heading">Checked state</label>
 </div>
 {{< /example >}}
@@ -37,11 +37,11 @@ This example can be used for the disabled state of the checkbox component by app
 
 {{< example github="forms/checkbox.md" show_dark=true agentic="checkbox/disabled-state" agentic_label="checkbox: Disabled state" >}}
 <div class="flex items-center mb-4">
-    <input disabled id="disabled-checkbox" type="checkbox" value="" class="w-4 h-4 border border-light rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+    <input disabled id="disabled-checkbox" type="checkbox" value="" class="w-4 h-4 border border-light rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
     <label for="disabled-checkbox" class="select-none ms-2 text-sm font-medium text-fg-disabled">Disabled checkbox</label>
 </div>
 <div class="flex items-center">
-    <input disabled checked id="disabled-checked-checkbox" type="checkbox" value="" class="w-4 h-4 border border-light rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+    <input disabled checked id="disabled-checked-checkbox" type="checkbox" value="" class="w-4 h-4 border border-light rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
     <label for="disabled-checked-checkbox" class="select-none ms-2 text-sm font-medium text-fg-disabled">Disabled checked</label>
 </div>
 {{< /example >}}
@@ -52,7 +52,7 @@ Use this example if you want to add an anchor link inside the label of the check
 
 {{< example github="forms/checkbox.md" show_dark=true agentic="checkbox/checkbox-link" agentic_label="checkbox: Checkbox link" >}}
 <div class="flex items-center">
-    <input id="link-checkbox" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+    <input id="link-checkbox" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
     <label for="link-checkbox" class="select-none ms-2 text-sm font-medium text-heading">I agree with the <a href="#" class="text-fg-brand hover:underline">terms and conditions</a>.</label>
 </div>
 {{< /example >}}
@@ -64,7 +64,7 @@ Get started with this example if you want to add a secondary helper text for the
 {{< example github="forms/checkbox.md" show_dark=true agentic="checkbox/helper-text" agentic_label="checkbox: Helper text" >}}
 <div class="flex">
     <div class="flex items-center h-5">
-        <input id="helper-checkbox" aria-describedby="helper-checkbox-text" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+        <input id="helper-checkbox" aria-describedby="helper-checkbox-text" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
     </div>
     <div class="ms-2 text-sm select-none">
         <label for="helper-checkbox" class="font-medium text-heading">Free shipping via Flowbite</label>
@@ -79,11 +79,11 @@ Use this example of a checkbox inside a card element to enable a larger area of 
 
 {{< example class="grid gap-6 md:grid-cols-2" github="forms/checkbox.md" show_dark=true agentic="checkbox/bordered" agentic_label="checkbox: Bordered" >}}
 <div class="flex items-center ps-4 bg-neutral-primary-soft border border-default rounded-base shadow-xs">
-    <input id="bordered-checkbox-1" type="checkbox" value="" name="bordered-checkbox" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+    <input id="bordered-checkbox-1" type="checkbox" value="" name="bordered-checkbox" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
     <label for="bordered-checkbox-1" class="select-none w-full py-4 ms-2 text-sm font-medium text-heading">Default checkbox</label>
 </div>
 <div class="flex items-center ps-4 bg-neutral-primary-soft border border-default rounded-base shadow-xs">
-    <input checked id="bordered-checkbox-2" type="checkbox" value="" name="bordered-checkbox" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+    <input checked id="bordered-checkbox-2" type="checkbox" value="" name="bordered-checkbox" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
     <label for="bordered-checkbox-2" class="select-none w-full py-4 ms-2 text-sm font-medium text-heading">Checked state</label>
 </div>
 {{< /example >}}
@@ -94,14 +94,14 @@ Use this checkbox component with a bordered style and a description text.
 
 {{< example class="grid gap-6 md:grid-cols-2" github="forms/checkbox.md" show_dark=true agentic="checkbox/bordered-with-description" agentic_label="checkbox: Bordered with description" >}}
 <label for="checkbox-1" class="flex space-x-2.5 bg-neutral-primary-soft border border-default rounded-base shadow-xs">
-    <input id="checkbox-1" type="checkbox" value="" name="bordered-checkbox" class="w-4 h-4 mt-5 ms-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+    <input id="checkbox-1" type="checkbox" value="" name="bordered-checkbox" class="w-4 h-4 mt-5 ms-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
     <div class="py-4 pe-4">
         <p class="select-none w-full text-sm font-medium text-heading">16GB unified memory</p>
         <p class="select-none text-sm text-body">Seamlessly handle multitasking, large apps.</p>
     </div>
 </label>
 <label for="checkbox-2" class="flex space-x-2.5 bg-neutral-primary-soft border border-default rounded-base shadow-xs">
-    <input checked id="checkbox-2" type="checkbox" value="" name="bordered-checkbox" class="w-4 h-4 mt-5 ms-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+    <input checked id="checkbox-2" type="checkbox" value="" name="bordered-checkbox" class="w-4 h-4 mt-5 ms-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
     <div class="py-4 pe-4">
         <p class="select-none w-full text-sm font-medium text-heading">1TB SSD storage</p>
         <p class="select-none text-sm text-body">Get ultra-fast storage with 1TB of SSD space</p>
@@ -120,7 +120,7 @@ This example can be used to create a checkbox component with a bordered style, a
         <p class="select-none w-full text-sm font-medium text-heading">16GB unified memory</p>
         <p class="select-none text-sm text-body">Seamlessly handle multitasking, large apps.</p>
     </div>
-    <input id="checkbox-1" type="checkbox" value="" name="bordered-checkbox" class="w-4 h-4 mt-4 me-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft" checked>
+    <input id="checkbox-1" type="checkbox" value="" name="bordered-checkbox" class="w-4 h-4 mt-4 me-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium" checked>
 </label>
 <label for="checkbox-2" class="flex justify-between space-x-2.5 bg-neutral-primary-soft border border-default rounded-base shadow-xs">
     <div class="p-4">
@@ -128,7 +128,7 @@ This example can be used to create a checkbox component with a bordered style, a
         <p class="select-none w-full text-sm font-medium text-heading">1TB SSD storage</p>
         <p class="select-none text-sm text-body">Get ultra-fast storage with 1TB of SSD space</p>
     </div>
-    <input id="checkbox-2" type="checkbox" value="" name="bordered-checkbox" class="w-4 h-4 mt-4 me-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+    <input id="checkbox-2" type="checkbox" value="" name="bordered-checkbox" class="w-4 h-4 mt-4 me-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
 </label>
 {{< /example >}}
 
@@ -142,25 +142,25 @@ Use this example to show a list of checkbox items grouped inside a card.
 <ul class="w-48 select-none text-sm font-medium text-heading bg-neutral-primary-soft border border-default rounded-base">
     <li class="w-full border-b border-default rounded-t-lg">
         <div class="flex items-center ps-3">
-            <input id="vue-checkbox" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+            <input id="vue-checkbox" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
             <label for="vue-checkbox" class="w-full py-3 ms-2 text-sm font-medium text-heading">Vue JS</label>
         </div>
     </li>
     <li class="w-full border-b border-default rounded-t-lg">
         <div class="flex items-center ps-3">
-            <input id="react-checkbox" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+            <input id="react-checkbox" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
             <label for="react-checkbox" class="w-full py-3 ms-2 text-sm font-medium text-heading">React</label>
         </div>
     </li>
     <li class="w-full border-b border-default rounded-t-lg">
         <div class="flex items-center ps-3">
-            <input id="angular-checkbox" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+            <input id="angular-checkbox" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
             <label for="angular-checkbox" class="w-full py-3 ms-2 text-sm font-medium text-heading">Angular</label>
         </div>
     </li>
     <li class="w-full rounded-t-lg">
         <div class="flex items-center ps-3">
-            <input id="laravel-checkbox" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+            <input id="laravel-checkbox" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
             <label for="laravel-checkbox" class="w-full py-3 ms-2 text-sm font-medium text-heading">Laravel</label>
         </div>
     </li>
@@ -176,25 +176,25 @@ Use this example to show a list of checkbox items inside a card horizontally.
 <ul class="items-center select-none w-full text-sm font-medium text-heading bg-neutral-primary-soft border border-default rounded-base sm:flex">
     <li class="w-full border-b border-default sm:border-b-0 sm:border-r">
         <div class="flex items-center ps-3">
-            <input id="vue-checkbox-list" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+            <input id="vue-checkbox-list" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
             <label for="vue-checkbox-list" class="w-full py-3 ms-2 text-sm font-medium text-heading">Vue JS</label>
         </div>
     </li>
     <li class="w-full border-b border-default sm:border-b-0 sm:border-r">
         <div class="flex items-center ps-3">
-            <input id="react-checkbox-list" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+            <input id="react-checkbox-list" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
             <label for="react-checkbox-list" class="w-full py-3 ms-2 text-sm font-medium text-heading">React</label>
         </div>
     </li>
     <li class="w-full border-b border-default sm:border-b-0 sm:border-r">
         <div class="flex items-center ps-3">
-            <input id="angular-checkbox-list" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+            <input id="angular-checkbox-list" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
             <label for="angular-checkbox-list" class="w-full py-3 ms-2 text-sm font-medium text-heading">Angular</label>
         </div>
     </li>
     <li class="w-full">
         <div class="flex items-center ps-3">
-            <input id="laravel-checkbox-list" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+            <input id="laravel-checkbox-list" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
             <label for="laravel-checkbox-list" class="w-full py-3 ms-2 text-sm font-medium text-heading">Laravel</label>
         </div>
     </li>
@@ -222,49 +222,49 @@ Use this example to show a list of checkbox items inside a dropdown menu.
         <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
             <svg class="w-4 h-4 text-body" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
         </div>
-        <input type="text" id="input-group-1" class="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-strong border border-default-strong text-heading text-sm rounded focus:ring-brand focus:border-brand px-2.5 py-2 placeholder:text-body" placeholder="Search user">
+        <input type="text" id="input-group-1" class="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-strong border border-default-strong text-heading text-sm rounded focus:ring-4 focus:ring-brand-medium px-2.5 py-2 placeholder:text-body" placeholder="Search user">
       </div>
     </div>
     <ul class="h-48 select-none overflow-y-auto p-2 text-sm text-body font-medium" aria-labelledby="dropdownSearchButton">
       <li>
         <div class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded-md">
-          <input id="checkbox-item-11" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+          <input id="checkbox-item-11" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
           <label for="checkbox-item-11" class="w-full ms-2 text-sm font-medium text-heading">Bonnie Green</label>
         </div>
       </li>
       <li>
         <div class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded-md">
-            <input checked id="checkbox-item-12" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+            <input checked id="checkbox-item-12" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
             <label for="checkbox-item-12" class="w-full ms-2 text-sm font-medium text-heading">Jese Leos</label>
           </div>
       </li>
       <li>
         <div class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded-md">
-          <input id="checkbox-item-13" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+          <input id="checkbox-item-13" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
           <label for="checkbox-item-13" class="w-full ms-2 text-sm font-medium text-heading">Michael Gough</label>
         </div>
       </li>
       <li>
         <div class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded-md">
-          <input id="checkbox-item-14" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+          <input id="checkbox-item-14" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
           <label for="checkbox-item-14" class="w-full ms-2 text-sm font-medium text-heading">Robert Wall</label>
         </div>
       </li>
       <li>
         <div class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded-md">
-          <input id="checkbox-item-15" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+          <input id="checkbox-item-15" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
           <label for="checkbox-item-15" class="w-full ms-2 text-sm font-medium text-heading">Joseph Mcfall</label>
         </div>
       </li>
       <li>
         <div class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded-md">
-          <input id="checkbox-item-16" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+          <input id="checkbox-item-16" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
           <label for="checkbox-item-16" class="w-full ms-2 text-sm font-medium text-heading">Leslie Livingston</label>
         </div>
       </li>
             <li>
         <div class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded-md">
-          <input id="checkbox-item-17" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-2 focus:ring-brand-soft">
+          <input id="checkbox-item-17" type="checkbox" value="" class="w-4 h-4 border border-default-strong rounded-xs bg-neutral-secondary-strong focus:ring-4 focus:ring-brand-medium">
           <label for="checkbox-item-17" class="w-full ms-2 text-sm font-medium text-heading">Roberta Casas</label>
         </div>
       </li>
@@ -285,19 +285,19 @@ You can align the checkbox elements horizontally by using a wrapper tag and appl
 {{< example github="forms/checkbox.md" show_dark=true agentic="checkbox/inline-layout" agentic_label="checkbox: Inline layout" >}}
 <div class="flex">
     <div class="flex items-center me-4">
-        <input id="inline-checkbox" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+        <input id="inline-checkbox" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
         <label for="inline-checkbox" class="select-none ms-2 text-sm font-medium text-heading">Inline 1</label>
     </div>
     <div class="flex items-center me-4">
-        <input id="inline-2-checkbox" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+        <input id="inline-2-checkbox" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
         <label for="inline-2-checkbox" class="select-none ms-2 text-sm font-medium text-heading">Inline 2</label>
     </div>
     <div class="flex items-center me-4">
-        <input checked id="inline-checked-checkbox" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+        <input checked id="inline-checked-checkbox" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
         <label for="inline-checked-checkbox" class="select-none ms-2 text-sm font-medium text-heading">Inline checked</label>
     </div>
     <div class="flex items-center">
-        <input disabled id="inline-disabled-checkbox" type="checkbox" value="" class="w-4 h-4 border border-light rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+        <input disabled id="inline-disabled-checkbox" type="checkbox" value="" class="w-4 h-4 border border-light rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
         <label for="inline-disabled-checkbox" class="select-none ms-2 text-sm font-medium text-fg-disabled">Inline disabled</label>
     </div>
 </div>
@@ -309,27 +309,27 @@ Use the `text-{color}-{shade}` classes from Tailwind CSS to change the color of 
 
 {{< example class="flex flex-wrap" github="forms/checkbox.md" show_dark=true agentic="checkbox/colors" agentic_label="checkbox: Colors" >}}
 <div class="flex items-center me-4">
-    <input checked id="red-checkbox" type="checkbox" value="" class="w-4 h-4 text-red-600 bg-neutral-secondary-medium border-default-medium rounded-xs focus:ring-red-500 dark:focus:ring-red-600 ring-offset-neutral-primary focus:ring-2">
+    <input checked id="red-checkbox" type="checkbox" value="" class="w-4 h-4 text-red-600 bg-neutral-secondary-medium border-default-medium rounded-xs focus:ring-red-200 dark:focus:ring-red-900 ring-offset-neutral-primary focus:ring-4">
     <label for="red-checkbox" class="select-none ms-2 text-sm font-medium text-heading">Red</label>
 </div>
 <div class="flex items-center me-4">
-    <input checked id="green-checkbox" type="checkbox" value="" class="w-4 h-4 text-green-600 bg-neutral-secondary-medium border-default-medium rounded-xs focus:ring-green-500 dark:focus:ring-green-600 ring-offset-neutral-primary focus:ring-2">
+    <input checked id="green-checkbox" type="checkbox" value="" class="w-4 h-4 text-green-600 bg-neutral-secondary-medium border-default-medium rounded-xs focus:ring-green-200 dark:focus:ring-green-900 ring-offset-neutral-primary focus:ring-4">
     <label for="green-checkbox" class="select-none ms-2 text-sm font-medium text-heading">Green</label>
 </div>
 <div class="flex items-center me-4">
-    <input checked id="purple-checkbox" type="checkbox" value="" class="w-4 h-4 text-purple-600 bg-neutral-secondary-medium border-default-medium rounded-xs focus:ring-purple-500 dark:focus:ring-purple-600 ring-offset-neutral-primary focus:ring-2">
+    <input checked id="purple-checkbox" type="checkbox" value="" class="w-4 h-4 text-purple-600 bg-neutral-secondary-medium border-default-medium rounded-xs focus:ring-purple-200 dark:focus:ring-purple-900 ring-offset-neutral-primary focus:ring-4">
     <label for="purple-checkbox" class="select-none ms-2 text-sm font-medium text-heading">Purple</label>
 </div>
 <div class="flex items-center me-4">
-    <input checked id="teal-checkbox" type="checkbox" value="" class="w-4 h-4 text-teal-600 bg-neutral-secondary-medium border-default-medium rounded-xs focus:ring-teal-500 dark:focus:ring-teal-600 ring-offset-neutral-primary focus:ring-2">
+    <input checked id="teal-checkbox" type="checkbox" value="" class="w-4 h-4 text-teal-600 bg-neutral-secondary-medium border-default-medium rounded-xs focus:ring-teal-200 dark:focus:ring-teal-900 ring-offset-neutral-primary focus:ring-4">
     <label for="teal-checkbox" class="select-none ms-2 text-sm font-medium text-heading">Teal</label>
 </div>
 <div class="flex items-center me-4">
-    <input checked id="yellow-checkbox" type="checkbox" value="" class="w-4 h-4 text-yellow-400 bg-neutral-secondary-medium border-default-medium rounded-xs focus:ring-yellow-500 dark:focus:ring-yellow-600 ring-offset-neutral-primary focus:ring-2">
+    <input checked id="yellow-checkbox" type="checkbox" value="" class="w-4 h-4 text-yellow-400 bg-neutral-secondary-medium border-default-medium rounded-xs focus:ring-yellow-200 dark:focus:ring-yellow-900 ring-offset-neutral-primary focus:ring-4">
     <label for="yellow-checkbox" class="select-none ms-2 text-sm font-medium text-heading">Yellow</label>
 </div>
 <div class="flex items-center me-4">
-    <input checked id="orange-checkbox" type="checkbox" value="" class="w-4 h-4 text-orange-500 bg-neutral-secondary-medium border-default-medium rounded-xs focus:ring-orange-500 dark:focus:ring-orange-600 ring-offset-neutral-primary focus:ring-2">
+    <input checked id="orange-checkbox" type="checkbox" value="" class="w-4 h-4 text-orange-500 bg-neutral-secondary-medium border-default-medium rounded-xs focus:ring-orange-200 dark:focus:ring-orange-900 ring-offset-neutral-primary focus:ring-4">
     <label for="orange-checkbox" class="select-none ms-2 text-sm font-medium text-heading">Orange</label>
 </div>
 {{< /example >}}

@@ -186,7 +186,7 @@ If you want to show the tabs on the full width relative to the parent element yo
 
 <div class="sm:hidden">
     <label for="tabs" class="sr-only">Select your country</label>
-    <select id="tabs" class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand px-3 py-2.5 shadow-xs placeholder:text-body">
+    <select id="tabs" class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium px-3 py-2.5 shadow-xs placeholder:text-body">
         <option>Profile</option>
         <option>Dashboard</option>
         <option>setting</option>
@@ -217,7 +217,7 @@ This example can be used to show a list of tabs with icons from our [SVG icons](
 
 <div class="sm:hidden">
     <label for="tabs-icons" class="sr-only">Select your country</label>
-    <select id="tabs-icons" class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand px-3 py-2.5 shadow-xs placeholder:text-body">
+    <select id="tabs-icons" class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium px-3 py-2.5 shadow-xs placeholder:text-body">
         <option>Profile</option>
         <option>Dashboard</option>
         <option>setting</option>

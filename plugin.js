@@ -183,6 +183,17 @@ module.exports = plugin.withOptions(function (options = {}) {
 
         // form styles
         if (forms) {
+            const focusRing = {
+                outline: '2px solid transparent',
+                'outline-offset': '2px',
+                '--tw-ring-inset': 'var(--tw-empty,/*!*/ /*!*/)',
+                '--tw-ring-offset-width': '0px',
+                '--tw-ring-offset-color': '#fff',
+                '--tw-ring-color': 'var(--color-brand-medium)',
+                '--tw-ring-offset-shadow': 'var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color)',
+                '--tw-ring-shadow': 'var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color)',
+                'box-shadow': 'var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)',
+            };
             addBase({
                 [[
                     "[type='text']",
@@ -213,18 +224,7 @@ module.exports = plugin.withOptions(function (options = {}) {
                     'font-size': baseFontSize,
                     'line-height': baseLineHeight,
                     '--tw-shadow': '0 0 #0000',
-                    '&:focus': {
-                        outline: '2px solid transparent',
-                        'outline-offset': '2px',
-                        '--tw-ring-inset': 'var(--tw-empty,/*!*/ /*!*/)',
-                        '--tw-ring-offset-width': '0px',
-                        '--tw-ring-offset-color': '#fff',
-                        '--tw-ring-color': 'var(--color-brand)',
-                        '--tw-ring-offset-shadow': `var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color)`,
-                        '--tw-ring-shadow': `var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color)`,
-                        'box-shadow': `var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)`,
-                        'border-color': 'var(--color-brand)',
-                    },
+                    '&:focus': focusRing,
                 },
                 [['input::placeholder', 'textarea::placeholder']]: {
                     color: 'var(--color-body)',
@@ -288,19 +288,7 @@ module.exports = plugin.withOptions(function (options = {}) {
                 [`[type='radio']`]: {
                     'border-radius': '100%',
                 },
-                [[`[type='checkbox']:focus`, `[type='radio']:focus`]]: {
-                    outline: '1px solid transparent',
-                    // TODO: conflict with radio
-                    // 'outline-offset': '1px',
-                    '--tw-ring-inset': 'var(--tw-empty,/*!*/ /*!*/)',
-                    // TODO: conflict with radio
-                    // '--tw-ring-offset-width': '1px',
-                    '--tw-ring-offset-color': '#fff',
-                    '--tw-ring-color': 'var(--color-brand)',
-                    '--tw-ring-offset-shadow': `var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color)`,
-                    '--tw-ring-shadow': `var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color)`,
-                    'box-shadow': `var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)`,
-                },
+                [[`[type='checkbox']:focus`, `[type='radio']:focus`]]: focusRing,
                 [[
                     `[type='checkbox']:checked`,
                     `.dark [type='checkbox']:checked`,
@@ -407,9 +395,7 @@ module.exports = plugin.withOptions(function (options = {}) {
                     'font-size': 'unset',
                     'line-height': 'inherit',
                 },
-                [`[type='file']:focus`]: {
-                    outline: `1px auto inherit`,
-                },
+                [`[type='file']:focus`]: focusRing,
                 [[`input[type=file]::file-selector-button`]]: {
                     color: 'var(--color-body)',
                     background: 'var(--color-neutral-quaternary)',
@@ -456,19 +442,8 @@ module.exports = plugin.withOptions(function (options = {}) {
                     {
                         background: 'var(--color-body)',
                     },
-                [[`input[type="range"]:focus::-webkit-slider-thumb`]]: {
-                    outline: '2px solid transparent',
-                    'outline-offset': '2px',
-                    '--tw-ring-offset-shadow':
-                        'var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color)',
-                    '--tw-ring-shadow':
-                        'var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color)',
-                    'box-shadow':
-                        'var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)',
-                    '--tw-ring-opacity': 1,
-                    '--tw-ring-color':
-                        'rgb(164 202 254 / var(--tw-ring-opacity))',
-                },
+                [[`input[type="range"]:focus::-webkit-slider-thumb`]]: focusRing,
+                [[`input[type="range"]:focus::-moz-range-thumb`]]: focusRing,
                 [[`input[type="range"]::-moz-range-thumb`]]: {
                     height: spacing[5],
                     width: spacing[5],
@@ -601,9 +576,6 @@ module.exports = plugin.withOptions(function (options = {}) {
                     {
                         paddingTop: '0',
                     },
-                '.datatable-wrapper .datatable-search .datatable-input:focus': {
-                    borderColor: 'var(--color-brand)',
-                },
                 '.datatable-wrapper .datatable-container': {
                     overflowX: 'auto',
                     border: '1px solid var(--color-default)',

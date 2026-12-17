@@ -835,7 +835,7 @@ Use this example where we apply `overflow-x-auto` to enable horizontal scrolling
             <tr>
                 <th scope="col" class="p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox" class="sr-only">Table checkbox</label>
                     </div>
                 </th>
@@ -869,7 +869,7 @@ Use this example where we apply `overflow-x-auto` to enable horizontal scrolling
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-2" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-2" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-2" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -902,7 +902,7 @@ Use this example where we apply `overflow-x-auto` to enable horizontal scrolling
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-3" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-3" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-3" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -935,7 +935,7 @@ Use this example where we apply `overflow-x-auto` to enable horizontal scrolling
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-4" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-4" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-4" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -968,7 +968,7 @@ Use this example where we apply `overflow-x-auto` to enable horizontal scrolling
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-5" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-5" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-5" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -1001,7 +1001,7 @@ Use this example where we apply `overflow-x-auto` to enable horizontal scrolling
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-6" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-6" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-6" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -1034,7 +1034,7 @@ Use this example where we apply `overflow-x-auto` to enable horizontal scrolling
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-7" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-7" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-7" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -1067,7 +1067,7 @@ Use this example where we apply `overflow-x-auto` to enable horizontal scrolling
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-8" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-8" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-8" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -1100,7 +1100,7 @@ Use this example where we apply `overflow-x-auto` to enable horizontal scrolling
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-9" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-9" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-9" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -1133,7 +1133,7 @@ Use this example where we apply `overflow-x-auto` to enable horizontal scrolling
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-10" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-10" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-10" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -1166,7 +1166,7 @@ Use this example where we apply `overflow-x-auto` to enable horizontal scrolling
             <tr class="bg-neutral-primary-soft hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-11" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-11" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-11" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -1214,7 +1214,7 @@ Use this example to show a search bar that can be used to query through data ins
             <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
                 <svg class="w-4 h-4 text-body" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
             </div>
-            <input type="text" id="input-group-1" class="block w-full max-w-96 ps-9 pe-3 py-2 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="Search">
+            <input type="text" id="input-group-1" class="block w-full max-w-96 ps-9 pe-3 py-2 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="Search">
         </div>
     </div>
     <table class="w-full text-sm text-left rtl:text-right text-body">
@@ -1222,7 +1222,7 @@ Use this example to show a search bar that can be used to query through data ins
             <tr>
                 <th scope="col" class="p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-12" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-12" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-12" class="sr-only">Table checkbox</label>
                     </div>
                 </th>
@@ -1247,7 +1247,7 @@ Use this example to show a search bar that can be used to query through data ins
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-13" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-13" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-13" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -1270,7 +1270,7 @@ Use this example to show a search bar that can be used to query through data ins
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-14" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-14" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-14" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -1293,7 +1293,7 @@ Use this example to show a search bar that can be used to query through data ins
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-15" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-15" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-15" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -1316,7 +1316,7 @@ Use this example to show a search bar that can be used to query through data ins
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-16" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-16" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-16" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -1339,7 +1339,7 @@ Use this example to show a search bar that can be used to query through data ins
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-17" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-17" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-17" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -1362,7 +1362,7 @@ Use this example to show a search bar that can be used to query through data ins
             <tr class="bg-neutral-primary-soft hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                      <div class="flex items-center">
-                        <input id="table-checkbox-18" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-18" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-18" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -1404,7 +1404,7 @@ Use this example with a filter bar to select certain data sets inside the table 
             <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
                 <svg class="w-4 h-4 text-body" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
             </div>
-            <input type="text" id="input-group-1" class="block w-full max-w-96 ps-9 pe-3 py-2 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body" placeholder="Search">
+            <input type="text" id="input-group-1" class="block w-full max-w-96 ps-9 pe-3 py-2 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium shadow-xs placeholder:text-body" placeholder="Search">
         </div>
         <button id="dropdownDefaultButton" data-dropdown-toggle="dropdown" class="shrink-0 inline-flex items-center justify-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-3 py-2 focus:outline-none" type="button">
             <svg class="w-4 h-4 me-1.5 -ms-0.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M18.796 4H5.204a1 1 0 0 0-.753 1.659l5.302 6.058a1 1 0 0 1 .247.659v4.874a.5.5 0 0 0 .2.4l3 2.25a.5.5 0 0 0 .8-.4v-7.124a1 1 0 0 1 .247-.659l5.302-6.059c.566-.646.106-1.658-.753-1.658Z"/></svg>
@@ -1434,7 +1434,7 @@ Use this example with a filter bar to select certain data sets inside the table 
             <tr>
                 <th scope="col" class="p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-20" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-20" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-20" class="sr-only">Table checkbox</label>
                     </div>
                 </th>
@@ -1459,7 +1459,7 @@ Use this example with a filter bar to select certain data sets inside the table 
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-21" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-21" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-21" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -1482,7 +1482,7 @@ Use this example with a filter bar to select certain data sets inside the table 
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-22" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-22" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-22" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -1505,7 +1505,7 @@ Use this example with a filter bar to select certain data sets inside the table 
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-23" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-23" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-23" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -1528,7 +1528,7 @@ Use this example with a filter bar to select certain data sets inside the table 
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-24" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-24" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-24" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -1551,7 +1551,7 @@ Use this example with a filter bar to select certain data sets inside the table 
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-25" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-25" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-25" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -1574,7 +1574,7 @@ Use this example with a filter bar to select certain data sets inside the table 
             <tr class="bg-neutral-primary-soft hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-26" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-26" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-26" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -1611,7 +1611,7 @@ Paginate the table data when using larger data sets based on any given amount of
             <tr>
                 <th scope="col" class="p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-27" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-27" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-27" class="sr-only">Table checkbox</label>
                     </div>
                 </th>
@@ -1636,7 +1636,7 @@ Paginate the table data when using larger data sets based on any given amount of
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-28" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-28" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-28" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -1659,7 +1659,7 @@ Paginate the table data when using larger data sets based on any given amount of
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-29" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-29" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-29" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -1682,7 +1682,7 @@ Paginate the table data when using larger data sets based on any given amount of
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-30" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-30" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-30" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -1705,7 +1705,7 @@ Paginate the table data when using larger data sets based on any given amount of
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-31" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-31" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-31" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -1728,7 +1728,7 @@ Paginate the table data when using larger data sets based on any given amount of
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-32" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-32" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-32" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -1751,7 +1751,7 @@ Paginate the table data when using larger data sets based on any given amount of
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-33" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-33" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-33" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -1774,7 +1774,7 @@ Paginate the table data when using larger data sets based on any given amount of
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-34" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-34" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-34" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -1797,7 +1797,7 @@ Paginate the table data when using larger data sets based on any given amount of
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-35" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-35" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-35" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -1820,7 +1820,7 @@ Paginate the table data when using larger data sets based on any given amount of
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-36" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-36" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-36" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -1843,7 +1843,7 @@ Paginate the table data when using larger data sets based on any given amount of
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-37" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-37" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-37" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -1906,7 +1906,7 @@ Checkboxes can be used inside table data rows to select multiple data sets and a
             <tr>
                 <th scope="col" class="p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-38" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-38" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-38" class="sr-only">Table checkbox</label>
                     </div>
                 </th>
@@ -1931,7 +1931,7 @@ Checkboxes can be used inside table data rows to select multiple data sets and a
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-39" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-39" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-39" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -1954,7 +1954,7 @@ Checkboxes can be used inside table data rows to select multiple data sets and a
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-40" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-40" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-40" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -1977,7 +1977,7 @@ Checkboxes can be used inside table data rows to select multiple data sets and a
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-41" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-41" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-41" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -2000,7 +2000,7 @@ Checkboxes can be used inside table data rows to select multiple data sets and a
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-42" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-42" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-42" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -2023,7 +2023,7 @@ Checkboxes can be used inside table data rows to select multiple data sets and a
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-43" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-43" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-43" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -2046,7 +2046,7 @@ Checkboxes can be used inside table data rows to select multiple data sets and a
             <tr class="bg-neutral-primary-soft hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-44" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-44" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-44" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -2111,7 +2111,7 @@ Use this example of a table where we show a data set of users and showing a prof
             <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
                 <svg class="w-4 h-4 text-body" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
             </div>
-            <input type="text" id="input-group-1" class="block w-full max-w-96 ps-9 pe-3 py-2 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body" placeholder="Search">
+            <input type="text" id="input-group-1" class="block w-full max-w-96 ps-9 pe-3 py-2 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium shadow-xs placeholder:text-body" placeholder="Search">
         </div>
     </div>
     <table class="w-full text-sm text-left rtl:text-right text-body">
@@ -2119,7 +2119,7 @@ Use this example of a table where we show a data set of users and showing a prof
             <tr>
                 <th scope="col" class="p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-45" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-45" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-45" class="sr-only">Table checkbox</label>
                     </div>
                 </th>
@@ -2141,7 +2141,7 @@ Use this example of a table where we show a data set of users and showing a prof
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-46" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-46" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-46" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -2167,7 +2167,7 @@ Use this example of a table where we show a data set of users and showing a prof
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-47" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-47" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-47" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -2193,7 +2193,7 @@ Use this example of a table where we show a data set of users and showing a prof
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-48" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-48" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-48" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -2219,7 +2219,7 @@ Use this example of a table where we show a data set of users and showing a prof
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-49" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-49" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-49" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -2245,7 +2245,7 @@ Use this example of a table where we show a data set of users and showing a prof
             <tr class="bg-neutral-primary-soft hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-50" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-50" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-50" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -2315,7 +2315,7 @@ Get started with this example to show a list of products inside the table and sh
                             <button type="button" id="decrement-button-1" data-input-counter-decrement="counter-input-1" class="flex items-center justify-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary rounded-full text-sm focus:outline-none h-6 w-6">
                                 <svg class="w-3 h-3 text-heading" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14"/></svg>
                             </button>
-                            <input type="text" id="counter-input-1" data-input-counter class="shrink-0 text-heading border-0 bg-transparent text-sm font-normal focus:outline-none focus:ring-0 max-w-[2.5rem] text-center" placeholder="" value="12" required />
+                            <input type="text" id="counter-input-1" data-input-counter class="shrink-0 text-heading border-0 bg-transparent text-sm font-normal focus:outline-none focus:ring-4 focus:ring-brand-medium max-w-[2.5rem] text-center" placeholder="" value="12" required />
                             <button type="button" id="increment-button-1" data-input-counter-increment="counter-input-1" class="flex items-center justify-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary rounded-full text-sm focus:outline-none h-6 w-6">
                                 <svg class="w-3 h-3 text-heading" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7 7V5"/></svg>
                             </button>
@@ -2343,7 +2343,7 @@ Get started with this example to show a list of products inside the table and sh
                             <button type="button" id="decrement-button-2" data-input-counter-decrement="counter-input-2" class="flex items-center justify-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary rounded-full text-sm focus:outline-none h-6 w-6">
                                 <svg class="w-3 h-3 text-heading" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14"/></svg>
                             </button>
-                            <input type="text" id="counter-input-2" data-input-counter class="shrink-0 text-heading border-0 bg-transparent text-sm font-normal focus:outline-none focus:ring-0 max-w-[2.5rem] text-center" placeholder="" value="12" required />
+                            <input type="text" id="counter-input-2" data-input-counter class="shrink-0 text-heading border-0 bg-transparent text-sm font-normal focus:outline-none focus:ring-4 focus:ring-brand-medium max-w-[2.5rem] text-center" placeholder="" value="12" required />
                             <button type="button" id="increment-button-2" data-input-counter-increment="counter-input-2" class="flex items-center justify-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary rounded-full text-sm focus:outline-none h-6 w-6">
                                 <svg class="w-3 h-3 text-heading" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7 7V5"/></svg>
                             </button>
@@ -2371,7 +2371,7 @@ Get started with this example to show a list of products inside the table and sh
                             <button type="button" id="decrement-button-3" data-input-counter-decrement="counter-input-3" class="flex items-center justify-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary rounded-full text-sm focus:outline-none h-6 w-6">
                                 <svg class="w-3 h-3 text-heading" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14"/></svg>
                             </button>
-                            <input type="text" id="counter-input-3" data-input-counter class="shrink-0 text-heading border-0 bg-transparent text-sm font-normal focus:outline-none focus:ring-0 max-w-[2.5rem] text-center" placeholder="" value="12" required />
+                            <input type="text" id="counter-input-3" data-input-counter class="shrink-0 text-heading border-0 bg-transparent text-sm font-normal focus:outline-none focus:ring-4 focus:ring-brand-medium max-w-[2.5rem] text-center" placeholder="" value="12" required />
                             <button type="button" id="increment-button-3" data-input-counter-increment="counter-input-3" class="flex items-center justify-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary rounded-full text-sm focus:outline-none h-6 w-6">
                                 <svg class="w-3 h-3 text-heading" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7 7V5"/></svg>
                             </button>
@@ -2429,7 +2429,7 @@ Use this example to show a modal with a form where you can edit table data by cl
             <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
                 <svg class="w-4 h-4 text-body" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
             </div>
-            <input type="text" id="input-group-1" class="block w-full max-w-96 ps-9 pe-3 py-2 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body" placeholder="Search">
+            <input type="text" id="input-group-1" class="block w-full max-w-96 ps-9 pe-3 py-2 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium shadow-xs placeholder:text-body" placeholder="Search">
         </div>
     </div>
     <table class="w-full text-sm text-left rtl:text-right text-body">
@@ -2437,7 +2437,7 @@ Use this example to show a modal with a form where you can edit table data by cl
             <tr>
                 <th scope="col" class="p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-51" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-51" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-51" class="sr-only">Table checkbox</label>
                     </div>
                 </th>
@@ -2459,7 +2459,7 @@ Use this example to show a modal with a form where you can edit table data by cl
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-52" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-52" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-52" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -2486,7 +2486,7 @@ Use this example to show a modal with a form where you can edit table data by cl
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-53" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-53" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-53" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -2513,7 +2513,7 @@ Use this example to show a modal with a form where you can edit table data by cl
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-54" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-54" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-54" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -2540,7 +2540,7 @@ Use this example to show a modal with a form where you can edit table data by cl
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-55" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-55" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-55" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -2567,7 +2567,7 @@ Use this example to show a modal with a form where you can edit table data by cl
             <tr class="bg-neutral-primary-soft hover:bg-neutral-secondary-medium">
                 <td class="w-4 p-4">
                     <div class="flex items-center">
-                        <input id="table-checkbox-56" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                        <input id="table-checkbox-56" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-4 focus:ring-brand-medium">
                         <label for="table-checkbox-56" class="sr-only">Table checkbox</label>
                     </div>
                 </td>
@@ -2613,15 +2613,15 @@ Use this example to show a modal with a form where you can edit table data by cl
                 <div class="grid gap-4 grid-cols-2 py-4 md:py-6">
                     <div class="col-span-2">
                         <label for="name" class="block mb-2.5 text-sm font-medium text-heading">Name</label>
-                        <input type="text" name="name" id="name" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="Bonnie Green" required="">
+                        <input type="text" name="name" id="name" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="Bonnie Green" required="">
                     </div>
                     <div class="col-span-2 sm:col-span-1">
                         <label for="position" class="block mb-2.5 text-sm font-medium text-heading">Position</label>
-                        <input type="text" name="position" id="position" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="React Developer" required="">
+                        <input type="text" name="position" id="position" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="React Developer" required="">
                     </div>
                     <div class="col-span-2 sm:col-span-1">
                         <label for="category" class="block mb-2.5 text-sm font-medium text-heading">Status</label>
-                        <select id="category" class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand px-3 py-2.5 shadow-xs placeholder:text-body">
+                        <select id="category" class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium px-3 py-2.5 shadow-xs placeholder:text-body">
                             <option selected="">Online</option>
                             <option value="offline">Offline</option>
                             <option value="archived">Archived</option>
@@ -2629,7 +2629,7 @@ Use this example to show a modal with a form where you can edit table data by cl
                     </div>
                     <div class="col-span-2">
                         <label for="biography" class="block mb-2.5 text-sm font-medium text-heading">Biography</label>
-                        <textarea id="biography" rows="4" class="block bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full p-3.5 shadow-xs placeholder:text-body" placeholder="Write a short biography here"></textarea>                    
+                        <textarea id="biography" rows="4" class="block bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full p-3.5 shadow-xs placeholder:text-body" placeholder="Write a short biography here"></textarea>
                     </div>
                 </div>
                 <div class="flex items-center space-x-4 border-t border-default pt-4 md:pt-6">

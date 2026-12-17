@@ -375,7 +375,7 @@ Use this example to show a OG preview of the URL that is being shared inside the
       <p class="text-sm py-2.5 text-body">Check out this open-source UI component library based on Tailwind CSS:</p>
       <p class="text-sm pb-2.5"><a href="https://github.com/themesberg/flowbite" class="text-fg-brand underline hover:no-underline font-medium break-all">https://github.com/themesberg/flowbite</a></p>
       <a href="#" class="bg-neutral-tertiary rounded-base p-4 mb-2 hover:bg-neutral-quaternary">
-        <img src="https://flowbite.com/docs/images/og-image.png" class="rounded-base mb-2" />
+        <img src="/docs/images/og-image.png" class="rounded-base mb-2" />
         <span class="text-sm font-medium text-heading">GitHub - themesberg/flowbite: The most popular and open source libra ...</span>
         <p class="text-xs text-body font-normal mt-2">github.com</p>
       </a>
@@ -770,7 +770,7 @@ Use this example to show a URL preview with the user profile and timestamp outsi
       <p class="text-sm py-2.5 text-body">Check out this open-source UI component library based on Tailwind CSS:</p>
       <p class="text-sm pb-2.5"><a href="https://github.com/themesberg/flowbite" class="text-fg-brand underline hover:no-underline font-medium break-all">https://github.com/themesberg/flowbite</a></p>
       <a href="#" class="bg-neutral-tertiary rounded-base p-4 mb-2 hover:bg-neutral-quaternary">
-        <img src="https://flowbite.com/docs/images/og-image.png" class="rounded-base mb-2" />
+        <img src="/docs/images/og-image.png" class="rounded-base mb-2" />
         <span class="text-sm font-medium text-heading">GitHub - themesberg/flowbite: The most popular and open source libra ...</span>
         <p class="text-xs text-body font-normal mt-2">github.com</p>
       </a>
@@ -1053,7 +1053,7 @@ This example can be used to show a URL preview with a transparent background.
       <p class="text-sm py-2.5 text-body">Check out this open-source UI component library based on Tailwind CSS:</p>
       <p class="text-sm pb-2.5"><a href="https://github.com/themesberg/flowbite" class="text-fg-brand underline hover:no-underline font-medium break-all">https://github.com/themesberg/flowbite</a></p>
       <a href="#" class="bg-neutral-tertiary rounded-base p-4 mb-2 hover:bg-neutral-quaternary">
-        <img src="https://flowbite.com/docs/images/og-image.png" class="rounded-base mb-2" />
+        <img src="/docs/images/og-image.png" class="rounded-base mb-2" />
         <span class="text-sm font-medium text-heading">GitHub - themesberg/flowbite: The most popular and open source libra ...</span>
         <p class="text-xs text-body font-normal mt-2">github.com</p>
       </a>

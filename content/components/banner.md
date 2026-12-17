@@ -79,7 +79,7 @@ Use this free example to show a text message for announcement with a CTA link, a
 <div id="marketing-banner" tabindex="-1" class="fixed z-50 flex flex-col md:flex-row justify-between w-[calc(100%-2rem)] p-4 -translate-x-1/2 bg-neutral-primary-soft border border-default rounded-base shadow-xs lg:max-w-7xl left-1/2 top-6">
     <div class="flex flex-col items-start mb-3 me-4 md:items-center md:flex-row md:mb-0">
         <a href="https://flowbite.com/" class="flex items-center mb-2 border-default md:pe-4 md:me-4 md:border-e md:mb-0">
-            <img src="https://flowbite.com/docs/images/logo.svg" class="h-6 me-2" alt="Flowbite Logo">
+            <img src="/docs/images/logo.svg" class="h-6 me-2" alt="Flowbite Logo">
             <span class="text-heading self-center text-lg font-semibold whitespace-nowrap">Flowbite</span>
         </a>
         <p class="flex items-center text-sm font-normal text-body">Build websites even faster with components on top of Tailwind</p>

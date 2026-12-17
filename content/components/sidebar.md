@@ -662,7 +662,7 @@ Show the logo of your brand and link back to the homepage from the top part of t
 <aside id="logo-sidebar" class="fixed top-0 left-0 z-40 w-64 h-full transition-transform -translate-x-full sm:translate-x-0" aria-label="Sidebar">
    <div class="h-full px-3 py-4 overflow-y-auto bg-neutral-primary-soft border-e border-default">
       <a href="https://flowbite.com/" class="flex items-center ps-2.5 mb-5">
-         <img src="https://flowbite.com/docs/images/logo.svg" class="h-6 me-3" alt="Flowbite Logo" />
+         <img src="/docs/images/logo.svg" class="h-6 me-3" alt="Flowbite Logo" />
          <span class="self-center text-lg text-heading font-semibold whitespace-nowrap">Flowbite</span>
       </a>
       <ul class="space-y-2 font-medium">
@@ -802,7 +802,7 @@ Use this example to show a navbar together with a sidebar layout for your web ap
    </svg>
          </button>
         <a href="https://flowbite.com" class="flex ms-2 md:me-24">
-          <img src="https://flowbite.com/docs/images/logo.svg" class="h-6 me-3" alt="FlowBite Logo" />
+          <img src="/docs/images/logo.svg" class="h-6 me-3" alt="FlowBite Logo" />
           <span class="self-center text-lg font-semibold whitespace-nowrap dark:text-white">Flowbite</span>
         </a>
       </div>
@@ -811,7 +811,7 @@ Use this example to show a navbar together with a sidebar layout for your web ap
             <div>
               <button type="button" class="flex text-sm bg-gray-800 rounded-full focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600" aria-expanded="false" data-dropdown-toggle="dropdown-user">
                 <span class="sr-only">Open user menu</span>
-                <img class="w-8 h-8 rounded-full" src="https://flowbite.com/docs/images/people/profile-picture-5.jpg" alt="user photo">
+                <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-5.jpg" alt="user photo">
               </button>
             </div>
             <div class="z-50 hidden bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-44" id="dropdown-user">
@@ -847,7 +847,7 @@ Use this example to show a navbar together with a sidebar layout for your web ap
 <aside id="top-bar-sidebar" class="fixed top-0 left-0 z-40 w-64 h-full transition-transform -translate-x-full sm:translate-x-0" aria-label="Sidebar">
    <div class="h-full px-3 py-4 overflow-y-auto bg-neutral-primary-soft border-e border-default">
       <a href="https://flowbite.com/" class="flex items-center ps-2.5 mb-5">
-         <img src="https://flowbite.com/docs/images/logo.svg" class="h-6 me-3" alt="Flowbite Logo" />
+         <img src="/docs/images/logo.svg" class="h-6 me-3" alt="Flowbite Logo" />
          <span class="self-center text-lg text-heading font-semibold whitespace-nowrap">Flowbite</span>
       </a>
       <ul class="space-y-2 font-medium">
@@ -987,7 +987,7 @@ Use this example to show the navigation as an off-canvas drawer component when c
 <div id="drawer-navigation" class="fixed top-0 left-0 z-40 w-64 h-screen p-4 overflow-y-auto transition-transform -translate-x-full bg-neutral-primary-soft border-e border-default" tabindex="-1" aria-labelledby="drawer-navigation-label">
   <div class="border-b border-default pb-4 flex items-center">
       <a href="https://flowbite.com/" class="flex items-center space-x-2 rtl:space-x-reverse">
-         <img src="https://flowbite.com/docs/images/logo.svg" class="h-6 w-6" alt="Flowbite Logo" />
+         <img src="/docs/images/logo.svg" class="h-6 w-6" alt="Flowbite Logo" />
          <span class="self-center text-lg font-semibold whitespace-nowrap text-heading">Flowbite</span>
       </a>
       <button type="button" data-drawer-hide="drawer-navigation" aria-controls="drawer-navigation" class="text-body bg-transparent hover:text-heading hover:bg-neutral-tertiary rounded-base w-9 h-9 absolute top-2.5 end-2.5 flex items-center justify-center">

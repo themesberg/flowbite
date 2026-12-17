@@ -25,7 +25,7 @@ Use this example to show a list of links aligned on three columns inside the meg
 <nav class="bg-neutral-primary border-default">
     <div class="flex flex-wrap items-center justify-between max-w-screen-xl mx-auto p-4">
         <a href="https://flowbite.com" class="flex items-center space-x-3 rtl:space-x-reverse">
-            <img src="https://flowbite.com/docs/images/logo.svg" class="h-7" alt="Flowbite Logo" />
+            <img src="/docs/images/logo.svg" class="h-7" alt="Flowbite Logo" />
             <span class="self-center text-xl font-semibold whitespace-nowrap text-heading">Flowbite</span>
         </a>
         <div class="flex items-center md:order-2 space-x-1 md:space-x-2 rtl:space-x-reverse">
@@ -137,7 +137,7 @@ This example of a mega menu dropdown can be used to also show an icon near the t
 <nav class="bg-neutral-primary border-default">
     <div class="flex flex-wrap items-center justify-between max-w-screen-xl mx-auto p-4">
         <a href="https://flowbite.com" class="flex items-center space-x-3 rtl:space-x-reverse">
-            <img src="https://flowbite.com/docs/images/logo.svg" class="h-7" alt="Flowbite Logo" />
+            <img src="/docs/images/logo.svg" class="h-7" alt="Flowbite Logo" />
             <span class="self-center text-xl font-semibold whitespace-nowrap text-heading">Flowbite</span>
         </a>
         <div class="flex items-center md:order-2 space-x-1 md:space-x-2 rtl:space-x-reverse">
@@ -260,7 +260,7 @@ Use this example to show a mega menu dropdown that spans the entire width of the
 <nav class="bg-neutral-primary-soft border-default">
     <div class="flex flex-wrap justify-between items-center mx-auto max-w-screen-xl p-4">
         <a href="https://flowbite.com" class="flex items-center space-x-3 rtl:space-x-reverse">
-            <img src="https://flowbite.com/docs/images/logo.svg" class="h-7" alt="Flowbite Logo" />
+            <img src="/docs/images/logo.svg" class="h-7" alt="Flowbite Logo" />
             <span class="self-center text-xl font-semibold whitespace-nowrap text-heading">Flowbite</span>
         </a>
         <button data-collapse-toggle="mega-menu-full" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-body rounded-lg md:hidden hover:bg-neutral-secondary-soft hover:text-heading focus:outline-none focus:ring-2 focus:ring-default" aria-controls="mega-menu-full" aria-expanded="false">
@@ -366,7 +366,7 @@ This example can be used to also show a CTA button or link next to the menu item
 <nav class="bg-neutral-primary-soft border-default">
     <div class="flex flex-wrap justify-between items-center mx-auto max-w-screen-xl p-4">
         <a href="https://flowbite.com" class="flex items-center space-x-3 rtl:space-x-reverse">
-            <img src="https://flowbite.com/docs/images/logo.svg" class="h-7" alt="Flowbite Logo" />
+            <img src="/docs/images/logo.svg" class="h-7" alt="Flowbite Logo" />
             <span class="self-center text-xl font-semibold whitespace-nowrap text-heading">Flowbite</span>
         </a>
         <button data-collapse-toggle="mega-menu-full-cta" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-body rounded-lg md:hidden hover:bg-neutral-secondary-soft hover:text-heading focus:outline-none focus:ring-2 focus:ring-default" aria-controls="mega-menu-full-cta" aria-expanded="false">
@@ -465,7 +465,7 @@ This example can be used to also show a CTA with a backdround image inside the d
 <nav class="bg-neutral-primary-soft border-default">
     <div class="flex flex-wrap justify-between items-center mx-auto max-w-screen-xl p-4">
         <a href="https://flowbite.com" class="flex items-center space-x-3 rtl:space-x-reverse">
-            <img src="https://flowbite.com/docs/images/logo.svg" class="h-7" alt="Flowbite Logo" />
+            <img src="/docs/images/logo.svg" class="h-7" alt="Flowbite Logo" />
             <span class="self-center text-xl font-semibold whitespace-nowrap text-heading">Flowbite</span>
         </a>
         <button data-collapse-toggle="mega-menu-full-image" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-body rounded-lg md:hidden hover:bg-neutral-secondary-soft hover:text-heading focus:outline-none focus:ring-2 focus:ring-default" aria-controls="mega-menu-full-image" aria-expanded="false">

@@ -65,9 +65,13 @@ class ButtonGroups(HTMLParser):
 
 
 def check_output(project, output):
-    version = re.search(r'^\s*current_version:\s*(\S+)', (project / 'config.yml').read_text(), re.M).group(1)
+    config = (project / 'config.yml').read_text()
+    version = re.search(r'^\s*current_version:\s*(\S+)', config, re.M).group(1)
+    homepage = re.search(r'^\s*homepage:\s*"([^"]+)"', config, re.M).group(1)
     for path in output.rglob('index.md'):
-        assert not re.search(r'\{\{[<%]', path.read_text()), path
+        markdown = path.read_text()
+        assert not re.search(r'\{\{[<%]', markdown), path
+        assert not re.search(r"""\bsrc=["']https?://(?:www\.)?flowbite\.com/docs/images/""", markdown), path
     for slug in ['ui-sdk', 'mcp-ui', 'react']:
         html = (output / f'getting-started/{slug}/index.html').read_text()
         assert not re.search(r'\{\{(?:<|&lt;)|(?:>|&gt;)\}\}|\ufffd', html), slug
@@ -75,7 +79,7 @@ def check_output(project, output):
         parser = CodeBlocks()
         parser.feed(html)
         for code in re.findall(r'\{\{< code .*?>\}\}(.*?)\{\{< /code >\}\}', source, re.S):
-            code = code.replace('{{< param homepage >}}', 'https://flowbite.com')
+            code = code.replace('{{< param homepage >}}', homepage)
             code = code.replace('{{< current_version >}}', version)
             assert code.strip() in parser.blocks, (slug, 'Incomplete code block', code[:60])
         markdown = (output / f'getting-started/{slug}/index.md').read_text()
@@ -88,7 +92,7 @@ def check_output(project, output):
         parser = CodeBlocks()
         parser.feed(html)
         for code in re.findall(r'\{\{< code .*?>\}\}(.*?)\{\{< /code >\}\}', source, re.S):
-            code = code.replace('{{< param homepage >}}', 'https://flowbite.com')
+            code = code.replace('{{< param homepage >}}', homepage)
             code = code.replace('{{< current_version >}}', version)
             assert code.strip() in parser.blocks, (slug, 'Incomplete code block', code[:60])
         assert 'Add <code>@layer ui-sdk;</code> before the Tailwind import' in html, slug
@@ -535,7 +539,7 @@ def check_output(project, output):
     parser.feed(navbar)
     source = (project / 'content/components/navbar.md').read_text()
     for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
-        markup = markup.replace('{{< param homepage >}}', 'https://flowbite.com')
+        markup = markup.replace('{{< param homepage >}}', homepage)
         assert markup.strip() in parser.blocks, 'Incomplete vanilla navbar markup'
 
     modals = (output / 'components/modal/index.html').read_text()
@@ -619,7 +623,7 @@ def check_output(project, output):
     parser.feed(cards)
     source = (project / 'content/components/card.md').read_text()
     for markup in re.findall(r'\{\{< example .*?>\}\}(.*?)\{\{< /example >\}\}', source, re.S):
-        markup = markup.replace('{{< param homepage >}}', 'https://flowbite.com')
+        markup = markup.replace('{{< param homepage >}}', homepage)
         assert markup.strip() in parser.blocks, 'Incomplete vanilla card markup'
     markdown = (output / 'components/card/index.md').read_text()
     for example in (project / 'assets/agentic/card').glob('*.html'):

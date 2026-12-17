@@ -82,7 +82,7 @@ Use this example to show a navigational sidebar inside the drawer component.
 <div id="drawer-navigation" class="fixed top-0 left-0 z-40 h-screen p-4 overflow-y-auto transition-transform -translate-x-full bg-neutral-primary-soft w-80 border-e border-default" tabindex="-1" aria-labelledby="drawer-navigation-label">
    <div class="border-b border-default pb-4 flex items-center">
       <a href="https://flowbite.com/" class="flex items-center space-x-2 rtl:space-x-reverse">
-         <img src="https://flowbite.com/docs/images/logo.svg" class="h-6 w-6" alt="Flowbite Logo" />
+         <img src="/docs/images/logo.svg" class="h-6 w-6" alt="Flowbite Logo" />
          <span class="self-center text-lg font-semibold whitespace-nowrap text-heading">Flowbite</span>
       </a>
       <button type="button" data-drawer-hide="drawer-navigation" aria-controls="drawer-navigation" class="text-body bg-transparent hover:text-heading hover:bg-neutral-tertiary rounded-base w-9 h-9 absolute top-2.5 end-2.5 flex items-center justify-center">
@@ -445,7 +445,7 @@ This is an example where the body scrolling behaviour is disabled when the drawe
 <div id="drawer-disable-body-scrolling" class="fixed top-0 left-0 z-40 h-screen p-4 overflow-y-auto transition-transform -translate-x-full bg-neutral-primary-soft w-80 border-e border-default" tabindex="-1" aria-labelledby="drawer-disable-body-scrolling-label">
   <div class="border-b border-default pb-4 flex items-center">
       <a href="https://flowbite.com/" class="flex items-center space-x-2 rtl:space-x-reverse">
-         <img src="https://flowbite.com/docs/images/logo.svg" class="h-6 w-6" alt="Flowbite Logo" />
+         <img src="/docs/images/logo.svg" class="h-6 w-6" alt="Flowbite Logo" />
          <span class="self-center text-lg font-semibold whitespace-nowrap text-heading">Flowbite</span>
       </a>
       <button type="button" data-drawer-hide="drawer-disable-body-scrolling" aria-controls="drawer-disable-body-scrolling" class="text-body bg-transparent hover:text-heading hover:bg-neutral-tertiary rounded-base w-9 h-9 absolute top-2.5 end-2.5 flex items-center justify-center">
@@ -533,7 +533,7 @@ Get started with this example in order to enable body scrolling even if the draw
 <div id="drawer-body-scrolling" class="fixed top-0 left-0 z-40 h-screen p-4 overflow-y-auto transition-transform -translate-x-full bg-neutral-primary-soft border-e border-default w-80" tabindex="-1" aria-labelledby="drawer-body-scrolling-label">
     <div class="border-b border-default pb-4 flex items-center">
       <a href="https://flowbite.com/" class="flex items-center space-x-2 rtl:space-x-reverse">
-         <img src="https://flowbite.com/docs/images/logo.svg" class="h-6 w-6" alt="Flowbite Logo" />
+         <img src="/docs/images/logo.svg" class="h-6 w-6" alt="Flowbite Logo" />
          <span class="self-center text-lg font-semibold whitespace-nowrap text-heading">Flowbite</span>
       </a>
       <button type="button" data-drawer-hide="drawer-body-scrolling" aria-controls="drawer-body-scrolling" class="text-body bg-transparent hover:text-heading hover:bg-neutral-tertiary rounded-base w-9 h-9 absolute top-2.5 end-2.5 flex items-center justify-center">
@@ -627,7 +627,7 @@ Use this example to enable the backdrop element by default.
 <div id="drawer-backdrop" class="fixed top-0 left-0 z-40 h-screen p-4 overflow-y-auto transition-transform -translate-x-full bg-neutral-primary-soft border-e border-default w-80 tabindex="-1" aria-labelledby="drawer-backdrop-label">
     <div class="border-b border-default pb-4 flex items-center">
       <a href="https://flowbite.com/" class="flex items-center space-x-2 rtl:space-x-reverse">
-         <img src="https://flowbite.com/docs/images/logo.svg" class="h-6 w-6" alt="Flowbite Logo" />
+         <img src="/docs/images/logo.svg" class="h-6 w-6" alt="Flowbite Logo" />
          <span class="self-center text-lg font-semibold whitespace-nowrap text-heading">Flowbite</span>
       </a>
       <button type="button" data-drawer-hide="drawer-backdrop" aria-controls="drawer-backdrop" class="text-body bg-transparent hover:text-heading hover:bg-neutral-tertiary rounded-base w-9 h-9 absolute top-2.5 end-2.5 flex items-center justify-center">
@@ -715,7 +715,7 @@ Use the `data-drawer-backdrop="false"` data attribute to disable the backdrop el
 <div id="drawer-disabled-backdrop" class="fixed top-0 left-0 z-40 h-screen p-4 overflow-y-auto transition-transform -translate-x-full bg-neutral-primary-soft border-e border-default w-80" tabindex="-1" aria-labelledby="drawer-disabled-backdrop-label">
     <div class="border-b border-default pb-4 flex items-center">
       <a href="https://flowbite.com/" class="flex items-center space-x-2 rtl:space-x-reverse">
-         <img src="https://flowbite.com/docs/images/logo.svg" class="h-6 w-6" alt="Flowbite Logo" />
+         <img src="/docs/images/logo.svg" class="h-6 w-6" alt="Flowbite Logo" />
          <span class="self-center text-lg font-semibold whitespace-nowrap text-heading">Flowbite</span>
       </a>
       <button type="button" data-drawer-hide="drawer-disabled-backdrop" aria-controls="drawer-disabled-backdrop" class="text-body bg-transparent hover:text-heading hover:bg-neutral-tertiary rounded-base w-9 h-9 absolute top-2.5 end-2.5 flex items-center justify-center">
@@ -1248,7 +1248,7 @@ Use the following HTML code for the JavaScript example above.
 <div id="drawer-js-example" class="fixed top-0 left-0 z-40 h-screen p-4 overflow-y-auto transition-transform -translate-x-full bg-neutral-primary-soft border-e border-default w-80" tabindex="-1" aria-labelledby="drawer-js-example">
     <div class="border-b border-default pb-4 flex items-center">
       <a href="https://flowbite.com/" class="flex items-center space-x-2 rtl:space-x-reverse">
-         <img src="https://flowbite.com/docs/images/logo.svg" class="h-6 w-6" alt="Flowbite Logo" />
+         <img src="/docs/images/logo.svg" class="h-6 w-6" alt="Flowbite Logo" />
          <span class="self-center text-lg font-semibold whitespace-nowrap text-heading">Flowbite</span>
       </a>
       <button type="button" data-drawer-hide="drawer-js-example-backdrop" aria-controls="drawer-js-example-backdrop" class="text-body bg-transparent hover:text-heading hover:bg-neutral-tertiary rounded-base w-9 h-9 absolute top-2.5 end-2.5 flex items-center justify-center">

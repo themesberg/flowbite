@@ -116,7 +116,7 @@ The navbar component is a great way to display a list of navigation links at the
 <Navbar let:hidden let:toggle>
   <NavBrand href="/">
     <img
-      src="https://flowbite.com/docs/images/logo.svg"
+      src="/docs/images/logo.svg"
       class="mr-3 h-6 sm:h-9"
       alt="Flowbite Logo"
     />

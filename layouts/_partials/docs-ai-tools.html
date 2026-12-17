@@ -1,5 +1,5 @@
 {{- with .OutputFormats.Get "Markdown" -}}
-  {{- $markdownURL := printf "https://flowbite.com%s" .RelPermalink -}}
+  {{- $markdownURL := printf "%s%s" $.Site.Params.homepage .RelPermalink -}}
   {{- $prompt := printf "Read this Flowbite documentation page in Markdown so I can ask questions about its contents:\n\n%s" $markdownURL -}}
   {{- $providers := slice
     (dict "ID" "codex" "Name" "Codex" "URL" (printf "codex://threads/new?%s" (querify "prompt" $prompt)))

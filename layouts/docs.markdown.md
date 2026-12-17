@@ -2,6 +2,6 @@
 
 {{ .Description }}
 
-Source: {{ printf "https://flowbite.com%s" .RelPermalink }}
+Source: {{ printf "%s%s" .Site.Params.homepage .RelPermalink }}
 
 {{ partial "markdown/page.html" . }}

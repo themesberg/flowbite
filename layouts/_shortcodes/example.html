@@ -27,8 +27,8 @@
   {{- $agenticCode = partial "agentic/code.html" (dict "Component" $agenticComponent "Example" $agentic "Markup" $agenticMarkup "Label" (.Get "agentic_label") "Value" (.Get "agentic_value")) -}}
 {{- end -}}
 {{- $input := .Inner -}}
-{{- /* Use local, theme-aware logos in previews. Keep the original URLs in the snippets. */ -}}
-{{- $logoPattern := `src="(?:https://flowbite\.com)?/docs/images/logo\.svg"` -}}
+{{- /* Mark the theme-aware logo in the preview only. */ -}}
+{{- $logoPattern := `src="/docs/images/logo\.svg"` -}}
 {{- $previewLogo := `data-flowbite-logo src="/docs/images/logo.svg"` -}}
 {{- $preview := replaceRE $logoPattern $previewLogo $input -}}
 {{- $agenticPreview := replaceRE $logoPattern $previewLogo $agenticMarkup -}}
@@ -127,10 +127,10 @@
         </div>
         {{- if eq $show_dark true -}}
           <button {{ if $id }} data-tooltip-target="{{ $id }}-toggle-dark-mode-tooltip"{{ end }} type="button" data-toggle-dark="light" class="toggle-dark-state-example flex items-center justify-center w-9 h-9 text-xs font-medium text-body bg-neutral-primary-medium border border-default-medium rounded-base focus:outline-none hover:bg-neutral-secondary-strong hover:border-default-strong hover:text-heading focus:z-10 focus:ring-2 focus:ring-neutral-tertiary">
-            <svg data-toggle-icon="moon" class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+            <svg data-toggle-icon="moon" class="size-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
               <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 21a9 9 0 0 1-.5-17.986V3c-.354.966-.5 1.911-.5 3a9 9 0 0 0 9 9c.239 0 .254.018.488 0A9.004 9.004 0 0 1 12 21Z"/>
             </svg>
-            <svg data-toggle-icon="sun" class="w-5 h-5 hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+            <svg data-toggle-icon="sun" class="size-4 hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
               <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5V3m0 18v-2M7.05 7.05 5.636 5.636m12.728 12.728L16.95 16.95M5 12H3m18 0h-2M7.05 16.95l-1.414 1.414M18.364 5.636 16.95 7.05M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/>
             </svg>
             <span class="sr-only">Toggle dark/light mode</span>

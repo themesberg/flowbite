@@ -43,7 +43,7 @@
 {{- range findRESubmatch `\{\{[<%]\s*ref\s+"([^"]+)"\s*[>%]\}\}` $content -}}
   {{- $whole := index . 0 -}}
   {{- with $page.Site.GetPage (index . 1) -}}
-    {{- $content = replace $content $whole (printf "https://flowbite.com%s" .RelPermalink) -}}
+    {{- $content = replace $content $whole (printf "%s%s" $page.Site.Params.homepage .RelPermalink) -}}
   {{- end -}}
 {{- end -}}
 {{- range findRESubmatch `\{\{[<%]\s*param\s+["']?([a-zA-Z0-9._-]+)["']?\s*[>%]\}\}` $content -}}

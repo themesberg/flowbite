@@ -17,11 +17,10 @@ export function applyPreviewTheme(preview, theme) {
     });
 }
 
-// Keep the original URL prefix in portable examples. The preview itself uses
-// the local SVG even when the example uses an absolute flowbite.com URL.
+// A pasted example should use the project’s own logo, including on legacy pages.
 export function withThemeLogo(text, theme) {
     return text.replace(
-        /(^|["'])(https:\/\/flowbite\.com)?\/docs\/images\/logo\.svg(?=["']|$)/g,
-        '$1$2' + logoPath(theme)
+        /(^|["'])(?:https:\/\/(?:www\.)?flowbite\.com)?\/docs\/images\/logo\.svg(?=["']|$)/g,
+        '$1' + logoPath(theme)
     );
 }

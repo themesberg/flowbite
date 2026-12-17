@@ -90,7 +90,7 @@ This example can be used to show more information about a company profile.
         <div class="flex">
             <div class="me-3 shrink-0">
                 <a href="#" class="block w-10 h-10 flex items-center justify-center p-2 bg-neutral-tertiary rounded">
-                <img class="w-8 h-8 rounded-full" src="https://flowbite.com/docs/images/logo.svg" alt="Flowbite logo">
+                <img class="w-8 h-8 rounded-full" src="/docs/images/logo.svg" alt="Flowbite logo">
             </a>
             </div>
             <div>

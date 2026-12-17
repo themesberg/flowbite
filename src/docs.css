@@ -478,7 +478,8 @@
 /* Search */
 
 .DocSearch.DocSearch-Button {
-	@apply p-3 m-0 md:w-full border-buffer items-center justify-center focus:outline-none focus:ring-4 focus:ring-neutral-tertiary md:justify-between h-[36px] w-[36px] md:bg-neutral-secondary-soft bg-neutral-primary rounded-base border md:border-default md:border-solid shadow-none xl:pl-3 flex hover:bg-neutral-tertiary hover:shadow-none focus:shadow-none;
+	@apply p-3 m-0 md:w-full border-buffer items-center justify-center focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-body md:justify-between h-[36px] w-[36px] md:bg-neutral-secondary-soft bg-neutral-primary rounded-base border md:border-default md:border-solid xl:pl-3 flex hover:bg-neutral-tertiary;
+	box-shadow: none;
 }
 
 .DocSearch-Button-Placeholder {
@@ -502,11 +503,13 @@
 }
 
 .DocSearch-Button-Key:first-child {
-  @apply mr-px text-base;
+	@apply me-px;
 }
 
 .DocSearch-Button-Key {
-	@apply w-auto pt-1 pb-0 m-0 text-xs font-normal text-body shadow-none bg-none;
+	@apply top-auto m-0 h-auto w-auto border-0 bg-transparent bg-none p-0 text-xs font-normal text-body shadow-none;
+	--docsearch-key-pressed-shadow: none;
+	transform: none;
 }
 
 .DocSearch-Button .DocSearch-Search-Icon {
@@ -537,16 +540,13 @@
 }
 
 .DocSearch-Form {
-	@apply shadow-none bg-neutral-primary-medium;
-}
-
-/* Keep the outline inside the clipped search dialog, around the entire field. */
-.DocSearch-Form:focus-within {
-	@apply inset-ring-4 inset-ring-brand-medium;
+	@apply bg-neutral-primary-medium;
+	box-shadow: none;
 }
 
 .DocSearch-Input {
-	@apply text-sm text-body shadow-none dark:text-white focus:shadow-none focus:ring-0 bg-neutral-primary-medium;
+	@apply text-sm text-body dark:text-white bg-neutral-primary-medium;
+	box-shadow: none;
 }
 
 .DocSearch-LoadingIndicator svg, .DocSearch-MagnifierLabel svg {

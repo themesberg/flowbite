@@ -1,5 +1,6 @@
 """Check HTML/Markdown output and watch rebuilds in an isolated Hugo project."""
 
+from hashlib import sha256
 from html.parser import HTMLParser
 from pathlib import Path
 import re
@@ -131,9 +132,10 @@ def check_output(project, output):
     assert dropdowns.count('>UI SDK</button>') == 27
     assert dropdowns.count('id="example-ai-actions"') == 1
     assert re.findall(r'data-ai-action="([^"]+)"', dropdowns) == ['claude', 'codex', 'antigravity', 'grok-bot', 'copy']
+    # Count attributes on the cards, excluding the selectors in the startup script.
     for marker in ('data-preview-initial', 'data-preview-skeleton', 'data-component-loader', 'data-example-ai'):
-        assert dropdowns.count(marker) == 27, marker
-    for card in dropdowns.split('data-preview-initial')[1:]:
+        assert dropdowns.count(' ' + marker) == 27, marker
+    for card in dropdowns.split(' data-preview-initial')[1:]:
         assert card.index('data-example-ai') < card.index('docs-preview-devices') < card.index('data-toggle-dark') < card.index('toggle-agents')
     parser = CodeBlocks()
     parser.feed(dropdowns)
@@ -819,6 +821,10 @@ def main():
         for name in ['content', 'layouts', 'data', 'assets']:
             shutil.copytree(source / name, project / name)
         shutil.copyfile(source / 'config.yml', project / 'config.yml')
+        static = project / 'static'
+        static.mkdir()
+        for asset in ['main.css', 'docs.js', 'flowbite.min.js', 'docs-ui-sdk.min.js']:
+            (static / asset).write_text(f'/* {asset} */')
         output = project / 'output'
         log = project / 'watch.log'
         # A provider logo may be missing while assets are being added in watch
@@ -836,6 +842,19 @@ def main():
             print('Missing AI-tool logo renders a fallback without failing Hugo.', flush=True)
         finally:
             logo.write_bytes(saved_logo)
+        # A CSS-only release must refresh both the page and its embedded examples.
+        for build in range(2):
+            if build:
+                (static / 'main.css').write_text('/* changed without bumping the package version */')
+                subprocess.run(['hugo', '--destination', str(output)], cwd=project,
+                               check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+            badge = (output / 'components/badge/index.html').read_text()
+            for asset in static.iterdir():
+                url = f'/docs/{asset.name}'
+                digest = sha256(asset.read_bytes()).hexdigest()[:16]
+                assert badge.count(url) >= (2 if asset.name == 'main.css' else 1), url
+                assert badge.count(url) == badge.count(f'{url}?v={digest}'), url
+        print('Docs and preview asset URLs match the content of each build.', flush=True)
         server = '--server' in sys.argv
         routes = []
         if server:

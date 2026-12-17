@@ -1,2 +1,18 @@
-<script src="{{ "flowbite.min.js" | relURL }}?v={{ .Site.Params.current_version }}"></script>
-<script src="{{ "docs.js" | relURL }}?v={{ .Site.Params.current_version }}"></script>
+{{- $assets := partialCached "docs-assets.html" . -}}
+{{- /* Keep the example and its source readable even if the docs bundle fails to load. */ -}}
+<script>
+  if (document.querySelector('[data-preview-initial]')) {
+    setTimeout(() => {
+      document.querySelectorAll('[data-preview-initial]').forEach(card => {
+        card.removeAttribute('data-preview-initial');
+        card.querySelector('[data-preview-skeleton]')?.remove();
+        const frame = card.querySelector('.iframe-code');
+        if (frame && !frame.offsetHeight) {
+          frame.style.height = (Math.ceil(frame.contentDocument?.body?.getBoundingClientRect().height) || 160) + 'px';
+        }
+      });
+    }, 8000);
+  }
+</script>
+<script src="{{ index $assets "flowbite.min.js" }}"></script>
+<script src="{{ index $assets "docs.js" }}"></script>

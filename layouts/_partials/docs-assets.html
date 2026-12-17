@@ -1,0 +1,12 @@
+{{- /* Webpack and Tailwind write these files to static before Hugo runs.
+       Keep the same URL in the document and every preview of a given asset. */ -}}
+{{- $assets := dict -}}
+{{- range slice "main.css" "flowbite.min.js" "docs.js" "docs-ui-sdk.min.js" "docs-charts.min.js" "docs-wysiwyg.min.js" "docs-datatables.min.js" "scripts/insights-consent.js" -}}
+  {{- $url := relURL . -}}
+  {{- $file := printf "static/%s" . -}}
+  {{- if and (not hugo.IsServer) (os.FileExists $file) -}}
+    {{- $url = printf "%s?v=%.16s" $url (crypto.SHA256 (os.ReadFile $file)) -}}
+  {{- end -}}
+  {{- $assets = merge $assets (dict . $url) -}}
+{{- end -}}
+{{- return $assets -}}

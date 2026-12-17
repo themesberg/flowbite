@@ -388,9 +388,6 @@ const initializeCodeExamples = () => {
             card.removeAttribute('data-preview-initial');
             card.querySelector('[data-preview-skeleton]')?.remove();
         };
-        // A slow external resource in one example must not block other cards
-        // or prevent readers from accessing its code.
-        const fallback = setTimeout(reveal, 8000);
         const mount = async () => {
             const preview = frame.contentDocument;
             const theme = window.FlowbiteColorScheme.getState().resolvedTheme;
@@ -407,7 +404,6 @@ const initializeCodeExamples = () => {
             ]);
             requestAnimationFrame(() => {
                 resize();
-                clearTimeout(fallback);
                 reveal();
             });
         };

@@ -409,7 +409,7 @@ document.querySelectorAll('[data-focus-input-init]').forEach(function(element) {
 
 ## Number input with slider
 
-This example can be used to set the value of a number input field by sliding the range slider component or by typing the value in the input field. The component uses the [Flowbite Range Slider](https://flowbite.com/docs/components/range-slider/).
+This example can be used to set the value of a number input field by sliding the range slider component or by typing the value in the input field. The component uses the [Flowbite Range Slider]({{< ref "forms/range" >}}).
 
 {{< example github="components/number-input.md" show_dark=true iframeHeight="290" disable_init_js="true" javascript=`
 // Get the elements

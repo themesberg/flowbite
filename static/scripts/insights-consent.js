@@ -6,8 +6,6 @@
   const card = document.createElement('aside')
   let choice = null
   let opener = null
-  let fathomLoading = false
-  let lastView = null
   card.setAttribute('aria-label', 'Cookie preferences')
   card.setAttribute('data-typeui-ignore', '')
   card.className = 'fixed bottom-4 left-4 z-[120] max-h-[calc(100dvh-3rem)] w-[calc(100%-2rem)] max-w-sm overflow-y-auto rounded-base border border-default bg-neutral-primary-soft bg-linear-to-b from-neutral-secondary-medium/60 to-transparent p-4 text-sm text-body shadow-lg dark:from-brand/10 sm:bottom-6 sm:left-6 sm:p-5'
@@ -54,36 +52,14 @@
   const back = card.querySelector('[data-back]')
   const save = card.querySelector('[data-save]')
 
-  function analyticsAllowed() {
-    return !isLocal && choice === 'granted' && document.querySelector('[data-insights-prompt]')
-  }
-
-  function trackVisit() {
-    if (!analyticsAllowed() || lastView === location.pathname) return
-    if (window.fathom?.trackPageview) {
-      lastView = location.pathname
-      window.fathom.trackPageview()
-    } else if (!fathomLoading) {
-      fathomLoading = true
-      const script = document.createElement('script')
-      script.src = 'https://cdn.usefathom.com/script.js'
-      script.dataset.site = 'UGPDODOP'
-      script.dataset.auto = 'false'
-      script.onload = trackVisit
-      script.onerror = () => { fathomLoading = false }
-      document.head.appendChild(script)
-    }
-  }
-
   function sync() {
-    if (analyticsAllowed()) {
+    const publicPage = document.querySelector('[data-insights-prompt]')
+    if (!isLocal && choice === 'granted' && publicPage) {
       window.enableTypeUIInsights?.()
-      trackVisit()
     } else {
       window.disableTypeUIInsights?.()
-      lastView = null
     }
-    if (opener || (!choice && document.querySelector('[data-insights-prompt]'))) {
+    if (opener || (!choice && publicPage)) {
       if (!card.isConnected) document.body.appendChild(card)
     } else card.remove()
   }

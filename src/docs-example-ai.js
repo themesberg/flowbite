@@ -19,7 +19,7 @@ function examplePrompt(card, includeSource) {
         .replace(/\s*#\s*$/, '')
         .trim();
     const anchor = heading?.querySelector('span[id]')?.id;
-    const url = 'https://www.flowbite.com' + location.pathname;
+    const url = 'https://flowbite.com' + location.pathname;
     const theme = document.documentElement.dataset.theme || 'modern';
     const dark =
         card.querySelector('[data-toggle-dark]')?.dataset.toggleDark === 'dark';

@@ -80,11 +80,11 @@ const updateDocs = (directory) => {
                 // documentation URL as canonical, including alias pages.
                 content = content.replace(
                     '<link rel="canonical" href="{{ .Permalink }}">',
-                    '<link rel="canonical" href="{{ printf "https://www.flowbite.com%s" .RelPermalink }}">'
+                    '<link rel="canonical" href="{{ printf "https://flowbite.com%s" .RelPermalink }}">'
                 );
                 content = content.replace(
                     '<link rel="canonical" href="{{ . }}">',
-                    '<link rel="canonical" href="{{ replace . "https://v4.flowbite.com" "https://www.flowbite.com" }}">'
+                    '<link rel="canonical" href="{{ replace . "https://v4.flowbite.com" "https://flowbite.com" }}">'
                 );
             }
             write(file, content);

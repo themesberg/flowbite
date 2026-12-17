@@ -1,6 +1,6 @@
 locale:                 "en"
 title:                  "Flowbite"
-baseURL:                "https://www.flowbite.com/docs/"
+baseURL:                "https://flowbite.com/docs/"
 
 module:
   hugoVersion:
@@ -13,7 +13,7 @@ security:
     - '^text/html$'
 
 params:
-  homepage: "https://www.flowbite.com"
+  homepage: "https://flowbite.com"
   current_version: 5.0.0
   docs_version: "v5.0.0"
   authors: Flowbite

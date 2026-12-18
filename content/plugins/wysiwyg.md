@@ -1153,7 +1153,7 @@ window.addEventListener('load', function() {
 
 ## Typography elements
 
-Use this example to create typography elements like bullet lists, ordered lists, blockquotes, horizontal rules, paragraphs, headings, code blocks based on Tailwind CSS utility classees and the Flowbite API.
+Use this example to create typography elements like bullet lists, ordered lists, blockquotes, horizontal rules, paragraphs, headings, code blocks based on Tailwind CSS utility classes and the Flowbite API.
 
 {{< example agentic="wysiwyg/typography-elements" agentic_label="Typography elements" class="flex justify-center bg-neutral-primary" github="plugins/wysiwyg.md" show_dark=true wysiwyg=true script_module=true  disable_init_js=true javascript=`
 import { Editor } from 'https://esm.sh/@tiptap/core@2.6.6';
@@ -2290,7 +2290,7 @@ new Editor({
 })
 {{< /code >}}
 
-Make sure that you also have an empty `div` element with the appropiate ID:
+Make sure that you also have an empty `div` element with the appropriate ID:
 
 {{< code lang="html" file="wysiwyg.html" icon="file" >}}
 <div id="wysiwyg"></div>

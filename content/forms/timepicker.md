@@ -547,7 +547,7 @@ Use this example to show multiple time interval selections inside of a drawer co
                <label for="monday" class="ms-2 text-sm font-medium text-heading">Mon</label>
             </div>
             <div class="w-full max-w-[7rem]">
-               <label for="start-time-monday" class="sr-only">Sart time:</label>
+               <label for="start-time-monday" class="sr-only">Start time:</label>
                <div class="relative">
                   <div class="absolute inset-y-0 end-0 top-0 flex items-center pe-3.5 pointer-events-none">
                         <svg class="w-4 h-4 text-body" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>

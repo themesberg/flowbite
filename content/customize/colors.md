@@ -15,7 +15,7 @@ Since the Tailwind v4 update the default and recommended way of managing and usi
 
 ## Default color palette
 
-The Flowbite UI library has a carefully selected color pallette to meet aesthetic and accessibility demands and here's a list of the default colors that are available in our design system and the UI library.
+The Flowbite UI library has a carefully selected color palette to meet aesthetic and accessibility demands and here's a list of the default colors that are available in our design system and the UI library.
 
 <div class="grid grid-cols-1 gap-8 my-12">
    <div>

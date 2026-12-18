@@ -121,7 +121,7 @@ Note: to get the node link from Figma, all you need to do is:
 2. Right click and select `Copy/paste as`
 3. Select `Copy link to selection`
 
-We recommend using the offical [Flowbite Design System](https://flowbite.com/figma/) as a solid foundation for your UI generation.
+We recommend using the official [Flowbite Design System](https://flowbite.com/figma/) as a solid foundation for your UI generation.
 
 ### Generate theme file
 

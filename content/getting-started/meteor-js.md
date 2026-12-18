@@ -116,7 +116,7 @@ This command installs Flowbite React and configures it with Tailwind CSS.
 
 ## React components
 
-Now that you have succesfully installed Flowbite React, Meteor.js and Tailwind CSS you can start using our components such as buttons, dropdowns, modal, navbars, and more:
+Now that you have successfully installed Flowbite React, Meteor.js and Tailwind CSS you can start using our components such as buttons, dropdowns, modal, navbars, and more:
 
 {{< code lang="javascript" file="imports/ui/App.tsx" icon="file" >}}
 // imports/ui/App.tsx (or .jsx)

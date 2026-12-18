@@ -282,7 +282,7 @@ module.exports = plugin(
                     'var(--tw-ring-inset) 0 0 0 calc(0px + var(--tw-ring-offset-width)) var(--tw-ring-color)',
             },
             ['input:checked + .toggle-bg:after']: {
-                transform: 'translateX(100%);',
+                transform: 'translateX(100%)',
                 'border-color': 'white',
             },
             ['input:checked + .toggle-bg']: {

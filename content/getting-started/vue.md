@@ -53,9 +53,9 @@ export default defineConfig({
 })
 {{< /code >}}
 
-3. Import the `tailwind` module inside your `style.css` file:
+3. Import Tailwind CSS inside the `src/style.css` file created by the Vite Vue template. The template already imports this file from `src/main.js`:
 
-{{< code lang="bash" >}}
+{{< code lang="css" file="src/style.css" icon="file" >}}
 @import "tailwindcss";
 {{< /code >}}
 
@@ -71,9 +71,9 @@ The UI components from Flowbite can help you save time building websites with Vu
 npm install flowbite --save
 {{< /code >}}
 
-2. Import the default theme variables from Flowbite inside your main `input.css` CSS file:
+2. Add the default theme import below `@import "tailwindcss";` in the same `src/style.css` file, keeping only one theme active:
 
-{{< code lang="css" icon="file" file="input.css" >}}
+{{< code lang="css" icon="file" file="src/style.css" >}}
 /* choose one of the following */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
@@ -100,19 +100,19 @@ npm install flowbite --save
 */
 {{< /code >}}
 
-3. Import the Flowbite plugin file in your CSS:
+3. Add the Flowbite plugin to the same `src/style.css` file:
 
-{{< code lang="css" file="input.css" icon="file" >}}
+{{< code lang="css" file="src/style.css" icon="file" >}}
 @plugin "flowbite/plugin";
 {{< /code >}}
 
-4. Configure the source files of Flowbite in your CSS:
+4. Configure Flowbite source scanning in `src/style.css`:
 
-{{< code lang="css" file="input.css" icon="file" >}}
+{{< code lang="css" file="src/style.css" icon="file" >}}
 @source "../node_modules/flowbite";
 {{< /code >}}
 
-4. Start a local development server by running the following command in your terminal:
+5. Start a local development server by running the following command in your terminal:
 
 {{< code lang="bash" >}}
 npm run dev

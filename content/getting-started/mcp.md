@@ -97,6 +97,24 @@ To install Flowbite MCP in Claude Desktop you need to configure the `claude_desk
 }
 {{< /code >}}
 
+### OpenCode
+
+To set up Flowbite MCP with OpenCode, add the following configuration to the `opencode.json` file in your project root:
+
+{{< code lang="javascript" icon="file" file="opencode.json" >}}
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "flowbite": {
+        "type": "local",
+        "command": ["npx", "-y", "flowbite-mcp"]
+      }
+    }
+  }
+}
+{{< /code >}}
+
 If you'd like to request a new integration or have any questions, please open an issue on our [GitHub repository](https://github.com/themesberg/flowbite-mcp).
 
 ## Flowbite MCP tools
